@@ -60,7 +60,8 @@ call("/api/prof/config", {"boutique": {"coffres_actifs": True}}, tp)
 r = call("/api/acheter", {"item":"coffre:petit"}, jt); OK(r["etat"]["eleve"]["or"] == 430, "prix modifié (70 or) appliqué")
 OK(call("/api/prof/config", {"boutique": {"prix_petit": 0}}, tp).get("HTTP") == 400, "prix 0 refusé")
 OK(call("/api/acheter", {"item":"coffre:enorme"}, jt).get("HTTP") == 400, "coffre inconnu refusé")
-# achat direct
+# achat direct (le coffre ouvert plus haut a pu donner le béret au hasard : on le retire)
+if "chapeau:beret" in tom["achats"]: tom["achats"].remove("chapeau:beret")
 r = call("/api/acheter", {"item":"chapeau:beret"}, jt); OK("chapeau:beret" in tom["achats"] and r["eleve"]["or"] == 400, "achat direct d'un objet commun (30 or)")
 # professeur
 jp = call("/api/prof/jouer", {"mot_de_passe":"grimoire"})["jeton"]
