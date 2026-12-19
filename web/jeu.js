@@ -391,7 +391,7 @@ function ouvrirInteraction(it) {
 }
 
 async function rendreCarte(recharger = true) {
-  if (recharger) { try { await rafraichir(); } catch (e) { alert(e.message); return; } }
+  if (recharger) { try { await rafraichir(); } catch (e) { Dialogue.alerte(e.message); return; } }
   const e = ETAT.eleve, h = e.heros;
   peindre($("#mini-avatar"), Sprites.dessinerAvatar(h.avatar, ETAT.palettes), 2);
   $("#carte-nom").textContent = h.nom;
@@ -865,7 +865,7 @@ function vueCollection(box) {
 
 /* ============================================================ GRIMOIRE */
 async function rendreGrimoire() {
-  try { await rafraichir(); } catch (e) { alert(e.message); return; }
+  try { await rafraichir(); } catch (e) { Dialogue.alerte(e.message); return; }
   montrer("grimoire");
   const box = $("#grimoire-notions"); box.innerHTML = "";
   for (const [notion, ok] of Object.entries(ETAT.eleve.maitrise)) {
@@ -893,7 +893,7 @@ let enAttente = false;
 
 async function lancerCombat(z) {
   try { C = await api("/api/combat/debut", { zone: z.id }); }
-  catch (e) { alert(e.message); return; }
+  catch (e) { Dialogue.alerte(e.message); return; }
   zoneC = z;
   const h = ETAT.eleve.heros;
   peindre($("#c-heros"), Sprites.dessinerAvatar(h.avatar, ETAT.palettes), 5);
@@ -1034,7 +1034,7 @@ async function repondre(certitude) {
   const reponse = selection instanceof Set ? Array.from(selection) : selection;
   let r;
   try { r = await api("/api/combat/repondre", { cid: C.cid, reponse, certitude }); }
-  catch (e) { enAttente = false; majBoutons(); alert(e.message); return; }
+  catch (e) { enAttente = false; majBoutons(); Dialogue.alerte(e.message); return; }
   // lieu modifié par l'enseignant avant la correction : pas de retour à afficher
   if (r.fini && r.correct === undefined) { enAttente = false; finCombat(r.resultat); return; }
   afficherRetour(r);
@@ -1105,7 +1105,7 @@ $("#btn-competence").addEventListener("click", async () => {
     else if (C.cri) Arene.aura("#ff5a3a");
     else if (C.esquive) Arene.aura("#8ad0ff");
     majEnjeux(); majCombat(); majBoutons();
-  } catch (e) { alert(e.message); }
+  } catch (e) { Dialogue.alerte(e.message); }
 });
 
 $("#btn-potion").addEventListener("click", async () => {
@@ -1114,13 +1114,13 @@ $("#btn-potion").addEventListener("click", async () => {
     if (nv.fini) { finCombat(nv.resultat); return; }
     const q = C.question; C = Object.assign(C, nv); C.question = q;
     ETAT.eleve.potions--; Arene.soin(30); majCombat();
-  } catch (e) { alert(e.message); }
+  } catch (e) { Dialogue.alerte(e.message); }
 });
 
 $("#btn-fuir").addEventListener("click", async () => {
-  if (!confirm("Fuir compte comme une DÉFAITE (perte d'or et d'XP" + (zoneC.type.startsWith("boss") ? ", tentative perdue" : "") + "). Fuir quand même ?")) return;
+  if (!(await Dialogue.confirmer("Fuir compte comme une DÉFAITE (perte d'or et d'XP" + (zoneC.type.startsWith("boss") ? ", tentative perdue" : "") + "). Fuir quand même ?"))) return;
   try { const r = await api("/api/combat/abandon", { cid: C.cid }); finCombat(r.resultat); }
-  catch (e) { alert(e.message); }
+  catch (e) { Dialogue.alerte(e.message); }
 });
 
 function finCombat(res) {

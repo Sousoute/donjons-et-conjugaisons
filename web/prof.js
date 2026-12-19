@@ -78,8 +78,8 @@ async function ouvrir() {
 }
 async function recharger() { D = await api("/api/prof/etat"); const v = document.getElementById("version-prof"); if (v) v.textContent = "version " + D.version; rendre(); }
 
-$$("[data-onglet]").forEach(b => b.addEventListener("click", () => {
-  if (onglet === "contenu" && b.dataset.onglet !== "contenu" && typeof quitterZone === "function" && !quitterZone()) return;
+$$("[data-onglet]").forEach(b => b.addEventListener("click", async () => {
+  if (onglet === "contenu" && b.dataset.onglet !== "contenu" && typeof quitterZone === "function" && !(await quitterZone())) return;
   if (b.dataset.onglet !== "contenu") zoneEditee = null;
   Son.jouer("clic");
   onglet = b.dataset.onglet;
@@ -128,7 +128,7 @@ async function vueVoix(v) {
   const tous = r.rubriques.flatMap(x => x.textes), faits = tous.filter(t => t.voix).length;
   const bilan = el("p", {}, el("b", {}, faits + " / " + tous.length), " textes enregistrés sur cette carte.");
   if (r.orphelines) bilan.append(" · " + r.orphelines + " enregistrement(s) ne correspondent plus à aucun texte (question modifiée ou supprimée). ",
-    el("button", { class: "btn petit", onclick: async () => { const x = await api("/api/prof/voix/nettoyer", {}); alert(x.supprimees + " enregistrement(s) supprimé(s)."); rendre(); } }, "Les supprimer"));
+    el("button", { class: "btn petit", onclick: async () => { const x = await api("/api/prof/voix/nettoyer", {}); Dialogue.alerte(x.supprimees + " enregistrement(s) supprimé(s)."); rendre(); } }, "Les supprimer"));
   corps.append(el("div", { class: "panneau" }, bilan));
   const boutonsRec = [];
   r.rubriques.forEach((rub, ir) => {
@@ -144,7 +144,7 @@ function ligneVoix(t, boutonsRec) {
   const etat = el("span", { class: "etat-voix" });
   const ecouter = el("button", { class: "btn petit", title: "Écouter", onclick: () => Son.voix("/medias/voix-" + t.cle + "?v=" + t.voix.v) }, "▶");
   const effacer = el("button", { class: "btn petit danger", title: "Supprimer l'enregistrement", onclick: async () => {
-    if (!confirm("Supprimer cet enregistrement ?")) return;
+    if (!(await Dialogue.confirmer("Supprimer cet enregistrement ?"))) return;
     await api("/api/prof/voix/supprimer", { cle: t.cle }); t.voix = null; maj();
   } }, "🗑");
   const envoyer = async (blob) => {
@@ -166,7 +166,7 @@ function ligneVoix(t, boutonsRec) {
     let flux;
     try { flux = await obtenirMicro(); }
     catch (e) {
-      alert(e.name === "NotFoundError" ? "Aucun micro détecté. Branchez un micro ou un casque-micro, puis réessayez."
+      Dialogue.alerte(e.name === "NotFoundError" ? "Aucun micro détecté. Branchez un micro ou un casque-micro, puis réessayez."
         : e.name === "NotAllowedError" ? "Le micro a été refusé. Ouvrez l'espace enseignant depuis l'application, sur le poste qui héberge."
         : e.name === "NotReadableError" ? "Le micro est déjà utilisé par un autre logiciel. Fermez-le, puis réessayez."
         : "Micro inaccessible : " + e.message);
@@ -265,8 +265,8 @@ function planVillage(surChoix) {
 function vueVillage(v) {
   const box = el("div", { class: "village-grille" });
   const gauche = el("div", { class: "panneau" }), droite = el("div", { class: "panneau" });
-  const choisir = (place, it) => {
-    if (villageEdite && villageEdite._modifie && !confirm("Abandonner les modifications en cours ?")) return;
+  const choisir = async (place, it) => {
+    if (villageEdite && villageEdite._modifie && !(await Dialogue.confirmer("Abandonner les modifications en cours ?"))) return;
     villageEdite = it ? JSON.parse(JSON.stringify(it)) : nouvelleInteraction(place);
     if (!it) villageEdite.place = place;
     if (!it && place.startsWith("E")) villageEdite.apparence = "villageois";
@@ -284,11 +284,11 @@ function vueVillage(v) {
   });
   gauche.append(el("h4", {}, D.village.length + " interaction(s)"), liste,
     el("div", { class: "actions-bas" },
-      el("button", { class: "btn", onclick: () => { const l = placesLibres("pnj"); if (!l.length) return alert("Plus d'emplacement libre dehors."); choisir(l[0].id, null); } }, "＋ Personnage / objet"),
-      el("button", { class: "btn", onclick: () => { const l = placesLibres("maison"); if (!l.length) return alert("Les 8 maisons sont occupées."); choisir(l[0].id, null); } }, "＋ Maison"),
+      el("button", { class: "btn", onclick: () => { const l = placesLibres("pnj"); if (!l.length) return Dialogue.alerte("Plus d'emplacement libre dehors."); choisir(l[0].id, null); } }, "＋ Personnage / objet"),
+      el("button", { class: "btn", onclick: () => { const l = placesLibres("maison"); if (!l.length) return Dialogue.alerte("Les 8 maisons sont occupées."); choisir(l[0].id, null); } }, "＋ Maison"),
       el("button", { class: "btn petit", onclick: async () => {
-        if (!confirm("Remettre le village d'origine ? Toutes vos interactions du village seront remplacées (les progrès des élèves sur les interactions d'origine sont conservés).")) return;
-        try { const r = await api("/api/prof/village/defaut", {}); D.village = r.village; villageEdite = null; rendre(); } catch (e) { alert(e.message); }
+        if (!(await Dialogue.confirmer("Remettre le village d'origine ? Toutes vos interactions du village seront remplacées (les progrès des élèves sur les interactions d'origine sont conservés)."))) return;
+        try { const r = await api("/api/prof/village/defaut", {}); D.village = r.village; villageEdite = null; rendre(); } catch (e) { Dialogue.alerte(e.message); }
       } }, "↺ Restaurer le village d'origine")));
   droite.append(villageEdite ? formulaireVillage() : el("div", { class: "aide" },
     el("h3", {}, "Modifier, ajouter, supprimer"),
@@ -349,7 +349,7 @@ function formulaireVillage() {
   fichier.onchange = async () => {
     const fi = fichier.files[0]; if (!fi) return;
     try { const r = await api("/api/prof/village/son", { id: it.id, donnees: await lireBase64(fi) }); D.village = r.village;
-      villageEdite = JSON.parse(JSON.stringify(D.village.find(x => x.id === it.id))); rendre(); } catch (e) { alert(e.message); }
+      villageEdite = JSON.parse(JSON.stringify(D.village.find(x => x.id === it.id))); rendre(); } catch (e) { Dialogue.alerte(e.message); }
   };
   const importer = el("button", { class: "btn petit", type: "button", disabled: !it.id, title: it.id ? "Remplace le son par votre fichier MP3" : "Enregistrez d'abord l'interaction",
     onclick: () => fichier.click() }, "📂 Importer un MP3…");
@@ -399,10 +399,10 @@ function formulaireVillage() {
     } catch (e) { msg.textContent = e.message; }
   } }, "💾 Enregistrer");
   const supprimer = it.id ? el("button", { class: "btn danger", onclick: async () => {
-    if (!confirm("Supprimer « " + it.nom + " » du village ?")) return;
+    if (!(await Dialogue.confirmer("Supprimer « " + it.nom + " » du village ?"))) return;
     try { const r = await api("/api/prof/village/supprimer", { id: it.id }); D.village = r.village; villageEdite = null; rendre(); } catch (e) { msg.textContent = e.message; }
   } }, "🗑 Supprimer") : null;
-  const annuler = el("button", { class: "btn secondaire", onclick: () => { if (it._modifie && !confirm("Abandonner les modifications ?")) return; villageEdite = null; rendre(); } }, "Fermer");
+  const annuler = el("button", { class: "btn secondaire", onclick: async () => { if (it._modifie && !(await Dialogue.confirmer("Abandonner les modifications ?"))) return; villageEdite = null; rendre(); } }, "Fermer");
   f.append(msg, el("p", { class: "ok ok-vil" }), el("div", { class: "actions-bas" }, annuler, supprimer, enregistrer));
   return f;
 }
@@ -438,17 +438,17 @@ function vueClasse(v) {
   // ---- les classes
   const nomNouveau = el("input", { placeholder: "ex. : 6e A", maxlength: 30, style: "max-width:200px" });
   const creer = async () => {
-    try { await api("/api/prof/groupes/creer", { nom: nomNouveau.value }); recharger(); } catch (e) { alert(e.message); }
+    try { await api("/api/prof/groupes/creer", { nom: nomNouveau.value }); recharger(); } catch (e) { Dialogue.alerte(e.message); }
   };
   nomNouveau.addEventListener("keydown", e => { if (e.key === "Enter") creer(); });
   const listeG = el("div", { class: "liste-groupes" }, D.groupes.map(g => el("div", { class: "groupe" },
     el("b", {}, g.nom), el("span", { class: "aide-mini" }, g.n + " élève" + (g.n > 1 ? "s" : "")),
     el("button", { class: "btn petit", onclick: async () => {
-      const n = prompt("Nouveau nom de la classe « " + g.nom + " » :", g.nom); if (!n || n === g.nom) return;
-      try { await api("/api/prof/groupes/renommer", { id: g.id, nom: n }); recharger(); } catch (e) { alert(e.message); }
+      const n = (await Dialogue.demander("Nouveau nom de la classe « " + g.nom + " » :", g.nom)); if (!n || n === g.nom) return;
+      try { await api("/api/prof/groupes/renommer", { id: g.id, nom: n }); recharger(); } catch (e) { Dialogue.alerte(e.message); }
     } }, "Renommer"),
     el("button", { class: "btn petit danger", onclick: async () => {
-      if (!confirm("Supprimer la classe « " + g.nom + " » ?\nSes " + g.n + " élève(s) ne sont PAS supprimés : ils passent « sans classe » et gardent leur progression.")) return;
+      if (!(await Dialogue.confirmer("Supprimer la classe « " + g.nom + " » ?\nSes " + g.n + " élève(s) ne sont PAS supprimés : ils passent « sans classe » et gardent leur progression."))) return;
       await api("/api/prof/groupes/supprimer", { id: g.id }); recharger();
     } }, "Supprimer"))));
   v.append(el("div", { class: "panneau" }, el("h3", {}, "Classes"),
@@ -466,10 +466,10 @@ function vueClasse(v) {
       try {
         const r = await api("/api/prof/eleves/ajouter", { pseudos, groupe: D.groupes.length ? dest.value : "" });
         const refus = pseudos.length - r.ajoutes.length;
-        alert(r.ajoutes.length + " élève(s) ajouté(s)" + (D.groupes.length ? " dans « " + nomGroupe(dest.value) + " »" : "") + "." +
+        Dialogue.alerte(r.ajoutes.length + " élève(s) ajouté(s)" + (D.groupes.length ? " dans « " + nomGroupe(dest.value) + " »" : "") + "." +
           (refus ? "\n" + refus + " ligne(s) ignorée(s) : pseudo déjà présent dans cette classe." : ""));
         recharger();
-      } catch (e) { alert(e.message); }
+      } catch (e) { Dialogue.alerte(e.message); }
     } }, "Ajouter"), " ",
     el("button", { class: "btn", onclick: imprimerCodes }, "🖨 Imprimer les codes secrets" + (groupeFiltre !== "*" && D.groupes.length ? " (" + nomGroupe(groupeFiltre) + ")" : "")))));
 
@@ -493,7 +493,7 @@ function vueClasse(v) {
     if (avecG) {
       caseG = el("input", { type: "checkbox" }); caseG.onchange = () => caseG.checked ? coches.add(e.id) : coches.delete(e.id); cases.push([caseG, e.id]);
       selG = el("select", { class: "petit-select" }, optionsGroupes(e.groupe));
-      selG.onchange = async () => { try { await api("/api/prof/eleves/groupe", { ids: [e.id], groupe: selG.value }); recharger(); } catch (err) { alert(err.message); recharger(); } };
+      selG.onchange = async () => { try { await api("/api/prof/eleves/groupe", { ids: [e.id], groupe: selG.value }); recharger(); } catch (err) { Dialogue.alerte(err.message); recharger(); } };
     }
     t.append(el("tr", {},
       avecG ? el("td", {}, caseG) : null,
@@ -502,24 +502,24 @@ function vueClasse(v) {
       el("td", {}, e.stats.rep), el("td", {}, pct(e.taux)), el("td", { title: "Part des réponses « Je suis sûr(e) » qui étaient fausses" }, pct(e.fausses_certitudes, true)),
       el("td", { class: e.serie_defaites >= 3 ? "alerte" : "" }, e.serie_defaites),
       el("td", {},
-        el("button", { class: "btn petit", onclick: async () => { if (confirm("Générer un nouveau code pour " + e.pseudo + " ?")) { await api("/api/prof/eleves/pin", { id: e.id }); recharger(); } } }, "Nouveau code"), " ",
-        el("button", { class: "btn petit", onclick: async () => { if (confirm("Effacer le héros de " + e.pseudo + " (sa progression est conservée) ?")) { await api("/api/prof/eleves/reinit_heros", { id: e.id }); recharger(); } } }, "Refaire le héros"), " ",
-        el("button", { class: "btn petit", title: "XP, or, potions, objets, résultats, révisions : tout repart de zéro. Le pseudo, le code, la classe et l'apparence du héros sont gardés.", onclick: async () => { if (confirm("Remettre à zéro toute la progression de " + e.pseudo + " ?\n(XP, or, objets, victoires, scores de boss, révisions. Le pseudo, le code, la classe et l'apparence du héros sont gardés.)\nC'est définitif.")) { await api("/api/prof/eleves/remise_a_zero", { id: e.id }); recharger(); } } }, "Remise à zéro"), " ",
-        el("button", { class: "btn petit danger", onclick: async () => { if (confirm("SUPPRIMER définitivement " + e.pseudo + " et toute sa progression ?")) { await api("/api/prof/eleves/supprimer", { id: e.id }); recharger(); } } }, "Supprimer"))));
+        el("button", { class: "btn petit", onclick: async () => { if ((await Dialogue.confirmer("Générer un nouveau code pour " + e.pseudo + " ?"))) { await api("/api/prof/eleves/pin", { id: e.id }); recharger(); } } }, "Nouveau code"), " ",
+        el("button", { class: "btn petit", onclick: async () => { if ((await Dialogue.confirmer("Effacer le héros de " + e.pseudo + " (sa progression est conservée) ?"))) { await api("/api/prof/eleves/reinit_heros", { id: e.id }); recharger(); } } }, "Refaire le héros"), " ",
+        el("button", { class: "btn petit", title: "XP, or, potions, objets, résultats, révisions : tout repart de zéro. Le pseudo, le code, la classe et l'apparence du héros sont gardés.", onclick: async () => { if ((await Dialogue.confirmer("Remettre à zéro toute la progression de " + e.pseudo + " ?\n(XP, or, objets, victoires, scores de boss, révisions. Le pseudo, le code, la classe et l'apparence du héros sont gardés.)\nC'est définitif."))) { await api("/api/prof/eleves/remise_a_zero", { id: e.id }); recharger(); } } }, "Remise à zéro"), " ",
+        el("button", { class: "btn petit danger", onclick: async () => { if ((await Dialogue.confirmer("SUPPRIMER définitivement " + e.pseudo + " et toute sa progression ?"))) { await api("/api/prof/eleves/supprimer", { id: e.id }); recharger(); } } }, "Supprimer"))));
   }
   const versG = el("select", {}, optionsGroupes((D.groupes[0] || {}).id));
   const rangement = avecG && liste.length ? el("p", { class: "rangement" }, "Élèves cochés → ", versG, " ",
     el("button", { class: "btn", onclick: async () => {
-      if (!coches.size) { alert("Cochez d'abord des élèves (la case en tête de colonne coche toute la liste)."); return; }
+      if (!coches.size) { Dialogue.alerte("Cochez d'abord des élèves (la case en tête de colonne coche toute la liste)."); return; }
       try { await api("/api/prof/eleves/groupe", { ids: [...coches], groupe: versG.value }); recharger(); }
-      catch (err) { alert(err.message); recharger(); }
+      catch (err) { Dialogue.alerte(err.message); recharger(); }
     } }, "Ranger dans cette classe")) : null;
   const titre = (groupeFiltre === "*" || !avecG ? "" : nomGroupe(groupeFiltre) + " : ") + liste.length + " élève(s)";
   const quiRaz = groupeFiltre === "*" || !avecG ? "TOUS les élèves" : "la classe « " + nomGroupe(groupeFiltre) + " »";
   v.append(el("div", { class: "panneau", style: "margin-top:12px" }, selecteurGroupe(rendre, "Afficher : "), el("h3", {}, titre), rangement, el("div", { class: "table-defile" }, t),
     liste.length ? el("p", {}, el("button", { class: "btn petit danger", onclick: async () => {
-      if (!confirm("Remettre À ZÉRO la progression de " + quiRaz + " (" + liste.length + ") ?\nLes comptes, les codes, la classe et l'apparence des héros sont gardés. C'est définitif.")) return;
-      if (prompt("Pour confirmer, tapez : ZERO") !== "ZERO") return;
+      if (!(await Dialogue.confirmer("Remettre À ZÉRO la progression de " + quiRaz + " (" + liste.length + ") ?\nLes comptes, les codes, la classe et l'apparence des héros sont gardés. C'est définitif."))) return;
+      if ((await Dialogue.demander("Pour confirmer, tapez : ZERO")) !== "ZERO") return;
       await api("/api/prof/eleves/remise_a_zero", { id: "*", groupe: groupeFiltre }); recharger();
     } }, "Remettre " + (groupeFiltre === "*" || !avecG ? "tous les élèves" : "la classe « " + nomGroupe(groupeFiltre) + " »") + " à zéro (nouvelle année, nouveau groupe…)")) : null));
 }
@@ -586,8 +586,8 @@ function vueCartes(v) {
       (avecG ? " Chaque classe a ses propres cartes ouvertes : choisissez la classe qui vient de faire la leçon." : "")),
     selecteurGroupe(rendre, "Ouverture des cartes pour : "),
     el("p", {},
-      el("button", { class: "btn", onclick: () => { if (confirm("Ouvrir toutes les cartes" + pour + " ?")) envoyerTout(D.cartes.filter(c => c.point).map(c => c.id)); } }, "Tout ouvrir" + pour), " ",
-      el("button", { class: "btn danger", onclick: () => { if (confirm("Sceller toutes les cartes (sauf le village)" + pour + " ?")) envoyerTout([]); } }, "Tout sceller" + pour))));
+      el("button", { class: "btn", onclick: async () => { if ((await Dialogue.confirmer("Ouvrir toutes les cartes" + pour + " ?"))) envoyerTout(D.cartes.filter(c => c.point).map(c => c.id)); } }, "Tout ouvrir" + pour), " ",
+      el("button", { class: "btn danger", onclick: async () => { if ((await Dialogue.confirmer("Sceller toutes les cartes (sauf le village)" + pour + " ?"))) envoyerTout([]); } }, "Tout sceller" + pour))));
   const eleves = elevesFiltres();
   const t = el("table", {}, el("tr", {}, ["Point", "Carte", "Zones", "Questions", "Donjons réussis (moy.)", "Boss vaincu", "État", ""].map(h => el("th", {}, h))));
   D.cartes.filter(c => c.point).sort((a, b) => a.point - b.point).forEach(c => {
@@ -602,8 +602,8 @@ function vueCartes(v) {
       el("td", {}, zs.length), el("td", {}, nbQ), el("td", {}, moyDonjons + " / " + donjons.length),
       el("td", {}, eleves.length ? bossOk + " / " + eleves.length + " élèves" : "—"),
       el("td", {}, etat),
-      el("td", {}, el("button", { class: "btn petit" + (toutes ? " danger" : " principal"), onclick: () => {
-        if (toutes && !confirm("Sceller « " + c.lecon + " »" + pour + " ? Les élèves concernés ne pourront plus y réviser.")) return;
+      el("td", {}, el("button", { class: "btn petit" + (toutes ? " danger" : " principal"), onclick: async () => {
+        if (toutes && !(await Dialogue.confirmer("Sceller « " + c.lecon + " »" + pour + " ? Les élèves concernés ne pourront plus y réviser."))) return;
         basculer(c.id, !toutes);
       } }, (toutes ? "Sceller" : "Ouvrir") + (avecG && groupeFiltre === "*" ? " partout" : "")))));
   });
@@ -638,7 +638,7 @@ function blocMusiquesCartes() {
       el("td", {}, el("button", { class: "btn petit", onclick: () => entree.click() }, c.musique ? "Changer…" : "Importer un MP3…"), " ",
         c.musique ? el("button", { class: "btn petit", onclick: () => new Audio("/medias/carte-" + c.id + "?v=" + c.musique.v).play() }, "▶ Écouter") : null, " ",
         c.musique ? el("button", { class: "btn petit danger", onclick: async () => {
-          if (!confirm("Retirer la musique de « " + (c.lecon || c.nom) + " » ?")) return;
+          if (!(await Dialogue.confirmer("Retirer la musique de « " + (c.lecon || c.nom) + " » ?"))) return;
           try { const r = await api("/api/prof/carte/musique", { carte: c.id, supprimer: true }); maj(r.cartes); } catch (e) { msg.textContent = e.message; }
         } }, "Retirer") : null, entree)));
   });
@@ -706,9 +706,9 @@ const TYPES_Q = {
 const ELISIONS = new Set(["l", "d", "j", "m", "t", "s", "n", "c", "qu", "jusqu", "lorsqu", "puisqu", "quoiqu"]);
 
 const zoneSale = () => !!zoneEditee && JSON.stringify(zoneEditee) !== zoneOrigine;
-function quitterZone() {   // true si l'on peut quitter le lieu ouvert
+async function quitterZone() {   // true si l'on peut quitter le lieu ouvert
   if (!zoneSale()) return true;
-  return confirm("Les modifications de « " + zoneEditee.nom + " » ne sont pas enregistrées.\nLes abandonner ?");
+  return (await Dialogue.confirmer("Les modifications de « " + zoneEditee.nom + " » ne sont pas enregistrées.\nLes abandonner ?"));
 }
 window.addEventListener("beforeunload", e => { if (zoneSale()) { e.preventDefault(); e.returnValue = ""; } });
 
@@ -798,9 +798,9 @@ function phraseSurlignee(phrase) {
 function vueContenu(v) {
   if (!carteFiltre) carteFiltre = "p01";
   const cartes = el("nav", { class: "ct-cartes panneau" }, el("h3", {}, "Cartes"),
-    D.cartes.map(c => el("button", { class: "ct-carte" + (c.id === carteFiltre ? " actif" : ""), onclick: () => {
+    D.cartes.map(c => el("button", { class: "ct-carte" + (c.id === carteFiltre ? " actif" : ""), onclick: async () => {
       if (c.id === carteFiltre && !zoneEditee) return;
-      if (!quitterZone()) return;
+      if (!(await quitterZone())) return;
       carteFiltre = c.id; zoneEditee = null; editionCarte = false; ajoutLieu = false; rendre();
     } }, el("b", {}, c.point ? c.point + ". " : "⌂ "), c.nom, c.point ? el("small", {}, c.lecon) : el("small", {}, "point de départ"))));
   const principal = el("div", { class: "ct-principal" });
@@ -889,7 +889,7 @@ function editeurLieu(box) {
   const z = zoneEditee, c = D.cartes.find(x => x.id === (z.carte || "village")) || {};
   const nbQ = verif ? verif.nb_questions : 0, nbErr = verif ? verif.erreurs.length : 0;
   box.append(el("div", { class: "ct-fil" },
-    el("button", { class: "btn", onclick: () => { if (quitterZone()) { zoneEditee = null; rendre(); } } }, "← Tous les lieux de « " + c.nom + " »"),
+    el("button", { class: "btn", onclick: async () => { if (await quitterZone()) { zoneEditee = null; rendre(); } } }, "← Tous les lieux de « " + c.nom + " »"),
     el("h2", {}, z.nom || "(sans nom)"), el("span", { class: "ct-type" }, TYPES_ZONE[z.type][0])));
   const sections = [["nom", "① Nom et apparence"], ["questions", "② Questions (" + nbQ + ")" + (nbErr ? " ⚠" : "")], ["regles", "③ Règles du combat"]];
   box.append(el("div", { class: "ct-sections" }, sections.map(([id, t]) =>
@@ -904,7 +904,7 @@ function barreEnregistrer(z) {
   const sale = zoneSale();
   return el("div", { class: "ct-barre" + (sale ? " sale" : "") },
     el("span", {}, sale ? "● Modifications non enregistrées" : "✔ Tout est enregistré"),
-    el("button", { class: "btn", disabled: !sale, onclick: () => { if (!confirm("Annuler toutes les modifications depuis le dernier enregistrement ?")) return; zoneEditee = JSON.parse(zoneOrigine); qEdition = null; verifierQuestions(rendre); rendre(); } }, "Annuler les modifications"),
+    el("button", { class: "btn", disabled: !sale, onclick: async () => { if (!(await Dialogue.confirmer("Annuler toutes les modifications depuis le dernier enregistrement ?"))) return; zoneEditee = JSON.parse(zoneOrigine); qEdition = null; verifierQuestions(rendre); rendre(); } }, "Annuler les modifications"),
     el("button", { class: "btn principal", disabled: !sale, onclick: enregistrerZone }, "Enregistrer"));
 }
 // Met à jour le bandeau sans tout redessiner (on garde le curseur dans le champ en cours de frappe).
@@ -913,7 +913,7 @@ function majBarre() { const b = $(".ct-barre"); if (b) b.replaceWith(barreEnregi
 async function enregistrerZone() {
   const z = zoneEditee;
   if (!z.nom.trim()) { sectionZone = "nom"; rendre(); toast("Le lieu doit avoir un nom.", true); return; }
-  if (qEdition != null && !confirm("Une question est en cours de modification et n'a pas été validée. Enregistrer quand même (sans elle) ?")) return;
+  if (qEdition != null && !(await Dialogue.confirmer("Une question est en cours de modification et n'a pas été validée. Enregistrer quand même (sans elle) ?"))) return;
   try {
     const r = await api("/api/prof/zone", { zone: z });
     D = await api("/api/prof/etat");
@@ -1008,7 +1008,7 @@ function sectionQuestions(box, z) {
       el("div", { class: "ct-q-actions" },
         el("button", { class: "btn petit", onclick: () => { qEdition = i; rendre(); } }, "✎ Modifier"),
         el("button", { class: "btn petit", title: "Copier cette question pour en faire une variante", onclick: () => { lignes.splice(i + 1, 0, ligne); changerTexte(lignes.join("\n")); qEdition = i + 1; verifierQuestions(); rendre(); } }, "⧉ Dupliquer"),
-        el("button", { class: "btn petit danger", onclick: () => { if (!confirm("Supprimer cette question ?")) return; lignes.splice(i, 1); changerTexte(lignes.join("\n")); verifierQuestions(rendre); rendre(); } }, "Supprimer"))));
+        el("button", { class: "btn petit danger", onclick: async () => { if (!(await Dialogue.confirmer("Supprimer cette question ?"))) return; lignes.splice(i, 1); changerTexte(lignes.join("\n")); verifierQuestions(rendre); rendre(); } }, "Supprimer"))));
   });
   if (!n && qEdition !== "nouvelle") box.append(el("p", { class: "aide" }, "Aucune question pour l'instant. Cliquez sur « ＋ Ajouter une question », ou collez une liste préparée avec « Texte brut »."));
   box.append(liste);
@@ -1153,7 +1153,7 @@ function sectionRegles(box, z) {
     el("label", { class: "ct-champ" }, el("span", { class: "ct-lbl" }, "Notion évaluée"), notion, el("small", {}, "Regroupe les réponses dans « Erreurs fréquentes » (questions à choix multiple et à écrire).")),
     el("p", { class: "aide-mini" }, "Identifiant interne : ", el("code", {}, z.id)),
     el("p", {}, el("button", { class: "btn danger", onclick: async () => {
-      if (!confirm("Supprimer définitivement le lieu « " + z.nom + " » et ses " + (verif ? verif.nb_questions : 0) + " questions ?\nLes résultats déjà obtenus par les élèves restent dans le journal.")) return;
+      if (!(await Dialogue.confirmer("Supprimer définitivement le lieu « " + z.nom + " » et ses " + (verif ? verif.nb_questions : 0) + " questions ?\nLes résultats déjà obtenus par les élèves restent dans le journal."))) return;
       await api("/api/prof/zone/supprimer", { id: z.id }); zoneEditee = null; toast("Lieu supprimé."); recharger();
     } }, "Supprimer ce lieu"))));
 }
@@ -1183,7 +1183,7 @@ function blocApparence(z) {
     } catch (e) { msg.textContent = e.message; }
   };
   const retirer = async sorte => {
-    if (!confirm(sorte === "image" ? "Retirer l'image et revenir au monstre dessiné ?" : "Retirer la musique de cette zone ?")) return;
+    if (!(await Dialogue.confirmer(sorte === "image" ? "Retirer l'image et revenir au monstre dessiné ?" : "Retirer la musique de cette zone ?"))) return;
     const r = await api("/api/prof/media", { zone: z.id, sorte, supprimer: true });
     z.image = r.image; z.musique = r.musique;
     const zd = D.zones.find(x => x.id === z.id); if (zd) { zd.image = r.image; zd.musique = r.musique; }
@@ -1212,13 +1212,13 @@ function estBossZ(z) { return z.type === "boss" || z.type === "boss_lecon"; }
 /* ---------------------------------------------------------------- RÉGLAGES */
 /* ---- profil professeur : jouer sans fausser le suivi */
 async function jouerEnProf() {
-  if (typeof zoneSale === "function" && zoneSale() && !confirm("Les modifications du lieu ouvert dans Contenu ne sont pas enregistrées. Les abandonner ?")) return;
+  if (typeof zoneSale === "function" && zoneSale() && !(await Dialogue.confirmer("Les modifications du lieu ouvert dans Contenu ne sont pas enregistrées. Les abandonner ?"))) return;
   try {
     const r = await api("/api/prof/jouer", {});
     sessionStorage.setItem("grimoire-jeton", r.jeton);
     if (typeof zoneEditee !== "undefined") zoneEditee = null;
     location.href = "/";
-  } catch (e) { alert(e.message); }
+  } catch (e) { Dialogue.alerte(e.message); }
 }
 $("#btn-jouer-prof").addEventListener("click", jouerEnProf);
 
@@ -1232,7 +1232,7 @@ function blocProfilProf() {
       "ou « 🔑 Professeur » en bas de l'écran de connexion du jeu (avec ce mot de passe)."),
     el("p", {}, el("button", { class: "btn principal", onclick: jouerEnProf }, "🎮 Jouer en professeur"), " ",
       el("button", { class: "btn danger", onclick: async () => {
-        if (!confirm("Remettre votre profil de jeu à zéro (XP, or, objets, victoires) ? Votre héros est gardé.")) return;
+        if (!(await Dialogue.confirmer("Remettre votre profil de jeu à zéro (XP, or, objets, victoires) ? Votre héros est gardé."))) return;
         await api("/api/prof/profil_prof/remise_a_zero", {}); recharger();
       } }, "Remettre mon profil à zéro")));
 }
@@ -1283,9 +1283,9 @@ function vueReglages(v) {
     el("div", { class: "reglage" }, pvBoss, el("span", {}, "PV des boss")), calc,
     el("button", { class: "btn", onclick: async () => {
       const ou = carteLong.value ? "la carte choisie" : "TOUTES les cartes";
-      if (!confirm("Appliquer " + pvDonjon.value + " PV aux donjons et " + pvBoss.value + " PV aux boss de " + ou + " ?")) return;
+      if (!(await Dialogue.confirmer("Appliquer " + pvDonjon.value + " PV aux donjons et " + pvBoss.value + " PV aux boss de " + ou + " ?"))) return;
       const r = await api("/api/prof/zones/pv", { carte: carteLong.value || null, pv_donjon: +pvDonjon.value, pv_boss: +pvBoss.value });
-      alert(r.n + " zone(s) modifiée(s)."); recharger();
+      Dialogue.alerte(r.n + " zone(s) modifiée(s)."); recharger();
     } }, "Appliquer les PV"));
   const raidNom = el("input", { value: r.nom, style: "width:100%" });
   const raidPv = el("input", { type: "number", min: 1, value: r.pv_max });
@@ -1306,7 +1306,7 @@ function vueReglages(v) {
       el("p", {}, "Dégâts actuels : " + r.degats + " / " + r.pv_max + ". Chaque bonne réponse de n'importe quel élève retire 1 PV."),
       el("label", {}, "Nom du boss collectif ", raidNom), el("div", { class: "reglage" }, raidPv, el("span", {}, "PV du boss collectif")),
       el("label", {}, raidActif, " Raid actif"), " ",
-      el("button", { class: "btn petit danger", onclick: async () => { if (confirm("Remettre le raid à zéro ?")) { await api("/api/prof/config", { raid: { remettre_a_zero: true } }); recharger(); } } }, "Remettre à zéro")),
+      el("button", { class: "btn petit danger", onclick: async () => { if ((await Dialogue.confirmer("Remettre le raid à zéro ?"))) { await api("/api/prof/config", { raid: { remettre_a_zero: true } }); recharger(); } } }, "Remettre à zéro")),
     blocSons(),
     el("div", { class: "panneau", style: "margin-top:12px" }, el("h3", {}, "Mot de passe enseignant"), mdp),
     el("p", {}, el("button", { class: "btn principal", onclick: async () => {
@@ -1315,8 +1315,8 @@ function vueReglages(v) {
         const recompenses = {}; for (const k in inputsRec) recompenses[k] = +inputsRec[k].value;
         await api("/api/prof/config", { punition, recompenses, raid: { nom: raidNom.value, pv_max: +raidPv.value, actif: raidActif.checked },
           boutique: { coffres_actifs: cofActifs.checked, prix_petit: +prixPetit.value, prix_gros: +prixGros.value }, mot_de_passe: mdp.value || undefined });
-        alert("Réglages enregistrés."); recharger();
-      } catch (e) { alert(e.message); }
+        Dialogue.alerte("Réglages enregistrés."); recharger();
+      } catch (e) { Dialogue.alerte(e.message); }
     } }, "Enregistrer les réglages")));
 }
 
@@ -1368,7 +1368,7 @@ function blocSons() {
         el("button", { class: "btn petit", onclick: () => entree.click() }, present ? "Remplacer…" : "Choisir un MP3…"),
         present ? el("button", { class: "btn petit", onclick: () => new Audio("/sons/" + nom + ".mp3?v=" + present.v).play() }, "▶ Écouter") : null,
         present ? el("button", { class: "btn petit danger", onclick: async () => {
-          if (!confirm("Supprimer le son « " + titre + " » ?")) return;
+          if (!(await Dialogue.confirmer("Supprimer le son « " + titre + " » ?"))) return;
           const r = await api("/api/prof/son", { nom, supprimer: true }); await Son.recharger(); rendreLignes(r.sons);
         } }, "Supprimer") : null,
         entree, msg));

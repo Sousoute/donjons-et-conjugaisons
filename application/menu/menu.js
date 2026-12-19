@@ -123,7 +123,7 @@ $("#btn-lancer").addEventListener("click", async () => {
   $("#btn-lancer").disabled = false; $("#btn-lancer").textContent = "Lancer le serveur";
 });
 $("#btn-arreter").addEventListener("click", async () => {
-  if (!confirm("Arrêter le serveur ? Les élèves seront déconnectés (leur progression est enregistrée).")) return;
+  if (!(await Dialogue.confirmer("Arrêter le serveur ? Les élèves seront déconnectés (leur progression est enregistrée)."))) return;
   await A.arreterServeur(); majHote();
 });
 $("#btn-jouer-local").addEventListener("click", async () => { const i = await A.etatServeur(); if (i) A.aller("http://127.0.0.1:" + i.port + "/"); });
