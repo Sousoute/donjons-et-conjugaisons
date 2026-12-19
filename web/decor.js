@@ -8,11 +8,11 @@ const Decor = (function () {
   const T = 16;
   const TU = { HERBE: 0, HERBE2: 1, CHEMIN: 2, ARBRE: 3, SAPIN: 4, ROCHER: 5, EAU: 6, MARAIS: 7, PAVE: 8,
     MUR: 9, TOIT: 10, HAIE: 11, TOMBE: 12, CHAMPI: 13, PONT: 14, FALAISE: 15, RUINE: 16, ROSEAU: 17, FENETRE: 18,
-    SCEAU: 19, FLEUR: 20, BLE: 21, CRISTAL: 22, BRASERO: 23, CLOTURE: 24 };
+    SCEAU: 19, FLEUR: 20, BLE: 21, CRISTAL: 22, BRASERO: 23, CLOTURE: 24, PANNEAU: 25 };
   const { HERBE, HERBE2, CHEMIN, ARBRE, SAPIN, ROCHER, EAU, MARAIS, PAVE, MUR, TOIT, HAIE, TOMBE, CHAMPI, PONT,
-    FALAISE, RUINE, ROSEAU, FENETRE, SCEAU, FLEUR, BLE, CRISTAL, BRASERO, CLOTURE } = TU;
+    FALAISE, RUINE, ROSEAU, FENETRE, SCEAU, FLEUR, BLE, CRISTAL, BRASERO, CLOTURE, PANNEAU } = TU;
   // tuiles dessinées comme des objets en relief, triés avec le héros
-  const OBJETS = new Set([ARBRE, SAPIN, ROCHER, TOMBE, RUINE, CRISTAL, BRASERO, HAIE, CLOTURE, ROSEAU, BLE]);
+  const OBJETS = new Set([ARBRE, SAPIN, ROCHER, TOMBE, RUINE, CRISTAL, BRASERO, HAIE, CLOTURE, ROSEAU, BLE, PANNEAU]);
 
   /* ------------------------------------------------------------------ les univers */
   const LIQ = {
@@ -295,6 +295,13 @@ const Decor = (function () {
         grille(16, 20); g.r(0, 5, 16, 1, "#2a2a30"); g.r(0, 15, 16, 1, "#2a2a30");
         for (let x = 1; x < 16; x += 3) { g.r(x, 3, 1, 15, "#1e1e24"); g.p(x, 2, "#5a5a66"); } break;
       }
+      case "panneau": {   // panneau de bois planté devant chaque lieu
+        grille(16, 20); const B = u.nom === "neige" ? ["#6a4a30", "#845e3c", "#46301e"] : ["#7a5a3a", "#9a7448", "#4a3020"];
+        g.r(7, 9, 2, 10, B[2]); g.r(2, 3, 12, 8, B[0]); g.r(2, 3, 12, 1, B[1]); g.r(2, 10, 12, 1, B[2]);
+        for (let y = 5; y < 10; y += 2) g.r(4, y, 7 - (y % 3), 1, "#2a1a10");
+        if (u.nom === "neige") g.r(2, 2, 12, 1, "#ffffff");
+        break;
+      }
       case "roseau": {
         grille(14, 18);
         for (let i = 0; i < 5; i++) { const x = 2 + i * 2 + (i % 2), h = 10 + (hash2(i, v, 5) * 6 | 0); g.r(x, 17 - h, 1, h, "#4a5a24"); g.r(x, 17 - h - 3, 1, 4, "#6a4a26"); }
@@ -328,6 +335,7 @@ const Decor = (function () {
       case CLOTURE: return b === "cimetiere" || b === "citadelle" ? "grille" : "cloture";
       case ROSEAU: return "roseau";
       case BLE: return "ble";
+      case PANNEAU: return "panneau";
     }
     return null;
   }
@@ -567,7 +575,7 @@ const Decor = (function () {
         default:
           if (OBJETS.has(v)) {
             deco(X, Y, HERBE, tx, ty);
-            if (v !== ROSEAU && v !== BLE && v !== CLOTURE) { c.fillStyle = "rgba(0,0,0,.32)"; c.beginPath(); c.ellipse(X + 8, Y + 14, v === ARBRE || v === SAPIN ? 9 : 7, 3, 0, 0, Math.PI * 2); c.fill(); }
+            if (v !== ROSEAU && v !== BLE && v !== CLOTURE && v !== PANNEAU) { c.fillStyle = "rgba(0,0,0,.32)"; c.beginPath(); c.ellipse(X + 8, Y + 14, v === ARBRE || v === SAPIN ? 9 : 7, 3, 0, 0, Math.PI * 2); c.fill(); }
           }
       }
     }
@@ -594,7 +602,7 @@ const Decor = (function () {
     const mc = mini.getContext("2d");
     const MC = { [CHEMIN]: u.chemin[1], [PAVE]: P[0], [PONT]: "#6a553f", [EAU]: L.fond[2], [MARAIS]: "#2f3d22", [ARBRE]: teinte(u.feuille[1], -0.2), [SAPIN]: teinte(u.feuille[1], -0.3),
       [HAIE]: u.feuille[0], [ROCHER]: P[1], [FALAISE]: teinte(P[1], -0.2), [TOIT]: "#7a2e24", [MUR]: P[1], [FENETRE]: "#7a2e24", [SCEAU]: "#b07cff",
-      [TOMBE]: P[1], [RUINE]: P[0], [CRISTAL]: "#9cc2de", [BRASERO]: "#ff9a3c", [BLE]: "#c8a848", [CLOTURE]: "#5a4030" };
+      [TOMBE]: P[1], [RUINE]: P[0], [CRISTAL]: "#9cc2de", [BRASERO]: "#ff9a3c", [BLE]: "#c8a848", [CLOTURE]: "#5a4030", [PANNEAU]: "#7a5a3a" };
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { mc.fillStyle = MC[get(x, y)] || u.sol[1]; mc.fillRect(x, y, 1, 1); }
     m.mini = mini;
   }

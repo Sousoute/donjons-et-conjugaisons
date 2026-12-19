@@ -13,8 +13,8 @@ const Monde = (function () {
 
   // ---- types de tuiles (partagés avec decor.js)
   const { HERBE, HERBE2, CHEMIN, ARBRE, SAPIN, ROCHER, EAU, MARAIS, PAVE, MUR, TOIT, HAIE, TOMBE, CHAMPI, PONT, FALAISE,
-    RUINE, ROSEAU, FENETRE, SCEAU, FLEUR, BLE, CRISTAL, BRASERO, CLOTURE } = Decor.TUILES;
-  const SOLIDES = new Set([ARBRE, SAPIN, ROCHER, EAU, MUR, TOIT, HAIE, TOMBE, FALAISE, RUINE, FENETRE, SCEAU, CRISTAL, BRASERO, CLOTURE]);
+    RUINE, ROSEAU, FENETRE, SCEAU, FLEUR, BLE, CRISTAL, BRASERO, CLOTURE, PANNEAU } = Decor.TUILES;
+  const SOLIDES = new Set([ARBRE, SAPIN, ROCHER, EAU, MUR, TOIT, HAIE, TOMBE, FALAISE, RUINE, FENETRE, SCEAU, CRISTAL, BRASERO, CLOTURE, PANNEAU]);
 
   // ---- emplacements des zones (coin bas-gauche de l'entrée), hors couloirs et place
   const PETITS = [[7, 6], [38, 6], [7, 26], [38, 26], [14, 10], [32, 10], [14, 24], [31, 24]];
@@ -26,6 +26,8 @@ const Monde = (function () {
   let spriteHeros = null, touches = new Set(), chemin = null, cibleAuto = null, proche = null, inter = {};
   let rafId = null, dernier = 0, actif = false, cb = {}, signature = "", idEleve = "", decouvertes = new Set();
   let reduit = false;   // effets visuels réduits (menu Pause)
+  let tele = null;      // téléportation en cours : { phase: "depart" | "arrivee", t0, ... }
+  const DUREE_TELE = { depart: 0.9, arrivee: 0.8 };
   let banniere = null, fondu = 0, meteo = null, camPrec = null, empreintes = [], poussieres = [];
 
   /* ----------------------------------------------------------- utilitaires */
@@ -53,7 +55,13 @@ const Monde = (function () {
     const lac = (cx, cy, rx, ry) => zone(cx - rx, cy - ry, cx + rx, cy + ry, (x, y, r) => {
       const d = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2; if (d < 0.75 || (d < 1 && r < 0.5)) set(x, y, EAU);
     });
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) set(x, y, rnd() < 0.3 ? HERBE2 : HERBE);
+    const sg = graine(def.id) % 100000, village = def.id === "village";
+    const bruit = (x, y, e, k) => Decor.bruit(x / e, y / e, sg + k);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) set(x, y, village ? (rnd() < 0.3 ? HERBE2 : HERBE) : (bruit(x, y, 3.2, 1) > 0.64 || rnd() < 0.04 ? HERBE2 : HERBE));
+    // bosquets : des massifs d'arbres et des clairières, plutôt qu'un semis uniforme
+    const bosquets = (tuiles, seuil, ech, disp, k = 2) => zone(3, 3, W - 4, H - 4, (x, y, r) => {
+      if (bruit(x, y, ech, k * 7) > seuil || r < disp) set(x, y, tuiles[Math.floor(Decor.hash2(x, y, sg + k) * tuiles.length)]);
+    });
 
     // ---- relief propre au biome
     const b = def.biome;
@@ -62,38 +70,38 @@ const Monde = (function () {
         parsemer(ARBRE, 0.04); parsemer(SAPIN, 0.025); parsemer(FLEUR, 0.03);
         break;
       case "foret":
-        parsemer(SAPIN, 0.22); parsemer(ARBRE, 0.14); parsemer(ROCHER, 0.015);
+        bosquets([SAPIN, SAPIN, ARBRE], 0.5, 4.5, 0.04); parsemer(ROCHER, 0.015);
         zone(3, 3, W - 4, H - 4, (x, y, r) => { if (r < 0.01) set(x, y, CHAMPI); else if (r < 0.02) set(x, y, FLEUR); });
         break;
       case "montagne":
-        parsemer(ROCHER, 0.1); parsemer(SAPIN, 0.09); parsemer(ARBRE, 0.02); lac(36, 5, 3, 1);
+        bosquets([ROCHER, ROCHER, SAPIN], 0.6, 3.5, 0.03); bosquets([SAPIN, SAPIN, ARBRE], 0.62, 5, 0.02, 3); lac(36, 5, 3, 1);
         for (let x = 3; x < W - 3; x++) {
           const y1 = 8 + Math.round(Math.sin(x / 4) * 1.2), y2 = 27 + Math.round(Math.sin(x / 5 + 2));
           if (rnd() < 0.88) { set(x, y1, FALAISE); set(x, y1 + 1, FALAISE); } if (rnd() < 0.88) { set(x, y2, FALAISE); set(x, y2 + 1, FALAISE); }
         }
         break;
       case "ruines":
-        parsemer(ARBRE, 0.05); parsemer(SAPIN, 0.015);
+        bosquets([ARBRE, ARBRE, SAPIN], 0.62, 4.5, 0.02);
         for (let i = 0; i < 6; i++) { const x0 = 4 + (rnd() * 36 | 0), y0 = 4 + (rnd() * 24 | 0); zone(x0, y0, x0 + 3 + (rnd() * 4 | 0), y0 + 2 + (rnd() * 3 | 0), (x, y) => set(x, y, PAVE)); }
         [[6, 4, 16, 4], [31, 4, 42, 4], [6, 29, 16, 29], [31, 29, 42, 29]].forEach(([x0, y0, x1]) => { for (let x = x0; x <= x1; x += 2) if (rnd() < 0.8) set(x, y0, RUINE); });
         parsemer(RUINE, 0.02);
         break;
       case "marais":
-        parsemer(MARAIS, 0.34); parsemer(ROSEAU, 0.1); parsemer(EAU, 0.06); parsemer(ARBRE, 0.06); parsemer(SAPIN, 0.025);
+        bosquets([MARAIS, MARAIS, ROSEAU], 0.5, 3, 0.05, 4); parsemer(EAU, 0.03); bosquets([ARBRE, ARBRE, SAPIN], 0.64, 4.5, 0.02);
         lac(10, 7, 4, 2); lac(39, 28, 4, 2);
         break;
       case "neige":
-        parsemer(SAPIN, 0.13); parsemer(ROCHER, 0.04); parsemer(ARBRE, 0.02); parsemer(CRISTAL, 0.015); lac(10, 17, 4, 3); lac(38, 18, 4, 3);
+        bosquets([SAPIN, SAPIN, SAPIN, ARBRE], 0.56, 4.5, 0.025); parsemer(ROCHER, 0.02); parsemer(CRISTAL, 0.01); lac(10, 17, 4, 3); lac(38, 18, 4, 3);
         break;
       case "cimetiere":
         zone(4, 4, W - 5, H - 5, (x, y, r) => { if (x % 3 === 1 && y % 3 === 0 && r < 0.6) set(x, y, TOMBE); });
-        parsemer(SAPIN, 0.05); parsemer(ARBRE, 0.03);
+        bosquets([SAPIN, ARBRE], 0.66, 4, 0.02);
         break;
       case "lac":
-        lac(10, 7, 6, 3); lac(38, 8, 5, 3); lac(9, 28, 5, 3); lac(39, 27, 5, 3); parsemer(ROSEAU, 0.05); parsemer(ARBRE, 0.06); parsemer(FLEUR, 0.03);
+        lac(10, 7, 6, 3); lac(38, 8, 5, 3); lac(9, 28, 5, 3); lac(39, 27, 5, 3); parsemer(ROSEAU, 0.04); bosquets([ARBRE, ARBRE, SAPIN], 0.62, 4.5, 0.02); parsemer(FLEUR, 0.03);
         break;
       case "enchante":
-        parsemer(ARBRE, 0.14); parsemer(SAPIN, 0.05); parsemer(FLEUR, 0.02); lac(36, 8, 2, 2); lac(11, 28, 3, 2);
+        bosquets([ARBRE, ARBRE, SAPIN], 0.54, 4.5, 0.03); parsemer(FLEUR, 0.02); lac(36, 8, 2, 2); lac(11, 28, 3, 2);
         zone(3, 3, W - 4, H - 4, (x, y, r) => { if (r < 0.04) set(x, y, CHAMPI); });
         break;
       case "jardin":
@@ -117,11 +125,11 @@ const Monde = (function () {
         break;
       }
       case "lande":
-        parsemer(ROCHER, 0.04); parsemer(FLEUR, 0.08); parsemer(ARBRE, 0.015);
+        bosquets([ROCHER, ROCHER, ARBRE], 0.66, 3.5, 0.015); bosquets([FLEUR], 0.55, 3, 0.03, 5);
         [[12, 17], [36, 17]].forEach(([cx, cy]) => { for (let a = 0; a < 8; a++) set(cx + Math.round(3 * Math.cos(a * Math.PI / 4)), cy + Math.round(2.5 * Math.sin(a * Math.PI / 4)), RUINE); });
         break;
       case "automne":
-        parsemer(ARBRE, 0.2); parsemer(SAPIN, 0.04); parsemer(ROCHER, 0.01);
+        bosquets([ARBRE, ARBRE, ARBRE, SAPIN], 0.5, 4.5, 0.04); parsemer(ROCHER, 0.01);
         break;
       case "citadelle":
         zone(3, 3, W - 4, H - 4, (x, y) => set(x, y, PAVE));
@@ -138,8 +146,10 @@ const Monde = (function () {
       desert: r => r < 0.6 ? FALAISE : ROCHER, volcan: r => r < 0.55 ? FALAISE : ROCHER, lande: r => r < 0.5 ? ROCHER : FALAISE,
       montagne: r => r < 0.45 ? FALAISE : r < 0.75 ? ROCHER : SAPIN,
     }[b] || (r => r < 0.5 ? SAPIN : ARBRE);
+    const epais = (x, y) => village ? 3 : 3 + (bruit(x + y * 0.37, x * 0.29 + y, 4, 9) > 0.62 ? 1 : 0);
     zone(0, 0, W - 1, H - 1, (x, y, r) => {
-      if (x < 3 || y < 3 || x >= W - 3 || y >= H - 3) set(x, y, b === "cimetiere" && (x === 2 || y === 2 || x === W - 3 || y === H - 3) && x > 1 && y > 1 && x < W - 2 && y < H - 2 ? CLOTURE : BORD(r));
+      const dd = Math.min(x, y, W - 1 - x, H - 1 - y);
+      if (dd < epais(x, y)) set(x, y, b === "cimetiere" && dd === 2 ? CLOTURE : BORD(r));
     });
     // place centrale
     zone(PX0, PY0, PX1, PY1, (x, y) => set(x, y, PAVE));
@@ -155,7 +165,7 @@ const Monde = (function () {
     };
 
     // ---- passages vers les cartes voisines
-    [["N", 0, -1], ["S", 0, 1], ["O", -1, 0], ["E", 1, 0]].forEach(([dir, dx, dy]) => {
+    if (village || !amenager()) [["N", 0, -1], ["S", 0, 1], ["O", -1, 0], ["E", 1, 0]].forEach(([dir, dx, dy]) => {
       const v = voisin(def, dx, dy); if (!v) return;
       if (dir === "N") for (let y = 0; y < PY0; y++) { pose(CX, y); pose(CX + 1, y); }
       if (dir === "S") for (let y = PY1 + 1; y < H; y++) { pose(CX, y); pose(CX + 1, y); }
@@ -172,8 +182,9 @@ const Monde = (function () {
       m.portes.push(p);
     });
 
-    // ---- emplacements des zones
+    // ---- emplacements des zones (village : emplacements fixes)
     const utilises = new Set();
+    if (!m.proteg) {
     const libre = liste => liste.find(p => !utilises.has(p.join(",")));
     const [PET, GRA] = def.id === "village" ? [[[7, 29], [39, 29], [22, 4]], [[22, 4]]] : [PETITS, GRANDS];
     zones.forEach(z => {
@@ -196,6 +207,165 @@ const Monde = (function () {
       m.decor.push({ type: "torche", x: e.tx - 0.6, y: e.ty + 0.9 }, { type: "torche", x: e.tx + 2.6, y: e.ty + 0.9 });
       m.lumieres.push({ x: e.tx - 0.6, y: e.ty + 0.4, r: 2.4, coul: "#ff9a3c", scint: 0.35 }, { x: e.tx + 2.6, y: e.ty + 0.4, r: 2.4, coul: "#ff9a3c", scint: 0.35 });
     });
+    }
+
+
+    /* ======================================================= cartes des points : un hameau organisé
+       Chaque lieu est un bâtiment dans son enclos (clôture, portillon, allée, panneau, le gardien devant
+       la porte). Les chemins suivent le terrain (le plus court en évitant arbres, rochers et eau),
+       les grandes allées mènent des passages à la place. Tout est déterminé par l'identifiant de la carte :
+       le même plan pour tous les élèves. */
+    function amenager() {
+      const proteg = new Int16Array(W * H);    // 0 : libre ; n : enclos du lot n
+      const k = (x, y) => y * W + x;
+      // ---- 1. les lots : un quart de carte pour le boss, les donjons dans les trois autres
+      const QUARTS = [{ x0: 4, y0: 4, x1: 21, y1: 14 }, { x0: 26, y0: 4, x1: 43, y1: 14 }, { x0: 4, y0: 19, x1: 21, y1: 30 }, { x0: 26, y0: 19, x1: 43, y1: 30 }];
+      const dims = z => estBoss(z) ? { bw: 6, bh: 3, toit: 3, marge: 2 } : { bw: 4, bh: 2, toit: 2, marge: 1 };
+      const rect = (z, bx, by) => { const d = dims(z); return { bx, by, ...d, lx0: bx - d.marge, lx1: bx + d.bw - 1 + d.marge, ly0: by - d.toit - 1, ly1: by + d.bh + 2 }; };
+      const gene = L => L.lx1 >= 22 && L.lx0 <= 25 || L.ly1 + 1 >= 15 && L.ly0 <= 18 || (L.lx1 >= PX0 - 1 && L.lx0 <= PX1 + 1 && L.ly1 + 1 >= PY0 - 1 && L.ly0 <= PY1 + 1);
+      const melange = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+      const bossZ = zones.filter(estBoss), autres = zones.filter(z => !estBoss(z));
+      let lots = null;
+      for (let essai = 0; essai < 80 && !lots; essai++) {
+        const ordre = melange([0, 1, 2, 3]), parQuart = [[], [], [], []];
+        bossZ.forEach((z, i) => parQuart[ordre[i % 4]].push(z));
+        const restants = ordre.slice(bossZ.length ? 1 : 0);
+        autres.forEach((z, i) => parQuart[restants[i % restants.length]].push(z));
+        const poses = [];
+        let ok = true;
+        for (let q = 0; q < 4 && ok; q++) for (const z of parQuart[q]) {
+          const Q = QUARTS[q], d = dims(z); let pose = null;
+          for (let t = 0; t < 60 && !pose; t++) {
+            const bx = Q.x0 + d.marge + (rnd() * Math.max(1, Q.x1 - Q.x0 - d.bw - 2 * d.marge + 2) | 0), by = Q.y0 + d.toit + 1 + (rnd() * Math.max(1, Q.y1 - Q.y0 - d.bh - d.toit - 3) | 0);
+            const L = rect(z, bx, by);
+            if (L.lx0 < Q.x0 || L.lx1 > Q.x1 || L.ly0 < Q.y0 || L.ly1 + 1 > Q.y1 || gene(L)) continue;
+            if (poses.some(o => L.lx0 <= o.lx1 + 1 && L.lx1 >= o.lx0 - 1 && L.ly0 <= o.ly1 + 1 && L.ly1 + 1 >= o.ly0 - 1)) continue;
+            pose = L;
+          }
+          if (!pose) { ok = false; break; }
+          pose.zone = z; poses.push(pose);
+        }
+        if (ok) lots = poses;
+      }
+      if (!lots) { console.warn("carte " + def.id + " : plan de secours (lieux trop nombreux)"); return false; }
+      m.proteg = proteg;
+
+      // ---- 2. on bâtit chaque lot
+      const CLOS = { foret: CLOTURE, marais: CLOTURE, neige: CLOTURE, lac: CLOTURE, automne: CLOTURE, cimetiere: CLOTURE, jardin: HAIE, enchante: HAIE };
+      const COINS = { ruines: RUINE, lande: RUINE, montagne: ROCHER, desert: ROCHER, volcan: ROCHER, citadelle: BRASERO, archipel: ARBRE };
+      lots.forEach((L, i) => {
+        const id = i + 1, z = L.zone, boss = estBoss(z);
+        for (let y = L.ly0; y <= L.ly1; y++) for (let x = L.lx0; x <= L.lx1; x++) { set(x, y, b === "citadelle" ? PAVE : HERBE); proteg[k(x, y)] = id; }
+        const px0 = L.bx + (L.bw >> 1) - 1;               // colonnes de la porte : px0, px0 + 1
+        const clos = CLOS[b], coin = COINS[b];
+        for (let y = L.ly0; y <= L.ly1; y++) for (let x = L.lx0; x <= L.lx1; x++) {
+          const bord = x === L.lx0 || x === L.lx1 || y === L.ly0 || y === L.ly1, portillon = y === L.ly1 && (x === px0 || x === px0 + 1);
+          if (clos && bord && !portillon) set(x, y, clos);
+          if (!clos && coin && (x === L.lx0 || x === L.lx1) && (y === L.ly0 || y === L.ly1)) set(x, y, coin);
+        }
+        for (let y = L.by + L.bh; y <= L.ly1; y++) { set(px0, y, CHEMIN); set(px0 + 1, y, CHEMIN); }   // allée jusqu'à la porte
+        if (b !== "citadelle" && b !== "volcan" && b !== "desert") { set(L.lx0 + 1, L.ly1 - 1, FLEUR); set(L.lx1 - 1, L.ly1 - 1, FLEUR); set(L.lx0 + 1, L.ly0 + 1, FLEUR); }
+        set(L.bx + L.bw - 1, L.by + L.bh, PANNEAU);
+        const spr = Batisses.sprite(b, boss, false);
+        for (let y = L.by; y < L.by + L.bh; y++) for (let x = L.bx; x < L.bx + L.bw; x++) m.solEnt.add(x + "," + y);
+        const gx = boss ? L.bx + 1 : L.bx;                // le gardien se tient à gauche de la porte
+        m.solEnt.add(gx + "," + (L.by + L.bh)); if (boss) m.solEnt.add((gx - 1) + "," + (L.by + L.bh));
+        const e = { zone: z, tx: px0, ty: L.by + L.bh - 1, x: px0 + 1, y: L.by + L.bh + 0.2, lot: L, haut: spr.hTuiles + 0.6, garde: { x: gx + (boss ? 0 : 0.5), y: L.by + L.bh + 0.95 } };
+        m.entrees.push(e);
+        const coul = estBoss(z) ? "#ff3b2f" : "#b07cff", dp = (boss ? 16 : 12) / 32 + 0.4;
+        m.lumieres.push({ x: e.x, y: e.ty + 0.7, r: boss ? 3.4 : 2.6, coul, scint: 0.15 });
+        [e.x - dp, e.x + dp].forEach(x => { m.decor.push({ type: "torche", x, y: e.ty + 1.02 }); m.lumieres.push({ x, y: e.ty + 0.5, r: 2.4, coul: "#ff9a3c", scint: 0.35 }); });
+      });
+      // les zones en trop (contenu ajouté par l'enseignant) restent accessibles par la table des cartes
+
+      // ---- 3. chemins : le plus court en suivant le terrain (Dijkstra, tas binaire)
+      const COUT = v => v === CHEMIN || v === PAVE || v === PONT ? 0.35 : v === EAU ? (b === "archipel" ? 2.2 : 6) : v === SCEAU ? Infinity
+        : (v === ARBRE || v === SAPIN || v === HAIE || v === ROSEAU || v === CRISTAL || v === MARAIS) ? 4
+        : (v === ROCHER || v === RUINE || v === TOMBE || v === FALAISE || v === BRASERO || v === CLOTURE || v === MUR || v === PANNEAU) ? 7 : 1;
+      function trajet(departs, cible, permis) {
+        const dist = new Float64Array(W * H).fill(Infinity), prec = new Int32Array(W * H).fill(-1), tas = [];
+        const pousser = (d, n) => { tas.push([d, n]); let i = tas.length - 1; while (i > 0) { const p = (i - 1) >> 1; if (tas[p][0] <= tas[i][0]) break; [tas[p], tas[i]] = [tas[i], tas[p]]; i = p; } };
+        const tirer = () => { const h = tas[0], f = tas.pop(); if (tas.length) { tas[0] = f; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let s = i; if (l < tas.length && tas[l][0] < tas[s][0]) s = l; if (r < tas.length && tas[r][0] < tas[s][0]) s = r; if (s === i) break; [tas[s], tas[i]] = [tas[i], tas[s]]; i = s; } } return h; };
+        departs.forEach(([x, y]) => { dist[k(x, y)] = 0; pousser(0, k(x, y)); });
+        while (tas.length) {
+          const [d, n] = tirer(); if (d > dist[n]) continue;
+          const x = n % W, y = (n / W) | 0;
+          if (cible(x, y) && d > 0) { const res = []; let c = n; while (c !== -1) { res.push([c % W, (c / W) | 0]); c = prec[c]; } return res.reverse(); }
+          for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+            const nx = x + dx, ny = y + dy; if (nx < 1 || ny < 1 || nx >= W - 1 || ny >= H - 1) continue;
+            const nn = k(nx, ny); if (proteg[nn] && !(permis && permis(nx, ny))) continue;
+            if (m.solEnt.has(nx + "," + ny)) continue;
+            const c = COUT(carte[nn]) + bruit(nx, ny, 3, 11) * 0.9; if (!isFinite(c)) continue;
+            if (d + c < dist[nn]) { dist[nn] = d + c; prec[nn] = n; pousser(d + c, nn); }
+          }
+        }
+        return null;
+      }
+      const surPlaceP = (x, y) => x >= PX0 && x <= PX1 && y >= PY0 && y <= PY1;
+      const degage = (x, y) => { const v = get(x, y); if (!proteg[k(x, y)] && x > 0 && y > 0 && x < W - 1 && y < H - 1 && SOLIDES.has(v) && v !== EAU && v !== PANNEAU && v !== SCEAU) set(x, y, HERBE); };
+      const routes = [];
+      // grandes allées : des passages vers la place (deux tuiles de large)
+      [["N", 0, -1], ["S", 0, 1], ["O", -1, 0], ["E", 1, 0]].forEach(([dir, dx, dy]) => {
+        const v = voisin(def, dx, dy); if (!v) return;
+        const pts = [];
+        for (let i = 0; i < 6; i++) pts.push(dir === "N" ? [CX, i] : dir === "S" ? [CX, H - 1 - i] : dir === "O" ? [i, CY] : [W - 1 - i, CY]);
+        pts.forEach(([x, y]) => { pose(x, y); pose(x + (dir === "N" || dir === "S" ? 1 : 0), y + (dir === "O" || dir === "E" ? 1 : 0)); });
+        const t = trajet([pts[pts.length - 1]], surPlaceP);
+        if (t) { t.forEach(([x, y]) => { pose(x, y); pose(x + 1, y); pose(x, y + 1); pose(x + 1, y + 1); }); routes.push(t); }
+        const p = { dir, vers: v, x: dir === "O" ? 1.2 : dir === "E" ? W - 1.2 : CX + 1, y: dir === "N" ? 1.6 : dir === "S" ? H - 1 : CY + 1.5 };
+        if (!v.ouverte) {
+          const cases = dir === "N" || dir === "S" ? [[CX, 0], [CX + 1, 0], [CX, 1], [CX + 1, 1]].map(([x, y]) => [x, dir === "S" ? H - 1 - y : y])
+            : [[0, CY], [0, CY + 1], [1, CY], [1, CY + 1]].map(([x, y]) => [dir === "E" ? W - 1 - x : x, y]);
+          cases.forEach(([x, y]) => set(x, y, SCEAU));
+          const [lx, ly] = cases[2]; m.lumieres.push({ x: lx + 0.5, y: ly + 0.5, r: 2.6, coul: "#b07cff", scint: 0.4 });
+          p.x = dir === "O" ? 2.6 : dir === "E" ? W - 2.6 : p.x; p.y = dir === "N" ? 3 : dir === "S" ? H - 2.4 : p.y;
+        }
+        m.portes.push(p);
+      });
+      // sentiers : du portillon de chaque lot jusqu'au réseau existant
+      const reseau = (x, y) => { const v = get(x, y); return (v === CHEMIN || v === PAVE || v === PONT) && !proteg[k(x, y)]; };
+      lots.forEach(L => {
+        const px0 = L.bx + (L.bw >> 1) - 1, y = L.ly1 + 1;
+        const t = trajet([[px0, y], [px0 + 1, y]], reseau);
+        pose(px0, y); pose(px0 + 1, y);
+        if (t) { t.forEach(([x, yy]) => { pose(x, yy); [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([i, j]) => degage(x + i, yy + j)); }); routes.push(t); }
+      });
+      // ---- 4. réverbères le long des allées, plates-bandes autour de la place
+      const lampes = [];
+      routes.forEach(t => t.forEach(([x, y], i) => {
+        if (i % 7 !== 3 || surPlaceP(x, y)) return;
+        for (const [dx, dy] of [[2, 0], [-1, 0], [0, 2], [0, -1]]) {
+          const lx = x + dx, ly = y + dy, v = get(lx, ly);
+          if ((v === HERBE || v === HERBE2 || v === FLEUR) && !proteg[k(lx, ly)] && lampes.every(([a, c]) => Math.abs(a - lx) + Math.abs(c - ly) > 4)) {
+            lampes.push([lx, ly]); m.solEnt.add(lx + "," + ly);
+            m.decor.push({ type: "lampe", x: lx + 0.5, y: ly + 0.85 }); m.lumieres.push({ x: lx + 0.5, y: ly - 0.6, r: 2.8, coul: "#ffcf7a", scint: 0.08 });
+            break;
+          }
+        }
+      }));
+      for (let y = PY0 - 1; y <= PY1 + 1; y++) for (let x = PX0 - 1; x <= PX1 + 1; x++) {
+        if (surPlaceP(x, y)) continue;
+        const v = get(x, y); if ((v === HERBE || v === HERBE2) && Decor.hash2(x, y, sg) < 0.55 && b !== "citadelle" && b !== "volcan") set(x, y, FLEUR);
+      }
+      // ---- 5. vérification : tout lieu, tout passage et la place se rejoignent à pied ; sinon on taille un chemin
+      const atteint = () => {
+        const vu = new Uint8Array(W * H), f = [k(Math.floor(SPAWN.x), Math.floor(SPAWN.y))]; vu[f[0]] = 1;
+        for (let i = 0; i < f.length; i++) { const x = f[i] % W, y = (f[i] / W) | 0;
+          for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue; const nn = k(nx, ny);
+            if (vu[nn] || SOLIDES.has(carte[nn]) || m.solEnt.has(nx + "," + ny)) continue; vu[nn] = 1; f.push(nn); } }
+        return vu;
+      };
+      const buts = () => m.entrees.map(e => [e.tx, e.ty + 1]).concat(m.portes.filter(p => p.vers.ouverte).map(p => [Math.floor(p.x), Math.floor(p.y)]));
+      for (let passe = 0; passe < 3; passe++) {
+        const vu = atteint(), manquants = buts().filter(([x, y]) => !vu[k(x, y)]);
+        if (!manquants.length) break;
+        manquants.forEach(([x, y]) => {
+          const t = trajet([[x, y]], (a, c) => vu[k(a, c)], () => true);
+          if (t) t.forEach(([a, c]) => { if (!proteg[k(a, c)] || get(a, c) !== CLOTURE) { if (!m.solEnt.has(a + "," + c)) { const v = get(a, c); if (SOLIDES.has(v)) set(a, c, v === EAU ? PONT : HERBE); } } });
+        });
+      }
+      return true;
+    }
 
     // ---- village de l'Encrier : ruelles, huit maisons, habitants et objets (interactions modifiables par l'enseignant)
     if (def.id === "village") {
@@ -244,7 +414,7 @@ const Monde = (function () {
     // ---- finitions posées après les chemins (elles ne bouchent jamais un passage)
     const loin = (x, y, dd) => m.entrees.every(e => Math.abs(e.tx + 0.5 - x) > dd + 1 || Math.abs(e.ty - y) > dd)
       && m.habitants.every(h => Math.abs(h.x - x) > 1 || Math.abs(h.y - y) > 1)
-      && !(x >= PX0 - 2 && x <= PX1 + 2 && y >= PY0 - 2 && y <= PY1 + 2);
+      && !(x >= PX0 - 2 && x <= PX1 + 2 && y >= PY0 - 2 && y <= PY1 + 2) && !(m.proteg && m.proteg[y * W + x]);
     const libreSol = (x, y) => { const v = get(x, y); return v === HERBE || v === HERBE2 || v === FLEUR; };
     const pres = (x, y, t) => get(x - 1, y) === t || get(x + 1, y) === t || get(x, y - 1) === t || get(x, y + 1) === t;
     if (b === "village") {
@@ -369,7 +539,75 @@ const Monde = (function () {
   function passer(p) {
     if (!p.vers.ouverte) return;
     const arrivee = { N: [CX + 1, H - 1.7], S: [CX + 1, 1.7], O: [W - 1.7, CY + 1.05], E: [1.7, CY + 1.05] }[p.dir];
-    entrer(p.vers.id, arrivee[0], arrivee[1]);
+    teleport(p.vers.id, arrivee[0], arrivee[1]);
+  }
+
+  /* Téléportation : le héros tourne sur lui-même dans une colonne de lumière, éclair blanc, puis se matérialise
+     sur la nouvelle carte. Effets réduits : simple fondu. Le son est le MP3 « teleportation » (ou un son synthétisé). */
+  function sonTele() { if (typeof Son !== "undefined" && Son.teleportation) Son.teleportation(); }
+  function teleport(cid, x, y, placer) {
+    if (!mondes[cid]) return false;
+    if (tele && tele.t0 !== null) return true;   // déjà en route
+    chemin = null; cibleAuto = null; touches.clear();
+    if (proche) { proche = null; cb.onProche && cb.onProche(null); }
+    const arriver = () => { entrer(cid, x, y); if (placer) placer(); sauverPosition(); };
+    if (reduit) { sonTele(); arriver(); return true; }
+    if (actif) { tele = { phase: "depart", t0: null, arriver }; return true; }
+    // carte non affichée (table des cartes) : on change tout de suite, l'apparition se jouera au retour sur la carte
+    arriver(); fondu = -99;
+    tele = { phase: "arrivee", t0: null, cree: performance.now() / 1000 };
+    return true;
+  }
+  function progTele() { return Math.min(1, (performance.now() / 1000 - tele.t0) / DUREE_TELE[tele.phase]); }
+  function majTele() {
+    const now = performance.now() / 1000;
+    if (tele.t0 === null) {
+      if (tele.cree && now - tele.cree > 30) { tele = null; return; }
+      tele.t0 = now; sonTele();
+      if (tele.phase === "arrivee" && banniere) banniere.t0 = now + 0.35;
+    }
+    if (progTele() < 1) return;
+    if (tele.phase === "depart") {
+      tele.arriver(); fondu = -99;
+      if (banniere) banniere.t0 = now + 0.35;
+      tele = { phase: "arrivee", t0: now };
+    } else tele = null;
+  }
+  // pose du héros pendant la téléportation : vue, échelle, transparence
+  function poseTele() {
+    const p = progTele(), vues = ["face", "profil", "dos", "profil"];
+    if (tele.phase === "depart") {
+      const q = Math.floor(p * p * 28) % 4, fin = Math.max(0, (p - 0.55) / 0.45);
+      return { vue: vues[q], dir: q === 3 ? -1 : 1, sx: 1 - fin * 0.85, sy: 1 + fin * 0.9, a: 1 - Math.max(0, (p - 0.8) / 0.2), lev: fin * 5 };
+    }
+    const d = Math.min(1, p / 0.7), q = Math.floor((1 - d) * (1 - d) * 20) % 4;
+    return { vue: vues[q], dir: q === 3 ? -1 : 1, sx: 0.15 + 0.85 * d, sy: 1.9 - 0.9 * d, a: Math.min(1, p / 0.35), lev: (1 - d) * 5 };
+  }
+  // colonne de lumière, anneau runique et particules
+  function dessinerTele(ecran, tp) {
+    const p = progTele(), dep = tele.phase === "depart", [hx, hy] = ecran(heros.x, heros.y);
+    const force = dep ? Math.min(1, p * 1.6) : Math.max(0, 1 - p * 1.15);
+    if (force <= 0) return;
+    ctx.save(); ctx.globalCompositeOperation = "lighter";
+    const larg = tp * (dep ? 0.25 + 0.75 * p : 0.15 + 0.9 * (1 - p));
+    const g = ctx.createLinearGradient(hx - larg, 0, hx + larg, 0);
+    g.addColorStop(0, "rgba(110,150,255,0)"); g.addColorStop(0.5, "rgba(200,225,255," + (0.7 * force).toFixed(3) + ")"); g.addColorStop(1, "rgba(110,150,255,0)");
+    ctx.fillStyle = g; ctx.fillRect(hx - larg, 0, 2 * larg, hy + tp * 0.25);
+    const r = tp * (1.1 + (dep ? p : 1 - p) * 0.9), gs = ctx.createRadialGradient(hx, hy, 0, hx, hy, r);
+    gs.addColorStop(0, "rgba(170,200,255," + (0.6 * force).toFixed(3) + ")"); gs.addColorStop(1, "rgba(170,200,255,0)");
+    ctx.fillStyle = gs; ctx.beginPath(); ctx.ellipse(hx, hy, r, r * 0.45, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(190,215,255," + (0.85 * force).toFixed(3) + ")"; ctx.lineWidth = ECH;
+    ctx.setLineDash([3 * ECH, 4 * ECH]); ctx.lineDashOffset = -p * 50 * ECH;
+    ctx.beginPath(); ctx.ellipse(hx, hy, tp * 0.95, tp * 0.4, 0, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+    for (let i = 0; i < 24; i++) {
+      const ang = i * 2.399 + (dep ? p * 4 : -p * 3);
+      let x, y, a;
+      if (dep) { const f = (p * 1.8 + i / 24) % 1, rr = (1 - f) * 2.4 * tp; x = hx + Math.cos(ang) * rr; y = hy - tp * 0.7 + Math.sin(ang) * rr * 0.5 - f * tp * 0.5; a = f * force; }
+      else { const f = (p * 1.4 + i / 24) % 1, rr = (0.3 + f) * 1.3 * tp; x = hx + Math.cos(ang) * rr; y = hy - tp * 0.3 + Math.sin(ang) * rr * 0.4 - f * 2 * tp; a = (1 - f) * force; }
+      const t = ECH * (1 + (i % 3) * 0.6);
+      ctx.fillStyle = "rgba(" + (i % 4 ? "205,225,255," : "255,240,200,") + a.toFixed(3) + ")"; ctx.fillRect(x - t / 2, y - t / 2, t, t);
+    }
+    ctx.restore();
   }
 
   /* ----------------------------------------------------------- déplacement */
@@ -413,6 +651,7 @@ const Monde = (function () {
   }
 
   function maj(dt) {
+    if (tele) { majTele(); if (tele) return; }
     let vx = 0, vy = 0;
     if (touches.has("haut")) vy -= 1; if (touches.has("bas")) vy += 1;
     if (touches.has("gauche")) vx -= 1; if (touches.has("droite")) vx += 1;
@@ -472,6 +711,7 @@ const Monde = (function () {
   }
 
   function interagir(o) {
+    if (tele) return;
     o = o || proche; if (!o) return;
     if (o.genre === "zone") cb.onZone && cb.onZone(o.obj.zone);
     else if (o.genre === "porte") { if (o.obj.vers.ouverte) { chemin = bfs(Math.floor(o.obj.x), Math.floor(o.obj.y)); } else cb.onScelle && cb.onScelle(o.obj.vers); }
@@ -541,7 +781,26 @@ const Monde = (function () {
       if (ob.tx < vue.x0 - 2 || ob.tx > vue.x1 + 2) continue;
       ents.push({ y: ty + 0.999, f: () => dessinerObjet(ob, t, ecran) });
     }
-    M.entrees.forEach(e => ents.push({ y: e.ty + 1, f: () => {
+    M.entrees.filter(e => e.lot).forEach(e => {
+      const L = e.lot, st = e.zone.statut, verrou = st.verrouillee, boss = estBoss(e.zone), sp = Batisses.sprite(M.def.biome, boss, verrou);
+      ents.push({ y: L.by + L.bh, f: () => {
+        const [sx, sy] = ecran(L.bx, L.by + L.bh - sp.hTuiles);
+        // le héros passé derrière le toit le voit devenir translucide
+        const derriere = heros.y < L.by + L.bh && heros.y > L.by + L.bh - sp.hTuiles && heros.x > L.bx - 0.3 && heros.x < L.bx + L.bw + 0.3;
+        if (derriere) ctx.globalAlpha = 0.55;
+        ctx.drawImage(sp.cv, sx, sy, sp.cv.width * ECH, sp.cv.height * ECH);
+        ctx.globalAlpha = 1;
+        if (st.victoires > 0) { const [vx, vy] = ecran(L.bx + L.bw - 0.5, L.by + L.bh - 0.2); ctx.fillStyle = "#e6c35c"; ctx.font = "bold " + (6 * ECH) + "px monospace"; ctx.textAlign = "center"; ctx.fillText("✦", vx, vy); ctx.textAlign = "left"; }
+      } });
+      if (!verrou) ents.push({ y: e.garde.y, f: () => {
+        // le gardien des lieux attend devant la porte, il respire
+        const mo = monstre(e.zone), ph = t * 2.2 + L.bx, taille = (boss ? 24 : 16) * ECH, souffle = reduit ? 0 : Math.sin(ph * 1.5) * 0.05;
+        const mw = taille * (1 - souffle * 0.6), mh = taille * (1 + souffle), [gx, gy] = ecran(e.garde.x, e.garde.y);
+        ctx.fillStyle = "rgba(0,0,0,.4)"; ctx.beginPath(); ctx.ellipse(gx, gy, taille * 0.36, 1.6 * ECH, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.drawImage(mo, gx - mw / 2, gy - mh + ECH, mw, mh);
+      } });
+    });
+    M.entrees.filter(e => !e.lot).forEach(e => ents.push({ y: e.ty + 1, f: () => {
       const st = e.zone.statut, verrou = st.verrouillee, typ = e.zone.type === "boss_lecon" ? "boss" : e.zone.type;
       const [sx, sy] = ecran(e.tx, e.ty - 1);
       ctx.drawImage(structure(typ, verrou, M.def.biome), sx, sy, 32 * ECH, 32 * ECH);
@@ -581,6 +840,15 @@ const Monde = (function () {
     } }); });
     M.decor.forEach(d => ents.push({ y: d.y, f: () => {
       const [sx, sy] = ecran(d.x, d.y);
+      if (d.type === "lampe") {   // réverbère : poteau de fer, lanterne allumée
+        ctx.fillStyle = "rgba(0,0,0,.35)"; ctx.beginPath(); ctx.ellipse(sx, sy, 4 * ECH, 1.3 * ECH, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#1e1c24"; ctx.fillRect(sx - ECH, sy - 22 * ECH, 2 * ECH, 22 * ECH); ctx.fillRect(sx - 3 * ECH, sy - 2 * ECH, 6 * ECH, 2 * ECH);
+        ctx.fillRect(sx - 4 * ECH, sy - 29 * ECH, 8 * ECH, 2 * ECH); ctx.fillRect(sx - 3 * ECH, sy - 22 * ECH, 6 * ECH, ECH);
+        ctx.fillStyle = "#ffd27a"; ctx.fillRect(sx - 3 * ECH, sy - 27 * ECH, 6 * ECH, 5 * ECH);
+        ctx.fillStyle = "#fff2c0"; ctx.fillRect(sx - ECH, sy - 26 * ECH, 2 * ECH, 3 * ECH);
+        ctx.fillStyle = "#1e1c24"; ctx.fillRect(sx - 3 * ECH, sy - 27 * ECH, ECH, 5 * ECH); ctx.fillRect(sx + 2 * ECH, sy - 27 * ECH, ECH, 5 * ECH);
+        return;
+      }
       ctx.fillStyle = "#2b1d12"; ctx.fillRect(sx - ECH, sy - 10 * ECH, 2 * ECH, 10 * ECH);
       Decor.flamme(ctx, sx, sy - 9 * ECH, t, ECH * 0.7, d.x * 3);
     } }));
@@ -591,10 +859,16 @@ const Monde = (function () {
       // au repos, le héros respire ; en marche, il suit son cycle de pas
       const k = heros.bouge ? heros.pas : ((t % 1.6) < 1.0 ? 0 : 4);
       const air = heros.bouge && heros.pas % 2 === 1 ? 0.85 : 1;
-      ctx.fillStyle = "rgba(0,0,0,.45)"; ctx.beginPath(); ctx.ellipse(sx, sy + 2, w * 0.26 * air, h * 0.065 * air, 0, 0, Math.PI * 2); ctx.fill();
+      const po = tele && tele.t0 !== null ? poseTele() : null;
+      ctx.fillStyle = "rgba(0,0,0," + (0.45 * (po ? po.a : 1)).toFixed(3) + ")"; ctx.beginPath(); ctx.ellipse(sx, sy + 2, w * 0.26 * air, h * 0.065 * air, 0, 0, Math.PI * 2); ctx.fill();
       ctx.save(); ctx.translate(sx, sy);
-      if (heros.vue === "profil" && heros.dir < 0) ctx.scale(-1, 1);
-      ctx.drawImage(spriteHeros[heros.vue][k], -w / 2, -h * 0.96, w, h);
+      if (po) {
+        ctx.globalAlpha = Math.max(0, po.a); ctx.translate(0, -po.lev * ECH); ctx.scale(po.sx * (po.vue === "profil" && po.dir < 0 ? -1 : 1), po.sy);
+        ctx.drawImage(spriteHeros[po.vue][0], -w / 2, -h * 0.96, w, h);
+      } else {
+        if (heros.vue === "profil" && heros.dir < 0) ctx.scale(-1, 1);
+        ctx.drawImage(spriteHeros[heros.vue][k], -w / 2, -h * 0.96, w, h);
+      }
       ctx.restore();
     } });
     ents.sort((a, b) => a.y - b.y).forEach(e => e.f());
@@ -654,7 +928,7 @@ const Monde = (function () {
 
     // nom des lieux proches
     if (proche) {
-      const [sx, sy] = ecran(proche.x, proche.y - (proche.genre === "zone" ? 3.4 : proche.genre === "porte" ? 1.2 : proche.genre === "village" ? 2.6 : 2.2));
+      const [sx, sy] = ecran(proche.x, proche.y - (proche.genre === "zone" ? (proche.obj.haut || 3.4) : proche.genre === "porte" ? 1.2 : proche.genre === "village" ? 2.6 : 2.2));
       ctx.font = "bold 16px 'DejaVu Sans', sans-serif"; ctx.textAlign = "center";
       const w = ctx.measureText(proche.nom).width + 20, x = Math.max(w / 2 + 6, Math.min(cw - w / 2 - 6, sx)), y = Math.max(30, sy);
       ctx.fillStyle = "rgba(10,6,14,.85)"; ctx.fillRect(x - w / 2, y - 20, w, 28);
@@ -662,12 +936,13 @@ const Monde = (function () {
       ctx.fillStyle = "#e8dcc0"; ctx.fillText(proche.nom, x, y);
       ctx.textAlign = "left";
     }
+    if (tele && tele.t0 !== null) dessinerTele(ecran, tp);
     // bannière d'arrivée sur une carte
     if (banniere) {
       const age = t - banniere.t0;
       if (age > 3.5) banniere = null;
       else {
-        const a = Math.min(1, age * 3, (3.5 - age) * 2);
+        const a = Math.max(0, Math.min(1, age * 3, (3.5 - age) * 2));
         ctx.globalAlpha = a; ctx.textAlign = "center";
         ctx.fillStyle = "rgba(8,5,12,.8)"; ctx.fillRect(cw / 2 - 300, 70, 600, 74);
         ctx.strokeStyle = "#7a5a2a"; ctx.strokeRect(cw / 2 - 299.5, 70.5, 599, 73);
@@ -681,6 +956,8 @@ const Monde = (function () {
     ctx.globalAlpha = 0.85; ctx.fillStyle = "#000"; ctx.fillRect(mx - 3, my - 3, mw + 6, mh + 6);
     ctx.drawImage(M.mini, mx, my, mw, mh); ctx.globalAlpha = 1;
     ctx.strokeStyle = "#7a5a2a"; ctx.lineWidth = 2; ctx.strokeRect(mx - 3, my - 3, mw + 6, mh + 6); ctx.lineWidth = 1;
+    ctx.fillStyle = "#3a2a20";
+    M.entrees.forEach(e => { if (e.lot) ctx.fillRect(mx + e.lot.bx * ms, my + e.lot.by * ms, e.lot.bw * ms, e.lot.bh * ms); });
     M.entrees.forEach(e => {
       const st = e.zone.statut;
       ctx.fillStyle = st.verrouillee ? "#555" : estBoss(e.zone) ? "#ff3b2f" : e.zone.type === "gardien" ? "#5fb4ff" : "#c79bff";
@@ -703,6 +980,11 @@ const Monde = (function () {
     // fondu au noir quand on change de carte
     const f = t - fondu;
     if (f >= 0 && f < 0.5) { ctx.fillStyle = "rgba(0,0,0," + (1 - f / 0.5).toFixed(3) + ")"; ctx.fillRect(0, 0, cw, ch); }
+    // éclair blanc de la téléportation
+    if (tele && tele.t0 !== null) {
+      const p = progTele(), a = tele.phase === "depart" ? Math.max(0, (p - 0.72) / 0.28) : Math.max(0, 1 - p / 0.4);
+      if (a > 0) { ctx.fillStyle = "rgba(235,242,255," + a.toFixed(3) + ")"; ctx.fillRect(0, 0, cw, ch); }
+    }
   }
 
   function boucle(ts) {
@@ -741,14 +1023,15 @@ const Monde = (function () {
   window.addEventListener("resize", redimensionner);
 
   function clic(ev) {
-    if (!actif) return;
+    if (!actif || tele) return;
     const r = canvas.getBoundingClientRect(), tp = T * ECH;
     let camX = Math.max(0, Math.min(W * tp - canvas.width, heros.x * tp - canvas.width / 2));
     let camY = Math.max(0, Math.min(H * tp - canvas.height, heros.y * tp - canvas.height / 2));
     if (W * tp < canvas.width) camX = (W * tp - canvas.width) / 2; if (H * tp < canvas.height) camY = (H * tp - canvas.height) / 2;
     const wx = (ev.clientX - r.left + camX) / tp, wy = (ev.clientY - r.top + camY) / tp;
     let cible = null;
-    for (const o of interactifs()) if (o.genre !== "porte" && Math.abs(o.x - wx) < 1.3 && wy > o.y - 3 && wy < o.y + 0.8) cible = o;
+    for (const o of interactifs()) { const L = o.genre === "zone" && o.obj.lot, demi = L ? L.bw / 2 + 0.3 : 1.3, haut = L ? o.obj.haut : 3;
+      if (o.genre !== "porte" && Math.abs(o.x - wx) < demi && wy > o.y - haut && wy < o.y + 0.8) cible = o; }
     if (cible) {
       if (Math.hypot(cible.x - heros.x, cible.y - heros.y) < RAYON_INTERACTION) { interagir(cible); return; }
       chemin = bfs(Math.floor(cible.x), Math.floor(cible.y + 0.6)); cibleAuto = cible;
@@ -800,17 +1083,30 @@ const Monde = (function () {
     effetsReduits(on) { reduit = !!on || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); },
     estSurCarte(id) { return Object.values(mondes).some(m => m.entrees.some(e => e.zone.id === id)); },
     carteCourante() { return M ? M.def : null; },
-    allerCarte(cid) { const c = parId[cid]; if (!c || (!c.ouverte && cid !== "village")) return false; return entrer(cid, SPAWN.x, SPAWN.y); },
+    allerCarte(cid) { const c = parId[cid]; if (!c || (!c.ouverte && cid !== "village")) return false; return teleport(cid, SPAWN.x, SPAWN.y); },
     teleporter(id) {
       for (const m of Object.values(mondes)) {
         const e = m.entrees.find(e => e.zone.id === id); if (!e) continue;
-        if (!entrer(m.def.id, SPAWN.x, SPAWN.y)) return false;
-        for (const [dx, dy] of [[0, 1.6], [0.5, 1.8], [-0.5, 1.8], [0, 2.5], [1.5, 1.6]]) if (libre(e.x + dx, e.y + dy - 1)) { heros.x = e.x + dx; heros.y = e.y + dy - 1; break; }
-        sauverPosition(); return true;
+        return teleport(m.def.id, SPAWN.x, SPAWN.y, () => {
+          for (const [dx, dy] of [[0, 1.6], [0.5, 1.8], [-0.5, 1.8], [0, 2.5], [1.5, 1.6]]) if (libre(e.x + dx, e.y + dy - 1)) { heros.x = e.x + dx; heros.y = e.y + dy - 1; break; }
+        });
       }
       return false;
     },
-    retourVillage() { entrer("village", SPAWN.x, SPAWN.y); },
+    retourVillage() { return teleport("village", SPAWN.x, SPAWN.y); },
+    enTeleportation() { return !!tele; },
+    // contrôle (tests) : depuis la place, chaque porte de lieu et chaque passage ouvert est-il accessible à pied ?
+    diagnostic() {
+      return Object.values(mondes).map(m => {
+        const bloque = (x, y) => x < 0 || y < 0 || x >= W || y >= H || SOLIDES.has(m.carte[y * W + x]) || m.solEnt.has(x + "," + y);
+        const vu = new Uint8Array(W * H), f = [Math.floor(SPAWN.y) * W + Math.floor(SPAWN.x)]; vu[f[0]] = 1;
+        for (let i = 0; i < f.length; i++) { const x = f[i] % W, y = (f[i] / W) | 0;
+          for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy; if (bloque(nx, ny) || vu[ny * W + nx]) continue; vu[ny * W + nx] = 1; f.push(ny * W + nx); } }
+        const manque = m.entrees.filter(e => !vu[(e.ty + 1) * W + e.tx] && !vu[(e.ty + 1) * W + e.tx + 1]).map(e => e.zone.id)
+          .concat(m.portes.filter(p => p.vers.ouverte && !vu[Math.floor(p.y) * W + Math.floor(p.x)]).map(p => "passage " + p.dir));
+        return { carte: m.def.id, lieux: m.entrees.length, batis: m.entrees.filter(e => e.lot).length, manque };
+      });
+    },
     interagir,
   };
 })();

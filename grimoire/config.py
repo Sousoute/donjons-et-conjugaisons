@@ -9,11 +9,11 @@ DONNEES = os.environ.get("GRIMOIRE_DONNEES") or os.path.join(BASE, "donnees")
 CONTENU_DEFAUT = os.environ.get("GRIMOIRE_CONTENU_DEFAUT") or os.path.join(BASE, "contenu_defaut.json")
 PORT_DECOUVERTE = 47800
 SONS = os.path.join(DONNEES, "sons")
-NOMS_SONS = ("menu", "clic", "victoire", "defaite", "monde", "combat", "boss", "boutique", "coffre")
+NOMS_SONS = ("menu", "clic", "victoire", "defaite", "monde", "combat", "boss", "boutique", "coffre", "teleportation")
 TAILLE_MAX_SON = 20 * 1024 * 1024
 MEDIAS = os.path.join(DONNEES, "medias")          # images et musiques propres à une zone
 TAILLE_MAX_IMAGE = 5 * 1024 * 1024
-VERSION_JEU = os.environ.get("GRIMOIRE_VERSION") or "2.13.1"
+VERSION_JEU = os.environ.get("GRIMOIRE_VERSION") or "2.14.0"
 
 F_CONTENU = os.path.join(DONNEES, "contenu.json")
 F_ELEVES = os.path.join(DONNEES, "eleves.json")

@@ -1330,6 +1330,7 @@ const SONS_LIBELLES = [
   ["combat", "Musique de combat (donjons)", "Boucle jouée pendant les combats de donjon. Un donjon peut avoir sa propre musique (onglet Contenu)."],
   ["boutique", "Musique de la boutique", "Boucle jouée chez le Magicien Berbra. À défaut, la musique de la carte continue."],
   ["coffre", "Ouverture d'un coffre", "Son court joué quand un élève ouvre un coffre (roulement, grincement…)."],
+  ["teleportation", "Téléportation", "Son court (environ 1 seconde) joué à chaque changement de carte : passage, table des cartes, retour au village. À défaut, un son synthétisé est joué."],
   ["boss", "Musique des boss", "Boucle jouée pendant les combats de boss, sauf si le boss a sa propre musique (onglet Contenu). À défaut, la musique de combat est utilisée."],
 ];
 function lireBase64(fichier) {

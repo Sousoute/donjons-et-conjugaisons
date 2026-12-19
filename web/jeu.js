@@ -521,7 +521,7 @@ function rendreListeZones() {
   ETAT.zones.filter(z => z.carte === c.id).forEach(z => chemin.append(noeudZone(z)));
   const detail = el("div", { class: "region panneau" },
     el("h3", {}, (c.point ? "Point " + c.point + " — " + c.lecon + " · " : "") + c.nom),
-    ouverte ? el("button", { class: "btn principal", onclick: () => { Monde.allerCarte(c.id); rendreCarte(false); } }, "➜ Voyager jusqu'ici")
+    ouverte ? el("button", { class: "btn principal", onclick: () => { rendreCarte(false); Monde.allerCarte(c.id); } }, "➜ Voyager jusqu'ici")
       : el("p", { class: "aide" }, "🔒 Carte scellée : ton professeur l'ouvrira quand la classe aura étudié cette leçon."),
     c.point ? el("button", { class: "btn secondaire", onclick: () => ouvrirLecon(c) }, "📖 Lire la leçon") : null,
     c.point ? el("details", {}, el("summary", {}, "📜 Mémo de la leçon"), el("p", { class: "memo" }, boutonVoix(c.memo_voix), c.memo)) : null,
@@ -551,7 +551,7 @@ function noeudZone(z) {
   const classes = ["noeud", z.type === "gardien" ? "gardien" : "", estBoss ? "boss" : "", (s.verrouillee || !connu) ? "verrou" : "", s.victoires ? "vaincu" : ""].join(" ");
   return el("button", { class: classes, onclick: () => {
     if (!connu) return;
-    if (surCarte) { if (Monde.teleporter(z.id)) rendreCarte(false); }
+    if (surCarte) { rendreCarte(false); Monde.teleporter(z.id); }
     else if (!s.verrouillee) confirmerCombat(z);
   } }, cv, el("div", { class: "nom" }, connu ? z.nom : "???"), el("div", { class: "desc" }, connu ? z.description : ""), etat,
     connu && surCarte ? el("div", { class: "etat" }, "➜ S'y rendre") : null);
@@ -579,7 +579,7 @@ function ouvrirPause() {
         Arene.effetsReduits(red); Monde.effetsReduits(red || Arene.estReduit());
         e.currentTarget.textContent = libelleEffets(red);
       } }, libelleEffets(effetsReduits())),
-      el("button", { class: "btn", onclick: () => { Monde.retourVillage(); fermerModale(); } }, "⌂ Retourner au village"),
+      el("button", { class: "btn", onclick: () => { fermerModale(); Monde.retourVillage(); } }, "⌂ Retourner au village"),
       app ? el("button", { class: "btn", onclick: () => app.pleinEcran() }, "⛶ Plein écran (activer / désactiver)") : null,
       ETAT.eleve.prof ? el("button", { class: "btn", onclick: () => { location.href = "/prof"; } }, "📜 Espace enseignant") : null,
       el("button", { class: "btn danger", onclick: () => { fermerModale(); deconnexion(); } }, "Se déconnecter"),

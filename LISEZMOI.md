@@ -1,9 +1,16 @@
-# Donjons et Conjugaisons — guide de l'enseignant (version 2.13.1)
+# Donjons et Conjugaisons — guide de l'enseignant (version 2.14.0)
 
 > Ancien nom : « La Quête du Grimoire ». Le dossier de données garde son nom d'origine (`quete-du-grimoire`) : la progression des élèves est conservée.
 
 RPG de classe pour réviser la grammaire (niveau 6e).
 Le jeu se présente comme une **application unique (AppImage)**, la même sur les 6 PC. Aucune connexion Internet n'est nécessaire.
+
+### Nouveautés de la version 2.14
+- **Des hameaux au lieu de portes alignées.** Sur chacune des 15 cartes, les 5 donjons et le boss sont de vrais bâtiments, chacun sur sa parcelle (cour, clôture ou haie, portail, panneau, fleurs, lanternes), dans le style de l'univers : cabane en rondins en forêt, chalet enneigé, crypte au cimetière, maison sur pilotis dans le marais, forge au volcan, tour crénelée à la citadelle… Le boss occupe une bâtisse plus grande, à part, gardée par son monstre.
+- **Des chemins qui ont du sens** : une route part de chaque passage et rejoint la place, puis des sentiers mènent à chaque portail. Le placement change d'une carte à l'autre mais reste identique d'une séance à l'autre (les élèves retrouvent leurs repères). Chaque lieu reste accessible à pied (vérifié automatiquement sur les 15 cartes).
+- **Téléportation** : à chaque changement de carte (passage au bord, « Voyager jusqu'ici » ou « S'y rendre » dans la table des cartes, « Retourner au village »), le héros tourne dans une colonne de lumière, un éclair blanc, puis il se matérialise à l'arrivée (≈ 1,7 s). Avec « Effets réduits » (menu Échap), simple fondu.
+- **Son de téléportation** : Réglages → Sons → « Téléportation ». À défaut de MP3, un court son synthétisé est joué. Choisissez un son **court (≈ 1 s)**.
+- Limite : une carte à laquelle vous ajouteriez plus de 6 lieux (onglet Contenu) reprend l'ancienne disposition, faute de place pour les parcelles.
 
 ### Nouveautés de la version 2.13.1
 
@@ -101,7 +108,7 @@ Version de fiabilité : presque rien ne change à l'écran, mais des défauts r�
 
 ## 1. Installation sur chacun des 6 PC (2 minutes par poste)
 
-Un seul fichier est nécessaire : `Donjons-et-Conjugaisons-2.13.1.AppImage` (page « Releases » du dépôt GitHub, ou clé USB).
+Un seul fichier est nécessaire : `Donjons-et-Conjugaisons-2.14.0.AppImage` (page « Releases » du dépôt GitHub, ou clé USB).
 
 Sur chaque PC :
 1. Copiez le fichier dans un dossier, par exemple `~/Téléchargements`.
@@ -272,6 +279,7 @@ Ne laissez pas le jeu ouvert sur votre profil devant un élève : il aurait acc�
 | Musique des boss | En boucle pendant les combats de boss (à défaut : la musique de combat). |
 | Musique de la boutique | En boucle chez le Magicien Berbra (à défaut : la musique de la carte continue). |
 | Ouverture d'un coffre | Son court joué quand un élève ouvre un coffre. |
+| Téléportation | Son court (≈ 1 s) à chaque changement de carte. À défaut, un son synthétisé. |
 
 **Musique propre à une carte** (exploration) : onglet **Cartes** → tableau « Musique de chaque carte » → « Importer un MP3… » sur la ligne de la carte. Quand l'élève passe d'une carte à l'autre, la musique change avec un fondu. Pendant un combat, elle s'interrompt (musique de combat ou de boss) puis reprend là où elle s'était arrêtée. Le village a aussi sa ligne.
 

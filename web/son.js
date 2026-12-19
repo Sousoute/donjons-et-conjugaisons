@@ -35,6 +35,27 @@ const Son = (() => {
     const src = c.createBufferSource(), g = c.createGain();
     g.gain.value = volume; src.buffer = t; src.connect(g).connect(c.destination); src.start();
   }
+  /* Téléportation : le MP3 déposé par l'enseignant (Réglages → Sons), sinon un bruissement montant synthétisé (≈ 1 s). */
+  async function teleportation() {
+    await pret;
+    if (!actif || volume <= 0) return;
+    if (dispo.teleportation) return jouer("teleportation");
+    const c = contexte(); if (!c) return;
+    const t0 = c.currentTime + 0.02, sortie = c.createGain();
+    sortie.gain.value = volume * 0.32; sortie.connect(c.destination);
+    // balayage montant
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(180, t0); o.frequency.exponentialRampToValueAtTime(1400, t0 + 0.85);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.6, t0 + 0.15); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.0);
+    o.connect(g).connect(sortie); o.start(t0); o.stop(t0 + 1.05);
+    // scintillement : arpège cristallin
+    [1047, 1319, 1568, 2093, 2637].forEach((f, i) => {
+      const n = c.createOscillator(), gn = c.createGain(), d = t0 + 0.12 + i * 0.11;
+      n.type = "triangle"; n.frequency.value = f;
+      gn.gain.setValueAtTime(0.0001, d); gn.gain.exponentialRampToValueAtTime(0.25, d + 0.02); gn.gain.exponentialRampToValueAtTime(0.0001, d + 0.35);
+      n.connect(gn).connect(sortie); n.start(d); n.stop(d + 0.4);
+    });
+  }
   /* Village : bruitage synthétisé (village.js) ou MP3 déposé par l'enseignant pour une interaction. */
   function bruitage(nom) {
     if (!actif || volume <= 0 || typeof Village === "undefined" || !Village.BRUITAGES[nom]) return;
@@ -151,10 +172,10 @@ const Son = (() => {
     if (derniereCarte) musiqueMonde(derniereCarte);
   }
   // précharger les effets courts dès le premier geste (le navigateur interdit l'audio avant)
-  addEventListener("pointerdown", () => { pret.then(() => ["clic", "victoire", "defaite", "coffre"].forEach(tampon)); }, { once: true, capture: true });
+  addEventListener("pointerdown", () => { pret.then(() => ["clic", "victoire", "defaite", "coffre", "teleportation"].forEach(tampon)); }, { once: true, capture: true });
 
   return {
-    jouer, bruitage, jouerUrl, voix, arreterVoix, musiqueCombat, arreterMusique, musiqueMonde, musiqueBoutique, quitterBoutique,
+    jouer, teleportation, bruitage, jouerUrl, voix, arreterVoix, musiqueCombat, arreterMusique, musiqueMonde, musiqueBoutique, quitterBoutique,
     estActif: () => actif,
     basculer() {
       actif = !actif; localStorage.setItem("grimoire-son", actif ? "1" : "0");
