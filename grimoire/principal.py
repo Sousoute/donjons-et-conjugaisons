@@ -8,6 +8,7 @@ from http.server import ThreadingHTTPServer
 from . import partage
 from .config import CONFIG_DEFAUT
 from .etat import Etat
+from .outils import verifier_mdp
 from .reseau import ip_locales, repondeur_decouverte
 from .serveur_http import Gestionnaire
 
@@ -37,7 +38,7 @@ def main():
         print("  Élèves     : http://%s:%d" % (ip, port))
         print("  Enseignant : http://%s:%d/prof" % (ip, port))
     print("  Sur ce poste : http://localhost:%d" % port)
-    if partage.ETAT.config["mot_de_passe_prof"] == CONFIG_DEFAUT["mot_de_passe_prof"]:
+    if verifier_mdp(partage.ETAT.config["mot_de_passe_prof"], CONFIG_DEFAUT["mot_de_passe_prof"]):
         print("\n  ⚠ Mot de passe enseignant par défaut : « grimoire » — changez-le dans Réglages.")
     for zid, errs in partage.ETAT.erreurs_contenu.items():
         print("  ⚠ %d ligne(s) invalide(s) dans la zone %s" % (len(errs), zid))

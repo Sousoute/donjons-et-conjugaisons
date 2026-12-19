@@ -51,6 +51,43 @@ def pv_heros(e):
     return partage.ETAT.config["punition"]["pv_eleve"]
 
 
+def question_courante(e, c):
+    """La question en cours. Si l'enseignant a modifié le lieu pendant le combat (questions réécrites ou supprimées),
+    les questions disparues sont sautées et, pour un donjon, la file est reconstruite.
+    None : le lieu n'existe plus, n'a plus de question, ou (boss) n'a plus de question à poser."""
+    z = partage.ETAT.zone(c["zone"])
+    if not z or not partage.ETAT.questions.get(z["id"]):
+        return None
+    for _ in range(2):
+        while c["idx"] < len(c["file"]):
+            q = partage.ETAT.q_par_id(c["file"][c["idx"]])
+            if q:
+                return q
+            del c["file"][c["idx"]]                      # question réécrite ou supprimée par l'enseignant
+            if c["idx"] < c["nb_rappels"]:
+                c["nb_rappels"] -= 1
+        if z["type"] in ("boss", "boss_lecon"):
+            return None
+        c["file"], c["idx"], c["nb_rappels"] = construire_file(e, z), 0, 0
+    return None
+
+
+def interrompre(e, c):
+    """Fin sans pénalité ni récompense : le lieu a été modifié par l'enseignant au point de ne plus pouvoir continuer.
+    Une tentative de boss consommée est rendue."""
+    z = partage.ETAT.zone(c["zone"])
+    s = e["zones"].get(c["zone"])
+    if z and z["type"] in ("boss", "boss_lecon") and s and s.get("tentatives") and not est_prof(e):
+        s["tentatives"] -= 1
+    res = {"victoire": False, "interrompu": True, "n": c["n"], "ok": c["ok"],
+           "motif": "Ton professeur a modifié ce lieu pendant le combat : combat interrompu, sans pénalité.",
+           "xp_avant": e["xp"], "or_avant": e["or"], "niveau_avant": niveau(e),
+           "xp": e["xp"], "or": e["or"], "niveau": niveau(e)}
+    c["fini"], c["resultat"] = True, res
+    partage.ETAT.sauver_eleves()
+    return res
+
+
 def combat_public(c):
     q = partage.ETAT.q_par_id(c["file"][c["idx"]]) if c["idx"] < len(c["file"]) else None
     pub = question_publique(q) if q else None
@@ -64,7 +101,7 @@ def combat_public(c):
 
 
 def fin_combat(e, c, victoire, motif=""):
-    z = partage.ETAT.zone(c["zone"])
+    z = partage.ETAT.zone(c["zone"]) or {"type": "donjon"}     # lieu supprimé entre-temps
     p = partage.ETAT.config["punition"]
     s = e["zones"].setdefault(c["zone"], {"victoires": 0, "defaites": 0, "tentatives": 0})
     res = {"victoire": victoire, "motif": motif, "n": c["n"], "ok": c["ok"],
@@ -105,6 +142,7 @@ def fin_combat(e, c, victoire, motif=""):
     partage.ETAT.sauver_eleves()
     return res
 
+
 def action_combat(e, action, d):
     p = partage.ETAT.config["punition"]
     if action == "debut":
@@ -125,6 +163,8 @@ def action_combat(e, action, d):
         for cid, c in list(partage.ETAT.combats.items()):   # un seul combat à la fois
             if c["eleve"] == e["id"] and not c["fini"]:
                 fin_combat(e, c, False, "Combat abandonné")
+            if c["fini"] and maintenant() - c["debut"] > 3600:   # combats terminés depuis longtemps : oubliés
+                del partage.ETAT.combats[cid]
         if z["type"] in ("boss", "boss_lecon") and not est_prof(e):
             if st["tentatives_restantes"] <= 0:
                 raise ErreurAPI("plus de tentative : demande à ton professeur")
@@ -148,6 +188,10 @@ def action_combat(e, action, d):
     if c["fini"]:
         return {"fini": True, "resultat": c["resultat"]}
     z = partage.ETAT.zone(c["zone"])
+    q = question_courante(e, c)
+    if q is None:
+        res = interrompre(e, c)
+        return {"fini": True, "resultat": res, "etat": combat_public(c)}
 
     if action == "abandon":
         res = fin_combat(e, c, False, "Tu as fui le combat : c'est une défaite.")
@@ -166,7 +210,6 @@ def action_combat(e, action, d):
         if c["competence_utilisee"]:
             raise ErreurAPI("compétence déjà utilisée dans ce combat")
         cl = e["heros"]["classe"]
-        q = partage.ETAT.q_par_id(c["file"][c["idx"]])
         if cl == "mage":
             if q["type"] not in ("classe", "qcm"):
                 raise ErreurAPI("la Clairvoyance ne marche que sur une question à choix")
@@ -185,7 +228,6 @@ def action_combat(e, action, d):
     if action == "repondre":
         if not est_prof(e) and maintenant() - c["servi"] < p["delai_min_reponse_s"] - 0.3:
             raise ErreurAPI("Prends le temps de lire la question !", 429)
-        q = partage.ETAT.q_par_id(c["file"][c["idx"]])
         certitude = "sur" if d.get("certitude") == "sur" else "hesitant"
         ok = verifier(q, d.get("reponse"))
         deja_acquise = e["leitner"].get(q["id"], {}).get("b", 0) >= 5
@@ -245,6 +287,8 @@ def action_combat(e, action, d):
             else:
                 c["file"] = construire_file(e, z)
                 c["idx"], c["nb_rappels"] = 0, 0
+        if res is None and question_courante(e, c) is None:
+            res = interrompre(e, c)
         if res is None:
             partage.ETAT.sauver_eleves()
             c["servi"] = maintenant()

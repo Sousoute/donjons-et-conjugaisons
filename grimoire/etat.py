@@ -4,16 +4,25 @@ import json
 import os
 
 from .cartes import IDS_CARTES, VERSION_CONTENU, ZONES_RETIREES, carte_par_region
-from .config import (CONFIG_DEFAUT, CONTENU_DEFAUT, DONNEES, F_CONFIG, F_CONTENU, F_ELEVES, F_JOURNAL,
+from .config import (CONFIG_DEFAUT, ELEVE_VIDE, CONTENU_DEFAUT, DONNEES, F_CONFIG, F_CONTENU, F_ELEVES, F_JOURNAL,
     F_VILLAGE, F_VOIX)
 from .grammaire import parser_zone
 from .medias import supprimer_medias
-from .outils import ecrire_json, empreinte_texte, lire_json
+from .outils import ecrire_json, empreinte_texte, hacher_mdp, lire_json
 from .village import VILLAGE_DEFAUT, migrer_village
 
 # --------------------------------------------------------------------------
 #  État global
 # --------------------------------------------------------------------------
+def completer(d, modele):
+    """Ajoute à d les clés du modèle qui lui manquent (récursivement pour les sous-dictionnaires)."""
+    for k, v in modele.items():
+        if k not in d:
+            d[k] = copy.deepcopy(v)
+        elif isinstance(v, dict) and isinstance(d[k], dict):
+            completer(d[k], v)
+
+
 class Etat:
     def __init__(self):
         os.makedirs(DONNEES, exist_ok=True)
@@ -29,6 +38,10 @@ class Etat:
         self.config.setdefault("boutique", {})
         for k, v in CONFIG_DEFAUT["boutique"].items():
             self.config["boutique"].setdefault(k, v)
+        if not str(self.config.get("mot_de_passe_prof", "")).startswith("pbkdf2$"):
+            # avant la 2.11 : mot de passe en clair dans config.json → remplacé par son empreinte
+            self.config["mot_de_passe_prof"] = hacher_mdp(self.config.get("mot_de_passe_prof") or CONFIG_DEFAUT["mot_de_passe_prof"])
+            ecrire_json(F_CONFIG, self.config)
         if not os.path.exists(F_CONTENU) and os.path.exists(CONTENU_DEFAUT):
             with open(CONTENU_DEFAUT, encoding="utf-8") as f:
                 ecrire_json(F_CONTENU, json.load(f))
@@ -42,6 +55,10 @@ class Etat:
             av = (e.get("heros") or {}).get("avatar") or {}
             if av.get("familier") == "agneau":      # 2.9 : l'agneau de la fable n'existe plus
                 av["familier"] = "aucun"
+        for e in self.eleves["eleves"].values():   # fiches anciennes : champs apparus depuis leur création
+            completer(e, ELEVE_VIDE)
+        if self.eleves.get("prof"):
+            completer(self.eleves["prof"], ELEVE_VIDE)
         self.village = lire_json(F_VILLAGE, None)
         if not isinstance(self.village, list):
             self.village = copy.deepcopy(VILLAGE_DEFAUT)

@@ -511,7 +511,7 @@ function vueClasse(v) {
   const rangement = avecG && liste.length ? el("p", { class: "rangement" }, "Élèves cochés → ", versG, " ",
     el("button", { class: "btn", onclick: async () => {
       if (!coches.size) { alert("Cochez d'abord des élèves (la case en tête de colonne coche toute la liste)."); return; }
-      try { const r = await api("/api/prof/eleves/groupe", { ids: [...coches], groupe: versG.value }); recharger(); }
+      try { await api("/api/prof/eleves/groupe", { ids: [...coches], groupe: versG.value }); recharger(); }
       catch (err) { alert(err.message); recharger(); }
     } }, "Ranger dans cette classe")) : null;
   const titre = (groupeFiltre === "*" || !avecG ? "" : nomGroupe(groupeFiltre) + " : ") + liste.length + " élève(s)";

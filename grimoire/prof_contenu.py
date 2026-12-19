@@ -9,7 +9,7 @@ from .config import MEDIAS, NOMS_SONS, SONS, TAILLE_MAX_IMAGE, TAILLE_MAX_SON
 from .grammaire import CLASSES, parser_zone
 from .medias import est_mp3, etat_sons, fichier_media, fichier_musique_carte, supprimer_medias, type_image
 from .eleves import cartes_publiques
-from .outils import ErreurAPI, maintenant, norm
+from .outils import ErreurAPI, entier, maintenant, norm
 
 def son(d):
     nom = d.get("nom")
@@ -45,22 +45,31 @@ def zone(d):
         raise ErreurAPI("identifiant de zone manquant (lettres, chiffres, tirets)")
     if zin.get("type") not in ("donjon", "gardien", "boss", "boss_lecon"):
         raise ErreurAPI("type de zone invalide")
-    z = partage.ETAT.zone(zid)
-    if z is None:
-        z = {"id": zid}
-        partage.ETAT.contenu["zones"].append(z)
+    ancien = partage.ETAT.zone(zid)
+    # le lieu est préparé sur une copie : une valeur refusée ne laisse pas un lieu à moitié créé
+    z = dict(ancien) if ancien else {"id": zid, "nom": zid}
     for k in ("nom", "type", "region", "description", "notion", "texte"):
         if k in zin:
             z[k] = str(zin[k])
+    z["nom"] = z["nom"].strip()[:60] or zid
     z["carte"] = zin.get("carte") if zin.get("carte") in IDS_CARTES else z.get("carte", "village")
-    z["pv"] = max(10, int(zin.get("pv", z.get("pv", 100))))
-    z["tentatives"] = max(1, int(zin.get("tentatives", z.get("tentatives", 2))))
-    z["prerequis"] = [p for p in zin.get("prerequis", z.get("prerequis", [])) if partage.ETAT.zone(p) and p != zid]
-    choix = [c for c in zin.get("choix_classes", z.get("choix_classes", [])) if c in CLASSES]
-    z["choix_classes"] = choix
+    z["pv"] = entier(zin.get("pv", z.get("pv", 100)), "PV du monstre", 10, 5000)
+    z["tentatives"] = entier(zin.get("tentatives", z.get("tentatives", 2)), "tentatives", 1, 99)
+    prerequis = zin.get("prerequis", z.get("prerequis", []))
+    z["prerequis"] = [p for p in (prerequis if isinstance(prerequis, list) else [])
+                      if isinstance(p, str) and partage.ETAT.zone(p) and p != zid]
+    choix = zin.get("choix_classes", z.get("choix_classes", []))
+    z["choix_classes"] = [c for c in (choix if isinstance(choix, list) else []) if c in CLASSES]
     m = zin.get("monstre") or z.get("monstre") or {}
+    if not isinstance(m, dict):
+        m = {}
     z["monstre"] = {"type": str(m.get("type", "slime")), "nom": str(m.get("nom", "Monstre"))[:40],
                     "couleur": str(m.get("couleur", "#6ab04c"))[:9]}
+    zones = partage.ETAT.contenu["zones"]
+    if ancien:
+        zones[zones.index(ancien)] = z
+    else:
+        zones.append(z)
     partage.ETAT.sauver_contenu()
     partage.ETAT.reindexer()
     return {"ok": True, "nb_questions": len(partage.ETAT.questions.get(zid, [])),
@@ -155,13 +164,14 @@ def media(d):
 
 def zones_pv(d):
     carte = d.get("carte")
+    pv = {cle: entier(d[cle], "PV", 10, 5000) for cle in ("pv_boss", "pv_donjon") if d.get(cle)}   # vérifiés d'abord
     n = 0
     for z in partage.ETAT.contenu["zones"]:
         if carte and carte_de(z) != carte:
             continue
         cle = "pv_boss" if z["type"] in ("boss", "boss_lecon") else "pv_donjon"
-        if d.get(cle):
-            z["pv"] = max(10, min(5000, int(d[cle])))
+        if cle in pv:
+            z["pv"] = pv[cle]
             n += 1
     partage.ETAT.sauver_contenu()
     return {"ok": True, "n": n}
@@ -244,7 +254,7 @@ def zone_supprimer(d):
 
 
 def zone_ordre(d):
-    ids = d.get("ids", [])
+    ids = [i for i in d.get("ids", []) if isinstance(i, str)] if isinstance(d.get("ids"), list) else []
     partage.ETAT.contenu["zones"].sort(key=lambda z: ids.index(z["id"]) if z["id"] in ids else 999)
     partage.ETAT.sauver_contenu()
     return {"ok": True}

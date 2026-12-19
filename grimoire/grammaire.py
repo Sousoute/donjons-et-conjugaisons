@@ -107,6 +107,10 @@ def parser_ligne(ligne, zone):
         mauvaises = [m.strip() for m in champs[3].split(";") if m.strip()]
         if not mauvaises:
             raise ValueError("il faut au moins une mauvaise réponse")
+        if norm(champs[2]) in {norm(m) for m in mauvaises}:
+            raise ValueError("la bonne réponse figure aussi parmi les mauvaises")
+        if len({norm(m) for m in mauvaises}) != len(mauvaises):
+            raise ValueError("une mauvaise réponse est écrite deux fois")
         return {"id": qid, "type": "qcm", "enonce": champs[1], "reponse": champs[2],
                 "choix": [champs[2]] + mauvaises, "notion": zone.get("notion", ""),
                 "expl": champs[4] if len(champs) > 4 else ""}
@@ -114,6 +118,8 @@ def parser_ligne(ligne, zone):
         if len(champs) < 3:
             raise ValueError("format attendu : saisie | question | réponse ; variante ; … | explication")
         reps = [r.strip() for r in champs[2].split(";") if r.strip()]
+        if not reps:
+            raise ValueError("il faut au moins une réponse acceptée")
         return {"id": qid, "type": "saisie", "enonce": champs[1], "reponses": reps,
                 "notion": zone.get("notion", ""), "expl": champs[3] if len(champs) > 3 else ""}
     raise ValueError("type inconnu « %s » (classe, trouver, qcm ou saisie)" % champs[0])

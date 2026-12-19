@@ -13,7 +13,7 @@ NOMS_SONS = ("menu", "clic", "victoire", "defaite", "monde", "combat", "boss", "
 TAILLE_MAX_SON = 20 * 1024 * 1024
 MEDIAS = os.path.join(DONNEES, "medias")          # images et musiques propres à une zone
 TAILLE_MAX_IMAGE = 5 * 1024 * 1024
-VERSION_JEU = os.environ.get("GRIMOIRE_VERSION") or "2.10.0"
+VERSION_JEU = os.environ.get("GRIMOIRE_VERSION") or "2.11.0"
 
 F_CONTENU = os.path.join(DONNEES, "contenu.json")
 F_ELEVES = os.path.join(DONNEES, "eleves.json")
@@ -52,3 +52,9 @@ CONFIG_DEFAUT = {
     },
     "boutique": {"coffres_actifs": True, "prix_petit": 50, "prix_gros": 100},
 }
+
+# Fiche d'un élève neuf (sans identifiant ni pseudo). Sert aussi à compléter les fiches créées par
+# une version plus ancienne du jeu, à qui il manquerait un champ apparu depuis.
+ELEVE_VIDE = {"heros": None, "xp": 0, "or": 0, "potions": 0, "achats": [], "zones": {}, "leitner": {}, "notions": {},
+              "serie_defaites": 0, "village": [], "bonus_tentatives": {},
+              "stats": {"rep": 0, "ok": 0, "sur": 0, "sur_faux": 0, "hes": 0, "hes_ok": 0}}

@@ -756,7 +756,7 @@ async function ouvrirCoffre(taille) {
 }
 
 function carteObjet(cat, it) {
-  const prof = ETAT.eleve.prof, h = ETAT.eleve.heros, porte = h && h.avatar[cat] === it.id;
+  const h = ETAT.eleve.heros, porte = h && h.avatar[cat] === it.id;
   const cond = it.cond || {};
   let bas;
   if (porte) bas = el("span", { class: "etat-objet" }, "✔ Porté");
@@ -986,12 +986,10 @@ async function repondre(certitude) {
   let r;
   try { r = await api("/api/combat/repondre", { cid: C.cid, reponse, certitude }); }
   catch (e) { enAttente = false; majBoutons(); alert(e.message); return; }
+  // lieu modifié par l'enseignant avant la correction : pas de retour à afficher
+  if (r.fini && r.correct === undefined) { enAttente = false; finCombat(r.resultat); return; }
   afficherRetour(r);
 }
-
-function flottant(texte, couleur, cote) { Arene.texte(texte, couleur, cote); }
-
-function rejouer(elem, classe) { elem.classList.remove(classe); void elem.offsetWidth; elem.classList.add(classe); }
 
 function afficherRetour(r) {
   const q = C.question;
@@ -1047,6 +1045,7 @@ document.addEventListener("keydown", ev => {
 $("#btn-competence").addEventListener("click", async () => {
   try {
     const nv = await api("/api/combat/competence", { cid: C.cid });
+    if (nv.fini) { finCombat(nv.resultat); return; }       // lieu modifié par l'enseignant : combat interrompu
     const q = C.question; C = Object.assign(C, nv); C.question = q;
     if (ETAT.eleve.heros.classe === "mage") {
       $$("#q-choix button").forEach(b => { if (C.retires.includes(b.dataset.val)) { b.classList.add("retire"); b.disabled = true; b.classList.remove("sel"); if (selection === b.dataset.val) selection = null; } });
@@ -1063,6 +1062,7 @@ $("#btn-competence").addEventListener("click", async () => {
 $("#btn-potion").addEventListener("click", async () => {
   try {
     const nv = await api("/api/combat/potion", { cid: C.cid });
+    if (nv.fini) { finCombat(nv.resultat); return; }
     const q = C.question; C = Object.assign(C, nv); C.question = q;
     ETAT.eleve.potions--; Arene.soin(30); majCombat();
   } catch (e) { alert(e.message); }
@@ -1077,14 +1077,14 @@ $("#btn-fuir").addEventListener("click", async () => {
 function finCombat(res) {
   Arene.arreter();
   Son.arreterMusique();
-  Son.jouer(res.victoire ? "victoire" : "defaite");
+  if (!res.interrompu) Son.jouer(res.victoire ? "victoire" : "defaite");
   clearInterval(minuteur);
   const c = $("#modale-contenu"); c.innerHTML = "";
   c.className = "panneau modale-contenu " + (res.victoire ? "victoire" : "defaite");
   const cv = el("canvas");
   if (res.victoire) peindre(cv, Sprites.dessinerAvatar(ETAT.eleve.heros.avatar, ETAT.palettes), 4);
   else Sprites.peindreMonstreZone(cv, zoneC, 4);
-  c.append(cv, el("h2", {}, res.victoire ? "Victoire !" : "Défaite…"));
+  c.append(cv, el("h2", {}, res.victoire ? "Victoire !" : res.interrompu ? "Combat interrompu" : "Défaite…"));
   if (res.motif) c.append(el("p", {}, res.motif));
   const ligne = (a, b) => el("div", { class: "ligne-bilan" }, el("span", {}, a), el("b", {}, b));
   c.append(ligne("Bonnes réponses", res.ok + " / " + res.n));
@@ -1092,7 +1092,7 @@ function finCombat(res) {
   c.append(ligne("Expérience", (res.xp - res.xp_avant >= 0 ? "+" : "") + (res.xp - res.xp_avant) + " XP"));
   c.append(ligne("Or", (res.or - res.or_avant >= 0 ? "+" : "") + (res.or - res.or_avant)));
   if (res.niveau > res.niveau_avant) c.append(el("p", { class: "gros" }, "⭐ Niveau " + res.niveau + " atteint !"));
-  if (!res.victoire) c.append(el("p", { class: "aide", style: "text-align:left" },
+  if (!res.victoire && !res.interrompu) c.append(el("p", { class: "aide", style: "text-align:left" },
     "Les questions ratées reviendront sous forme de monstres de rappel. Relis les explications : c'est en comprenant tes erreurs que tu progresses."));
   else if (res.premiere) c.append(el("p", { class: "gros" }, "Première victoire dans cette zone : récompense complète !"));
   c.append(el("button", { class: "btn principal", onclick: () => { fermerModale(); rendreCarte(); } }, "Retour au monde"));

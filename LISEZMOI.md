@@ -1,9 +1,21 @@
-# Donjons et Conjugaisons — guide de l'enseignant (version 2.10.0)
+# Donjons et Conjugaisons — guide de l'enseignant (version 2.11.0)
 
 > Ancien nom : « La Quête du Grimoire ». Le dossier de données garde son nom d'origine (`quete-du-grimoire`) : la progression des élèves est conservée.
 
 RPG de classe pour réviser la grammaire (niveau 6e).
 Le jeu se présente comme une **application unique (AppImage)**, la même sur les 6 PC. Aucune connexion Internet n'est nécessaire.
+
+### Nouveautés de la version 2.11
+
+Version de fiabilité : presque rien ne change à l'écran, mais des défauts réels sont corrigés.
+
+- **Code élève : 5 essais, puis 1 minute d'attente.** Avant, un élève pouvait essayer les 10 000 codes d'un camarade. Chaque mauvais code gelait aussi tout le serveur une demi-seconde pour toute la classe ; ce n'est plus le cas. Même règle pour votre mot de passe.
+- **Votre mot de passe n'est plus enregistré en clair** dans `config.json` : il est converti automatiquement au premier lancement.
+- **Coupure de courant** : les fichiers de données sont écrits de façon sûre, et la version précédente est gardée (`.prec`). Si un fichier est abîmé, le jeu repart de cette copie au lieu de refuser de démarrer.
+- **Modifier un lieu pendant qu'un élève y combat** ne provoque plus d'erreur : si la question en cours a disparu, le combat passe à la suivante ; si le lieu est supprimé ou vidé, il s'arrête **sans pénalité** (et la tentative de boss est rendue).
+- **Réglages, lieux, classes : tout ou rien.** Une valeur invalide (PV négatifs, texte à la place d'un nombre…) est refusée avec un message clair, sans enregistrer la moitié des changements.
+- **Questions** : l'éditeur refuse une question QCM dont la bonne réponse figure aussi parmi les mauvaises, ou une question à saisir sans réponse attendue.
+- Pour l'informaticien : le serveur est découpé en modules (dossier `grimoire/`).
 
 ### Nouveautés de la version 2.10
 
@@ -66,7 +78,7 @@ Le jeu se présente comme une **application unique (AppImage)**, la même sur le
 ## 1. Installation sur chacun des 6 PC (5 minutes par poste)
 
 Copiez sur une clé USB les trois fichiers du dossier `distribution/` :
-- `Donjons-et-Conjugaisons-2.10.0.AppImage`
+- `Donjons-et-Conjugaisons-2.11.0.AppImage`
 - `installer.sh`
 - `icone.png`
 
@@ -364,6 +376,8 @@ qcm | Choisis la bonne forme : « des épées … » | tranchantes | tranchant ;
 Monstres possibles : slime, chauvesouris, golem, spectre, araignee, loup, dragon, livre.
 Après modification : `python3 outils/generer_contenu.py`, qui vérifie chaque ligne et réécrit `donnees/contenu.json`. Ensuite, il faut reconstruire l'AppImage (§ 9). Pour une retouche ponctuelle, l'onglet Contenu suffit et ne demande rien de tout cela.
 
+**Mise à jour depuis la 2.10.0** : relancez `bash installer.sh` sur chaque poste, **le vôtre d'abord**. Votre mot de passe ne change pas, mais il est remplacé par une empreinte au premier lancement : ne revenez pas ensuite à la 2.10.0, qui ne le reconnaîtrait plus (utilisez alors « Mot de passe oublié »).
+
 **Mise à jour depuis la 2.9.1** : relancez `bash installer.sh` sur chaque poste, le vôtre d'abord. Rien à faire de plus : l'onglet Voix est vide au départ.
 
 **Mise à jour depuis la 2.9.0** : relancez `bash installer.sh` sur chaque poste, le vôtre d'abord. Les interactions d'origine dont vous n'aviez pas changé l'or prennent les nouvelles valeurs (0 or, ou +10 / −5 pour les questions). Celles que vous aviez créées ou modifiées gardent leur or et ne coûtent rien en cas d'erreur : réglez-les dans l'onglet Village si vous le souhaitez.
@@ -398,7 +412,7 @@ Les données sont sur **votre poste** (celui qui héberge), dans `~/.local/share
 
 ## 8. Sans l'application (dépannage)
 
-Le serveur peut aussi se lancer seul sur votre poste : `python3 serveur.py`, depuis le dossier du projet. Les élèves jouent alors dans Firefox, à l'adresse affichée. Attention : dans ce mode, les données sont dans le sous-dossier `donnees/` du projet, pas dans celui de l'application.
+Le serveur peut aussi se lancer seul sur votre poste : `python3 serveur.py`, depuis le dossier du projet (le code du serveur est dans le dossier `grimoire/`, à garder à côté). Les élèves jouent alors dans Firefox, à l'adresse affichée. Attention : dans ce mode, les données sont dans le sous-dossier `donnees/` du projet, pas dans celui de l'application.
 
 ## 9. Reconstruire l'AppImage (pour un informaticien)
 

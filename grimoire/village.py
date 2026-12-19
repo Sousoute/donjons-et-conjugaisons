@@ -10,7 +10,7 @@ import unicodedata
 from . import partage
 from .config import MEDIAS, TAILLE_MAX_SON
 from .medias import est_mp3, fichier_son_village, url_voix
-from .outils import ErreurAPI, _texte, norm
+from .outils import ErreurAPI, texte_propre, norm
 
 # --------------------------------------------------------------------------
 #  Le village de l'Encrier : zone d'entraînement (se déplacer, parler, entrer, écouter)
@@ -169,7 +169,7 @@ def valider_interaction(din, ancien=None):
     t = din.get("type")
     if t not in TYPES_INTERACTION:
         raise ErreurAPI("type d'interaction invalide")
-    nom = _texte(din.get("nom"), 50, "nom", True)
+    nom = texte_propre(din.get("nom"), 50, "nom", True)
     iid = (ancien or {}).get("id")
     if not iid:
         base = re.sub(r"[^a-z0-9]+", "-", "".join(ch for ch in unicodedata.normalize("NFD", nom.lower())
@@ -194,14 +194,14 @@ def valider_interaction(din, ancien=None):
     son = din.get("son") or ""
     if son not in BRUITAGES + ("", "mp3"):
         raise ErreurAPI("son inconnu")
-    texte = re.sub(r"\n{3,}", "\n\n", _texte(din.get("texte"), 2000, "dialogue", True))
+    texte = re.sub(r"\n{3,}", "\n\n", texte_propre(din.get("texte"), 2000, "dialogue", True))
     q, qin = None, din.get("question")
     if qin:
-        fausses = [_texte(f, 80, "mauvaise réponse") for f in (qin.get("fausses") or [])]
+        fausses = [texte_propre(f, 80, "mauvaise réponse") for f in (qin.get("fausses") or [])]
         fausses = [f for f in fausses if f]
-        q = {"enonce": _texte(qin.get("enonce"), 200, "question", True),
-             "bonne": _texte(qin.get("bonne"), 80, "bonne réponse", True),
-             "fausses": fausses, "explication": _texte(qin.get("explication"), 300, "explication")}
+        q = {"enonce": texte_propre(qin.get("enonce"), 200, "question", True),
+             "bonne": texte_propre(qin.get("bonne"), 80, "bonne réponse", True),
+             "fausses": fausses, "explication": texte_propre(qin.get("explication"), 300, "explication")}
         if not 1 <= len(fausses) <= 3:
             raise ErreurAPI("une question demande 1 à 3 mauvaises réponses")
         if len({norm(x) for x in [q["bonne"]] + fausses}) != len(fausses) + 1:

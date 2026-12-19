@@ -3,7 +3,7 @@ import json
 import os
 import re
 import secrets
-import time
+import hmac
 import unicodedata
 from http.server import BaseHTTPRequestHandler
 from urllib.parse import parse_qs
@@ -17,7 +17,7 @@ from .config import NOMS_SONS, SONS, TAILLE_MAX_SON, TAILLE_MAX_VOIX, VERROU, VE
 from .eleves import interagir_village, ID_PROF, etat_public, maj_profil, profil_prof
 from .medias import (TYPES_IMAGE, TYPES_VOIX, etat_sons, fichier_media, fichier_musique_carte,
     fichier_son_village, fichier_voix, liste_medias)
-from .outils import ErreurAPI, aujourdhui
+from .outils import ErreurAPI, Limiteur, aujourdhui, hacher_mdp, verifier_mdp
 from .prof_suivi import erreurs_frequentes, etat_prof, export_csv
 
 # --------------------------------------------------------------------------
@@ -26,6 +26,10 @@ from .prof_suivi import erreurs_frequentes, etat_prof, export_csv
 TYPES = {".html": "text/html; charset=utf-8", ".js": "application/javascript; charset=utf-8",
          ".css": "text/css; charset=utf-8", ".png": "image/png", ".svg": "image/svg+xml",
          ".ico": "image/x-icon", ".json": "application/json; charset=utf-8"}
+
+
+# 5 erreurs de code secret (par élève) ou de mot de passe (par poste) → une minute d'attente
+LIMITEUR = Limiteur(essais=5, attente_s=60)
 
 
 class Gestionnaire(BaseHTTPRequestHandler):
@@ -50,7 +54,12 @@ class Gestionnaire(BaseHTTPRequestHandler):
         self.wfile.write(corps)
 
     def corps_json(self):
-        n = int(self.headers.get("Content-Length") or 0)
+        try:
+            n = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            n = -1
+        if n < 0:
+            raise ErreurAPI("requête invalide")
         chemin = urlparse(self.path).path
         limite = (TAILLE_MAX_SON * 4 // 3 + 10_000 if chemin in ("/api/prof/son", "/api/prof/media", "/api/prof/carte/musique", "/api/prof/village/son")
                   else TAILLE_MAX_VOIX * 4 // 3 + 10_000 if chemin == "/api/prof/voix/enregistrer"
@@ -84,6 +93,14 @@ class Gestionnaire(BaseHTTPRequestHandler):
         jeton = jeton or self.headers.get("X-Jeton", "")
         if jeton not in partage.ETAT.jetons_prof:
             raise ErreurAPI("accès enseignant requis", 401)
+
+    def verifier_mot_de_passe(self, essai):
+        cle = "prof:" + self.client_address[0]
+        LIMITEUR.verifier(cle)
+        if not verifier_mdp(partage.ETAT.config["mot_de_passe_prof"], essai):
+            LIMITEUR.echec(cle)
+            raise ErreurAPI("mot de passe incorrect", 403)
+        LIMITEUR.reussite(cle)
 
     def est_local(self):
         ip = self.client_address[0]
@@ -165,7 +182,7 @@ class Gestionnaire(BaseHTTPRequestHandler):
             with open(f, "rb") as fh:
                 return self.envoyer(200, fh.read(), "audio/mpeg" if sorte == "musique" else TYPES_IMAGE[info["ext"]])
         f = os.path.normpath(os.path.join(WEB, chemin.lstrip("/")))
-        if not f.startswith(WEB) or not os.path.isfile(f):
+        if not f.startswith(WEB + os.sep) or not os.path.isfile(f):
             self.envoyer(404, "Introuvable", "text/plain; charset=utf-8")
             return
         with open(f, "rb") as fh:
@@ -208,10 +225,13 @@ class Gestionnaire(BaseHTTPRequestHandler):
     def route_post(self, p, d):
         # ---------------- élèves
         if p == "/api/connexion":
+            cle = "eleve:" + str(d.get("id"))
+            LIMITEUR.verifier(cle)
             e = partage.ETAT.eleves["eleves"].get(d.get("id"))
-            if not e or str(d.get("pin", "")) != e["pin"]:
-                time.sleep(0.6)
+            if not e or not hmac.compare_digest(str(d.get("pin", "")), e["pin"]):
+                LIMITEUR.echec(cle)
                 raise ErreurAPI("code secret incorrect", 403)
+            LIMITEUR.reussite(cle)
             jeton = secrets.token_urlsafe(18)
             partage.ETAT.jetons_eleves[jeton] = e["id"]
             return self.envoyer(200, {"jeton": jeton, "etat": etat_public(e)})
@@ -237,9 +257,7 @@ class Gestionnaire(BaseHTTPRequestHandler):
             return self.envoyer(200, action_combat(e, p.rsplit("/", 1)[1], d))
         # ---------------- enseignant
         if p == "/api/prof/connexion":
-            if d.get("mot_de_passe") != partage.ETAT.config["mot_de_passe_prof"]:
-                time.sleep(0.8)
-                raise ErreurAPI("mot de passe incorrect", 403)
+            self.verifier_mot_de_passe(d.get("mot_de_passe"))
             jeton = secrets.token_urlsafe(24)
             partage.ETAT.jetons_prof.add(jeton)
             return self.envoyer(200, {"jeton": jeton})
@@ -247,13 +265,12 @@ class Gestionnaire(BaseHTTPRequestHandler):
             # Mot de passe oublié : autorisé UNIQUEMENT depuis le PC qui héberge le serveur.
             # Qui a la main sur ce PC a de toute façon accès aux fichiers de données.
             if not self.est_local():
-                time.sleep(0.8)
                 raise ErreurAPI("Réinitialisation impossible depuis ce poste : faites-la sur le PC "
                                 "qui héberge la partie (menu Héberger → Mot de passe oublié).", 403)
             mdp = str(d.get("mot_de_passe") or "")
             if len(mdp) < 6:
                 raise ErreurAPI("le mot de passe doit faire au moins 6 caractères")
-            partage.ETAT.config["mot_de_passe_prof"] = mdp
+            partage.ETAT.config["mot_de_passe_prof"] = hacher_mdp(mdp)
             partage.ETAT.sauver_config()
             partage.ETAT.jetons_prof.clear()
             jeton = secrets.token_urlsafe(24)
@@ -262,9 +279,7 @@ class Gestionnaire(BaseHTTPRequestHandler):
             return self.envoyer(200, {"jeton": jeton})
         if p == "/api/prof/jouer":
             if "mot_de_passe" in d:
-                if d.get("mot_de_passe") != partage.ETAT.config["mot_de_passe_prof"]:
-                    time.sleep(0.8)
-                    raise ErreurAPI("mot de passe incorrect", 403)
+                self.verifier_mot_de_passe(d.get("mot_de_passe"))
             else:
                 self.prof()
             e = profil_prof()

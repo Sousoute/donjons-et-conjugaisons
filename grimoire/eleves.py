@@ -1,5 +1,5 @@
 """Élèves, classes et progression : ce que voit un élève de son état."""
-import random
+import copy
 import re
 import secrets
 
@@ -8,7 +8,7 @@ from .cartes import CARTES, TEXTES_CARTE, carte_de, cartes_def
 from .medias import url_voix
 from .catalogue import (AVATAR_DEFAUT, CATALOGUE, CLASSES_HEROS, PALETTES, PRIX_POTION, TAUX_COFFRES,
     pool_coffres, restants_coffres)
-from .config import VERSION_JEU
+from .config import ELEVE_VIDE, VERSION_JEU
 from .grammaire import CLASSES
 from .outils import ErreurAPI, aujourdhui, maintenant, norm
 from .village import village_public
@@ -17,10 +17,9 @@ from .village import village_public
 #  Logique élève
 # --------------------------------------------------------------------------
 def nouvel_eleve(pseudo):
-    return {"id": secrets.token_hex(4), "pseudo": pseudo, "pin": "%04d" % random.randint(0, 9999),
-            "cree": aujourdhui(), "heros": None, "xp": 0, "or": 0, "potions": 0, "achats": [],
-            "zones": {}, "leitner": {}, "notions": {}, "serie_defaites": 0, "village": [], "bonus_tentatives": {},
-            "stats": {"rep": 0, "ok": 0, "sur": 0, "sur_faux": 0, "hes": 0, "hes_ok": 0}}
+    e = copy.deepcopy(ELEVE_VIDE)
+    e.update({"id": secrets.token_hex(4), "pseudo": pseudo, "pin": "%04d" % secrets.randbelow(10000), "cree": aujourdhui()})
+    return e
 
 
 ID_PROF = "prof"

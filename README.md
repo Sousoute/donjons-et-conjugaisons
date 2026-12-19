@@ -12,7 +12,8 @@ RPG de grammaire pour la classe de 6e, joué en salle sur un réseau local (6 PC
 
 | Dossier | Contenu |
 |---|---|
-| `serveur.py` | Serveur du jeu (Python 3, bibliothèque standard uniquement) |
+| `serveur.py` | Point d'entrée du serveur (Python 3, bibliothèque standard uniquement) |
+| `grimoire/` | Code du serveur, découpé en modules (voir `grimoire/__init__.py`) |
 | `web/` | Jeu et espace enseignant (HTML, CSS, JavaScript sans framework) |
 | `application/` | Application Electron : menu, hébergement, AppImage |
 | `donnees/contenu.json` | Contenu par défaut : cartes, lieux, questions |
@@ -31,7 +32,7 @@ npx electron-builder --linux AppImage
 
 Les releases sont publiées **automatiquement par GitHub** (`.github/workflows/release.yml`) :
 
-1. changer le numéro de version dans `application/package.json` et dans `serveur.py` (`VERSION_JEU`) ;
+1. changer le numéro de version dans `application/package.json` et dans `grimoire/config.py` (`VERSION_JEU`) ;
 2. ajouter une section « ### Nouveautés de la version X » en tête de `LISEZMOI.md` ;
 3. envoyer sur `main`.
 

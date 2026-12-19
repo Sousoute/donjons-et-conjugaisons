@@ -1,7 +1,7 @@
 # Tests à chaque envoi ; release automatique quand le numéro de version change.
 #
 # Pour publier une nouvelle version : changer le numéro dans application/package.json
-# (et dans serveur.py, VERSION_JEU), ajouter « ### Nouveautés de la version X » dans
+# (et dans grimoire/config.py, VERSION_JEU), ajouter « ### Nouveautés de la version X » dans
 # LISEZMOI.md, puis envoyer sur main. GitHub construit l'AppImage et publie la release vX.
 name: Tests et release
 
@@ -28,9 +28,9 @@ jobs:
       - name: Les numéros de version concordent
         run: |
           APP=$(python3 -c "import json; print(json.load(open('application/package.json'))['version'])")
-          SRV=$(python3 -c "import re; print(re.search(r'VERSION_JEU = .*?\"([0-9.]+)\"', open('serveur.py').read()).group(1))")
+          SRV=$(python3 -c "import re; print(re.search(r'VERSION_JEU = .*?\"([0-9.]+)\"', open('grimoire/config.py').read()).group(1))")
           echo "application : $APP ; serveur : $SRV"
-          [ "$APP" = "$SRV" ] || { echo "::error::La version de application/package.json ($APP) diffère de celle de serveur.py ($SRV)."; exit 1; }
+          [ "$APP" = "$SRV" ] || { echo "::error::La version de application/package.json ($APP) diffère de celle de grimoire/config.py ($SRV)."; exit 1; }
       - name: Tests du serveur
         run: bash tests/lancer.sh || { for f in /tmp/resultat-*.txt; do echo "== $f"; grep -n "ÉCHEC\|Error\|Traceback" -A3 "$f" | head -40; done; exit 1; }
 
