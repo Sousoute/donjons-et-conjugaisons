@@ -1,0 +1,211 @@
+{
+ "zones": [
+  {
+   "id": "foret",
+   "nom": "La Forêt des Noms",
+   "type": "donjon",
+   "region": "Royaume de la Grammaire",
+   "pv": 100,
+   "notion": "nom",
+   "description": "Noms et déterminants : qui désigne, qui introduit ?",
+   "choix_classes": [
+    "nom",
+    "déterminant",
+    "adjectif",
+    "verbe"
+   ],
+   "monstre": {
+    "type": "slime",
+    "nom": "Gluant des Noms",
+    "couleur": "#6ab04c"
+   },
+   "texte": "# Noms et déterminants\nclasse | Le [chevalier] traverse la forêt. | nom\nclasse | [Le] chevalier traverse la forêt. | déterminant\nclasse | Une [sorcière] habite dans ce marais. | nom\nclasse | Une sorcière habite dans [ce] marais. | déterminant | « ce » est placé devant le nom « marais » : c'est un déterminant démonstratif.\nclasse | [Mon] épée brille au soleil. | déterminant | « Mon » introduit le nom « épée » : c'est un déterminant possessif. On peut le remplacer par « une » ou « cette ».\nclasse | Mon [épée] brille au soleil. | nom\nclasse | [Des] loups hurlent dans la nuit. | déterminant\nclasse | Des loups hurlent dans la [nuit]. | nom\nclasse | [Merlin] prépare une potion. | nom | « Merlin » est un nom propre : il désigne un être unique et prend une majuscule.\nclasse | Les enfants regardent [leurs] dragons. | déterminant | « leurs » est placé devant le nom « dragons » : c'est un déterminant possessif.\nclasse | [Cette] porte est fermée. | déterminant\nclasse | Le roi boit du [lait]. | nom\nclasse | Le roi boit [du] lait. | déterminant | « du » signifie ici « une certaine quantité de » : c'est un article partitif, donc un déterminant.\nclasse | La [Seine] traverse Paris. | nom\nclasse | Le [courage] du héros impressionne. | nom | « courage » ne se touche pas, mais c'est bien un nom : on peut placer un déterminant devant (« le courage »).\nclasse | Nous avons trouvé [trois] coffres. | déterminant | « trois » est un déterminant numéral : il introduit le nom « coffres ».\nclasse | La [peur] envahit le village. | nom\nclasse | [Quel] chemin faut-il prendre ? | déterminant | « Quel » est un déterminant interrogatif : il introduit le nom « chemin ».\ntrouver | Clique sur tous les noms. | Le {dragon} garde le {trésor} dans sa {caverne}.\ntrouver | Clique sur tous les déterminants. | {Un} chevalier entre dans {la} salle avec {son} bouclier.\ntrouver | Clique sur tous les noms. | {Paris} est une grande {ville}.\ntrouver | Clique sur tous les déterminants. | {Ces} fées chantent pour {leur} reine.\ntrouver | Clique sur le nom propre. | Le capitaine {Achab} cherche une baleine.",
+   "prerequis": [],
+   "tentatives": 2
+  },
+  {
+   "id": "grotte",
+   "nom": "La Grotte des Adjectifs",
+   "type": "donjon",
+   "region": "Royaume de la Grammaire",
+   "pv": 100,
+   "notion": "adjectif",
+   "description": "L'adjectif précise le nom… mais attention aux faux-semblants !",
+   "choix_classes": [
+    "nom",
+    "déterminant",
+    "adjectif",
+    "verbe"
+   ],
+   "monstre": {
+    "type": "chauvesouris",
+    "nom": "Chiroptère Qualificatif",
+    "couleur": "#8e44ad"
+   },
+   "texte": "classe | Un [immense] dragon dort ici. | adjectif\nclasse | La princesse porte une robe [bleue]. | adjectif\nclasse | Ce chevalier est [courageux]. | adjectif | « courageux » se rapporte au nom « chevalier » par l'intermédiaire du verbe « être » : c'est un adjectif (attribut du sujet).\nclasse | Le [vieux] sorcier marmonne. | adjectif\nclasse | Le vieux [sorcier] marmonne. | nom\nclasse | Le [calme] revient sur le village. | nom | Ici « calme » est précédé du déterminant « le » : c'est un nom. Dans « un lac calme », ce serait un adjectif.\nclasse | La mer est [calme] ce matin. | adjectif\nclasse | Les [jeunes] écuyers s'entraînent. | adjectif\nclasse | Les [jeunes] s'entraînent. | nom | Ici « jeunes » est précédé de « les » et n'accompagne aucun nom : il est employé comme un nom.\nclasse | Elle a acheté une [petite] maison. | adjectif\nclasse | Ce gâteau semble [délicieux]. | adjectif\nclasse | Les murs [épais] protègent le château. | adjectif\nclasse | Les murs épais [protègent] le château. | verbe\nclasse | Ce [géant] effraie les villageois. | nom | Ici « géant » est introduit par le déterminant « ce » : c'est un nom.\nclasse | Un monstre [géant] effraie les villageois. | adjectif | Ici « géant » précise le nom « monstre » : c'est un adjectif.\ntrouver | Clique sur tous les adjectifs. | Un {grand} loup {gris} rôde dans la forêt {sombre}.\ntrouver | Clique sur tous les adjectifs. | La {jeune} reine porte une couronne {dorée}.\ntrouver | Clique sur l'adjectif. | Le chevalier semble {fatigué}.\ntrouver | Clique sur tous les adjectifs. | Ces {petits} lutins sont {malicieux}.\ntrouver | Clique sur tous les adjectifs. | Un {immense} dragon {rouge} survole la vallée. | « immense » et « rouge » précisent le nom « dragon ».\n",
+   "prerequis": [],
+   "tentatives": 2
+  },
+  {
+   "id": "marais",
+   "nom": "Le Marais des Verbes",
+   "type": "donjon",
+   "region": "Royaume de la Grammaire",
+   "pv": 100,
+   "notion": "verbe",
+   "description": "Le verbe se conjugue. Le nom, lui, se laisse introduire par un déterminant.",
+   "choix_classes": [
+    "nom",
+    "adjectif",
+    "verbe",
+    "adverbe"
+   ],
+   "monstre": {
+    "type": "golem",
+    "nom": "Golem Conjugueur",
+    "couleur": "#7f8c8d"
+   },
+   "texte": "classe | Le chevalier [galope] vers le château. | verbe\nclasse | Les enfants [jouent] dans la cour. | verbe\nclasse | Il faut [partir] avant la nuit. | verbe | « partir » est un verbe à l'infinitif. Test : on peut le conjuguer (je pars, nous partirons).\nclasse | La [marche] dans la forêt fut longue. | nom | « marche » est précédé du déterminant « la » : c'est un nom. Dans « il marche », ce serait un verbe.\nclasse | Le héros [marche] dans la forêt. | verbe\nclasse | Hier, nous [avons] gagné. | verbe | « avons » est l'auxiliaire du verbe « gagner » au passé composé : il fait partie du verbe.\nclasse | La sorcière [est] méchante. | verbe | « est » est le verbe « être » conjugué au présent.\nclasse | Le dragon [dormira] demain. | verbe\nclasse | Le [chant] des oiseaux résonne. | nom\nclasse | Les oiseaux [chantent] le matin. | verbe\nclasse | Les guerriers [lancent] leurs flèches. | verbe\nclasse | Le pirate [cache] son trésor. | verbe\nclasse | La [cache] du pirate est introuvable. | nom | Ici « cache » est introduit par le déterminant « la » : c'est un nom (une cachette).\nclasse | Le magicien parle [lentement]. | adverbe\ntrouver | Clique sur le verbe conjugué. | Le chat {dort} sur le coussin.\ntrouver | Clique sur tous les verbes conjugués. | Le loup {hurle} et les moutons {tremblent}.\ntrouver | Clique sur les deux mots qui forment le verbe. | Le roi {a} {perdu} sa couronne. | « a perdu » : le verbe « perdre » au passé composé, formé de l'auxiliaire « a » et du participe passé « perdu ».\ntrouver | Clique sur le verbe à l'infinitif. | Les chevaliers veulent {combattre} le dragon.\ntrouver | Clique sur tous les verbes conjugués. | Elle {ouvre} le coffre et {découvre} un trésor.\nsaisie | Quel est l'infinitif du verbe dans « Nous finissons la quête » ? | finir\nsaisie | Quel est l'infinitif du verbe dans « Ils prennent la route » ? | prendre\nsaisie | Quel est l'infinitif du verbe dans « Le héros va au château » ? | aller",
+   "prerequis": [],
+   "tentatives": 2
+  },
+  {
+   "id": "tour",
+   "nom": "La Tour des Pronoms",
+   "type": "donjon",
+   "region": "Royaume de la Grammaire",
+   "pv": 100,
+   "notion": "pronom",
+   "description": "Le, la, les, leur : déterminant devant un nom, pronom devant un verbe.",
+   "choix_classes": [
+    "nom",
+    "déterminant",
+    "pronom",
+    "verbe"
+   ],
+   "monstre": {
+    "type": "spectre",
+    "nom": "Spectre Remplaçant",
+    "couleur": "#74b9ff"
+   },
+   "texte": "classe | [Il] traverse le pont. | pronom\nclasse | Le dragon voit la princesse et [la] poursuit. | pronom | Ici « la » est placé devant un verbe (« poursuit ») et remplace « la princesse » : c'est un pronom. Devant un nom, ce serait un déterminant.\nclasse | Le dragon poursuit [la] princesse. | déterminant | Ici « la » est placé devant le nom « princesse » : c'est un déterminant (article défini).\nclasse | Je [les] vois au loin. | pronom\nclasse | [Les] cavaliers arrivent. | déterminant\nclasse | Le roi [leur] donne une récompense. | pronom | « leur » est placé devant le verbe « donne » et signifie « à eux » : c'est un pronom. Il ne prend jamais de « s ».\nclasse | Les soldats saluent [leur] roi. | déterminant | « leur » est placé devant le nom « roi » : c'est un déterminant possessif.\nclasse | [Nous] partirons à l'aube. | pronom\nclasse | Ce bouclier est lourd, [celui-ci] est léger. | pronom | « celui-ci » remplace le nom « bouclier » : c'est un pronom démonstratif.\nclasse | Le chevalier [le] regarde fixement. | pronom\nclasse | [Le] chevalier regarde fixement le dragon. | déterminant\nclasse | [Elles] ont trouvé la clé. | pronom\nclasse | Mes amis ? Je [leur] ai écrit hier. | pronom\nclasse | [Qui] a ouvert la porte ? | pronom | « Qui » est un pronom interrogatif : il remplace la personne sur laquelle on s'interroge.\nclasse | [Tu] es le héros de cette histoire. | pronom\ntrouver | Clique sur tous les pronoms personnels. | {Il} {la} regarde et {elle} sourit.\ntrouver | Clique sur tous les pronoms. | {Nous} {les} avons vus hier.\ntrouver | Clique sur le pronom. | La reine {leur} offre un cadeau.\ntrouver | Clique sur tous les déterminants. | {Les} pirates cachent {leur} trésor et le gardent. | « Les » et « leur » introduisent des noms. Le dernier « le » est placé devant le verbe « gardent » : c'est un pronom.\ntrouver | Clique sur le pronom. | Le roi cherche son épée : {il} est inquiet. | « il » remplace « Le roi ».\n",
+   "prerequis": [],
+   "tentatives": 2
+  },
+  {
+   "id": "labyrinthe",
+   "nom": "Le Labyrinthe des Invariables",
+   "type": "donjon",
+   "region": "Royaume de la Grammaire",
+   "pv": 100,
+   "notion": "adverbe",
+   "description": "Adverbes, prépositions, conjonctions : ils ne s'accordent jamais.",
+   "choix_classes": [
+    "adjectif",
+    "adverbe",
+    "préposition",
+    "conjonction de coordination"
+   ],
+   "monstre": {
+    "type": "araignee",
+    "nom": "Tisseuse d'Invariables",
+    "couleur": "#d35400"
+   },
+   "texte": "classe | Le chevalier avance [prudemment]. | adverbe\nclasse | Le trésor est caché [sous] le rocher. | préposition\nclasse | Il est fatigué [mais] il continue. | conjonction de coordination | « mais » relie deux propositions : c'est une conjonction de coordination (mais, ou, et, donc, or, ni, car).\nclasse | Nous partirons [demain]. | adverbe\nclasse | La potion est [très] puissante. | adverbe | « très » modifie le sens de l'adjectif « puissante » : c'est un adverbe.\nclasse | Il marche [vers] la montagne. | préposition\nclasse | Veux-tu du thé [ou] du lait ? | conjonction de coordination\nclasse | Le dragon dort, [donc] nous pouvons passer. | conjonction de coordination\nclasse | Le chevalier rentre [avec] son écuyer. | préposition\nclasse | Elle chante [bien]. | adverbe\nclasse | Il reste ici [car] il a peur. | conjonction de coordination\nclasse | Le guerrier frappe [fort]. | adverbe | Ici « fort » modifie le verbe « frappe » et reste invariable : c'est un adverbe. Dans « un guerrier fort », ce serait un adjectif.\nclasse | C'est un guerrier [fort]. | adjectif | Ici « fort » précise le nom « guerrier » et s'accorderait au féminin (« une guerrière forte ») : c'est un adjectif.\nclasse | Une lettre [pour] le roi est arrivée. | préposition\nclasse | Le chat [et] le chien dorment. | conjonction de coordination\nclasse | Il n'a [jamais] vu de dragon. | adverbe\nclasse | La clé est [dans] le coffre. | préposition\ntrouver | Clique sur la conjonction de coordination. | Le loup est affamé {et} il cherche une proie.\ntrouver | Clique sur toutes les prépositions. | Le chat saute {sur} la table {pour} attraper la souris.\ntrouver | Clique sur tous les adverbes. | Il parle {doucement} et marche {lentement}.",
+   "prerequis": [],
+   "tentatives": 2
+  },
+  {
+   "id": "citadelle",
+   "nom": "La Citadelle des Classes",
+   "type": "boss_lecon",
+   "region": "Royaume de la Grammaire",
+   "pv": 200,
+   "tentatives": 2,
+   "notion": "",
+   "description": "Évaluation : toutes les classes grammaticales. Deux tentatives seulement.",
+   "prerequis": [
+    "foret",
+    "grotte",
+    "marais",
+    "tour",
+    "labyrinthe"
+   ],
+   "choix_classes": [
+    "nom",
+    "déterminant",
+    "adjectif",
+    "pronom",
+    "verbe",
+    "adverbe",
+    "préposition",
+    "conjonction de coordination"
+   ],
+   "monstre": {
+    "type": "dragon",
+    "nom": "Grammatikos, gardien de la Citadelle",
+    "couleur": "#c0392b"
+   },
+   "texte": "classe | Le magicien [lance] un sort. | verbe\nclasse | Le magicien lance un sort [terrible]. | adjectif\nclasse | [Ce] sort est terrible. | déterminant\nclasse | Le magicien [le] lance sans hésiter. | pronom\nclasse | Il le lance [sans] hésiter. | préposition\nclasse | Il le lance [vite]. | adverbe\nclasse | Le [sort] frappe le dragon. | nom\nclasse | Le dragon tombe [et] se relève. | conjonction de coordination\nclasse | Les villageois [nous] remercient. | pronom\nclasse | Les villageois remercient [nos] héros. | déterminant\nclasse | La [nuit] tombe sur la vallée. | nom\nclasse | La nuit [tombe] sur la vallée. | verbe\nclasse | La nuit tombe [sur] la vallée. | préposition\nclasse | Le ciel devient [noir]. | adjectif\nclasse | Le [noir] effraie les enfants. | nom\nclasse | Les loups hurlent [souvent]. | adverbe\nclasse | Je cherche la clé [mais] je ne la trouve pas. | conjonction de coordination\nclasse | Je cherche la clé mais je ne [la] trouve pas. | pronom\nclasse | Je cherche [la] clé mais je ne la trouve pas. | déterminant\nclasse | Le chevalier semblait [épuisé]. | adjectif\nclasse | [Leur] château domine la plaine. | déterminant\nclasse | Le seigneur [leur] ouvre les portes. | pronom\nclasse | Le dragon [vole] au-dessus des nuages. | verbe\nclasse | Le [vol] du dragon dure des heures. | nom\nclasse | Une [étrange] lumière brille. | adjectif\nclasse | Elle arrive [bientôt]. | adverbe\nclasse | Le livre [de] Merlin est ancien. | préposition\nclasse | [Chaque] chevalier prête serment. | déterminant\nclasse | [Ils] partent à l'aventure. | pronom\nclasse | Tu veux la potion rouge [ou] la bleue ? | conjonction de coordination"
+  },
+  {
+   "id": "fable-1",
+   "nom": "Le Ruisseau (début de la fable)",
+   "type": "gardien",
+   "region": "Bibliothèque des Récits — Le Loup et l'Agneau (La Fontaine)",
+   "pv": 100,
+   "notion": "lecture",
+   "description": "Gardien de lecture : la morale, le décor, l'arrivée du Loup.",
+   "monstre": {
+    "type": "loup",
+    "nom": "Ombre du Loup",
+    "couleur": "#636e72"
+   },
+   "texte": "# EXEMPLE — vérifiez et adaptez ces questions avant usage en classe.\nqcm | Que fait l'Agneau au début de la fable ? | Il boit dans un ruisseau | Il dort dans une prairie ; Il cherche sa mère ; Il fuit le Loup\nqcm | Pourquoi le Loup est-il dans ces lieux ? | Il a faim | Il cherche de l'eau ; Il poursuit un chasseur ; Il rentre chez lui\nqcm | Que signifie « à jeun » ? | Sans avoir mangé | Très jeune ; En colère ; Fatigué\nqcm | Quelle est la morale annoncée dès le premier vers ? | La raison du plus fort est toujours la meilleure | Rien ne sert de courir, il faut partir à point ; On a toujours besoin d'un plus petit que soi ; Tout flatteur vit aux dépens de celui qui l'écoute\nqcm | De quoi le Loup accuse-t-il d'abord l'Agneau ? | De troubler son breuvage | De lui avoir volé sa nourriture ; D'avoir mordu son frère ; D'être entré sur son territoire\nqcm | Où se trouve la morale dans cette fable ? | Au début | À la fin ; Au milieu ; Il n'y en a pas\nsaisie | Quel animal se désaltère dans le courant ? | agneau ; l'agneau ; un agneau\nqcm | Que signifie « se désaltérer » ? | Boire pour calmer sa soif | Se laver ; Se reposer ; Se cacher\nqcm | Comment est l'eau dans laquelle boit l'Agneau ? | Pure | Boueuse ; Glacée ; Salée\nqcm | Dans quel état est le Loup quand il prend la parole ? | Plein de rage | Plein de tristesse ; Plein de peur ; Plein de joie",
+   "prerequis": [],
+   "choix_classes": [],
+   "tentatives": 2
+  },
+  {
+   "id": "fable-2",
+   "nom": "Le Procès (les accusations)",
+   "type": "gardien",
+   "region": "Bibliothèque des Récits — Le Loup et l'Agneau (La Fontaine)",
+   "pv": 100,
+   "notion": "lecture",
+   "prerequis": [
+    "fable-1"
+   ],
+   "description": "Gardien de lecture : les accusations du Loup et les réponses de l'Agneau.",
+   "monstre": {
+    "type": "loup",
+    "nom": "Le Loup accusateur",
+    "couleur": "#4b4b4b"
+   },
+   "texte": "# EXEMPLE — vérifiez et adaptez ces questions avant usage en classe.\nqcm | Pourquoi l'Agneau ne peut-il pas troubler la boisson du Loup ? | Il boit plus de vingt pas en dessous de lui | Il ne boit pas du tout ; Il boit dans un autre ruisseau ; Le Loup ne boit pas d'eau\nqcm | Comment l'Agneau s'adresse-t-il au Loup ? | Il l'appelle « Sire » et « Votre Majesté » | Il l'insulte ; Il le tutoie ; Il ne lui parle pas\nqcm | De quoi le Loup accuse-t-il l'Agneau pour l'année passée ? | D'avoir dit du mal de lui | De lui avoir volé un mouton ; D'avoir troublé son eau ; De l'avoir mordu\nqcm | Quel argument l'Agneau oppose-t-il à cette accusation ? | Il n'était pas encore né | Il était malade ; Il était loin ; Il était avec le berger\nqcm | Qui le Loup accuse-t-il ensuite ? | Le frère de l'Agneau | Le berger ; La mère de l'Agneau ; Le chien\nqcm | Que répond l'Agneau à propos de son frère ? | Il n'en a pas | Son frère est mort ; Son frère est innocent ; Son frère est parti\nqcm | Qui le Loup accuse-t-il en dernier ? | Quelqu'un des siens : les moutons, les bergers et les chiens | Le Lion ; Le Renard ; Personne\nqcm | Que signifie « médire de quelqu'un » ? | Dire du mal de lui | Lui mentir ; Lui parler fort ; Lui chanter une chanson\nqcm | Que signifie « je tette encor ma mère » ? | Je bois encore le lait de ma mère : je suis très jeune | Je cherche ma mère ; J'obéis à ma mère ; Je pleure ma mère\nsaisie | Par quel mot de quatre lettres l'Agneau commence-t-il sa réponse au Loup ? | sire",
+   "choix_classes": [],
+   "tentatives": 2
+  },
+  {
+   "id": "fable-boss",
+   "nom": "Le Loup affamé",
+   "type": "boss",
+   "region": "Bibliothèque des Récits — Le Loup et l'Agneau (La Fontaine)",
+   "pv": 200,
+   "tentatives": 2,
+   "notion": "lecture",
+   "prerequis": [
+    "fable-1",
+    "fable-2"
+   ],
+   "description": "Contrôle de lecture sur toute la fable. Deux tentatives seulement.",
+   "monstre": {
+    "type": "loup",
+    "nom": "Le Loup affamé",
+    "couleur": "#2d3436"
+   },
+   "texte": "# EXEMPLE — vérifiez et adaptez ces questions avant usage en classe.\nqcm | Comment se termine la fable ? | Le Loup emporte l'Agneau et le mange | L'Agneau s'enfuit ; Le berger sauve l'Agneau ; Le Loup laisse partir l'Agneau\nqcm | Que signifie « sans autre forme de procès » ? | Sans jugement | Sans se presser ; Sans faire de bruit ; Sans prévenir les chiens\nqcm | Où le Loup emporte-t-il l'Agneau ? | Au fond des forêts | Dans sa grotte ; Au bord du ruisseau ; Dans la montagne\nqcm | Qui a les meilleurs arguments dans le débat ? | L'Agneau, mais il est dévoré quand même | Le Loup ; Personne ; Le berger\nqcm | Quelle est la véritable raison pour laquelle le Loup mange l'Agneau ? | Il a faim et il est le plus fort | L'Agneau l'a insulté ; L'Agneau a troublé son eau ; Le frère de l'Agneau l'a attaqué\nqcm | Que montre la fable ? | Le plus fort impose sa loi, même s'il a tort | La ruse l'emporte toujours ; Il faut toujours dire la vérité ; Les loups sont justes\nqcm | Que dit le Loup juste avant d'emporter l'Agneau ? | Il faut que je me venge | Je te pardonne ; Bon appétit ; Tu as raison\nqcm | Qui est l'auteur de cette version de la fable ? | Jean de La Fontaine | Charles Perrault ; Molière ; Victor Hugo\nqcm | Quelle attitude l'Agneau garde-t-il face au Loup ? | La politesse et le calme | La colère ; L'insolence ; La moquerie\nqcm | Pourquoi le Loup change-t-il sans cesse d'accusation ? | Il cherche un prétexte pour manger l'Agneau | Il a mauvaise mémoire ; Il veut être juste ; Il confond les agneaux\nqcm | Pourquoi le Loup est-il venu au bord de l'eau ? | La faim l'attirait | Il voulait boire ; Il cherchait son frère ; Il fuyait les chiens\nqcm | Où boit l'Agneau par rapport au Loup ? | Plus bas dans le courant | Plus haut dans le courant ; De l'autre côté d'un lac ; Dans une flaque\nsaisie | Combien de pas séparent au moins l'Agneau du Loup au bord de l'eau ? (écris le nombre) | 20 ; vingt\nqcm | De quoi le Loup accuse-t-il l'Agneau pour l'année passée ? | D'avoir dit du mal de lui | D'avoir volé un mouton ; De l'avoir mordu ; D'avoir troublé son eau\nqcm | Quel argument l'Agneau oppose-t-il à l'accusation sur l'année passée ? | Il n'était pas né | Il était malade ; Il était loin ; Il dormait\nqcm | Comment l'Agneau appelle-t-il le Loup ? | Sire, Votre Majesté | Mon ami ; Monsieur le Loup ; Grand méchant Loup\nqcm | Qui le Loup accuse-t-il en dernier ? | Les moutons, les bergers et les chiens | Le Renard ; La mère de l'Agneau ; Les chasseurs\nqcm | Où est placée la morale de la fable ? | Au début | À la fin ; Au milieu ; Dans le titre\nqcm | Que signifie « à jeun » ? | Sans avoir mangé | Très jeune ; Très en colère ; Très fatigué\nsaisie | Quel animal est accusé d'avoir médit du Loup ? | agneau ; l'agneau ; l'Agneau\nqcm | Que signifie « châtié » dans « Tu seras châtié de ta témérité » ? | Puni | Chassé ; Félicité ; Enfermé\nqcm | Que signifie « témérité » ? | Une audace excessive | Une grande peur ; Une maladie ; Une politesse",
+   "choix_classes": []
+  }
+ ]
+}

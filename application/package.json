@@ -1,0 +1,48 @@
+{
+  "name": "quete-du-grimoire",
+  "productName": "Donjons et Conjugaisons",
+  "version": "2.10.0",
+  "description": "RPG de classe : grammaire et lecture",
+  "main": "main.js",
+  "author": "Classe de français",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --linux AppImage"
+  },
+  "build": {
+    "appId": "fr.classe.quetedugrimoire",
+    "productName": "Donjons et Conjugaisons",
+    "artifactName": "Donjons-et-Conjugaisons-${version}.AppImage",
+    "files": [
+      "main.js",
+      "preload.js",
+      "menu/**",
+      "icone.png"
+    ],
+    "extraResources": [
+      {
+        "from": "../serveur.py",
+        "to": "serveur/serveur.py"
+      },
+      {
+        "from": "../web",
+        "to": "serveur/web"
+      },
+      {
+        "from": "../donnees/contenu.json",
+        "to": "serveur/contenu_defaut.json"
+      }
+    ],
+    "linux": {
+      "target": "AppImage",
+      "category": "Education",
+      "icon": "icone.png"
+    },
+    "publish": null
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  }
+}

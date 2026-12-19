@@ -1,0 +1,281 @@
+{
+"foret": [
+"1ed64085df942638cb1a7260992ed3e796015701"
+],
+"grotte": [
+"feaae047c0d54465b9b6149706554c68b949b667"
+],
+"marais": [
+"f9728087c72fc56d87377c90128dac02ac8d7a8f"
+],
+"tour": [
+"bd7b02ea0dd867669395e2512245df706ea31702"
+],
+"labyrinthe": [
+"6d15b899231d7c09af35fdf0de9d700113fc33cd"
+],
+"citadelle": [
+"0837ed1749fa3508fa37be48c16150331e4a4bdb"
+],
+"fable-1": [
+"9a89bd17a18d551bfbae48e4af61852efaf3d145"
+],
+"fable-2": [
+"ced57e0d3e4a9e4f4ba97f526378fa4bc8eda6a5"
+],
+"fable-boss": [
+"2c8a62c49ea588e3abb91b3a8b1a5fd30ed6addc"
+],
+"p02-sujet": [
+"8fc4f38b1f4e4dcd70f082ec46463b9e947b8f2c"
+],
+"p02-cod": [
+"f9933d807fd6cf168edb9dcebcef513ec6ac622c"
+],
+"p02-coi": [
+"0568c70031b35f1aa4c8cdd066595fbc08b014d0"
+],
+"p02-attribut": [
+"480a64978f815e48f5122d68e141d177c704facf"
+],
+"p02-cc": [
+"f0b5380bea6fbd3bacb859d7ad2885381a4349e1"
+],
+"p02-boss": [
+"407d81bb3390c20810a373ec4e7f6cc48a22f202"
+],
+"p03-present": [
+"a03fb23ce34f1fa4860a768d48f31402a023eb56"
+],
+"p03-imparfait": [
+"5bac7f7728d259508ac196c9237963c70e99d5c9"
+],
+"p03-futur": [
+"14a324fd134d3f6bd487e19b8b2d3a6b7fb54514"
+],
+"p03-passe-simple": [
+"de27864245497af13aa53a9a722f5f1b2316299c"
+],
+"p03-passe-compose": [
+"10a81b3c978c6c13c5c180641157556436d0273b"
+],
+"p03-boss": [
+"9514a79c624f660a33f539fd59fa87ee0082e7f7"
+],
+"p04-declarative": [
+"891f128a24b14caf0bbc2f7d6afe7c550308392b"
+],
+"p04-interrogative": [
+"3def00db35eb04ebb47f65132b90ce6b446d2549"
+],
+"p04-injonctive": [
+"71726336163cb661ff8fba60c152238d5f4ed8eb"
+],
+"p04-exclamative": [
+"70a5e030c2c1d5c28f1774263f54847efb3247a1"
+],
+"p04-negative": [
+"bcebc860d9a8200f70d90237d08c5ba25ffbf122"
+],
+"p04-boss": [
+"53b335319e041f182f475c5f6db0c7f77122d05f"
+],
+"p05-sujet-verbe": [
+"7fa19aa713af3d5e8591b8eb1d4d8f2fb6f18412"
+],
+"p05-gn": [
+"706f24adc4a75b29fb500e4416541de178875e35"
+],
+"p05-attribut": [
+"0cb1a2ff4c7799893baa28bbcda8a5f295948544"
+],
+"p05-pieges": [
+"3731740c05d198a5869e9c97ea4016f74eee0b4a"
+],
+"p05-participe": [
+"27a2fee86a09b4773e7f402c4dea3f5668e080ca"
+],
+"p05-boss": [
+"196691b9b260020acbcd629970249958fe9437d5"
+],
+"p06-a": [
+"47b03e001d87b15a0a7762de2037e8860c0e0660"
+],
+"p06-et": [
+"56a82df45fb3bfb37d5e9b78743b783454583ada"
+],
+"p06-son": [
+"905f3a2cf507ff70e1fe561cbb642d9c29ce06ca"
+],
+"p06-on": [
+"5aa49c6676486ef7635fb48a777b034c1526c02c"
+],
+"p06-ou": [
+"3b4e302e32da737e394fbe71428e22f4477e18db"
+],
+"p06-boss": [
+"a5f3c3ce3babc7c44ee6d9fe45b6602f525ed991"
+],
+"p07-synonymes": [
+"d54ee979cb98b6ff350e17322adb10b5250133eb"
+],
+"p07-antonymes": [
+"c231499b88d2aefd464dee5528c8f6c457ba28b5"
+],
+"p07-paronymes": [
+"0800da53e61937fc24dbcd9fb8108a0d20cbd5f9"
+],
+"p07-nuances": [
+"bd926df74527622ee7dfbf29971d0442bbb00b5f"
+],
+"p07-relations": [
+"702c36f38179f6c2807359da48a85fdd9ccc382f"
+],
+"p07-boss": [
+"933f94db3c534736073dc42e9b6131fc739c4cd7"
+],
+"p08-propre-figure": [
+"ea897245d9958ae5f69bd7d5d158d7eead6f3d8c"
+],
+"p08-expressions": [
+"32e08920259288a400b826babdf714b860afa984"
+],
+"p08-polysemie": [
+"838b2b28d16eb82e52fe22651ba791a636db5301"
+],
+"p08-animaux": [
+"24847d2da051774f7bb4a68752ba1ddcd67ec056"
+],
+"p08-corps": [
+"f3f238e511c85d2aa8b64f66d3f63825d2292ad6"
+],
+"p08-boss": [
+"6b304b5835eab4e1a7329abc9f0a1715cefaf0eb"
+],
+"p09-generique": [
+"a9bd1c604981928c6fbc22ae57358a490b1f9e83"
+],
+"p09-intrus": [
+"a41e52fdf4ab3368a92b3ac982d37bd9f3a5f0c9"
+],
+"p09-theme": [
+"1a5f163f707a93b9f245b34de81aec9a4df608c6"
+],
+"p09-reperer": [
+"25fc821dd848e4b32b50d4fbcd283ee36bf82d4c"
+],
+"p09-hierarchie": [
+"0f35bdd8a37e54c7fe29b8b2a455e1a68517d43a"
+],
+"p09-boss": [
+"ddf1d4f9a0efc0bb070eefe1bb8df0a01eb304ee"
+],
+"p10-radical": [
+"cf0b2dd2f81bb9084cf2c708d43e25fec44805ab"
+],
+"p10-prefixes": [
+"a36fa63983c6a9b94d4ed5820de1c905e96a4771"
+],
+"p10-suffixes": [
+"c02b8b1eaeb6aac14ca47a3e57ed1256bfbdd4e9"
+],
+"p10-familles": [
+"d90db95abb6f1af9c54fac19b56106ac41265239"
+],
+"p10-classe": [
+"84098ae7c9613c513259ab26c9c506ed5418e4db"
+],
+"p10-boss": [
+"bdc18195cf3691220df66740c59de3b4257326a7"
+],
+"p11-cause": [
+"1076cca86b955b07375c622dde2c528ec2e546ec"
+],
+"p11-consequence": [
+"6cddb285c0966f6d9d90f36b02422cf8895cb505"
+],
+"p11-opposition": [
+"c2fe36189ffee8d30b65120a6f07d37815ee18dd"
+],
+"p11-temps": [
+"b0a8155c8835c61cd7c0a89517896b43e1504ed9"
+],
+"p11-addition": [
+"44bb1e731ef984e08ec8666d42324a9c08e5a387"
+],
+"p11-boss": [
+"39961b6e62b26b27089fffd622f6520e1f70adbe"
+],
+"p12-reconnaitre": [
+"88e6b0806e6237d50c5dbe742505cde9a73a1139"
+],
+"p12-ponctuation": [
+"7d1db78153a172797bd527a5aa9fb14a3eb3c409"
+],
+"p12-incises": [
+"f30568dd691101d2f3893214d44647a55b4b0c19"
+],
+"p12-pronoms": [
+"df341e4db58f4403e6838a4718c2437866e22570"
+],
+"p12-transformer": [
+"c161b74ce6f8eef2f0706bfe04e15cac78dc9f8d"
+],
+"p12-boss": [
+"f61aeadc2b47d7599063ef25159c6347a332279e"
+],
+"p13-etapes": [
+"314c1eee4d96f667f9035cb257074e3574f72334"
+],
+"p13-initiale-finale": [
+"96fdbb5b8a7bbd39e08b23577dd8c1a53b5915ed"
+],
+"p13-perturbateur": [
+"e9afc44d34bedbe5c416704519e79cc2f4b6f8fd"
+],
+"p13-peripeties": [
+"67bb1db57cf3a9a4f5ac5d5c8f041f5c553384aa"
+],
+"p13-denouement": [
+"6226995404ff5b59dafbff3280e8de4654bbb270"
+],
+"p13-boss": [
+"9920b32169ce75682d6847890255f3c1b2872d8c"
+],
+"p14-ps-reconnaitre": [
+"338f6220d4cd8666bf9336a2ebf801483d6340e9"
+],
+"p14-imparfait": [
+"6084727fb74cdb91211bf2a336c3dca11f9c7fe2"
+],
+"p14-plans": [
+"7f9ae86a06f6f95d301f47c2f9555579d591e44a"
+],
+"p14-choisir": [
+"8852bcc246c47103b4718a172893b84bb43492fe"
+],
+"p14-conjuguer": [
+"1baa6a5ba05315b058596ee794e25a010f43cd69"
+],
+"p14-boss": [
+"f4270ffa18a12cc318e731e339a1b3a279396c91"
+],
+"p15-noyau": [
+"a554f11f807bba5f4acf62b6b4f0bf7b150145ff"
+],
+"p15-epithete": [
+"b56c427f1bb87d0f324cd03a0d13507d2c92cf8d"
+],
+"p15-cdn": [
+"3b9cacfb15f645fbfc2c968dbbb684c3d63905cf"
+],
+"p15-relative": [
+"464e2dced2e8673c916112e26d76d4f0b7f9380d"
+],
+"p15-types": [
+"adde835b69918e2187899c9c7fe9348aa36daec4"
+],
+"p15-boss": [
+"1f31c8fa495fabacaec8f1e850175e07de39ed59"
+]
+}

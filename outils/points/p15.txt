@@ -1,0 +1,130 @@
+@donjon p15-noyau | La Porte du Noyau | le nom noyau | Dans un groupe nominal, le nom noyau est le mot principal. | golem | Sentinelle de Pierre | #4b6584
+trouver | Clique sur le nom noyau : « le vieux château du roi ». | Le vieux {château} du roi tombe en ruine. | « vieux » et « du roi » complètent « château ».
+trouver | Clique sur le nom noyau du groupe nominal. | Le {chevalier} au cœur pur traversa la forêt. | « au cœur pur » complète « chevalier ».
+trouver | Clique sur le nom noyau « une épée magique ». | Elle trouva une {épée} magique. | « magique » complète « épée ».
+trouver | Clique sur le nom noyau : « la tour de la sorcière ». | Il aperçut la {tour} de la sorcière. | « de la sorcière » complète « tour ».
+trouver | Clique sur le nom noyau : « un loup qui hurlait ». | On entendait un {loup} qui hurlait. | « qui hurlait » complète « loup ».
+trouver | Clique sur le nom noyau : « la petite maison blanche ». | Ils habitaient la petite {maison} blanche. | « petite » et « blanche » complètent « maison ».
+qcm | Dans « un livre de contes », quel est le nom noyau ? | livre | contes ; un | « de contes » complète « livre ».
+qcm | Dans « la clé d'or du trésor », quel est le nom noyau ? | clé | or ; trésor | Les compléments se rattachent à « clé ».
+qcm | Le nom noyau d'un groupe nominal est… | le nom principal que les autres mots complètent | toujours le premier mot ; toujours le dernier mot | On peut supprimer les expansions, pas le noyau.
+qcm | Dans « une immense forêt sombre », quel est le nom noyau ? | forêt | immense ; sombre | Les adjectifs complètent « forêt ».
+qcm | Dans « le chat de la voisine », quel est le nom noyau ? | chat | voisine ; le | « de la voisine » complète « chat ».
+qcm | Quel test permet de trouver le nom noyau ? | Supprimer les mots qu'on peut enlever | Chercher le mot le plus long ; Chercher le verbe | Ce qui reste, c'est le déterminant et le nom noyau.
+trouver | Clique sur le nom noyau : « une grande épée d'argent ». | Il brandit une grande {épée} d'argent. | « grande » et « d'argent » complètent « épée ».
+trouver | Clique sur le nom noyau : « le vieux pont de pierre ». | Ils traversèrent le vieux {pont} de pierre. | « vieux » et « de pierre » complètent « pont ».
+trouver | Clique sur le nom noyau : « les enfants du village ». | Les {enfants} du village jouaient. | « du village » complète « enfants ».
+qcm | Dans « un sac de pièces d'or », quel est le nom noyau ? | sac | pièces ; or | Tout le reste complète « sac ».
+qcm | Dans « la sorcière qui vivait dans la forêt », quel est le nom noyau ? | sorcière | forêt ; vivait | La relative complète « sorcière ».
+qcm | Dans « une belle journée d'été », quel est le nom noyau ? | journée | été ; belle | « belle » et « d'été » complètent « journée ».
+qcm | Dans « le cri terrible du dragon », quel est le nom noyau ? | cri | dragon ; terrible | « terrible » et « du dragon » complètent « cri ».
+trouver | Clique sur le nom noyau : « un château abandonné ». | Ils découvrirent un {château} abandonné. | « abandonné » complète « château ».
+@donjon p15-epithete | La Salle des Adjectifs | l'adjectif épithète | L'adjectif épithète complète directement le nom, sans verbe. | spectre | Héraut Spectral | #778ca3
+trouver | Clique sur l'adjectif épithète. | Un {terrible} dragon gardait l'entrée. | « terrible » est collé au nom « dragon ».
+trouver | Clique sur l'adjectif épithète. | La sorcière portait une cape {noire}. | « noire » complète « cape ».
+trouver | Clique sur les deux adjectifs épithètes. | Un {petit} garçon {courageux} entra. | Deux adjectifs autour de « garçon ».
+trouver | Clique sur l'adjectif épithète. | Le chevalier traversa une forêt {obscure}. | « obscure » complète « forêt ».
+trouver | Clique sur l'adjectif épithète. | Une {douce} mélodie s'éleva. | « douce » complète « mélodie ».
+qcm | Dans « La reine est belle », « belle » est… | attribut du sujet | épithète ; complément du nom | Il y a le verbe « être » entre le nom et l'adjectif.
+qcm | Dans « La belle reine sourit », « belle » est… | épithète | attribut du sujet ; complément du nom | L'adjectif est collé au nom.
+qcm | L'adjectif épithète peut se placer… | avant ou après le nom | seulement avant le nom ; seulement après un verbe | Un grand arbre, un arbre immense.
+qcm | Quelle expansion ajoute-t-on à « un chevalier » pour obtenir « un chevalier courageux » ? | un adjectif épithète | un complément du nom ; une proposition relative | Courageux est un adjectif.
+qcm | L'adjectif épithète s'accorde avec… | le nom qu'il complète | le verbe ; le sujet de la phrase | En genre et en nombre.
+qcm | Dans « des yeux verts », « verts » est… | épithète | attribut ; complément du nom | Collé au nom, sans verbe.
+qcm | Dans « Ce chemin semble long », « long » est… | attribut du sujet | épithète ; complément du nom | Le verbe « sembler » le relie au sujet.
+trouver | Clique sur l'adjectif épithète. | Un {épais} brouillard couvrait la vallée. | « épais » complète « brouillard ».
+trouver | Clique sur l'adjectif épithète. | Elle portait une robe {bleue}. | « bleue » complète « robe ».
+trouver | Clique sur les deux adjectifs épithètes. | Une {vieille} femme {mystérieuse} frappa. | Deux adjectifs autour de « femme ».
+qcm | Dans « Le ciel devint gris », « gris » est… | attribut du sujet | épithète ; complément du nom | Verbe d'état « devenir ».
+qcm | Dans « un ciel gris », « gris » est… | épithète | attribut du sujet ; COD | Collé au nom.
+qcm | Choisis la forme correcte : « des fleurs … » | parfumées | parfumés ; parfumée | L'épithète s'accorde avec « fleurs ».
+trouver | Clique sur l'adjectif épithète. | Le chevalier monta un cheval {fougueux}. | « fougueux » complète « cheval ».
+qcm | L'adjectif épithète fait partie… | du groupe nominal | du groupe verbal ; d'aucun groupe | Il est dans le GN, avec le nom.
+@donjon p15-cdn | La Galerie des Compléments | le complément du nom | Le complément du nom est un groupe introduit par une préposition (de, à, en…). | araignee | Tisseuse des Remparts | #a5b1c2
+trouver | Clique sur les mots du complément du nom. | Il ouvrit la porte {du} {donjon}. | « du donjon » complète « porte ».
+trouver | Clique sur les mots du complément du nom. | Elle portait une robe {de} {soie}. | « de soie » complète « robe ».
+trouver | Clique sur les mots du complément du nom. | Un moulin {à} {vent} tournait sur la colline. | « à vent » complète « moulin ».
+trouver | Clique sur les mots du complément du nom. | Il buvait dans une coupe {en} {or}. | « en or » complète « coupe ».
+trouver | Clique sur les mots du complément du nom. | Le chant {des} {oiseaux} réveilla la princesse. | « des oiseaux » complète « chant ».
+qcm | Par quoi commence souvent un complément du nom ? | une préposition | un verbe ; un pronom relatif | De, à, en, pour, sans…
+qcm | Dans « une tasse de thé », le complément du nom est… | de thé | une tasse ; tasse | « de thé » complète « tasse ».
+qcm | Dans « un sac à dos », le complément du nom est… | à dos | un sac ; sac | Introduit par « à ».
+qcm | Dans « une maison sans fenêtres », le complément du nom est… | sans fenêtres | une maison ; maison sans | Introduit par « sans ».
+qcm | Quelle expansion trouve-t-on dans « le livre de Léa » ? | un complément du nom | un adjectif épithète ; une proposition relative | « de Léa » complète « livre ».
+qcm | Dans « Il parle de son voyage », « de son voyage » est-il complément du nom ? | Non, il complète le verbe | Oui ; Oui, car il y a « de » | Il complète « parle », pas un nom.
+qcm | Transforme « un bateau » avec un complément du nom : | un bateau à voiles | un grand bateau ; un bateau qui navigue | « à voiles » : préposition + nom.
+trouver | Clique sur les mots du complément du nom. | Il ramassa une pomme {de} {pin}. | « de pin » complète « pomme ».
+trouver | Clique sur les mots du complément du nom. | Elle utilisa une machine {à} {coudre}. | « à coudre » complète « machine ».
+trouver | Clique sur les mots du complément du nom. | Le chat {de} {la} {sorcière} dormait. | « de la sorcière » complète « chat ».
+qcm | Dans « un verre à pied », le complément du nom est… | à pied | un verre ; verre | Introduit par « à ».
+qcm | Dans « un tableau de maître », le complément du nom est… | de maître | un tableau ; tableau de | Introduit par « de ».
+qcm | Dans « une table en bois », le complément du nom est… | en bois | une table ; table | Introduit par « en ».
+qcm | Transforme « une soupe » avec un complément du nom : | une soupe aux légumes | une soupe chaude ; une soupe qui fume | Préposition + nom.
+qcm | Dans « Il rêve de voyages », « de voyages » complète… | le verbe (c'est un COI) | le nom « rêve » ; le sujet | « rêve » est ici un verbe.
+@donjon p15-relative | La Crypte des Relatives | la proposition subordonnée relative | Elle commence par un pronom relatif (qui, que, dont, où) et complète un nom. | chauvesouris | Gargouille | #2d3436
+trouver | Clique sur le pronom relatif. | Le dragon {qui} gardait la tour s'endormit. | « qui » reprend « dragon ».
+trouver | Clique sur le pronom relatif. | Voici l'épée {que} le roi m'a donnée. | « que » reprend « épée ».
+trouver | Clique sur le pronom relatif. | C'est la forêt {où} vivent les fées. | « où » reprend « forêt ».
+trouver | Clique sur le pronom relatif. | Le garçon {dont} je parle est mon frère. | « dont » reprend « garçon ».
+qcm | Par quel mot commence une proposition subordonnée relative ? | un pronom relatif | une préposition ; un déterminant | Qui, que, dont, où…
+qcm | Dans « la fée qui souriait », la relative est… | qui souriait | la fée ; la fée qui | Elle commence au pronom relatif.
+qcm | Quel nom le pronom « que » reprend-il dans « Le loup que j'ai vu était gris » ? | loup | gris ; j' | Le pronom « que » reprend « loup » : c'est son antécédent.
+qcm | Comment appelle-t-on le nom repris par le pronom relatif ? | l'antécédent | le sujet ; le noyau verbal | Il est placé juste avant.
+qcm | Quelle expansion trouve-t-on dans « un cheval qui galope » ? | une proposition subordonnée relative | un adjectif épithète ; un complément du nom | « qui galope » contient un verbe conjugué.
+qcm | La proposition subordonnée relative contient… | un verbe conjugué | uniquement des noms ; aucun verbe | C'est une proposition.
+qcm | Complète : « Le château … nous visitons est hanté. » | que | qui ; dont | « nous visitons le château » : COD, donc « que ».
+qcm | Complète : « La princesse … chante est triste. » | qui | que ; où | « La princesse chante » : sujet, donc « qui ».
+trouver | Clique sur le pronom relatif. | La maison {où} j'ai grandi est vendue. | « où » reprend « maison ».
+trouver | Clique sur le pronom relatif. | Le chevalier {qui} sauva la reine fut récompensé. | « qui » reprend « chevalier ».
+trouver | Clique sur le pronom relatif. | Le livre {que} tu lis est passionnant. | « que » reprend « livre ».
+qcm | Complète : « Le chat … dort est à moi. » | qui | que ; où | « Le chat dort » : sujet → qui.
+qcm | Complète : « La pomme … tu manges est rouge. » | que | qui ; où | « Tu manges la pomme » : COD → que.
+qcm | Complète : « Le village … je viens est petit. » | d'où | que ; qui | Venir de quelque part → d'où.
+qcm | Dans « l'ami dont je t'ai parlé », l'antécédent est… | ami | je ; parlé | « dont » reprend « ami ».
+qcm | Dans « la clé que j'ai perdue », la proposition relative est… | que j'ai perdue | la clé ; la clé que | Du pronom relatif à la fin du verbe et de ses compléments.
+@donjon p15-types | Le Donjon des Expansions | identifier l'expansion | Adjectif épithète, complément du nom ou relative ? | loup | Gardien du Pont | #3d3d3d
+qcm | « une cape rouge » : l'expansion est… | un adjectif épithète | un complément du nom ; une relative | « rouge » est un adjectif.
+qcm | « une cape de velours » : l'expansion est… | un complément du nom | un adjectif épithète ; une relative | Préposition + nom.
+qcm | « une cape qui flotte au vent » : l'expansion est… | une proposition subordonnée relative | un adjectif épithète ; un complément du nom | Pronom relatif + verbe conjugué.
+qcm | « un roi cruel » : l'expansion est… | un adjectif épithète | un complément du nom ; une relative | Adjectif.
+qcm | « le roi de France » : l'expansion est… | un complément du nom | un adjectif épithète ; une relative | De + nom.
+qcm | « le roi que tout le monde craint » : l'expansion est… | une proposition subordonnée relative | un adjectif épithète ; un complément du nom | Que + verbe conjugué.
+qcm | « une lampe à huile » : l'expansion est… | un complément du nom | un adjectif épithète ; une relative | À + nom.
+qcm | « une lampe brillante » : l'expansion est… | un adjectif épithète | un complément du nom ; une relative | Adjectif.
+qcm | « la ville où je suis né » : l'expansion est… | une proposition subordonnée relative | un complément du nom ; un adjectif épithète | Où + verbe conjugué.
+qcm | Une expansion du nom est… | un élément facultatif qui enrichit le nom | un élément obligatoire de la phrase ; un verbe | On peut la supprimer.
+qcm | Quelles sont les trois principales expansions du nom ? | adjectif épithète, complément du nom, proposition relative | sujet, verbe, complément ; COD, COI, attribut | Les trois façons d'enrichir un nom.
+qcm | « un vieux chêne aux branches noueuses » contient… | un adjectif épithète et un complément du nom | deux relatives ; un seul adjectif | « vieux » + « aux branches noueuses ».
+qcm | « un sentier de montagne » : l'expansion est… | un complément du nom | un adjectif épithète ; une relative | De + nom.
+qcm | « un sentier escarpé » : l'expansion est… | un adjectif épithète | un complément du nom ; une relative | Adjectif.
+qcm | « un sentier qui mène au lac » : l'expansion est… | une proposition subordonnée relative | un complément du nom ; un adjectif épithète | Qui + verbe conjugué.
+qcm | « une boîte à musique » : l'expansion est… | un complément du nom | un adjectif épithète ; une relative | À + nom.
+qcm | « un enfant que tout amuse » : l'expansion est… | une proposition subordonnée relative | un complément du nom ; un adjectif épithète | Que + verbe conjugué.
+qcm | « un enfant joyeux » : l'expansion est… | un adjectif épithète | un complément du nom ; une relative | Adjectif.
+qcm | « la forêt aux mille dangers » : l'expansion est… | un complément du nom | une relative ; un adjectif épithète | Aux (à + les) + nom.
+qcm | Combien d'expansions dans « un petit chat de gouttière qui miaule » ? | trois | une ; deux | petit (épithète), de gouttière (CDN), qui miaule (relative).
+@boss p15-boss | Le Roi de la Citadelle | expansions du nom | Évaluation finale : les expansions du nom. Deux tentatives seulement. | dragon | Le Roi de la Citadelle | #2d3436
+qcm | « une armure étincelante » : l'expansion est… | un adjectif épithète | un complément du nom ; une relative | Adjectif.
+qcm | « une armure d'acier » : l'expansion est… | un complément du nom | un adjectif épithète ; une relative | De + nom.
+qcm | « une armure qui brille » : l'expansion est… | une proposition subordonnée relative | un adjectif épithète ; un complément du nom | Qui + verbe.
+qcm | « un gâteau au chocolat » : l'expansion est… | un complément du nom | un adjectif épithète ; une relative | Au (à + le) + nom.
+qcm | « le pays où vivent les elfes » : l'expansion est… | une proposition subordonnée relative | un complément du nom ; un adjectif épithète | Où + verbe conjugué.
+qcm | « une nuit glaciale » : l'expansion est… | un adjectif épithète | un complément du nom ; une relative | Adjectif.
+qcm | Dans « le bouclier du chevalier », quel est le nom noyau ? | bouclier | chevalier ; le | « du chevalier » complète « bouclier ».
+qcm | Dans « la terrible sorcière des marais », quel est le nom noyau ? | sorcière | marais ; terrible | Les expansions se rattachent à « sorcière ».
+trouver | Clique sur le nom noyau. | La {porte} du vieux donjon grinça. | « du vieux donjon » complète « porte ».
+trouver | Clique sur l'adjectif épithète. | Un {sinistre} corbeau se posa sur le mur. | « sinistre » complète « corbeau ».
+trouver | Clique sur les mots du complément du nom. | Il saisit la corde {de} {chanvre}. | « de chanvre » complète « corde ».
+trouver | Clique sur le pronom relatif. | Le trésor {que} cherchaient les pirates avait disparu. | « que » reprend « trésor ».
+qcm | Dans « La forêt est sombre », « sombre » est… | attribut du sujet | épithète ; complément du nom | Il est relié par « est ».
+qcm | Dans « La forêt sombre m'effraie », « sombre » est… | épithète | attribut du sujet ; complément du nom | Collé au nom.
+qcm | Complète : « Le chevalier … tu admires est mon père. » | que | qui ; dont | « tu admires le chevalier » : COD.
+qcm | Complète : « Le chevalier … combat le dragon est mon père. » | qui | que ; où | « le chevalier combat » : sujet.
+qcm | Complète : « La grotte … dort le dragon est profonde. » | où | qui ; que | Lieu.
+qcm | Le nom repris par un pronom relatif s'appelle… | l'antécédent | le noyau verbal ; le complément | Il est placé avant le pronom.
+qcm | « un enfant sage qui lit un livre d'images » contient… | un adjectif, une relative et un complément du nom | deux adjectifs ; seulement une relative | sage / qui lit… / d'images (qui complète « livre »).
+qcm | Une expansion du nom peut-elle être supprimée ? | Oui, la phrase reste correcte | Non, jamais ; Seulement si c'est un adjectif | Elle est facultative.
+qcm | Transforme « une robe » avec une relative : | une robe qui scintille | une robe de bal ; une robe blanche | Pronom relatif + verbe.
+qcm | Transforme « une robe » avec un complément du nom : | une robe de bal | une robe qui scintille ; une robe blanche | Préposition + nom.
+qcm | L'adjectif épithète s'accorde… | avec le nom qu'il complète | avec le verbe ; jamais | Genre et nombre.
+qcm | Pourquoi enrichir les noms dans une rédaction ? | Pour préciser et décrire | Pour remplacer les verbes ; Pour éviter les accords | Les expansions rendent le texte précis et vivant.

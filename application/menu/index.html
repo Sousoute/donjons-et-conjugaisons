@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:">
+<title>Donjons et Conjugaisons</title>
+<link rel="stylesheet" href="menu.css">
+</head>
+<body>
+<canvas id="fond"></canvas>
+<main>
+  <h1>Donjons<br><span>et Conjugaisons</span></h1>
+  <p id="version" class="version"></p>
+  <p class="devise">« Les mots sont des armes : apprends à les nommer. »</p>
+  <p id="erreur" class="erreur cache"></p>
+
+  <!-- menu principal -->
+  <section id="p-principal" class="panneau actif">
+    <button class="entree" data-aller="jouer">⚔ Jouer</button>
+    <button class="entree prof" data-aller="heberger">🏰 Héberger la partie <small>(poste du professeur)</small></button>
+    <button class="entree prof" id="btn-espace-prof">📜 Espace enseignant</button>
+    <button class="entree" data-aller="parametres">⚙ Paramètres</button>
+    <button class="entree sombre" id="btn-quitter">✕ Quitter</button>
+    <p id="etat-hote" class="etat cache"></p>
+  </section>
+
+  <!-- jouer -->
+  <section id="p-jouer" class="panneau">
+    <h2>Rejoindre la partie de la classe</h2>
+    <p id="recherche" class="etat">Recherche du serveur de la classe sur le réseau…</p>
+    <div id="serveurs" class="liste"></div>
+    <div id="medias-jouer" class="medias cache"><p class="etat medias-texte"></p><div class="jauge-medias"><div></div></div></div>
+    <details id="manuel">
+      <summary>Saisir l'adresse à la main</summary>
+      <div class="ligne"><input id="adresse" placeholder="ex. 192.168.1.23:8000" autocomplete="off"><button class="bouton" id="btn-connecter">Se connecter</button></div>
+      <p id="msg-manuel" class="etat"></p>
+    </details>
+    <div class="ligne"><button class="bouton sombre" data-aller="principal">← Retour</button><button class="bouton sombre" id="btn-rechercher">↻ Chercher à nouveau</button></div>
+  </section>
+
+  <!-- héberger -->
+  <section id="p-heberger" class="panneau">
+    <h2>Héberger la partie</h2>
+    <div id="hote-arrete">
+      <p>Ce poste devient le <b>serveur de la classe</b> : il garde la progression de tous les élèves.
+        Les autres postes le trouveront automatiquement avec « Jouer ».</p>
+      <p class="etat">Laissez cette application ouverte pendant toute la séance.</p>
+      <div class="ligne"><button class="bouton sombre" data-aller="principal">← Retour</button><button class="bouton" id="btn-lancer">Lancer le serveur</button></div>
+    </div>
+    <div id="hote-actif" class="cache">
+      <p class="ok">✦ Le serveur est en marche.</p>
+      <p>Adresse pour les élèves (si la recherche automatique échoue) :</p>
+      <p id="adresses" class="adresses"></p>
+      <p class="etat">Mot de passe enseignant initial : <b>grimoire</b> (à changer dans Réglages).</p>
+      <div class="grille">
+        <button class="bouton" id="btn-jouer-local">⚔ Jouer sur ce poste</button>
+        <button class="bouton" id="btn-prof-local">📜 Espace enseignant</button>
+        <button class="bouton sombre" id="btn-oubli">🔑 Mot de passe oublié</button>
+        <button class="bouton sombre" id="btn-donnees">📁 Dossier des données (sauvegarde)</button>
+        <button class="bouton sombre" id="btn-arreter">■ Arrêter le serveur</button>
+      </div>
+      <div class="ligne"><button class="bouton sombre" data-aller="principal">← Menu principal</button></div>
+    </div>
+  </section>
+
+  <!-- paramètres -->
+  <section id="p-parametres" class="panneau">
+    <h2>Paramètres</h2>
+    <label class="case"><input type="checkbox" id="opt-plein"> Démarrer en plein écran (F11 pour basculer)</label>
+    <label class="case"><input type="checkbox" id="opt-eleve"> Poste élève : masquer « Héberger » et « Espace enseignant »</label>
+    <label class="curseur">🎵 Volume de la musique <input type="range" id="opt-vol-musique" min="0" max="1" step="0.05"></label>
+    <label class="curseur">🔔 Volume des effets (clics, victoire, défaite) <input type="range" id="opt-vol-effets" min="0" max="1" step="0.05"></label>
+    <label>Adresse du serveur mémorisée <input id="opt-adresse" placeholder="automatique" autocomplete="off"></label>
+    <div id="medias-param" class="medias">
+      <p><b>Images et musiques sur ce poste</b></p>
+      <p class="etat medias-texte"></p>
+      <div class="jauge-medias"><div></div></div>
+      <p class="etat">Elles sont copiées depuis le poste du professeur à chaque « Jouer », puis lues sur ce poste : le Wi-Fi ne sert plus qu'aux nouveaux fichiers. Pour préparer la salle avant la séance, lancez le serveur sur votre poste, puis cliquez ici sur chaque PC élève.</p>
+      <button class="bouton sombre" id="btn-medias">⬇ Copier maintenant depuis le serveur de la classe</button>
+    </div>
+    <div class="ligne"><button class="bouton sombre" data-aller="principal">← Retour</button><button class="bouton" id="btn-sauver">Enregistrer</button></div>
+  </section>
+</main>
+
+<script src="menu.js"></script>
+</body>
+</html>

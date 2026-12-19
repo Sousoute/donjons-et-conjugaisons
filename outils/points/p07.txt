@@ -1,0 +1,130 @@
+@donjon p07-synonymes | La Grève des Synonymes | synonymes | Un synonyme a un sens proche et la même classe grammaticale. | slime | Gluant Miroir | #00cec9
+qcm | Quel est le synonyme de « effrayé » ? | apeuré | courageux ; effrayant | Effrayé = qui a peur = apeuré. « Effrayant » veut dire « qui fait peur ».
+qcm | Quel est le synonyme de « rapide » ? | vif | lent ; vite | « vite » est un adverbe : un synonyme garde la même classe que le mot (ici un adjectif).
+qcm | Quel est le synonyme de « commencer » ? | débuter | finir ; commencement | « commencement » est un nom : il faut un verbe.
+qcm | Quel est le synonyme de « une demeure » ? | une maison | un départ ; un demeuré | Une demeure est un lieu où l'on habite.
+qcm | Quel est le synonyme de « triste » ? | mélancolique | joyeux ; tristesse | « tristesse » est un nom ; « joyeux » est un antonyme.
+qcm | Quel est le synonyme de « regarder » ? | observer | entendre ; regard | Observer = regarder avec attention.
+qcm | Quel est le synonyme de « un combat » ? | une bataille | une paix ; combattre | « combattre » est un verbe : il faut un nom.
+qcm | Quel est le synonyme de « gigantesque » ? | immense | minuscule ; géant | « géant » peut être un nom ; « immense » est l'adjectif au sens le plus proche.
+qcm | Quel est le synonyme de « dérober » ? | voler | donner ; dérouler | Dérober = prendre ce qui appartient à un autre.
+qcm | Quel est le synonyme de « habile » ? | adroit | maladroit ; habiller | Habile = qui fait bien les choses avec ses mains ou son esprit.
+qcm | Deux synonymes ont… | un sens proche | un sens contraire ; une orthographe proche | Les synonymes ont un sens proche, sans être toujours identiques.
+qcm | Quel est le synonyme de « hurler » ? | crier | chuchoter ; hurlement | Hurler = crier très fort.
+qcm | Quel est le synonyme de « joyeux » ? | gai | triste ; joie | Il faut un adjectif de sens proche.
+qcm | Quel est le synonyme de « un chemin » ? | un sentier | un champ ; cheminer | Il faut un nom.
+qcm | Quel est le synonyme de « terminer » ? | achever | commencer ; terminal | Il faut un verbe.
+qcm | Quel est le synonyme de « peureux » ? | craintif | hardi ; peur | Peureux = craintif.
+qcm | Quel est le synonyme de « beau » ? | magnifique | laid ; beauté | Il faut un adjectif.
+qcm | Quel est le synonyme de « un ennemi » ? | un adversaire | un allié ; ennemie | Il faut un nom de sens proche.
+qcm | Quel est le synonyme de « briser » ? | casser | réparer ; brise | Il faut un verbe.
+qcm | Quel est le synonyme de « calme » ? | paisible | agité ; calmer | Il faut un adjectif.
+@donjon p07-antonymes | La Rive des Contraires | antonymes | Un antonyme a un sens contraire. | chauvesouris | Contre-Vol | #0984e3
+qcm | Quel est l'antonyme de « courageux » ? | lâche | brave ; courage | Brave est un synonyme ; lâche est le contraire.
+qcm | Quel est l'antonyme de « monter » ? | descendre | grimper ; montée | Grimper est un synonyme.
+qcm | Quel est l'antonyme de « possible » ? | impossible | probable ; possibilité | Le préfixe im- donne ici le contraire.
+qcm | Quel est l'antonyme de « la guerre » ? | la paix | la bataille ; guerrier | Il faut un nom de sens contraire.
+qcm | Quel est l'antonyme de « obscur » ? | lumineux | sombre ; noir | Sombre et noir sont des synonymes.
+qcm | Quel est l'antonyme de « heureux » ? | malheureux | joyeux ; bonheur | Le préfixe mal- donne le contraire.
+qcm | Quel est l'antonyme de « accepter » ? | refuser | recevoir ; prendre | Accepter / refuser.
+qcm | Quel est l'antonyme de « ancien » ? | moderne | vieux ; antique | Vieux et antique ont un sens proche.
+qcm | Quel est l'antonyme de « toujours » ? | jamais | souvent ; parfois | Toujours / jamais sont deux adverbes contraires.
+qcm | Quel est l'antonyme de « légal » ? | illégal | égal ; légalité | Le préfixe il- donne le contraire.
+saisie | Écris l'antonyme de « visible » formé avec un préfixe. | invisible | Préfixe in- : invisible.
+qcm | Quel est l'antonyme de « avare » ? | généreux | radin ; pauvre | Radin est un synonyme familier ; pauvre n'est pas le contraire.
+qcm | Quel est l'antonyme de « large » ? | étroit | vaste ; largeur | Large / étroit.
+qcm | Quel est l'antonyme de « rapide » ? | lent | vif ; vitesse | Rapide / lent.
+qcm | Quel est l'antonyme de « le jour » ? | la nuit | le soleil ; le matin | Le jour / la nuit.
+qcm | Quel est l'antonyme de « attacher » ? | détacher | nouer ; lier | Préfixe dé-.
+qcm | Quel est l'antonyme de « propre » ? | sale | net ; propreté | Propre / sale.
+qcm | Quel est l'antonyme de « allumer » ? | éteindre | éclairer ; brûler | Allumer / éteindre.
+saisie | Écris l'antonyme de « content » formé avec un préfixe. | mécontent | Préfixe mé- : mécontent.
+qcm | Quel est l'antonyme de « intérieur » ? | extérieur | dedans ; inférieur | Intérieur / extérieur.
+@donjon p07-paronymes | Les Marais des Faux-Jumeaux | paronymes | Les paronymes se ressemblent mais n'ont pas le même sens. | spectre | Double Trompeur | #81ecec
+qcm | « Le chevalier a fait une … à la reine. » | révérence | référence | Une révérence est un salut ; une référence est une source.
+qcm | « Les oiseaux … vers le sud au printemps. » | émigrent | immigrent | Émigrer : quitter son pays. Immigrer : arriver dans un pays.
+qcm | « Le blessé a besoin d'une … . » | infusion | effusion | Une infusion est une boisson ; une effusion est une démonstration de sentiments.
+qcm | « Le dragon a un appétit … ! » | insatiable | insaisissable | Insatiable : qu'on ne peut rassasier. Insaisissable : qu'on ne peut attraper.
+qcm | « Il faut … le bon chemin. » | éviter | évier | Un évier est dans la cuisine !
+qcm | « La reine a été … de sa victoire. » | informée | infirmée | Infirmer = dire que c'est faux.
+qcm | « Le château a une … solide. » | armature | armure | L'armature est la charpente ; l'armure protège le guerrier.
+qcm | « Le juge va … une peine. » | infliger | affliger | Infliger une peine ; affliger = rendre triste.
+qcm | « Il a … son ami de lui rendre son livre. » | prié | pris | Prier quelqu'un = lui demander.
+qcm | Que sont des paronymes ? | Des mots qui se ressemblent mais ont des sens différents | Des mots de même sens ; Des mots de sens contraire | Les paronymes créent beaucoup de confusions.
+qcm | « La … du loup était effrayante. » | allure | allusion | L'allure, c'est l'apparence ou la vitesse.
+qcm | « Le marchand … ses tissus sur la place. » | étale | étable | Une étable abrite des vaches.
+qcm | « Mozart était un enfant … » | prodige | prodigue | Un prodige est exceptionnellement doué ; prodigue veut dire « qui dépense sans compter ».
+qcm | « Le capitaine … ses hommes au combat. » | conduit | construit | Conduire = mener.
+qcm | « Cette potion est … pour la santé. » | bénéfique | maléfique | Bénéfique = bon ; maléfique = mauvais : ce sont aussi des antonymes.
+qcm | « Le château a une … imposante. » | stature | statue | La stature est la taille ; une statue est une sculpture.
+qcm | « Le roi a … un nouvel ordre. » | émis | omis | Émettre = produire ; omettre = oublier.
+qcm | « Le voleur est entré par … » | effraction | infraction | L'effraction consiste à forcer une porte ; une infraction est une faute contre la loi.
+qcm | « Le directeur a prononcé une … » | allocution | allocation | Une allocution est un petit discours ; une allocation est une somme d'argent versée.
+qcm | « Le blessé souffre d'une … grave. » | fracture | facture | Une facture est une note à payer !
+@donjon p07-nuances | La Source des Nuances | nuances de sens | Les synonymes n'ont pas toujours la même force. | golem | Gardien Gradué | #55efc4
+qcm | Quel mot est le plus fort ? | terrifié | inquiet ; effrayé | Inquiet < effrayé < terrifié.
+qcm | Quel mot est le plus faible ? | tiède | chaud ; brûlant | Tiède < chaud < brûlant.
+qcm | Quel mot est le plus fort ? | énorme | grand ; gros | Énorme exprime une taille extrême.
+qcm | Quel mot est le plus faible ? | murmurer | parler ; hurler | Murmurer < parler < hurler.
+qcm | Quel mot est le plus fort ? | adorer | aimer ; apprécier | Apprécier < aimer < adorer.
+qcm | Quel mot est le plus fort ? | furieux | fâché ; agacé | Agacé < fâché < furieux.
+qcm | Quel mot est le plus faible ? | une brise | une tempête ; un vent | Brise < vent < tempête.
+qcm | Quel mot est le plus fort ? | épuisé | fatigué ; las | Épuisé : on n'a plus aucune force.
+qcm | Quel mot est le plus faible ? | sourire | rire ; éclater de rire | Sourire < rire < éclater de rire.
+qcm | Quel mot est le plus fort ? | délicieux | bon ; mangeable | Mangeable < bon < délicieux.
+qcm | Pourquoi choisir le synonyme le plus précis dans une rédaction ? | Pour dire exactement ce qu'on pense | Pour allonger le texte ; Pour éviter les accents | La précision du mot fait la qualité de l'écriture.
+qcm | Quel mot est le plus faible ? | une averse | un déluge ; une pluie torrentielle | L'averse est la pluie la moins forte.
+qcm | Quel mot est le plus fort ? | glacial | froid ; frais | Frais < froid < glacial.
+qcm | Quel mot est le plus faible ? | petit | minuscule ; microscopique | Petit < minuscule < microscopique.
+qcm | Quel mot est le plus fort ? | détester | ne pas aimer ; ne pas apprécier | Détester est le plus fort.
+qcm | Quel mot est le plus faible ? | marcher | courir ; galoper | Marcher < courir < galoper.
+qcm | Quel mot est le plus fort ? | hurler | parler ; crier | Parler < crier < hurler.
+qcm | Quel mot est le plus faible ? | une colline | une montagne ; un mont | La colline est la moins haute.
+qcm | Quel mot est le plus fort ? | stupéfait | surpris ; étonné | Étonné < surpris < stupéfait.
+qcm | Quel mot est le plus faible ? | une lueur | une lumière ; un éblouissement | Lueur < lumière < éblouissement.
+@donjon p07-relations | Le Phare des Relations | reconnaître la relation | Synonymes, antonymes ou paronymes ? | araignee | Tisseuse de Liens | #74b9ff
+qcm | « chaud / froid » : quelle relation ? | antonymes | synonymes ; paronymes | Sens contraires.
+qcm | « joli / beau » : quelle relation ? | synonymes | antonymes ; paronymes | Sens proches.
+qcm | « collision / collusion » : quelle relation ? | paronymes | synonymes ; antonymes | Ils se ressemblent mais n'ont pas le même sens.
+qcm | « vainqueur / vaincu » : quelle relation ? | antonymes | synonymes ; paronymes | L'un gagne, l'autre perd.
+qcm | « bâtir / construire » : quelle relation ? | synonymes | antonymes ; paronymes | Sens proches.
+qcm | « conjecture / conjoncture » : quelle relation ? | paronymes | synonymes ; antonymes | Une conjecture est une supposition ; une conjoncture est une situation.
+qcm | « sortir / entrer » : quelle relation ? | antonymes | synonymes ; paronymes | Sens contraires.
+qcm | « effroi / terreur » : quelle relation ? | synonymes | antonymes ; paronymes | Deux noms qui expriment une grande peur.
+qcm | « éruption / irruption » : quelle relation ? | paronymes | synonymes ; antonymes | Éruption d'un volcan ; irruption = entrée brutale.
+qcm | « allumer / éteindre » : quelle relation ? | antonymes | synonymes ; paronymes | Sens contraires.
+qcm | « rapide / prompt » : quelle relation ? | synonymes | antonymes ; paronymes | Prompt veut dire rapide.
+qcm | « percepteur / précepteur » : quelle relation ? | paronymes | synonymes ; antonymes | Le percepteur collecte les impôts ; le précepteur fait la classe.
+qcm | « dur / mou » : quelle relation ? | antonymes | synonymes ; paronymes | Sens contraires.
+qcm | « effrayer / épouvanter » : quelle relation ? | synonymes | antonymes ; paronymes | Sens proches.
+qcm | « affliger / infliger » : quelle relation ? | paronymes | synonymes ; antonymes | Formes proches, sens différents.
+qcm | « gentil / aimable » : quelle relation ? | synonymes | antonymes ; paronymes | Sens proches.
+qcm | « habile / maladroit » : quelle relation ? | antonymes | synonymes ; paronymes | Sens contraires.
+qcm | « recouvrir / recouvrer » : quelle relation ? | paronymes | synonymes ; antonymes | Recouvrir = couvrir ; recouvrer = retrouver.
+qcm | « remplir / vider » : quelle relation ? | antonymes | synonymes ; paronymes | Sens contraires.
+qcm | « un bateau / un navire » : quelle relation ? | synonymes | antonymes ; paronymes | Sens proches.
+@boss p07-boss | L'Hydre aux Trois Visages | synonymes, antonymes, paronymes | Évaluation : synonymes, antonymes, paronymes. Deux tentatives seulement. | dragon | L'Hydre aux Trois Visages | #00b894
+qcm | Synonyme de « effroyable » ? | terrifiant | rassurant ; effrayé | Effroyable = qui fait très peur.
+qcm | Synonyme de « s'enfuir » ? | se sauver | rester ; fuite | Il faut un verbe de sens proche.
+qcm | Synonyme de « un périple » ? | un voyage | un péril ; un retour | Attention au paronyme « péril » (danger).
+qcm | Synonyme de « robuste » ? | solide | fragile ; robustesse | Il faut un adjectif.
+qcm | Antonyme de « fréquent » ? | rare | souvent ; habituel | Fréquent / rare.
+qcm | Antonyme de « gagner » ? | perdre | vaincre ; remporter | Vaincre et remporter sont des synonymes.
+qcm | Antonyme de « patient » ? | impatient | calme ; patience | Préfixe im-.
+qcm | Antonyme de « rapprocher » ? | éloigner | approcher ; réunir | Rapprocher / éloigner.
+qcm | « L'… du volcan a détruit le village. » | éruption | irruption | Éruption volcanique.
+qcm | « Les voleurs ont fait … dans la salle. » | irruption | éruption | Faire irruption = entrer brutalement.
+qcm | « Ce vieillard est … de tous. » | respecté | respectueux | Respecté : que l'on respecte. Respectueux : qui respecte les autres.
+qcm | « Le chevalier porte une … en fer. » | armure | armature | L'armure protège le corps ; l'armature est une charpente.
+qcm | Quel mot est le plus fort ? | exténué | fatigué ; las | Exténué = totalement épuisé.
+qcm | Quel mot est le plus faible ? | content | heureux ; ravi | Content < heureux < ravi.
+qcm | « bavard / silencieux » : quelle relation ? | antonymes | synonymes ; paronymes | Sens contraires.
+qcm | « habiter / résider » : quelle relation ? | synonymes | antonymes ; paronymes | Sens proches.
+qcm | « éminent / imminent » : quelle relation ? | paronymes | synonymes ; antonymes | Éminent = remarquable ; imminent = qui va arriver très bientôt.
+qcm | « avancer / reculer » : quelle relation ? | antonymes | synonymes ; paronymes | Sens contraires.
+qcm | Pourquoi « vite » n'est-il pas un bon synonyme de « rapide » ? | Ce n'est pas la même classe grammaticale | Il est trop court ; Il n'a pas le même sens | « vite » est un adverbe, « rapide » un adjectif.
+qcm | « L'attaque est … : les ennemis sont aux portes ! » | imminente | éminente | Imminent = qui va se produire très bientôt.
+qcm | Synonyme de « la colère » ? | la fureur | le calme ; colérique | Il faut un nom.
+qcm | Antonyme de « la victoire » ? | la défaite | le triomphe ; la réussite | Victoire / défaite.
+saisie | Écris l'antonyme de « honnête » formé avec un préfixe. | malhonnête | Préfixe mal- : malhonnête.
+qcm | Des paronymes sont des mots… | proches par la forme, différents par le sens | proches par le sens ; contraires par le sens | Ils se ressemblent à l'écrit ou à l'oral.

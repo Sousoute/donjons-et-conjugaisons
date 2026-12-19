@@ -1,0 +1,130 @@
+@donjon p04-declarative | La Mare Déclarative | phrase déclarative | Elle donne une information. | slime | Limon Informatif | #55a630
+qcm | « Le soleil se lève à l'est. » Quel est le type de cette phrase ? | déclarative | interrogative ; injonctive ; exclamative | Elle donne une information et se termine par un point.
+qcm | À quoi sert une phrase déclarative ? | À donner une information | À poser une question ; À donner un ordre ; À exprimer une émotion forte | La phrase déclarative informe, raconte, décrit.
+qcm | Quel signe termine le plus souvent une phrase déclarative ? | le point | le point d'interrogation ; le point d'exclamation | La phrase déclarative se termine en général par un point.
+qcm | Laquelle de ces phrases est déclarative ? | Les dragons crachent du feu. | Les dragons crachent-ils du feu ? ; Crache du feu ! ; Quel feu terrible ! | Elle donne une information. Les autres posent une question, donnent un ordre, expriment une émotion.
+qcm | « Je me demande si le pont est solide. » Quel est le type de cette phrase ? | déclarative | interrogative ; injonctive | Il y a une idée de question, mais la phrase ne la pose pas directement et se termine par un point : elle est déclarative.
+qcm | « Le chevalier n'a pas peur. » Quel est le type de cette phrase ? | déclarative | exclamative ; injonctive | Une phrase négative peut être déclarative : elle donne une information.
+qcm | « Il fait froid ce matin. » Quel est le type de cette phrase ? | déclarative | interrogative ; exclamative ; injonctive | Elle donne une information sur le temps qu'il fait.
+qcm | « La princesse ouvre la porte du donjon. » Quel est le type de cette phrase ? | déclarative | interrogative ; injonctive ; exclamative | Elle raconte une action : elle est déclarative.
+qcm | Transforme en phrase déclarative : « Viens-tu demain ? » | Tu viens demain. | Viens demain ! ; Comme tu viens demain ! | La phrase déclarative affirme simplement : « Tu viens demain. »
+qcm | « Mon frère m'a demandé l'heure. » Quel est le type de cette phrase ? | déclarative | interrogative ; injonctive | Elle rapporte une question mais n'en pose pas : elle est déclarative.
+qcm | Combien y a-t-il de phrases déclaratives ? « Le loup approche. Fuyez ! Où aller ? Le village est loin. » | 2 | 1 ; 3 ; 4 | « Le loup approche. » et « Le village est loin. » donnent des informations.
+qcm | « Ce livre raconte l'histoire d'un pirate. » Quel est le type de cette phrase ? | déclarative | interrogative ; exclamative ; injonctive | Elle donne une information sur le livre.
+qcm | « Le dragon dort dans sa grotte. » Quel est le type de cette phrase ? | déclarative | interrogative ; exclamative | Elle donne une information.
+qcm | Par quel signe se termine le plus souvent une phrase déclarative ? | un point | un point d'interrogation ; deux-points | « Il pleut. »
+qcm | « Je me demande s'il viendra. » Quel est le type de cette phrase ? | déclarative | interrogative ; injonctive | Pas de point d'interrogation : c'est une question indirecte dans une phrase déclarative.
+qcm | « La forêt est immense. » Quel est le type de cette phrase ? | déclarative | exclamative ; injonctive | Simple information.
+qcm | Une phrase déclarative peut-elle être négative ? | Oui | Non ; Seulement à l'imparfait | « Il ne pleut pas. » est déclarative et négative.
+qcm | « Les élèves rangent leurs affaires. » Quel est le type de cette phrase ? | déclarative | injonctive ; interrogative | Elle raconte un fait.
+qcm | Transforme en phrase déclarative : « Est-il parti ? » | Il est parti. | Pars ! ; Qu'il est parti ! | On supprime l'inversion et le point d'interrogation.
+qcm | « Demain, nous irons au marché. » Quel est le type de cette phrase ? | déclarative | interrogative ; exclamative | Elle annonce une information.
+@donjon p04-interrogative | Le Bourbier des Questions | phrase interrogative | Elle pose une question. | chauvesouris | Questionneur Nocturne | #6c5ce7
+qcm | « Combien de dragons vivent ici ? » Quel est le type de cette phrase ? | interrogative | exclamative ; déclarative | Question sur la quantité.
+qcm | Quelle phrase est interrogative ? | Est-ce que tu as vu le dragon ? | Tu as vu le dragon. ; Regarde le dragon ! ; Quel dragon immense ! | « Est-ce que » et le point d'interrogation marquent la question.
+qcm | Quelle question est construite avec l'inversion du sujet ? | Viens-tu avec nous ? | Est-ce que tu viens avec nous ? ; Tu viens avec nous ? | Le sujet « tu » est placé après le verbe et relié par un trait d'union.
+qcm | Quel signe termine une phrase interrogative ? | le point d'interrogation | le point ; le point d'exclamation ; les points de suspension | La phrase interrogative se termine par « ? ».
+qcm | « Pourquoi le ciel est-il bleu ? » Quel mot interrogatif ouvre cette question ? | Pourquoi | ciel ; est ; bleu | « Pourquoi » interroge sur la cause.
+qcm | À laquelle de ces questions répond-on par oui ou par non ? | Aimes-tu les châteaux ? | Quand pars-tu ? ; Où habites-tu ? ; Qui a gagné ? | Sans mot interrogatif, la question porte sur toute la phrase : on répond oui ou non.
+qcm | « Tu viens ? » est une phrase… | interrogative | déclarative ; exclamative | À l'oral, l'intonation montante suffit ; à l'écrit, le point d'interrogation l'indique.
+qcm | Transforme en question avec inversion : « Il part demain. » | Part-il demain ? | Il part-il demain ? ; Est-il part demain ? | On place le pronom sujet après le verbe, avec un trait d'union.
+qcm | Transforme en question avec inversion : « Elle chante bien. » | Chante-t-elle bien ? | Chante-elle bien ? ; Elle chante-t-elle bien ? | Entre deux voyelles, on ajoute un -t- : chante-t-elle.
+qcm | « Je ne sais pas où il est. » Quel est le type de cette phrase ? | déclarative | interrogative | Pas de point d'interrogation : la question n'est pas posée directement, la phrase est déclarative.
+qcm | Lequel de ces mots n'est PAS un mot interrogatif ? | parce que | quand ; comment ; combien | « parce que » sert à répondre (il exprime la cause), pas à interroger.
+qcm | « Combien de chevaliers garde le roi ? » Quel est le type de cette phrase ? | interrogative | exclamative ; déclarative | « Combien » et le point d'interrogation marquent une question.
+qcm | « Où se cache le trésor ? » Quel est le type de cette phrase ? | interrogative | déclarative ; exclamative | Elle pose une question.
+qcm | Quelle phrase est interrogative ? | Est-ce que tu viens ? | Viens ! ; Tu viens. | « Est-ce que » + point d'interrogation.
+qcm | Quelle question est la plus soutenue (langage écrit) ? | Viens-tu ? | Tu viens ? ; Est-ce que tu viens ? | L'inversion du sujet est la forme la plus soutenue.
+qcm | Quel mot interrogatif sert à demander le moment ? | quand | où ; combien | Quand pars-tu ?
+qcm | Quel mot interrogatif sert à demander la cause ? | pourquoi | comment ; où | Pourquoi pleures-tu ?
+qcm | « Qui a ouvert la porte ? » Quel est le type de cette phrase ? | interrogative | exclamative ; injonctive | Question sur la personne.
+qcm | Transforme en phrase interrogative avec inversion : « Tu as faim. » | As-tu faim ? | Tu as faim ! ; Aie faim ! | On inverse le verbe et le sujet, avec un trait d'union.
+qcm | Quel mot interrogatif demande la quantité ? | combien | comment ; quel | Combien de dragons ?
+@donjon p04-injonctive | Le Gué des Ordres | phrase injonctive | Ordre, conseil ou interdiction : souvent à l'impératif. | golem | Golem Impérieux | #636e72
+qcm | « Prenez vos épées. » Quel est le type de cette phrase ? | injonctive | déclarative ; interrogative | Un ordre à l'impératif.
+qcm | À quoi sert une phrase injonctive ? | À donner un ordre, un conseil ou une interdiction | À donner une information ; À exprimer la surprise ; À poser une question | Injonctive vient d'« injonction » : un ordre.
+qcm | À quel mode est souvent le verbe d'une phrase injonctive ? | à l'impératif | au futur ; à l'imparfait | « Ferme », « Écoutez », « Partons » sont à l'impératif.
+qcm | Laquelle de ces phrases est injonctive ? | Ne touche pas à cette épée. | Tu ne touches pas à cette épée. ; Touches-tu à cette épée ? ; Quelle belle épée ! | Elle exprime une interdiction, avec un verbe à l'impératif.
+qcm | « Prenez vos cahiers ! » Quel est le type de cette phrase ? | injonctive | exclamative ; interrogative | Elle donne un ordre. Le point d'exclamation ne suffit pas à rendre une phrase exclamative.
+qcm | « Ne pas marcher sur la pelouse. » Quel est le type de cette phrase ? | injonctive | déclarative ; exclamative | Une interdiction peut s'exprimer avec un verbe à l'infinitif.
+qcm | « Soyons prudents dans la forêt. » Quel est le type de cette phrase ? | injonctive | déclarative ; interrogative | « Soyons » est à l'impératif : c'est un conseil.
+saisie | Transforme en ordre et écris seulement le verbe : « Tu ouvres le coffre. » | Ouvre | À l'impératif, les verbes en -er perdent le s avec « tu » : ouvre.
+saisie | Transforme en ordre et écris seulement le verbe : « Vous écoutez attentivement. » | Écoutez | À l'impératif, on supprime le sujet : écoutez.
+saisie | Transforme en ordre et écris seulement le verbe : « Nous partons maintenant. » | Partons | À l'impératif, on supprime le sujet : partons.
+qcm | « Range ta chambre, s'il te plaît. » Quel est le type de cette phrase ? | injonctive | déclarative ; interrogative | Même poli, c'est un ordre : la phrase est injonctive.
+qcm | Quelle phrase donne un conseil ? | Couvre-toi bien, il fait froid. | Il fait froid. ; Fait-il froid ? ; Qu'il fait froid ! | « Couvre-toi » est à l'impératif : c'est un conseil.
+qcm | « Ferme la porte. » Quel est le type de cette phrase ? | injonctive | déclarative ; exclamative | Elle donne un ordre.
+qcm | À quel mode le verbe d'une phrase injonctive est-il souvent conjugué ? | à l'impératif | au futur ; au passé simple | Ferme, fermons, fermez.
+qcm | « Défense de fumer. » Quel est le type de cette phrase ? | injonctive | déclarative ; interrogative | Une interdiction, même sans verbe conjugué.
+qcm | Quelle phrase est injonctive ? | Range ta chambre. | Tu ranges ta chambre. ; Ranges-tu ta chambre ? | Ordre à l'impératif.
+saisie | Conjugue « partir » à l'impératif, 2e personne du pluriel. | partez | Partez !
+saisie | Conjugue « chanter » à l'impératif, 2e personne du singulier. | chante | Pas de s à l'impératif pour les verbes en -er : chante !
+qcm | Une phrase injonctive peut-elle se terminer par un point ? | Oui | Non, toujours par un point d'exclamation ; Non, toujours par un point d'interrogation | « Prenez vos cahiers. »
+qcm | « Ne traverse pas la rivière ! » exprime… | une interdiction | une question ; une information | Phrase injonctive de forme négative.
+@donjon p04-exclamative | Le Cri du Marais | phrase exclamative | Elle exprime une émotion : joie, colère, surprise, peur… | spectre | Hurleur des Brumes | #fd79a8
+qcm | « Quel courage il a ! » Quel est le type de cette phrase ? | exclamative | injonctive ; interrogative ; déclarative | Elle exprime une émotion : l'admiration.
+qcm | À quoi sert une phrase exclamative ? | À exprimer une émotion ou un sentiment | À donner un ordre ; À poser une question ; À donner une simple information | Elle exprime la joie, la colère, la surprise, la peur…
+qcm | Quelle phrase est exclamative ? | Comme ce château est immense ! | Ce château est immense. ; Ce château est-il immense ? ; Visite ce château ! | « Comme » et le point d'exclamation expriment l'étonnement.
+qcm | « Sortez immédiatement ! » Quel est le type de cette phrase ? | injonctive | exclamative ; déclarative | Malgré le point d'exclamation, elle donne un ordre : elle est injonctive.
+qcm | Quel mot ouvre souvent une phrase exclamative ? | Comme | Pourquoi ; Est-ce que ; Où | « Comme », « Que », « Quel » ouvrent souvent une exclamation.
+qcm | « Que la nuit est sombre ! » Quel est le type de cette phrase ? | exclamative | interrogative ; injonctive | Elle exprime une émotion devant l'obscurité.
+qcm | « Hélas ! Le roi est mort. » Combien y a-t-il de phrases exclamatives ? | 1 | 0 ; 2 | « Hélas ! » exprime la tristesse ; « Le roi est mort. » est déclarative.
+qcm | Quelle émotion exprime « Quelle horreur ! » ? | le dégoût ou l'effroi | la joie ; l'ennui ; la fierté | « Horreur » renvoie à la peur ou au dégoût.
+qcm | Transforme en phrase exclamative : « Ce gâteau est délicieux. » | Comme ce gâteau est délicieux ! | Ce gâteau est-il délicieux ? ; Mange ce gâteau délicieux ! | « Comme… ! » exprime le plaisir.
+qcm | « Quel temps fera-t-il demain ? » Quel est le type de cette phrase ? | interrogative | exclamative ; déclarative | « Quel » peut aussi interroger : le point d'interrogation le montre.
+qcm | « Quel temps magnifique ! » Quel est le type de cette phrase ? | exclamative | interrogative ; injonctive | Elle exprime l'admiration.
+qcm | « Bravo ! » Quel est le type de cette phrase ? | exclamative | injonctive ; déclarative | Une phrase sans verbe peut être exclamative : elle exprime l'admiration.
+qcm | « Quel courage ! » Quel est le type de cette phrase ? | exclamative | interrogative ; déclarative | Elle exprime une émotion (l'admiration).
+qcm | « Comme la nuit est belle ! » Quel est le type de cette phrase ? | exclamative | interrogative ; injonctive | « Comme » + point d'exclamation : émotion.
+qcm | Par quel signe se termine une phrase exclamative ? | un point d'exclamation | un point ; un point d'interrogation | Il marque l'émotion.
+qcm | « Viens ici ! » Quel est le type de cette phrase ? | injonctive | exclamative ; déclarative | Attention : c'est un ordre ; le point d'exclamation ne suffit pas à rendre une phrase exclamative.
+qcm | « Quelle belle journée ! » Quel est le type de cette phrase ? | exclamative | interrogative ; injonctive | Émotion : la joie.
+qcm | Quelle émotion exprime « Hélas ! » ? | la tristesse | la joie ; l'ordre | Interjection de regret.
+qcm | Transforme en phrase exclamative : « Ce dragon est énorme. » | Que ce dragon est énorme ! | Ce dragon est-il énorme ? ; Sois énorme, dragon. | On ajoute « Que » et un point d'exclamation.
+qcm | « Quelle horreur ! » exprime… | le dégoût ou la peur | une question ; un ordre | Phrase exclamative.
+@donjon p04-negative | Les Eaux Négatives | forme négative | Ne… pas, ne… jamais, ne… plus, ne… rien, ne… personne. | araignee | Tisseuse du Non | #2d3436
+qcm | « Le dragon ne dort jamais. » À quelle forme est cette phrase ? | négative | affirmative | « ne… jamais » encadre le verbe : c'est la forme négative.
+qcm | Transforme à la forme négative : « Le chevalier a peur. » | Le chevalier n'a pas peur. | Le chevalier a pas peur. ; Le chevalier ne pas a peur. | La négation encadre le verbe : ne (n') + verbe + pas.
+qcm | Dans « Il ne voit personne », quel mot forme la négation avec « ne » ? | personne | voit ; il | « ne… personne » est une négation.
+qcm | Laquelle de ces phrases est à la forme négative ? | Je ne mange plus de bonbons. | Je mange plus de bonbons. ; Je mange beaucoup de bonbons. | Sans « ne », « je mange plus » signifie « davantage » : c'est affirmatif.
+qcm | « Il n'a rien vu. » Quels mots forment la négation ? | n' … rien | il … vu ; a … rien | « ne… rien » encadre l'auxiliaire « a ».
+qcm | Une phrase peut-elle être à la fois interrogative et négative ? | Oui, par exemple « Ne viens-tu pas ? » | Non, jamais ; Seulement si elle est exclamative | Le type (interrogatif) et la forme (négative) se combinent.
+qcm | Transforme à la forme négative : « Nous allons souvent au château. » | Nous n'allons jamais au château. | Nous allons jamais au château. ; Nous n'allons souvent au château. | Le contraire de « souvent » est « ne… jamais ».
+qcm | « Ne cours pas dans le couloir. » Quels sont le type et la forme de cette phrase ? | injonctive et négative | déclarative et négative ; injonctive et affirmative | C'est une interdiction (injonctive) à la forme négative (ne… pas).
+qcm | Transforme à la forme affirmative : « Elle ne chante plus. » | Elle chante encore. | Elle chante plus. ; Elle ne chante. | Le contraire de « ne… plus » est « encore » ou « toujours ».
+qcm | À l'écrit, quel mot ne faut-il pas oublier dans la négation ? | ne | pas ; plus | À l'oral on dit souvent « J'ai pas faim » ; à l'écrit, on écrit « Je n'ai pas faim ».
+qcm | « Personne n'est venu. » À quelle forme est cette phrase ? | négative | affirmative | « Personne… ne » est une négation.
+qcm | Transforme à la forme négative : « Il y a quelqu'un dans la tour. » | Il n'y a personne dans la tour. | Il y a personne dans la tour. ; Il n'y a quelqu'un dans la tour. | Le contraire de « quelqu'un » est « ne… personne ».
+qcm | Quelle phrase est à la forme négative ? | Il ne sort jamais. | Il sort souvent. ; Sort-il ? | « ne… jamais » encadre le verbe.
+qcm | Transforme à la forme négative : « Je vois quelqu'un. » | Je ne vois personne. | Je ne vois pas quelqu'un. ; Je vois personne. | Quelqu'un → ne… personne.
+qcm | Transforme à la forme négative : « Il mange encore. » | Il ne mange plus. | Il ne mange pas encore. ; Il mange plus. | Encore → ne… plus.
+qcm | Transforme à la forme négative : « Elle a tout compris. » | Elle n'a rien compris. | Elle a rien compris. ; Elle n'a compris tout. | Tout → ne… rien.
+qcm | Dans une phrase négative écrite, peut-on oublier le « ne » ? | Non | Oui, toujours ; Oui, si la phrase est courte | À l'écrit, le « ne » est obligatoire.
+qcm | Où se placent « ne » et « pas » avec un temps composé ? | autour de l'auxiliaire | autour du participe ; après le participe | Il n'a pas mangé.
+qcm | « Personne ne parle. » Cette phrase est… | négative | affirmative ; interrogative | « Personne ne » est une négation.
+qcm | Transforme à la forme négative : « Nous allons toujours au parc. » | Nous n'allons jamais au parc. | Nous n'allons pas toujours au parc. ; Nous allons jamais au parc. | Toujours → ne… jamais.
+@boss p04-boss | La Reine des Marais | types et formes de phrase | Évaluation : les quatre types de phrase et la forme négative. Deux tentatives seulement. | dragon | La Reine des Marais | #00b894
+qcm | « Le vent souffle sur la lande. » Quel est le type de cette phrase ? | déclarative | interrogative ; injonctive ; exclamative | Elle donne une information.
+qcm | « Qui a volé la couronne ? » Quel est le type de cette phrase ? | interrogative | déclarative ; injonctive ; exclamative | Elle pose une question.
+qcm | « Rends-moi cette couronne. » Quel est le type de cette phrase ? | injonctive | déclarative ; interrogative ; exclamative | Elle donne un ordre (impératif).
+qcm | « Quelle tempête ! » Quel est le type de cette phrase ? | exclamative | injonctive ; interrogative ; déclarative | Elle exprime une émotion.
+qcm | « Taisez-vous ! » Quel est le type de cette phrase ? | injonctive | exclamative ; déclarative | C'est un ordre ; le « ! » ne suffit pas à rendre une phrase exclamative.
+qcm | « Je me demande qui a volé la couronne. » Quel est le type de cette phrase ? | déclarative | interrogative ; exclamative | La question est rapportée, pas posée : la phrase se termine par un point.
+qcm | « Que tu es grand ! » Quel est le type de cette phrase ? | exclamative | interrogative ; injonctive | « Que… ! » exprime l'étonnement.
+qcm | « Ne pas déranger. » Quel est le type de cette phrase ? | injonctive | déclarative ; exclamative | C'est une interdiction, à l'infinitif.
+qcm | « Partez-vous ce soir ? » Quel est le type de cette phrase ? | interrogative | injonctive ; déclarative | Inversion du sujet et point d'interrogation : c'est une question.
+qcm | « Comme il pleut ! » Quel est le type de cette phrase ? | exclamative | déclarative ; injonctive | « Comme… ! » exprime une émotion.
+qcm | Quelle phrase est à la forme négative ? | Le roi n'aime aucune fête. | Le roi aime toutes les fêtes. ; Le roi aime beaucoup les fêtes. ; Le roi aime-t-il les fêtes ? | « ne… aucune » est une négation.
+qcm | Transforme à la forme négative : « Tu as compris. » | Tu n'as pas compris. | Tu as pas compris. ; Tu n'as compris. | ne (n') + auxiliaire + pas.
+qcm | Transforme en question avec inversion : « Vous aimez les énigmes. » | Aimez-vous les énigmes ? | Vous aimez-vous les énigmes ? ; Aimez vous les énigmes. | Le sujet passe après le verbe, avec un trait d'union.
+qcm | Transforme en question avec inversion : « Il arrive. » | Arrive-t-il ? | Arrive-il ? ; Il arrive-t-il ? | Entre deux voyelles, on ajoute -t- : arrive-t-il.
+saisie | Transforme en ordre et écris seulement le verbe : « Tu chantes plus fort. » | Chante | Verbe en -er à l'impératif avec « tu » : pas de s, chante.
+qcm | « Ne viens-tu pas ? » Quels sont le type et la forme de cette phrase ? | interrogative et négative | déclarative et négative ; interrogative et affirmative | Question (interrogative) avec « ne… pas » (négative).
+qcm | « N'oublie jamais ta promesse. » Quels sont le type et la forme de cette phrase ? | injonctive et négative | exclamative et négative ; injonctive et affirmative | Ordre (impératif) avec « ne… jamais ».
+qcm | « Quel est ton nom ? » Quel est le type de cette phrase ? | interrogative | exclamative ; déclarative | « Quel » interroge ici : le « ? » le montre.
+qcm | « Ne touchez pas à ce grimoire. » Quel est le type de cette phrase ? | injonctive | déclarative ; exclamative | Une interdiction à l'impératif, de forme négative.
+qcm | Combien existe-t-il de types de phrase ? | 4 | 2 ; 3 ; 5 | Déclarative, interrogative, injonctive, exclamative.
+qcm | Combien y a-t-il de phrases interrogatives ? « Où es-tu ? Réponds ! Je t'attends. Es-tu perdu ? » | 2 | 1 ; 3 ; 4 | « Où es-tu ? » et « Es-tu perdu ? ».
+qcm | « Il ne reste rien du château. » À quelle forme est cette phrase ? | négative | affirmative | « ne… rien » est une négation.
+qcm | Transforme en phrase injonctive : « Tu dois te taire. » | Tais-toi. | Te tais-tu ? ; Tu te tais. | L'impératif « Tais-toi » donne l'ordre.
+qcm | « Quelle joie de vous revoir ! » Quel est le type de cette phrase ? | exclamative | interrogative ; déclarative | Elle exprime la joie.

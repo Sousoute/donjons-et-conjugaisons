@@ -1,0 +1,130 @@
+@donjon p06-a | La Crypte du A | a / à | a (verbe avoir) ou à (préposition) ? Remplace par « avait ». | chauvesouris | Écho Grinçant | #636e72
+qcm | Complète : « Il … perdu son épée. » | a | à | On peut dire « il avait perdu » : c'est le verbe avoir.
+qcm | Complète : « Nous allons … la forêt. » | à | a | On ne peut pas dire « nous allons avait la forêt » : c'est la préposition à.
+qcm | Complète : « Léa … un chat noir. » | a | à | « Léa avait un chat noir » : verbe avoir.
+qcm | Complète : « Il habite … Paris. » | à | a | « Il habite avait Paris » est impossible : préposition à.
+qcm | Complète : « La sorcière … peur des loups. » | a | à | « La sorcière avait peur » : verbe avoir.
+qcm | Complète : « C'est une machine … laver. » | à | a | Impossible de dire « avait laver » : préposition à.
+qcm | Complète : « Mon frère … douze ans. » | a | à | « Mon frère avait douze ans » : verbe avoir.
+qcm | Complète : « Il a donné son pain … un mendiant. » | à | a | « donné avait un mendiant » est impossible : préposition.
+qcm | Complète : « Elle … enfin trouvé la clé. » | a | à | « Elle avait trouvé » : auxiliaire avoir.
+qcm | Complète : « Je pars … huit heures. » | à | a | Préposition : elle introduit une heure.
+qcm | Quel est le meilleur moyen de choisir entre « a » et « à » ? | Remplacer par « avait » | Regarder si le mot suivant est un nom ; Regarder la longueur de la phrase | Si « avait » fonctionne, on écrit « a » sans accent.
+qcm | Complète : « Ce chevalier … un cheval … la crinière blanche. » | a / à | à / a ; a / a | « Il avait un cheval » puis « un cheval avait la crinière » est impossible : à.
+qcm | Complète : « Il … froid. » | a | à | « Il avait froid ».
+qcm | Complète : « Elle pense … son grand-père. » | à | a | « pense avait » est impossible.
+qcm | Complète : « Le marchand … vendu sa charrette. » | a | à | « avait vendu ».
+qcm | Complète : « Une tasse … café. » | à | a | Préposition.
+qcm | Complète : « Qui … parlé ? » | a | à | « Qui avait parlé ? »
+qcm | Complète : « Il est … l'école. » | à | a | Préposition de lieu.
+qcm | Complète : « On … gagné ! » | a | à | « On avait gagné ».
+qcm | Complète : « J'ai un problème … résoudre. » | à | a | « avait résoudre » est impossible.
+@donjon p06-et | La Chapelle du ET | et / est | et (addition) ou est (verbe être) ? Remplace par « était » ou « et puis ». | spectre | Spectre Moqueur | #b2bec3
+qcm | Complète : « Le ciel … gris. » | est | et | « Le ciel était gris » : verbe être.
+qcm | Complète : « J'ai acheté du pain … du lait. » | et | est | « du pain et puis du lait » : conjonction de coordination.
+qcm | Complète : « Ma sœur … malade. » | est | et | « Ma sœur était malade » : verbe être.
+qcm | Complète : « Le chat … le chien dorment. » | et | est | On additionne deux sujets : et.
+qcm | Complète : « Il … parti tôt. » | est | et | « Il était parti » : auxiliaire être.
+qcm | Complète : « Elle chante … danse. » | et | est | « Elle chante et puis danse » : coordination.
+qcm | Complète : « Ce château … hanté. » | est | et | « Ce château était hanté » : verbe être.
+qcm | Complète : « Il fait froid … humide. » | et | est | Coordination de deux adjectifs.
+qcm | Complète : « Qui … là ? » | est | et | « Qui était là ? » : verbe être.
+qcm | Complète : « Le prince … arrivé … la princesse aussi. » | est / et | et / est ; est / est | « Le prince était arrivé », puis « et puis la princesse aussi ».
+qcm | Quel est le meilleur moyen de choisir entre « et » et « est » ? | Remplacer par « était » | Remplacer par « avait » ; Regarder s'il y a une virgule | Si « était » fonctionne, on écrit « est ».
+qcm | Complète : « La porte … ouverte … le vent entre. » | est / et | et / est ; est / est | « La porte était ouverte », « et puis le vent entre ».
+qcm | Complète : « Le dragon … endormi. » | est | et | « était endormi ».
+qcm | Complète : « Lise … Tom jouent. » | et | est | Coordination.
+qcm | Complète : « C'… vrai. » | est | et | « C'était vrai ».
+qcm | Complète : « Il court … il saute. » | et | est | « et puis il saute ».
+qcm | Complète : « L'eau … froide. » | est | et | « était froide ».
+qcm | Complète : « Grand … fort, il soulève le rocher. » | et | est | Coordination de deux adjectifs.
+qcm | Complète : « Où … le chemin ? » | est | et | « Où était le chemin ? »
+qcm | Complète : « Le pain … le fromage sont sur la table. » | et | est | Coordination de deux sujets.
+@donjon p06-son | Le Caveau de SON | son / sont | son (déterminant) ou sont (verbe être) ? Remplace par « étaient ». | loup | Loup des Tombes | #dfe6e9
+qcm | Complète : « Ils … fatigués. » | sont | son | « Ils étaient fatigués » : verbe être.
+qcm | Complète : « Il a perdu … chapeau. » | son | sont | « Il a perdu étaient chapeau » est impossible : déterminant (le sien).
+qcm | Complète : « Les loups … affamés. » | sont | son | « Les loups étaient affamés » : verbe être.
+qcm | Complète : « Elle range … cartable. » | son | sont | Déterminant possessif : son cartable = le sien.
+qcm | Complète : « Où … mes clés ? » | sont | son | « Où étaient mes clés ? » : verbe être.
+qcm | Complète : « Le roi aime … royaume. » | son | sont | Déterminant possessif devant un nom.
+qcm | Complète : « Mes amis … venus. » | sont | son | « Mes amis étaient venus » : auxiliaire être.
+qcm | Complète : « Le chien remue … bout de queue. » | son | sont | Déterminant possessif devant « bout ».
+qcm | Complète : « Ces potions … dangereuses. » | sont | son | « Ces potions étaient dangereuses » : verbe être.
+qcm | Complète : « … épée brille. » | Son | Sont | Déterminant : son épée (on dit « son » devant un nom féminin qui commence par une voyelle).
+qcm | Comment vérifier qu'il faut écrire « sont » ? | On peut le remplacer par « étaient » | On peut le remplacer par « le sien » ; Il est toujours en début de phrase | « sont » est le verbe être au présent, 3e personne du pluriel.
+qcm | Complète : « Les élèves … dans … classe. » | sont / leur | son / leur ; sont / son | Le premier est le verbe être. Le second : plusieurs élèves → « leur », pas « son ».
+qcm | Complète : « Il prend … sac. » | son | sont | Déterminant possessif.
+qcm | Complète : « Les chevaux … rapides. » | sont | son | « étaient rapides ».
+qcm | Complète : « Elle aime … village. » | son | sont | « le sien ».
+qcm | Complète : « Ils … partis. » | sont | son | « étaient partis ».
+qcm | Complète : « … chien aboie. » | Son | Sont | Déterminant devant un nom.
+qcm | Complète : « Mes gants … mouillés. » | sont | son | « étaient mouillés ».
+qcm | Complète : « Le dragon protège … trésor. » | son | sont | Déterminant possessif.
+qcm | Complète : « Où … tes bottes ? » | sont | son | « Où étaient tes bottes ? »
+@donjon p06-on | La Tombe du ON | on / ont | on (pronom) ou ont (verbe avoir) ? Remplace par « avaient » ou « il ». | golem | Gisant de Pierre | #636e72
+qcm | Complète : « … entend des pas. » | On | Ont | « Il entend des pas » : pronom sujet.
+qcm | Complète : « Ils … faim. » | ont | on | « Ils avaient faim » : verbe avoir.
+qcm | Complète : « Les chevaliers … gagné. » | ont | on | « Les chevaliers avaient gagné » : auxiliaire avoir.
+qcm | Complète : « … part demain. » | On | Ont | « Il part demain » : pronom.
+qcm | Complète : « Mes parents … une maison. » | ont | on | « Mes parents avaient une maison » : verbe avoir.
+qcm | Complète : « Le soir, … allume les bougies. » | on | ont | « il allume » : pronom sujet.
+qcm | Complète : « Elles … peur du noir. » | ont | on | « Elles avaient peur » : verbe avoir.
+qcm | Complète : « … dit que ce cimetière est hanté. » | On | Ont | « Il dit » : pronom sujet.
+qcm | Complète : « Les dragons … des ailes immenses. » | ont | on | « Les dragons avaient des ailes » : verbe avoir.
+qcm | Complète : « Quand … a peur, … tremble. » | on / on | ont / on ; on / ont | Deux fois le pronom : « quand il a peur, il tremble ».
+qcm | Quel indice montre qu'il faut écrire « on » ? | On peut le remplacer par « il » | On peut le remplacer par « avaient » ; Il est suivi d'un nom | « on » est un pronom sujet, comme « il ».
+qcm | Complète : « Les enfants … dit qu'… les attendait. » | ont / on | on / ont ; ont / ont | « Les enfants avaient dit », puis « qu'il les attendait ».
+qcm | Complète : « … arrive ! » | On | Ont | « Il arrive ».
+qcm | Complète : « Ils … soif. » | ont | on | « avaient soif ».
+qcm | Complète : « … ne sait jamais. » | On | Ont | « Il ne sait jamais ».
+qcm | Complète : « Les loups … hurlé. » | ont | on | « avaient hurlé ».
+qcm | Complète : « Mes amis … un chien. » | ont | on | « avaient un chien ».
+qcm | Complète : « Ici, … parle français. » | on | ont | « il parle ».
+qcm | Complète : « Elles … tout entendu. » | ont | on | « avaient tout entendu ».
+qcm | Complète : « Demain, … ira au château. » | on | ont | « il ira ».
+@donjon p06-ou | Le Puits du OÙ | ou / où | ou (choix) ou où (lieu, temps) ? Remplace par « ou bien ». | araignee | Tisseuse des Tombes | #2d3436
+qcm | Complète : « Veux-tu du thé … du café ? » | ou | où | « du thé ou bien du café » : choix.
+qcm | Complète : « … vas-tu ? » | Où | Ou | Question sur le lieu : où.
+qcm | Complète : « C'est la maison … je suis né. » | où | ou | « ou bien je suis né » ne veut rien dire : où indique le lieu.
+qcm | Complète : « Pile … face ? » | ou | où | « Pile ou bien face » : choix.
+qcm | Complète : « Le jour … il est parti, il pleuvait. » | où | ou | Ici, où indique un moment (le jour où).
+qcm | Complète : « Tu viens … tu restes ? » | ou | où | « Tu viens ou bien tu restes » : choix.
+qcm | Complète : « Je ne sais pas … est le trésor. » | où | ou | Le lieu du trésor : où.
+qcm | Complète : « Prends l'épée … le bouclier. » | ou | où | Choix : ou bien.
+qcm | Complète : « D'… viens-tu ? » | où | ou | Question sur le lieu d'origine : d'où.
+qcm | Complète : « Rouge … bleu, choisis ! » | ou | où | Choix entre deux couleurs.
+qcm | Quel est le meilleur test pour « ou » sans accent ? | Le remplacer par « ou bien » | Le remplacer par « là » ; Regarder s'il y a un point d'interrogation | Si « ou bien » convient, pas d'accent.
+qcm | Complète : « La grotte … dort le dragon est-elle au nord … au sud ? » | où / ou | ou / où ; où / où | Le lieu (où dort le dragon), puis le choix (ou bien au sud).
+qcm | Complète : « Chaud … froid ? » | ou | où | Choix.
+qcm | Complète : « … habites-tu ? » | Où | Ou | Lieu.
+qcm | Complète : « L'endroit … nous dormons est calme. » | où | ou | Lieu.
+qcm | Complète : « Un chat … un chien ? » | ou | où | Choix.
+qcm | Complète : « Au moment … il entra, tout se tut. » | où | ou | Temps.
+qcm | Complète : « Aujourd'hui … demain, peu importe. » | ou | où | Choix.
+qcm | Complète : « Par … passer ? » | où | ou | Lieu.
+qcm | Complète : « Tu lis … tu dessines ? » | ou | où | Choix.
+@boss p06-boss | Le Nécromancien des Échos | homophones grammaticaux | Évaluation : tous les homophones. Deux tentatives seulement. | dragon | Le Nécromancien des Échos | #6c5ce7
+qcm | Complète : « Le loup … faim. » | a | à | « Le loup avait faim ».
+qcm | Complète : « Je vais … la plage. » | à | a | Préposition.
+qcm | Complète : « La nuit … tombée. » | est | et | « La nuit était tombée ».
+qcm | Complète : « Un chat … une souris. » | et | est | Coordination.
+qcm | Complète : « Les fantômes … là. » | sont | son | « étaient là ».
+qcm | Complète : « Il cherche … chemin. » | son | sont | Déterminant possessif.
+qcm | Complète : « … a frappé à la porte. » | On | Ont | « Il a frappé ».
+qcm | Complète : « Ils … fini. » | ont | on | « Ils avaient fini ».
+qcm | Complète : « … est ma lampe ? » | Où | Ou | Question sur le lieu.
+qcm | Complète : « Le jour … la nuit ? » | ou | où | Choix.
+qcm | Complète : « Elle … une robe … fleurs. » | a / à | à / a ; a / a | « Elle avait une robe », puis préposition.
+qcm | Complète : « Le château … vieux … sombre. » | est / et | et / est ; est / est | « était vieux », puis « et puis sombre ».
+qcm | Complète : « Mes amis … arrivés avec … chien. » | sont / leur | son / leur ; sont / son | Verbe être, puis plusieurs propriétaires : leur.
+qcm | Complète : « … dit qu'ils … vu un fantôme. » | On / ont | Ont / on ; On / on | « Il dit », puis « ils avaient vu ».
+qcm | Complète : « Le village … je suis né. » | où | ou | Lieu.
+qcm | Complète : « Il n'… pas peur. » | a | à | « Il n'avait pas peur ».
+qcm | Complète : « C'est … toi de jouer. » | à | a | Préposition.
+qcm | Complète : « Qui … le plus fort ? » | est | et | « Qui était le plus fort ? »
+qcm | Complète : « Ses mains … froides. » | sont | son | « étaient froides ».
+qcm | Complète : « Quand … est seul, … a peur. » | on / on | ont / ont ; on / ont | Deux fois « il ».
+qcm | Complète : « Tu préfères la mer … la montagne ? » | ou | où | Choix.
+qcm | Complète : « Il … rentré … minuit. » | est / à | et / à ; est / a | « était rentré », puis préposition.
+qcm | Complète : « Les sorcières … leurs balais. » | ont | on | « avaient leurs balais ».
+qcm | Pour choisir entre « a » et « à », je remplace par… | avait | était ; étaient | « a » est le verbe avoir : il avait.

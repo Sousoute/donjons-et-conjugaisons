@@ -1,0 +1,18 @@
+# Construction de l'application
+application/node_modules/
+application/dist/
+distribution/
+*.AppImage
+*.zip
+__pycache__/
+*.pyc
+
+# Données réelles (élèves, réglages, médias) : jamais dans le dépôt (RGPD)
+donnees/*
+!donnees/contenu.json
+eleves.json
+config.json
+journal*.jsonl
+village.json
+voix.json
+medias/

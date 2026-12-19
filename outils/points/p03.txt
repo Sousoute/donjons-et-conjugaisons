@@ -1,0 +1,130 @@
+@donjon p03-present | L'Arche du Présent | présent | Conjugue et reconnais le présent de l'indicatif. | slime | Gluant du Présent | #27ae60
+saisie | Conjugue « chanter » au présent : nous … | chantons | Au présent, les verbes en -er font : -e, -es, -e, -ons, -ez, -ent.
+saisie | Conjugue « finir » au présent : ils … | finissent | Les verbes comme finir (2e groupe) prennent -iss- au pluriel : ils finissent.
+saisie | Conjugue « être » au présent : vous … | êtes | être : je suis, tu es, il est, nous sommes, vous êtes, ils sont.
+saisie | Conjugue « avoir » au présent : ils … | ont | avoir : j'ai, tu as, il a, nous avons, vous avez, ils ont.
+saisie | Conjugue « aller » au présent : je … | vais | aller : je vais, tu vas, il va, nous allons, vous allez, ils vont.
+saisie | Conjugue « faire » au présent : vous … | faites | Attention : vous faites (et non « vous faisez »).
+qcm | Pour un verbe en -er, quelle est la terminaison du présent avec « tu » ? | -es | -e ; -s ; -ent | tu chantes, tu manges : -es.
+qcm | Dans quelle phrase le verbe est-il au présent ? | Le dragon dort dans sa caverne. | Le dragon dormait dans sa caverne. ; Le dragon dormira dans sa caverne. ; Le dragon dormit dans sa caverne. | « dort » est au présent. Les autres verbes sont à l'imparfait, au futur et au passé simple.
+saisie | Conjugue « prendre » au présent : nous … | prenons | prendre : je prends, nous prenons, ils prennent.
+saisie | Conjugue « pouvoir » au présent : je … | peux | pouvoir : je peux, tu peux, il peut.
+qcm | Dans « Chaque matin, le coq chante », pourquoi emploie-t-on le présent ? | Pour une action habituelle | Pour une action terminée dans le passé ; Pour une action future | Le présent exprime ici une habitude (chaque matin).
+saisie | Conjugue « dire » au présent : vous … | dites | Attention : vous dites (et non « vous disez »), comme vous faites et vous êtes.
+saisie | Conjugue « finir » au présent, avec « nous ». | finissons | 2e groupe : nous finissons.
+saisie | Conjugue « aller » au présent, avec « ils ». | vont | Aller : ils vont.
+saisie | Conjugue « dire » au présent, avec « vous ». | dites | Vous dites (comme vous faites, vous êtes).
+saisie | Conjugue « prendre » au présent, avec « il ». | prend | Il prend (avec un d).
+qcm | Quelle forme est au présent ? | nous chantons | nous chantions ; nous chanterons | -ons sans i : présent.
+saisie | Conjugue « pouvoir » au présent, avec « je ». | peux | Je peux (avec un x).
+qcm | Quelle est la terminaison des verbes en -er au présent avec « tu » ? | -es | -s ; -e | Tu chantes.
+saisie | Conjugue « voir » au présent, avec « ils ». | voient | Ils voient.
+@donjon p03-imparfait | Le Puits de l'Imparfait | imparfait | -ais, -ais, -ait, -ions, -iez, -aient : pour tous les verbes. | spectre | Ombre d'Autrefois | #a29bfe
+saisie | Conjugue « chanter » à l'imparfait : je … | chantais | Imparfait : -ais, -ais, -ait, -ions, -iez, -aient.
+saisie | Conjugue « finir » à l'imparfait : nous … | finissions | On part du radical de « nous » au présent (nous finiss-ons) et on ajoute -ions.
+saisie | Conjugue « être » à l'imparfait : ils … | étaient | être à l'imparfait : j'étais, tu étais, il était, nous étions, vous étiez, ils étaient.
+saisie | Conjugue « avoir » à l'imparfait : tu … | avais | avoir à l'imparfait : j'avais, tu avais, il avait.
+saisie | Conjugue « manger » à l'imparfait : il … | mangeait | On garde le e après le g pour garder le son « je » : il mangeait.
+saisie | Conjugue « commencer » à l'imparfait : je … | commençais | Le ç garde le son « s » devant le a : je commençais.
+qcm | Quelles sont les terminaisons de l'imparfait ? | -ais, -ais, -ait, -ions, -iez, -aient | -e, -es, -e, -ons, -ez, -ent ; -rai, -ras, -ra, -rons, -rez, -ront ; -ai, -as, -a, -âmes, -âtes, -èrent | Ces terminaisons sont les mêmes pour tous les verbes à l'imparfait.
+qcm | Dans quelle phrase le verbe est-il à l'imparfait ? | Autrefois, les chevaliers portaient une armure. | Les chevaliers portent une armure. ; Les chevaliers porteront une armure. ; Les chevaliers portèrent une armure. | « portaient » : terminaison -aient de l'imparfait.
+saisie | Conjugue « faire » à l'imparfait : vous … | faisiez | Radical « fais- » + -iez : vous faisiez.
+saisie | Conjugue « aller » à l'imparfait : nous … | allions | Radical « all- » + -ions : nous allions.
+qcm | « Nous criions » est à quel temps ? | imparfait | présent ; futur simple ; passé simple | cri- + -ions : à l'imparfait, on écrit deux i même si on les entend à peine.
+saisie | Conjugue « voir » à l'imparfait : ils … | voyaient | Radical « voy- » (nous voyons) + -aient.
+saisie | Conjugue « chanter » à l'imparfait, avec « nous ». | chantions | -ions.
+saisie | Conjugue « faire » à l'imparfait, avec « il ». | faisait | Il faisait.
+saisie | Conjugue « aller » à l'imparfait, avec « ils ». | allaient | -aient.
+saisie | Conjugue « finir » à l'imparfait, avec « je ». | finissais | Je finissais.
+qcm | Quelle forme est à l'imparfait ? | vous preniez | vous prenez ; vous prendrez | -iez : imparfait.
+saisie | Conjugue « manger » à l'imparfait, avec « tu ». | mangeais | On garde le e : tu mangeais.
+saisie | Conjugue « commencer » à l'imparfait, avec « elle ». | commençait | Cédille devant a : elle commençait.
+qcm | Les terminaisons de l'imparfait sont-elles les mêmes pour tous les verbes ? | Oui | Non ; Seulement pour le 1er groupe | -ais, -ais, -ait, -ions, -iez, -aient.
+@donjon p03-futur | La Tour du Futur | futur simple | Le futur fait toujours entendre un « r » : -rai, -ras, -ra, -rons, -rez, -ront. | chauvesouris | Augure du Futur | #00cec9
+saisie | Conjugue « chanter » au futur : je … | chanterai | Futur des verbes en -er : infinitif + -ai, -as, -a, -ons, -ez, -ont.
+saisie | Conjugue « finir » au futur : nous … | finirons | finir + -ons : nous finirons.
+saisie | Conjugue « être » au futur : tu … | seras | être au futur : je serai, tu seras, il sera.
+saisie | Conjugue « avoir » au futur : ils … | auront | avoir au futur : j'aurai, tu auras, ils auront.
+saisie | Conjugue « aller » au futur : je … | irai | aller change de radical au futur : j'irai, tu iras, il ira.
+saisie | Conjugue « faire » au futur : vous … | ferez | faire au futur : je ferai, vous ferez.
+saisie | Conjugue « voir » au futur : il … | verra | voir au futur : je verrai, il verra (deux r).
+saisie | Conjugue « venir » au futur : nous … | viendrons | venir au futur : je viendrai, nous viendrons.
+qcm | Dans quelle phrase le verbe est-il au futur ? | Demain, nous partirons à l'aube. | Hier, nous partions à l'aube. ; Nous partons à l'aube. ; Nous partîmes à l'aube. | « partirons » : on entend le « r » du futur et la terminaison -rons.
+qcm | Quelle lettre entend-on toujours avant la terminaison du futur ? | r | s ; t ; i | je chanterai, tu finiras, il viendra : le futur fait toujours entendre un « r ».
+saisie | Conjugue « pouvoir » au futur : je … | pourrai | pouvoir au futur prend deux r : je pourrai.
+qcm | Lequel est au futur simple de l'indicatif ? | je mangerai | je mangerais ; je mangeais | Futur avec « je » : -ai. Astuce : remplace par « nous » → nous mangerons.
+saisie | Conjugue « chanter » au futur, avec « je ». | chanterai | Infinitif + -ai.
+saisie | Conjugue « finir » au futur, avec « nous ». | finirons | Finir + -ons.
+saisie | Conjugue « être » au futur, avec « ils ». | seront | Être : ils seront.
+saisie | Conjugue « avoir » au futur, avec « tu ». | auras | Avoir : tu auras.
+saisie | Conjugue « aller » au futur, avec « vous ». | irez | Aller : vous irez.
+saisie | Conjugue « venir » au futur, avec « elle ». | viendra | Venir : elle viendra.
+qcm | Quelle forme est au futur ? | nous partirons | nous partions ; nous partons | Le futur fait entendre « r » : -rons.
+saisie | Conjugue « voir » au futur, avec « je ». | verrai | Voir : je verrai (deux r).
+@donjon p03-passe-simple | Les Ruines du Passé Simple | passé simple | Le temps des récits : il chanta, il finit, il courut. | golem | Colosse Révolu | #b2bec3
+saisie | Conjugue « chanter » au passé simple : il … | chanta | Verbes en -er au passé simple : -ai, -as, -a, -âmes, -âtes, -èrent.
+saisie | Conjugue « chanter » au passé simple : ils … | chantèrent | Verbes en -er : ils chantèrent (è + -rent).
+saisie | Conjugue « finir » au passé simple : il … | finit | finir au passé simple : je finis, il finit, ils finirent.
+saisie | Conjugue « finir » au passé simple : ils … | finirent | finir au passé simple : ils finirent.
+saisie | Conjugue « être » au passé simple : il … | fut | être au passé simple : je fus, il fut, ils furent.
+saisie | Conjugue « avoir » au passé simple : ils … | eurent | avoir au passé simple : j'eus, il eut, ils eurent.
+saisie | Conjugue « prendre » au passé simple : il … | prit | prendre au passé simple : il prit, ils prirent.
+saisie | Conjugue « venir » au passé simple : il … | vint | venir au passé simple : il vint, ils vinrent.
+saisie | Conjugue « faire » au passé simple : ils … | firent | faire au passé simple : il fit, ils firent.
+qcm | Dans quelle phrase le verbe est-il au passé simple ? | Soudain, le chevalier tomba de cheval. | Le chevalier tombait de cheval. ; Le chevalier tombera de cheval. ; Le chevalier tombe de cheval. | « tomba » : terminaison -a du passé simple des verbes en -er.
+qcm | Quelles sont les terminaisons du passé simple des verbes en -er ? | -ai, -as, -a, -âmes, -âtes, -èrent | -is, -is, -it, -îmes, -îtes, -irent ; -ais, -ais, -ait, -ions, -iez, -aient ; -rai, -ras, -ra, -rons, -rez, -ront | je chantai, tu chantas, il chanta, nous chantâmes, vous chantâtes, ils chantèrent.
+qcm | « Ils marchèrent » est à quel temps ? | passé simple | imparfait ; futur simple ; présent | -èrent est la terminaison du passé simple des verbes en -er avec « ils ».
+saisie | Conjugue « chanter » au passé simple, avec « il ». | chanta | 1er groupe : -a.
+saisie | Conjugue « finir » au passé simple, avec « ils ». | finirent | -irent.
+saisie | Conjugue « avoir » au passé simple, avec « elle ». | eut | Avoir : elle eut.
+saisie | Conjugue « être » au passé simple, avec « ils ». | furent | Être : ils furent.
+saisie | Conjugue « prendre » au passé simple, avec « il ». | prit | Prendre : il prit.
+saisie | Conjugue « marcher » au passé simple, avec « ils ». | marchèrent | -èrent (accent grave).
+qcm | Quelle forme est au passé simple ? | elle courut | elle courait ; elle court | Courir : elle courut.
+qcm | Le passé simple est surtout employé… | dans les récits écrits | à l'oral au quotidien ; dans les recettes | C'est le temps du récit.
+@donjon p03-passe-compose | La Crypte du Passé Composé | passé composé | Auxiliaire (avoir ou être) au présent + participe passé. | araignee | Tisseuse d'Auxiliaires | #e17055
+saisie | Conjugue « chanter » au passé composé : j'… | ai chanté ; j'ai chanté | Passé composé = auxiliaire au présent (j'ai) + participe passé (chanté).
+saisie | Conjugue « partir » au passé composé : elle … | est partie ; elle est partie | « partir » se conjugue avec être : le participe passé s'accorde avec le sujet (elle → partie).
+saisie | Conjugue « finir » au passé composé : nous … | avons fini ; nous avons fini | Auxiliaire avoir (nous avons) + participe passé « fini ».
+saisie | Conjugue « aller » au passé composé : ils … | sont allés ; ils sont allés | « aller » se conjugue avec être : ils sont allés.
+qcm | Quels auxiliaires servent à former le passé composé ? | avoir et être | avoir et aller ; être et faire ; venir et avoir | Le passé composé se forme avec avoir ou être au présent.
+qcm | Dans quelle phrase le verbe est-il au passé composé ? | Le dragon a dévoré le mouton. | Le dragon dévorait le mouton. ; Le dragon dévora le mouton. ; Le dragon dévorera le mouton. | « a dévoré » : deux mots, l'auxiliaire avoir au présent et le participe passé.
+qcm | Dans « Nous sommes arrivés en retard », quel auxiliaire est employé ? | être | avoir ; arriver | « sommes » est le verbe être au présent : c'est l'auxiliaire.
+saisie | Conjugue « prendre » au passé composé : tu … | as pris ; tu as pris | Participe passé de prendre : pris.
+saisie | Conjugue « faire » au passé composé : vous … | avez fait ; vous avez fait | Participe passé de faire : fait.
+qcm | « Il a été » : à quel temps est le verbe être ? | passé composé | imparfait ; présent ; passé simple | Auxiliaire avoir au présent (a) + participe passé (été) : c'est un passé composé.
+qcm | Quelle différence entre « il chantait » et « il a chanté » ? | « il chantait » est à l'imparfait, « il a chanté » au passé composé | Les deux sont au passé composé ; « il chantait » est au passé simple | Imparfait : un seul mot terminé par -ait. Passé composé : deux mots, auxiliaire + participe passé.
+saisie | Conjugue « venir » au passé composé : je … | suis venu ; je suis venu ; suis venue ; je suis venue | « venir » se conjugue avec être : je suis venu (ou venue).
+saisie | Conjugue « chanter » au passé composé, avec « j' » (écris l'auxiliaire et le participe). | ai chanté ; j'ai chanté | Avoir au présent + participe passé.
+saisie | Conjugue « partir » au passé composé, avec « elle ». | est partie ; elle est partie | Être + participe accordé au féminin.
+saisie | Conjugue « finir » au passé composé, avec « nous ». | avons fini ; nous avons fini | Avoir + fini.
+saisie | Conjugue « aller » au passé composé, avec « ils ». | sont allés ; ils sont allés | Être + participe accordé au masculin pluriel.
+qcm | Quelle forme est au passé composé ? | tu as vu | tu voyais ; tu vis | Auxiliaire « as » + participe « vu ».
+qcm | Quel auxiliaire utilise « tomber » au passé composé ? | être | avoir | Je suis tombé.
+qcm | Quel auxiliaire utilise « manger » au passé composé ? | avoir | être | J'ai mangé.
+saisie | Conjugue « prendre » au passé composé, avec « il ». | a pris ; il a pris | Avoir + pris.
+@boss p03-boss | Chronos, Maître des Ruines | temps de l'indicatif | Évaluation : présent, imparfait, futur, passé simple, passé composé. Deux tentatives seulement. | dragon | Chronos | #6c5ce7
+qcm | « Nous chanterons » est à quel temps ? | futur simple | présent ; imparfait ; passé simple | Terminaison -rons : futur.
+qcm | « Vous finissiez » est à quel temps ? | imparfait | présent ; passé simple ; futur simple | Terminaison -iez : imparfait.
+qcm | « Ils prirent » est à quel temps ? | passé simple | présent ; imparfait ; passé composé | prendre au passé simple : ils prirent.
+qcm | « Elle est tombée » est à quel temps ? | passé composé | présent ; imparfait ; passé simple | Auxiliaire être au présent + participe passé : passé composé.
+qcm | « Tu vas » est à quel temps ? | présent | futur simple ; imparfait ; passé simple | aller au présent : tu vas.
+qcm | « Je serai » est à quel temps ? | futur simple | présent ; imparfait ; passé simple | être au futur : je serai.
+qcm | « Il eut » est à quel temps ? | passé simple | imparfait ; présent ; passé composé | avoir au passé simple : il eut.
+qcm | « Nous avions » est à quel temps ? | imparfait | présent ; passé composé ; futur simple | avoir à l'imparfait : nous avions.
+saisie | Conjugue « être » au présent : nous … | sommes | être au présent : nous sommes.
+saisie | Conjugue « savoir » au présent : nous … | savons | nous savons.
+saisie | Conjugue « chanter » à l'imparfait : ils … | chantaient | Imparfait : -aient avec « ils ».
+saisie | Conjugue « manger » à l'imparfait : nous … | mangions | nous mangions (pas de e devant i).
+saisie | Conjugue « avoir » au futur : j'… | aurai ; j'aurai | avoir au futur : j'aurai.
+saisie | Conjugue « aller » au futur : tu … | iras | aller au futur : tu iras.
+saisie | Conjugue « danser » au passé simple : il … | dansa | Verbes en -er au passé simple : il dansa.
+saisie | Conjugue « dire » au passé simple : ils … | dirent | dire au passé simple : il dit, ils dirent.
+saisie | Conjugue « voir » au passé simple : il … | vit | voir au passé simple : il vit, ils virent.
+saisie | Conjugue « finir » au passé composé : j'… | ai fini ; j'ai fini | Auxiliaire avoir + participe passé « fini ».
+saisie | Conjugue « arriver » au passé composé : elles … | sont arrivées ; elles sont arrivées | « arriver » se conjugue avec être : accord avec « elles ».
+qcm | Dans « Autrefois, ce château appartenait à un roi », le verbe est au… | imparfait | passé simple ; présent ; futur simple | « appartenait » : terminaison -ait de l'imparfait.
+qcm | Dans « L'an prochain, j'entrerai en cinquième », le verbe est au… | futur simple | présent ; imparfait ; passé composé | « entrerai » : -rai, futur.
+qcm | Dans « Hier, j'ai perdu mes clés », le verbe est au… | passé composé | imparfait ; passé simple ; présent | « ai perdu » : auxiliaire + participe passé.
+qcm | Dans « Le roi ordonna le silence », le verbe est au… | passé simple | imparfait ; présent ; futur simple | « ordonna » : terminaison -a du passé simple.
+qcm | Dans « Les enfants jouent dans la cour », le verbe est au… | présent | imparfait ; futur simple ; passé composé | « jouent » : présent.

@@ -1,0 +1,130 @@
+@donjon p14-ps-reconnaitre | Le Sentier des Feuilles Mortes | reconnaître le passé simple | Le passé simple : actions brèves, achevées, de premier plan. | spectre | Feu Follet Pourpre | #a55eea
+qcm | « Le chevalier entra dans la salle. » : à quel temps est « entra » ? | passé simple | imparfait ; passé composé | Terminaison -a au passé simple (1er groupe).
+qcm | « Le chevalier entrait dans la salle. » : à quel temps est « entrait » ? | imparfait | passé simple ; présent | Terminaison -ait : imparfait.
+qcm | « Ils partirent à l'aube. » : à quel temps est « partirent » ? | passé simple | imparfait ; futur | -irent : passé simple.
+qcm | « Elle fut surprise. » : à quel temps est « fut » ? | passé simple | imparfait ; présent | Être au passé simple : fut.
+qcm | « Nous eûmes peur. » : à quel temps est « eûmes » ? | passé simple | imparfait ; passé composé | Avoir au passé simple : eûmes.
+qcm | Quelle forme est au passé simple ? | il chanta | il chantait ; il chantera | -a pour le 1er groupe.
+qcm | Quelle forme est au passé simple ? | ils finirent | ils finissaient ; ils finissent | -irent pour le 2e groupe.
+qcm | Quelle forme est au passé simple ? | elle prit | elle prenait ; elle prend | Prendre : elle prit.
+qcm | Quelle forme est au passé simple ? | je vins | je venais ; je viens | Venir : je vins.
+qcm | Quelle forme est à l'imparfait ? | nous marchions | nous marchâmes ; nous marcherons | -ions : imparfait.
+qcm | Quelles sont les terminaisons du passé simple des verbes en -er à la 3e personne ? | -a / -èrent | -ait / -aient ; -it / -irent | Il chanta, ils chantèrent.
+qcm | « Tu vis le loup. » : « vis » est le verbe… | voir au passé simple | vivre au présent ; voir à l'imparfait | Voir : je vis, tu vis, il vit.
+qcm | « Ils coururent jusqu'au bois. » : à quel temps est « coururent » ? | passé simple | imparfait ; présent | Courir : ils coururent.
+qcm | « Il voyait la mer. » : à quel temps est « voyait » ? | imparfait | passé simple ; présent | -ait.
+qcm | Quelle forme est au passé simple ? | nous chantâmes | nous chantions ; nous chantons | -âmes.
+qcm | Quelle forme est au passé simple ? | vous finîtes | vous finissiez ; vous finissez | -îtes.
+qcm | Quelle forme est au passé simple ? | il mit | il mettait ; il met | Mettre : il mit.
+qcm | « Elle fit une grimace. » : à quel temps est « fit » ? | passé simple | imparfait ; présent | Faire : elle fit.
+qcm | Quelle forme est à l'imparfait ? | ils partaient | ils partirent ; ils partent | -aient.
+qcm | « Il dit au revoir. » : « dit » peut être… | au présent ou au passé simple | seulement au présent ; seulement à l'imparfait | Même forme : le contexte décide.
+@donjon p14-imparfait | Les Bois du Décor | l'imparfait dans le récit | L'imparfait : descriptions, habitudes, actions qui durent (arrière-plan). | slime | Mousse d'Automne | #fd9644
+qcm | « Le ciel était gris et le vent soufflait. » : quel est le rôle de l'imparfait ? | décrire le décor | raconter une action brève ; annoncer le futur | Arrière-plan.
+qcm | « Chaque matin, il allait au puits. » : quel est le rôle de l'imparfait ? | exprimer une habitude | une action unique ; un ordre | « Chaque matin » : habitude.
+qcm | « La princesse avait de longs cheveux noirs. » : quel est le rôle de l'imparfait ? | faire un portrait | une action soudaine ; une question | Description du personnage.
+qcm | Quelles sont les terminaisons de l'imparfait ? | -ais, -ais, -ait, -ions, -iez, -aient | -ai, -as, -a, -âmes, -âtes, -èrent ; -e, -es, -e, -ons, -ez, -ent | Les mêmes pour tous les verbes.
+qcm | Conjugue « regarder » à l'imparfait, 3e personne du singulier : | il regardait | il regarda ; il regarde | -ait.
+qcm | Conjugue « finir » à l'imparfait, 1re personne du pluriel : | nous finissions | nous finîmes ; nous finissons | -issions.
+qcm | Conjugue « être » à l'imparfait, 3e personne du pluriel : | ils étaient | ils furent ; ils sont | Être : ils étaient.
+qcm | L'imparfait exprime une action… | dont on ne voit ni le début ni la fin | brève et terminée ; future | Elle dure en arrière-plan.
+qcm | « Pendant qu'il dormait, … » : pourquoi l'imparfait ? | L'action dure pendant qu'une autre survient | Elle est très courte ; C'est un ordre | Arrière-plan d'une autre action.
+qcm | Conjugue « avoir » à l'imparfait, 1re personne du singulier : | j'avais | j'eus ; j'ai | -ais.
+qcm | « Autrefois, les loups … dans cette forêt. » | vivaient | vécurent ; vivent | Autrefois + habitude : imparfait.
+qcm | Conjugue « manger » à l'imparfait, 3e personne du singulier : | il mangeait | il mangait ; il mangea | Mangeait : le e garde le son « j ».
+qcm | « La maison était silencieuse. » : rôle de l'imparfait ? | décrire | raconter une action brève ; donner un ordre | Description.
+qcm | « Tous les dimanches, ils allaient au marché. » : rôle de l'imparfait ? | une habitude | une action unique ; une action future | Répétition.
+saisie | Conjugue « finir » à l'imparfait, 3e personne du pluriel (ils). | finissaient | -issaient.
+saisie | Conjugue « faire » à l'imparfait, 1re personne du singulier (je). | faisais | Je faisais.
+saisie | Conjugue « prendre » à l'imparfait, 2e personne du pluriel (vous). | preniez | Vous preniez.
+qcm | « Le vieil homme portait une longue barbe blanche. » : rôle de l'imparfait ? | faire un portrait | une action soudaine ; une habitude | Description d'un personnage.
+qcm | « Il lisait quand on frappa. » : « lisait » exprime… | une action en cours | une action terminée ; une habitude | Arrière-plan.
+saisie | Conjugue « être » à l'imparfait, 3e personne du singulier (il). | était | Il était.
+@donjon p14-plans | La Clairière des Deux Plans | premier plan et arrière-plan | Premier plan : passé simple. Arrière-plan : imparfait. | loup | Loup Roux | #e15f41
+qcm | « Il neigeait. Soudain, un cri retentit. » : quel verbe est au premier plan ? | retentit | neigeait | L'action soudaine est au premier plan.
+qcm | « Le roi dormait quand le voleur entra. » : quel verbe est à l'arrière-plan ? | dormait | entra | Le sommeil dure : arrière-plan.
+qcm | Le premier plan contient… | les actions principales qui font avancer l'histoire | les descriptions ; les habitudes | Passé simple.
+qcm | L'arrière-plan contient… | les descriptions et les actions qui durent | les actions soudaines ; les dialogues seulement | Imparfait.
+qcm | « La forêt était silencieuse. Le chevalier descendit de cheval. » : le verbe de premier plan est… | descendit | était | Action principale au passé simple.
+qcm | « Pendant que la reine chantait, le dragon apparut. » : le verbe de premier plan est… | apparut | chantait | Événement ponctuel.
+qcm | Dans un récit au passé, quel temps fait avancer l'action ? | le passé simple | l'imparfait ; le présent de vérité générale | Il marque les étapes.
+qcm | « Il faisait nuit, la lune brillait, les loups hurlaient. » : ces phrases sont… | à l'arrière-plan | au premier plan ; au futur | Description du décor.
+qcm | « Il ouvrit la porte, alluma une bougie et s'assit. » : ces verbes sont… | au premier plan | à l'arrière-plan ; au présent | Une succession d'actions.
+qcm | « Les oiseaux chantaient quand l'orage éclata. » : quel verbe est au premier plan ? | éclata | chantaient | L'orage surgit.
+qcm | Pourquoi mélanger les deux temps dans un récit ? | Pour distinguer le décor et les actions principales | Pour éviter les répétitions ; Parce que c'est obligatoire dans chaque phrase | Chaque temps a sa fonction.
+qcm | « La sorcière préparait une potion. Tout à coup, le chaudron explosa. » : le verbe d'arrière-plan est… | préparait | explosa | L'action en cours.
+qcm | « Le vent soufflait. Soudain, la porte s'ouvrit. » : premier plan ? | s'ouvrit | soufflait | Action soudaine.
+qcm | « La reine dormait quand le dragon attaqua. » : premier plan ? | attaqua | dormait | Événement.
+qcm | « Il était midi. Le chevalier entra dans la taverne. » : arrière-plan ? | était | entra | Décor.
+qcm | « La neige tombait doucement. Un loup surgit du bois. » : premier plan ? | surgit | tombait | Événement brusque.
+qcm | « Les marchands criaient. Une voleuse s'empara d'une bourse. » : arrière-plan ? | criaient | s'empara | Décor sonore.
+qcm | Dans un récit au passé, les descriptions sont le plus souvent… | à l'imparfait | au passé simple ; au futur | Arrière-plan.
+qcm | Dans un récit au passé, les actions principales sont le plus souvent… | au passé simple | à l'imparfait ; au présent | Premier plan.
+qcm | « Elle marchait depuis des heures quand elle aperçut une lumière. » : premier plan ? | aperçut | marchait | Événement qui interrompt.
+@donjon p14-choisir | Le Chemin des Feuilles Rouges | choisir passé simple ou imparfait | Quel temps convient ? | araignee | Araignée Rouille | #c44569
+qcm | « Le ciel … bleu. » | était | fut | Description : imparfait.
+qcm | « Soudain, le loup … sur la bergère. » | bondit | bondissait | « Soudain » : action brève, passé simple.
+qcm | « Chaque soir, la grand-mère … une histoire. » | racontait | raconta | Habitude : imparfait.
+qcm | « Un matin, il … pour la ville. » | partit | partait | Action unique au premier plan.
+qcm | « La maison … une porte rouge. » | avait | eut | Description.
+qcm | « Tout à coup, la porte … » | claqua | claquait | Action soudaine.
+qcm | « Il … froid et la neige tombait. » | faisait | fit | Décor : imparfait.
+qcm | « Il entra, … son manteau et s'assit. » | ôta | ôtait | Succession d'actions : passé simple.
+qcm | « Autrefois, les chevaliers … des armures. » | portaient | portèrent | Habitude d'une époque.
+qcm | « À ce moment, le prince … la princesse. » | aperçut | apercevait | Événement ponctuel.
+qcm | « Pendant qu'elle …, quelqu'un frappa à la porte. » | lisait | lut | Action en cours d'arrière-plan.
+qcm | « Le dragon … ses ailes et s'envola. » | déploya | déployait | Succession d'actions.
+qcm | « Il … beau ce jour-là. » | faisait | fit | Description du temps qu'il fait.
+qcm | « Brusquement, l'orage … » | éclata | éclatait | Action soudaine.
+qcm | « Chaque été, nous … à la mer. » | allions | allâmes | Habitude.
+qcm | « Ce matin-là, elle … très tôt. » | se leva | se levait | Action unique de premier plan.
+qcm | « Le château … des tours immenses. » | avait | eut | Description.
+qcm | « Il … sa cape et sortit. » | prit | prenait | Succession d'actions.
+qcm | « Pendant que le roi …, le traître s'enfuit. » | dormait | dormit | Arrière-plan.
+qcm | « Tout à coup, une voix … » | retentit | retentissait | Événement brusque.
+@donjon p14-conjuguer | L'Atelier des Plumes | conjuguer au passé simple | Écris la forme au passé simple. | golem | Golem de Feuilles | #f8a5c2
+saisie | « marcher », 3e personne du singulier (il) : | marcha | 1er groupe : -a.
+saisie | « marcher », 3e personne du pluriel (ils) : | marchèrent | 1er groupe : -èrent.
+saisie | « finir », 3e personne du singulier (elle) : | finit | 2e groupe : -it.
+saisie | « finir », 3e personne du pluriel (elles) : | finirent | 2e groupe : -irent.
+saisie | « être », 3e personne du singulier (il) : | fut | Être : il fut.
+saisie | « avoir », 3e personne du pluriel (ils) : | eurent | Avoir : ils eurent.
+saisie | « faire », 3e personne du singulier (il) : | fit | Faire : il fit.
+saisie | « prendre », 3e personne du pluriel (ils) : | prirent | Prendre : ils prirent.
+saisie | « venir », 3e personne du singulier (elle) : | vint | Venir : elle vint.
+saisie | « dire », 3e personne du singulier (il) : | dit | Dire : il dit (même forme qu'au présent).
+saisie | « chanter », 1re personne du singulier (je) : | chantai | 1er groupe : je chantai (sans s).
+saisie | « voir », 3e personne du pluriel (ils) : | virent | Voir : ils virent.
+saisie | « partir », 3e personne du singulier (il) : | partit | Il partit.
+saisie | « tomber », 3e personne du pluriel (ils) : | tombèrent | -èrent.
+saisie | « mettre », 3e personne du singulier (elle) : | mit | Elle mit.
+saisie | « courir », 3e personne du pluriel (ils) : | coururent | Ils coururent.
+saisie | « pouvoir », 3e personne du singulier (il) : | put | Il put.
+saisie | « vouloir », 3e personne du singulier (il) : | voulut | Il voulut.
+saisie | « aller », 3e personne du pluriel (ils) : | allèrent | 1er groupe : ils allèrent.
+saisie | « répondre », 3e personne du singulier (elle) : | répondit | Elle répondit.
+@boss p14-boss | La Dame de l'Automne | temps du récit | Évaluation : passé simple et imparfait dans le récit. Deux tentatives seulement. | dragon | La Dame de l'Automne | #8854d0
+qcm | « Le vent … dans les arbres. » | soufflait | souffla | Décor.
+qcm | « Soudain, une branche … » | craqua | craquait | Action brève.
+qcm | « Chaque hiver, le village … sous la neige. » | disparaissait | disparut | Habitude.
+qcm | « Ce jour-là, le roi … une décision. » | prit | prenait | Action unique.
+qcm | « Il … tard quand elle rentra. » | était | fut | Arrière-plan.
+qcm | « Elle ouvrit le coffre et … un parchemin. » | découvrit | découvrait | Succession d'actions.
+qcm | « La vieille femme … un châle noir. » | portait | porta | Portrait.
+qcm | « Le chevalier … son épée et chargea. » | leva | levait | Premier plan.
+qcm | Quel temps exprime une action brève et achevée dans un récit ? | le passé simple | l'imparfait ; le présent | Premier plan.
+qcm | Quel temps exprime une description ? | l'imparfait | le passé simple ; le futur | Arrière-plan.
+qcm | Quel temps exprime une habitude passée ? | l'imparfait | le passé simple ; le passé composé | « Chaque jour, il allait… »
+qcm | « Il dormait quand le téléphone sonna. » : le premier plan est… | sonna | dormait | Événement.
+qcm | « Le soleil brillait. Les enfants jouaient. Soudain, un orage éclata. » : l'arrière-plan est… | brillait et jouaient | éclata ; brillait et éclata | Les deux imparfaits.
+qcm | « Ils marchèrent longtemps. » : à quel temps est « marchèrent » ? | passé simple | imparfait ; futur | -èrent.
+qcm | « Nous chantions. » : à quel temps est « chantions » ? | imparfait | passé simple ; présent | -ions.
+qcm | « Il eut peur. » : à quel temps est « eut » ? | passé simple | imparfait ; présent | Avoir au passé simple.
+saisie | « tomber » au passé simple, 3e personne du singulier (il) : | tomba | -a.
+saisie | « partir » au passé simple, 3e personne du pluriel (ils) : | partirent | -irent.
+saisie | « être » au passé simple, 3e personne du pluriel (ils) : | furent | Être : ils furent.
+saisie | « faire » au passé simple, 3e personne du pluriel (ils) : | firent | Faire : ils firent.
+saisie | « jouer » à l'imparfait, 3e personne du pluriel (ils) : | jouaient | -aient.
+saisie | « avoir » à l'imparfait, 3e personne du singulier (elle) : | avait | -ait.
+qcm | « Pendant que le roi dînait, un messager … » | arriva | arrivait | Événement qui interrompt.
+qcm | Dans un récit au passé, l'imparfait et le passé simple… | se complètent : décor et actions | s'excluent : un seul par texte ; ont exactement le même rôle | Ils forment deux plans du récit.

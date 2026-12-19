@@ -1,0 +1,130 @@
+@donjon p10-radical | La Dune du Radical | le radical | Le radical est la partie commune aux mots d'une même famille. | slime | Gluant des Sables | #fdcb6e
+qcm | Quel est le radical de « chanteur, chanson, chanter » ? | chant | chan ; chanter | Chant- est la partie commune.
+qcm | Quel est le radical de « terrain, terrasse, enterrer » ? | terr | ter ; terre | Terr- est commun aux trois mots.
+qcm | Quel est le radical de « dentiste, dentier, édenté » ? | dent | den ; dentiste | Dent- est la partie commune.
+qcm | Quel est le radical de « fleuriste, fleurir, fleuri » ? | fleur | fleu ; fleuriste | Fleur- est la partie commune.
+qcm | Quel est le radical de « lavage, laverie, relaver » ? | lav | la ; laver | Lav- est la partie commune.
+qcm | Quel est le radical de « jardinier, jardinage, jardiner » ? | jardin | jard ; jardinier | Jardin- est la partie commune.
+qcm | Quel est le radical de « portable, porteur, apporter » ? | port | por ; porte | Port- est la partie commune.
+qcm | Le radical d'un mot, c'est… | la partie qui porte le sens principal | la dernière lettre ; la partie ajoutée au début | On lui ajoute préfixes et suffixes.
+qcm | Quel est le radical de « nageur, nager, nageoire » ? | nag | nage ; nageur | Nag- est la partie commune.
+qcm | Quel est le radical de « froideur, refroidir, froidement » ? | froid | froi ; refroid | Froid- est la partie commune.
+qcm | Quel est le radical de « venteux, éventail, venter » ? | vent | ven ; éventail | Vent- est la partie commune.
+qcm | Quel est le radical de « blancheur, blanchir, blanchâtre » ? | blanc / blanch | blan ; blanchir | Le radical peut changer légèrement : blanc, blanch-.
+qcm | Quel est le radical de « lunaire, lunette, alunir » ? | lun | lune ; lunaire | Lun- est commun.
+qcm | Quel est le radical de « mangeable, mangeoire, manger » ? | mang | man ; manger | Mang- est commun.
+qcm | Quel est le radical de « glacier, glaçon, glacial » ? | glac / glaç | gla ; glacier | Le radical peut changer de graphie (ç devant o).
+qcm | Quel est le radical de « pêcheur, pêcherie, repêcher » ? | pêch | pêche ; pêcheur | Pêch- est commun.
+qcm | Quel est le radical de « tableau, tablette, attabler » ? | tabl | table ; tab | Tabl- est commun.
+qcm | Quel est le radical de « chaleur, chaleureux, réchauffer » ? | chal / chau | chaleur ; réchauff | Le radical varie : chal-, chau(d)-.
+qcm | Quel est le radical de « parleur, parlement, reparler » ? | parl | par ; parle | Parl- est commun.
+qcm | Quel est le radical de « boisé, boiserie, déboiser » ? | bois | boi ; boisé | Bois- est commun.
+@donjon p10-prefixes | L'Oasis des Préfixes | préfixes | Le préfixe se place avant le radical et modifie le sens. | chauvesouris | Vautour des Dunes | #e17055
+qcm | Dans « impossible », quel est le préfixe ? | im- | -ible ; poss- | Im- se place devant le radical.
+qcm | Que signifie le préfixe « re- » dans « refaire » ? | de nouveau | avant ; contre | Refaire = faire de nouveau.
+qcm | Que signifie le préfixe « pré- » dans « préhistoire » ? | avant | après ; contre | La préhistoire est avant l'histoire.
+qcm | Que signifie le préfixe « dé- » dans « défaire » ? | le contraire, l'action inverse | de nouveau ; très | Défaire = contraire de faire.
+qcm | Que signifie le préfixe « in- » dans « inutile » ? | pas, le contraire | dans ; très | Inutile = pas utile.
+qcm | Que signifie le préfixe « anti- » dans « antivol » ? | contre | avant ; sans | Un antivol protège contre le vol.
+qcm | Que signifie le préfixe « sur- » dans « surcharger » ? | trop, au-dessus | sous ; avec | Surcharger = trop charger.
+qcm | Que signifie le préfixe « sous- » dans « sous-marin » ? | dessous | dessus ; contre | Sous la mer.
+qcm | Que signifie le préfixe « mal- » dans « malheureux » ? | pas, mal | très ; de nouveau | Malheureux = pas heureux.
+qcm | Que signifie le préfixe « inter- » dans « international » ? | entre | dans ; contre | Entre les nations.
+saisie | Ajoute un préfixe à « lire » pour dire « lire de nouveau ». | relire | Re- : de nouveau.
+saisie | Ajoute un préfixe à « coller » pour dire le contraire. | décoller | Dé- : action contraire.
+qcm | Que signifie le préfixe « co- » dans « copilote » ? | avec | contre ; avant | Celui qui pilote avec.
+qcm | Que signifie le préfixe « télé- » dans « téléphone » ? | loin | près ; dessous | Parler de loin.
+qcm | Que signifie le préfixe « mono- » dans « monocycle » ? | un seul | deux ; plusieurs | Un vélo à une seule roue.
+qcm | Que signifie le préfixe « bi- » dans « bicyclette » ? | deux | un ; trois | Deux roues.
+qcm | Que signifie le préfixe « ex- » dans « exporter » ? | hors de | dans ; avec | Porter hors du pays.
+qcm | Que signifie le préfixe « en- » dans « emporter » ? | en éloignant, vers l'extérieur | de nouveau ; contre | Porter en partant avec.
+saisie | Ajoute un préfixe à « monter » pour dire « monter de nouveau ». | remonter | Re- : de nouveau.
+saisie | Ajoute un préfixe à « lisible » pour dire le contraire. | illisible | Il- devant l.
+@donjon p10-suffixes | Le Canyon des Suffixes | suffixes | Le suffixe se place après le radical ; il change souvent la classe du mot. | araignee | Scorpion Rouge | #d63031
+qcm | Dans « lavage », quel est le suffixe ? | -age | lav- ; -ge | -age forme un nom d'action.
+qcm | Que signifie le suffixe « -ette » dans « maisonnette » ? | petit | grand ; métier | Une maisonnette est une petite maison.
+qcm | Que signifie le suffixe « -ier » dans « pâtissier » ? | un métier | un lieu ; un contraire | Celui qui fait des pâtisseries.
+qcm | Que signifie le suffixe « -able » dans « lavable » ? | qui peut être | qui ne peut pas ; petit | Lavable = qui peut être lavé.
+qcm | Que signifie le suffixe « -eur » dans « danseur » ? | celui qui fait l'action | le lieu ; petit | Le danseur danse.
+qcm | Le suffixe « -ment » dans « rapidement » forme… | un adverbe | un nom ; un verbe | Rapide (adjectif) → rapidement (adverbe).
+qcm | Que signifie le suffixe « -âtre » dans « rougeâtre » ? | qui tire sur, un peu | très ; pas du tout | Rougeâtre = un peu rouge.
+qcm | Que signifie le suffixe « -erie » dans « boulangerie » ? | un lieu, un magasin | un métier ; petit | La boulangerie est le magasin du boulanger.
+saisie | Ajoute un suffixe à « jardin » pour nommer celui qui y travaille. | jardinier | Suffixe -ier : métier.
+saisie | Ajoute un suffixe à « camion » pour dire « petit camion ». | camionnette | Suffixe -ette : petit.
+qcm | Le suffixe se place… | après le radical | avant le radical ; au milieu du radical | Préfixe avant, suffixe après.
+qcm | Le suffixe « -ade » dans « glissade » forme… | un nom d'action | un adjectif ; un verbe | Glisser → glissade.
+qcm | Que signifie le suffixe « -eux » dans « peureux » ? | qui a la qualité de | petit ; métier | Qui a peur.
+qcm | Que signifie le suffixe « -ise » dans « gourmandise » ? | une qualité, un défaut | un lieu ; petit | Le défaut d'être gourmand.
+qcm | Que signifie le suffixe « -aie » dans « chênaie » ? | un lieu planté de | petit ; métier | Un lieu planté de chênes.
+qcm | Que signifie le suffixe « -on » dans « chaton » ? | petit | métier ; lieu | Un petit chat.
+saisie | Ajoute un suffixe à « fleur » pour nommer celui qui vend des fleurs. | fleuriste | -iste : métier.
+saisie | Ajoute un suffixe à « lent » pour former un nom. | lenteur | -eur forme un nom.
+qcm | Le suffixe « -ible » dans « visible » signifie… | qui peut être | qui ne peut pas ; très | Qui peut être vu.
+qcm | Le suffixe « -oir » dans « arrosoir » désigne… | un instrument | une personne ; une qualité | L'outil pour arroser.
+@donjon p10-familles | Les Tentes des Familles | familles de mots | Une famille de mots partage le même radical et un sens commun. | loup | Chacal des Familles | #e1b12c
+qcm | Quel mot n'est pas de la famille de « terre » ? | terrible | terrain ; atterrir | Terrible vient de « terreur », pas de « terre ».
+qcm | Quel mot n'est pas de la famille de « chat » ? | chapeau | chaton ; chatière | Chapeau commence pareil mais n'a aucun rapport de sens.
+qcm | Quel mot n'est pas de la famille de « mer » ? | mercredi | marin ; amerrir | Mercredi vient du dieu Mercure.
+qcm | Quel mot n'est pas de la famille de « lait » ? | laid | laitier ; allaiter | Laid se prononce pareil mais n'a pas le même sens.
+qcm | Quel mot est de la famille de « froid » ? | refroidir | frais ; frire | Refroidir contient le radical froid.
+qcm | Quel mot est de la famille de « nuit » ? | nocturne | nouer ; nuire | Le radical latin noct- signifie nuit.
+qcm | Quel mot est de la famille de « œil » ? | oculiste | olive ; œuf | Oculus = œil en latin.
+qcm | Quel mot est de la famille de « long » ? | allonger | loger ; lent | Allonger : rendre plus long.
+qcm | Pour être de la même famille, deux mots doivent… | avoir le même radical et un sens commun | avoir les mêmes lettres ; avoir le même nombre de syllabes | Il ne suffit pas de se ressembler.
+qcm | Quel mot est de la famille de « sable » ? | sablier | table ; sabre | Le sablier contient du sable.
+qcm | Quel mot n'est pas de la famille de « pain » ? | peintre | panier ; paner | Le peintre vient de « peindre » ; le panier servait à porter le pain.
+qcm | Quel mot est de la famille de « jour » ? | journal | joue ; jouet | Un journal paraît chaque jour.
+qcm | Quel mot est de la famille de « jardin » ? | jardinage | jarre ; jargon | Jardinage contient jardin.
+qcm | Quel mot n'est pas de la famille de « pain » ? | pin | panier ; panifier | Le pin est un arbre.
+qcm | Quel mot est de la famille de « eau » ? | aquatique | oiseau ; beau | Aqua = eau en latin.
+qcm | Quel mot n'est pas de la famille de « porte » ? | portrait | portail ; portier | Le portrait vient d'un autre verbe.
+qcm | Quel mot est de la famille de « mer » ? | marin | marron ; mère | Marin vient du latin « mare ».
+qcm | Quel mot est de la famille de « feu » ? | foyer | feuille ; fève | Le foyer est l'endroit où l'on fait le feu.
+qcm | Quel mot n'est pas de la famille de « sol » ? | soleil | sous-sol ; entresol | Soleil n'a rien à voir avec le sol.
+qcm | Quel mot est de la famille de « lire » ? | lecture | lit ; lierre | Lecture et lire partagent le sens.
+@donjon p10-classe | Le Mirage des Transformations | changer de classe | Les suffixes permettent de changer la classe d'un mot. | golem | Sphinx des Sables | #f39c12
+qcm | Quel nom est formé sur l'adjectif « doux » ? | douceur | doucement ; adoucir | -eur forme un nom.
+qcm | Quel adverbe est formé sur l'adjectif « lent » ? | lentement | lenteur ; ralentir | -ment forme un adverbe.
+qcm | Quel verbe est formé sur l'adjectif « rouge » ? | rougir | rougeur ; rougeâtre | -ir forme un verbe.
+qcm | Quel nom est formé sur le verbe « construire » ? | construction | constructif ; reconstruire | -tion forme un nom.
+qcm | Quel adjectif est formé sur le nom « danger » ? | dangereux | dangereusement ; danger | -eux forme un adjectif.
+qcm | Quel nom est formé sur l'adjectif « gentil » ? | gentillesse | gentiment ; gentilhomme | -esse forme un nom.
+qcm | Quel nom de personne est formé sur le verbe « nager » ? | nageur | nageant ; nagé | -eur forme un nom de personne.
+saisie | Forme un adverbe à partir de « rapide ». | rapidement | Adjectif + -ment.
+saisie | Forme un nom à partir de l'adjectif « beau ». | beauté | Suffixe -té.
+qcm | « blanc → blancheur » : la classe passe de… | adjectif à nom | nom à verbe ; adverbe à adjectif | Blancheur est un nom.
+qcm | « jardin → jardiner » : la classe passe de… | nom à verbe | verbe à nom ; nom à adjectif | Jardiner est un verbe.
+qcm | Quel adjectif est formé sur le nom « courage » ? | courageux | courageusement ; encourager | -eux forme un adjectif.
+qcm | Quel nom est formé sur le verbe « partir » ? | départ | partant ; repartir | Le départ est l'action de partir.
+qcm | Quel adjectif est formé sur le nom « nuage » ? | nuageux | nuageusement ; ennuager | -eux forme un adjectif.
+qcm | Quel verbe est formé sur le nom « arme » ? | armer | armée ; armure | -er forme un verbe.
+saisie | Forme un adverbe à partir de « joyeux ». | joyeusement | Joyeuse + -ment.
+saisie | Forme un nom à partir de l'adjectif « grand ». | grandeur | -eur forme un nom.
+qcm | « gentil → gentiment » : la classe passe de… | adjectif à adverbe | nom à adjectif ; verbe à nom | -ment forme un adverbe.
+qcm | « laver → lavage » : la classe passe de… | verbe à nom | nom à verbe ; adjectif à nom | -age forme un nom.
+qcm | Quel adjectif est formé sur le verbe « manger » ? | mangeable | mangeoire ; mangeur | -able forme un adjectif.
+@boss p10-boss | Le Sphinx des Racines | préfixes et suffixes | Évaluation : radical, préfixes, suffixes, familles. Deux tentatives seulement. | dragon | Le Sphinx des Racines | #e67e22
+qcm | Radical de « porteur, apporter, portable » ? | port | por ; porteur | Port- est commun.
+qcm | Radical de « royal, royaume, royauté » ? | roy | roi ; royal | Roy- (le roi).
+qcm | Dans « déboutonner », le préfixe est… | dé- | -er ; bouton | Dé- : action contraire.
+qcm | Dans « relecture », le préfixe est… | re- | -ure ; lect- | Re- : de nouveau.
+qcm | Dans « glissade », le suffixe est… | -ade | gliss- ; -e | -ade forme un nom d'action.
+qcm | Que signifie « pré- » dans « prévoir » ? | avant | après ; contre | Voir avant.
+qcm | Que signifie « in- » dans « inconnu » ? | pas | dans ; très | Pas connu.
+qcm | Que signifie « -ette » dans « fillette » ? | petite | métier ; lieu | Une petite fille.
+qcm | Que signifie « -able » dans « mangeable » ? | qui peut être | qui ne peut pas ; qui mange | Qui peut être mangé.
+qcm | Que signifie « -ier » dans « fermier » ? | un métier | un lieu ; petit | Celui qui travaille à la ferme.
+saisie | Ajoute un préfixe à « faire » pour dire le contraire. | défaire | Dé- : contraire.
+saisie | Ajoute un préfixe à « poli » pour dire le contraire. | impoli | Im- devant p.
+saisie | Forme un adverbe à partir de « doux ». | doucement | Douce + -ment.
+saisie | Forme un nom à partir de l'adjectif « triste ». | tristesse | Suffixe -esse.
+qcm | Quel mot n'est pas de la famille de « fleur » ? | fleuve | fleurir ; fleuriste | Le fleuve est un cours d'eau.
+qcm | Quel mot est de la famille de « grand » ? | agrandir | grain ; grange | Agrandir : rendre plus grand.
+qcm | Quel mot n'est pas de la famille de « chant » ? | chantier | chanteur ; enchanter | Le chantier vient d'un autre mot.
+qcm | Quel nom est formé sur le verbe « laver » ? | lavage | lavable ; relaver | -age : nom d'action.
+qcm | Quel verbe est formé sur l'adjectif « blanc » ? | blanchir | blancheur ; blanchâtre | -ir forme un verbe.
+qcm | « heureux → heureusement » : la classe passe de… | adjectif à adverbe | nom à verbe ; verbe à adverbe | -ment forme un adverbe.
+qcm | « Incassable » contient… | un préfixe et un suffixe | seulement un préfixe ; seulement un suffixe | In- + cass + -able.
+qcm | Que signifie « incassable » ? | qui ne peut pas être cassé | qui est cassé ; qui casse tout | In- (pas) + -able (qui peut être).
+qcm | Que signifie « sous-sol » ? | ce qui est sous le sol | au-dessus du sol ; le sol entier | Sous- : dessous.
+qcm | Un préfixe se place… | avant le radical | après le radical ; à la fin du mot | Pré- veut d'ailleurs dire « avant ».

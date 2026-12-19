@@ -1,0 +1,407 @@
+# Donjons et Conjugaisons — guide de l'enseignant (version 2.10.0)
+
+> Ancien nom : « La Quête du Grimoire ». Le dossier de données garde son nom d'origine (`quete-du-grimoire`) : la progression des élèves est conservée.
+
+RPG de classe pour réviser la grammaire (niveau 6e).
+Le jeu se présente comme une **application unique (AppImage)**, la même sur les 6 PC. Aucune connexion Internet n'est nécessaire.
+
+### Nouveautés de la version 2.10
+
+- **Lecture à voix haute, avec votre voix.** Nouvel onglet **🎙 Voix** : vous enregistrez au micro (ou importez un fichier audio) les questions, les mémos et les dialogues du village. L'élève voit un bouton **🔊** ou appuie sur **L** ; il peut activer la lecture automatique dans le menu Pause (Échap). Voir § 4, « Lecture à voix haute ».
+- Correction : un MP3 de plus de 1,4 Mo importé dans l'onglet Village était refusé. La limite est maintenant celle des autres sons (20 Mo).
+
+### Nouveautés de la version 2.9.1
+
+- **Village : l'or se mérite.** Parler, entrer ou examiner ne rapporte plus rien. Seules les 5 questions du village rapportent de l'or (+10 à la première bonne réponse). **Chaque mauvaise réponse coûte de l'or** (−5 par défaut), jamais en dessous de zéro. L'élève voit l'enjeu avant de répondre.
+- Dans l'onglet **Village**, chaque interaction a deux réglages : « Or gagné » et « Or perdu à chaque mauvaise réponse ».
+
+### Nouveautés de la version 2.9
+
+- **Le village de l'Encrier devient une zone d'entraînement.** Les élèves y apprennent à jouer avant d'affronter la grammaire : se déplacer, parler aux habitants (E), entrer dans les maisons, examiner des objets, répondre à une petite question. Le village compte 18 interactions au départ, avec des sons. Un « ! » doré signale ce qui reste à découvrir.
+- **Nouvel onglet « 🏘 Village » dans l'espace enseignant** : vous modifiez, ajoutez et supprimez ces interactions (voir § 4, « Le village »).
+- **La fable *Le Loup et l'Agneau* est retirée** (ses deux lieux et son boss). Deux récompenses sont déplacées : l'**Épée de feu** s'obtient désormais en battant le **Seigneur du Volcan** (point 12). L'**Agneau** est remplacé par le **Lapin lunaire**, qui s'obtient en battant le **Jardinier des Mots** (point 9). Le monstre « loup » reste disponible pour vos lieux.
+
+### Nouveautés de la version 2.8
+
+- **La boutique est refaite** : elle est tenue par le **Magicien Berbra**. Elle a sa **propre musique**, que vous choisissez (Réglages → Sons → « Musique de la boutique »).
+- **115 objets d'apparence au lieu de 46**, répartis en 4 raretés : commun, rare, épique, légendaire. Une nouvelle catégorie, les **auras**, fait scintiller le héros. Chaque objet s'affiche directement sur le héros de l'élève avant l'achat.
+- **Coffres** : petit coffre (50 or) et gros coffre (100 or), avec un tirage au hasard. Les détails sont au § 5, « Boutique et coffres ».
+- **Profil professeur** : tout est débloqué. Les coffres sont gratuits et servent à la démonstration : rien n'est enregistré.
+
+### Nouveautés de la version 2.7.1
+
+- **Déconnexion automatique du profil professeur** : « Retour au menu principal » (menu Échap du jeu) ou « ← Menu principal » (écran de connexion) ferme votre profil de jeu **et** votre session de l'espace enseignant, sur le poste comme sur le serveur. Le mot de passe est redemandé ensuite. « Se déconnecter » fait de même.
+
+### Nouveautés de la version 2.7
+
+- **Profil professeur dans le jeu** : vous jouez avec votre propre héros, avec toutes les cartes et tous les lieux ouverts, sans délai ni limite de tentatives, et sans que rien ne compte dans le suivi des élèves (§ 4, « Votre profil de jeu »).
+
+### Nouveautés de la version 2.6
+
+- **Onglet Contenu refait** (§ 6) : vous choisissez une carte, puis un lieu présenté avec son monstre, puis vous travaillez par étapes : ① Nom et apparence, ② Questions, ③ Règles du combat.
+- **Les questions s'écrivent dans un formulaire** : plus besoin de connaître la syntaxe. Pour une question sur la classe d'un mot, tapez la phrase puis cliquez sur le mot.
+- **Les noms des cartes et le mémo de leur stèle sont modifiables.**
+- **Nom du lieu et nom du monstre sont clairement séparés**, avec un aperçu du combat.
+- **Un bandeau signale les modifications non enregistrées.** Le jeu vous prévient si vous quittez sans enregistrer.
+
+### Nouveautés de la version 2.5
+
+- **Plusieurs classes (6e A, 6e B…)** : à la connexion, l'élève choisit d'abord sa classe, puis son nom. Dans l'espace enseignant, le suivi, les erreurs fréquentes, l'export tableur et l'impression des codes se font classe par classe (§ 4, « Deux classes »).
+- **Ouverture des cartes par classe** : chaque classe avance à son rythme. Vous ouvrez une carte pour la classe qui vient de faire la leçon, sans l'ouvrir pour l'autre.
+- **Bouton « ← Menu principal »** sur l'écran de connexion du jeu.
+
+### Nouveautés de la version 2.4.1
+
+- **Images et musiques copiées sur chaque poste élève** : sur un Wi-Fi faible, elles ne repassent plus par le réseau pendant la séance (§ 4, « Postes élèves et Wi-Fi faible »).
+
+### Nouveautés de la version 2.4
+
+- **Un univers par carte** : chaque point de grammaire a son décor, sa lumière et sa météo (tableau au § 3).
+- **Animations refaites** : héros vu de face, de dos et de profil avec un vrai cycle de marche ; arène de combat animée (élan, impact, recul, éclatement du monstre vaincu, entrée des boss).
+- **Musique propre à chaque carte** pendant l'exploration (onglet **Cartes**, § 4), et une musique d'exploration par défaut (Réglages → Sons).
+- **Effets visuels réduits** : une option du menu Pause, pour un élève que les effets gênent ou un PC trop lent (§ 5).
+
+---
+
+## 1. Installation sur chacun des 6 PC (5 minutes par poste)
+
+Copiez sur une clé USB les trois fichiers du dossier `distribution/` :
+- `Donjons-et-Conjugaisons-2.10.0.AppImage`
+- `installer.sh`
+- `icone.png`
+
+Puis, sur chaque PC :
+1. Copiez ces trois fichiers dans un dossier, par exemple `~/Téléchargements`.
+2. Clic droit dans ce dossier → « Ouvrir dans un terminal », puis tapez :
+   ```
+   bash installer.sh
+   ```
+3. L'icône **« Donjons et Conjugaisons »** (l'ancienne icône est retirée automatiquement) apparaît dans le menu des applications (et sur le bureau).
+
+> Pourquoi un script plutôt qu'un double-clic sur l'AppImage ? Zorin 17 n'a souvent pas la bibliothèque `libfuse2` qu'exigent les AppImage. Le script le détecte et installe alors l'application sans en avoir besoin. Si `libfuse2` est présente, l'AppImage s'ouvre aussi directement par double-clic (après « Propriétés → Autoriser l'exécution »).
+
+**Sur les 5 PC élèves** : dans le jeu, ouvrez **Paramètres** et cochez **« Poste élève »**. Les boutons « Héberger » et « Espace enseignant » disparaissent alors du menu.
+
+## 2. À chaque séance
+
+1. **Sur votre poste** : lancez le jeu → **Héberger la partie** → **Lancer le serveur**.
+   Laissez l'application ouverte pendant toute la séance : c'est elle qui garde la progression de toute la classe.
+2. **Sur les PC élèves** : lancez le jeu → **Jouer**. Le jeu cherche lui-même votre poste sur le réseau ; l'élève clique sur « Rejoindre ».
+3. L'élève choisit **sa classe**, puis son pseudo, tape son code à 4 chiffres et arrive dans le monde. (Si vous n'avez créé aucune classe, ou une seule, la liste des noms s'affiche directement.)
+   Un élève qui s'est trompé de nom revient en arrière avec **✕** (ou Échap) ; **« ← Changer de classe »** ramène au choix de la classe ; **« ← Menu principal »** ramène au menu de l'application.
+   En fin de rotation : **Échap → Se déconnecter** (indispensable sur un PC partagé).
+
+### Si « Jouer » ne trouve pas le serveur
+- L'écran « Héberger » de votre poste affiche une adresse (par exemple `192.168.1.23:8000`). Sur le poste élève, ouvrez « Saisir l'adresse à la main », tapez-la, puis « Se connecter ». Elle est mémorisée pour les fois suivantes.
+- Si le pare-feu de Zorin est actif (`sudo ufw status`), autorisez le jeu : `sudo ufw allow 8000/tcp` puis `sudo ufw allow 47800/udp`.
+- Si les postes ne communiquent pas du tout entre eux, c'est le réseau de l'établissement qui les isole : il faut demander au référent numérique d'autoriser le port 8000 dans la salle.
+
+**Faites un essai avec 2 PC avant la première séance.**
+
+## 3. Le monde ouvert : 15 cartes, une par point de grammaire
+
+- **Déplacements** : ZQSD ou les flèches, ou un clic à l'endroit où aller.
+- **Interagir** : touche **E**, ou un clic sur le lieu ou le personnage.
+- **Carte du monde** : touche **M**. **Menu pause** : touche **Échap**.
+
+Le monde est une grille de 4 × 4 cartes reliées par des passages : on passe de l'une à l'autre à pied, par le bord de la carte.
+
+| | Ouest | | | Est |
+|---|---|---|---|---|
+| **Nord** | Village | 1. Classes grammaticales | 2. Fonctions | 3. Temps de l'indicatif |
+| | 7. Synonymes, antonymes, paronymes | 6. Homophones | 5. Accord | 4. Types de phrase |
+| | 8. Sens propre, sens figuré | 9. Champ lexical, générique/spécifique | 10. Préfixes et suffixes | 11. Connecteurs logiques |
+| **Sud** | 15. Expansions du nom | 14. Temps du récit | 13. Schéma narratif | 12. Discours direct/indirect |
+
+Chaque carte (points 2 à 15) contient :
+- **5 donjons de révision** (20 questions chacun, une sous-notion par donjon) ;
+- **1 boss d'évaluation** (24 questions **nouvelles**, jamais vues dans les donjons, 2 tentatives). Il reste enchaîné tant que les 5 donjons ne sont pas vaincus ;
+- une **stèle-mémo** qui rappelle la leçon en quelques lignes, et une **table des cartes** pour le voyage rapide.
+
+La carte 1 reprend les zones des classes grammaticales des versions précédentes. Le village n'a pas de donjon : c'est la zone d'entraînement (voir § 4, « Le village »).
+
+**Cartes scellées.** Au départ, seule la carte 1 est ouverte. Une carte scellée est visible sur la carte du monde, mais son passage est barré par un mur de runes. **C'est vous qui ouvrez les cartes** (onglet **Cartes**, § 4), au rythme de vos leçons.
+
+**Un univers par carte.** Le décor change avec le point de grammaire, pour que chaque leçon ait son « lieu » (un repère qui aide à se souvenir de ce qu'on y a travaillé) :
+
+| Carte | Univers | Particularités |
+|---|---|---|
+| Village | Plaine | champs de blé, clôtures, maisons à colombages et cheminées qui fument |
+| 1. Classes grammaticales | Forêt profonde | sous-bois sombre, champignons, lucioles |
+| 2. Fonctions | Montagne | falaises, bouleaux, rochers, oiseaux |
+| 3. Temps de l'indicatif | Ruines antiques | colonnes, statues, braseros, poussière dorée |
+| 4. Types de phrase | Marais | pontons de bois, roseaux, brume verte, spores |
+| 5. Accord | Neige et glace | lacs gelés, sapins enneigés, cristaux, empreintes de pas |
+| 6. Homophones | Cimetière | tombes, grilles, feux follets, brume violette |
+| 7. Synonymes… | Lacs | saules pleureurs, roseaux, reflets |
+| 8. Sens propre, sens figuré | Bois enchanté | arbres lumineux, eau magique |
+| 9. Champ lexical… | Jardins | haies taillées, cerisiers, statues, pétales |
+| 10. Préfixes et suffixes | Désert | dunes, cactus, oasis, vent de sable |
+| 11. Connecteurs logiques | Archipel | îles reliées par des ponts, plages, palmiers |
+| 12. Discours direct/indirect | Volcan | rivières de lave, roches calcinées, braises |
+| 13. Schéma narratif | Lande | bruyère, cercles de menhirs, vent |
+| 14. Temps du récit | Forêt d'automne | arbres roux, feuilles qui tombent |
+| 15. Expansions du nom | Château | remparts, tapis rouges, bannières, braseros, pluie |
+
+Les combats se déroulent dans une arène aux couleurs de la carte.
+
+**Voyage rapide** : une carte ouverte est accessible depuis la carte du monde (M → choisir la carte → « Voyager jusqu'ici ») ; un lieu découvert à pied devient accessible directement.
+
+## 4. L'espace enseignant
+
+Le numéro de version s'affiche sous le titre de l'application, en haut de l'espace enseignant et dans le menu Pause du jeu (Échap).
+
+Depuis votre poste, dans le menu : **Espace enseignant**. **Mot de passe initial : `grimoire`.** Changez-le dans Réglages.
+
+| Onglet | Rôle |
+|---|---|
+| **Classe** | Créer les **classes** (6e A, 6e B…), créer les élèves (un pseudo par ligne) dans une classe, les changer de classe, imprimer les codes secrets. Les élèves à 3 défaites d'affilée ou plus apparaissent en rouge. **Remise à zéro** d'un élève : XP, or, objets, victoires, scores, révisions repartent de zéro ; le pseudo, le code et l'apparence du héros sont gardés. Un bouton en bas remet à zéro **la classe affichée** (ou tous les élèves si « Toutes les classes » est choisi ; il faut taper ZERO pour confirmer). |
+| **Cartes** | Ouvrir ou sceller chaque carte (ou toutes d'un coup), **pour une classe ou pour toutes**. Pour chaque point : nombre de questions, donjons réussis en moyenne, nombre d'élèves ayant vaincu le boss. En bas : **la musique de chaque carte** (voir Sons). |
+| **Suivi** | Choisissez une carte, puis : tableau élèves × zones de cette carte, scores aux boss, maîtrise par classe grammaticale. Bouton **+1** pour accorder une tentative de boss. Export tableur (CSV) de la classe choisie. |
+| **Erreurs fréquentes** | Taux d'erreur par notion et par question, avec la mauvaise réponse la plus fréquente, pour une classe ou pour toutes. |
+| **Contenu** | Renommer les cartes et réécrire leur mémo ; pour chaque lieu : nom du lieu, nom et apparence du monstre (dessin, couleur **ou image importée**), **musique propre**, questions, PV, tentatives, prérequis. Ajouter ou supprimer un lieu (voir § 6). |
+| **Village** | Les personnages, maisons et objets du village d'entraînement : textes, questions, sons, emplacements, récompense (voir « Le village » ci-dessous). |
+| **Voix** | Enregistrer votre voix pour les questions, les mémos et les dialogues (voir « Lecture à voix haute » ci-dessous). |
+| **Réglages** | Punition (PV, dégâts, pertes, délais) ; **récompenses** (XP et or par donjon, boss, bonne réponse) ; **longueur des combats** (PV de tous les donjons et boss d'une carte ou du jeu, d'un coup) ; raid de classe ; sons et musiques ; mot de passe. |
+
+### Le village (zone d'entraînement)
+
+Le village sert à **apprendre les commandes du jeu** sans enjeu : on y marche, on parle, on entre, on lit, on répond. Quand les élèves arrivent ensuite dans un donjon, ils n'ont plus à chercher les touches et peuvent se concentrer sur la grammaire.
+
+- **Trois sortes d'interactions.** Un **personnage**, à qui l'on parle. Une **maison** : l'élève franchit la porte et voit l'intérieur dessiné, avec son habitant. Un **objet** (panneau, puits, cloche, boîte aux lettres…), que l'on examine.
+- **Dialogue en pages.** Dans le texte, une ligne vide marque la page suivante. L'élève tourne les pages avec **E**, **Entrée** ou **Espace**.
+- **Question facultative** à la fin : une bonne réponse et 1 à 3 mauvaises. L'élève répond avec la souris ou les touches **1 à 4**. Une erreur barre la réponse choisie et l'élève réessaie. L'explication s'affiche après la bonne réponse. Ces questions **ne comptent pas** dans les statistiques.
+- **Or gagné** (0 à 50) : donné **une seule fois**, après la bonne réponse s'il y a une question. **Or perdu** (0 à 50, seulement avec une question) : retiré **à chaque mauvaise réponse**, même si l'élève avait déjà réussi la question une autre fois. L'or ne descend jamais sous zéro. Les deux montants sont annoncés à l'élève avant qu'il réponde.
+- **Au départ**, seules les 5 interactions avec question rapportent de l'or : +10 pour la bonne réponse, −5 par erreur, soit 50 or au plus pour tout le village. Les 13 autres ne rapportent rien : on y apprend les commandes.
+- **Son** : un des 12 bruitages intégrés (porte, cloche, eau, marteau, pièce, magie, miaou, ouaf, poule, oiseaux, pages, feu), ou **votre MP3**. Pour importer un MP3, enregistrez d'abord l'interaction, puis cliquez sur « 📂 Importer un MP3… ». Comme les autres médias, il est copié sur les postes élèves.
+- **Emplacements** : 8 maisons (M1 à M8) et 16 emplacements extérieurs (E1 à E16). Cliquez dessus sur le plan de l'onglet **Village**. Un emplacement en pointillés est libre ; le cliquer crée une interaction à cet endroit.
+- **↺ Restaurer le village d'origine** remet les 18 interactions fournies. Les découvertes déjà faites par les élèves sont conservées.
+- Les interactions sont enregistrées dans `village.json`, dans le dossier de données (§ 7).
+
+Pour vérifier le résultat, utilisez **🎮 Jouer en professeur**. Vos changements apparaissent dans le jeu dès le retour sur la carte.
+
+### Lecture à voix haute (onglet Voix)
+
+Pour un élève dyslexique, allophone ou petit lecteur, l'obstacle est souvent le décodage de la consigne, pas la grammaire. La voix lève cet obstacle sans donner la réponse : la question est lue, l'élève doit toujours répondre seul.
+
+- **Choisissez une carte**, puis une rubrique (mémo, chaque lieu, chaque interaction du village). Chaque texte a ses boutons : **● Enregistrer** / **■ Arrêter**, **▶** écouter, **📂** importer un fichier (MP3, OGG, WEBM ou WAV), **🗑** supprimer.
+- **Enregistrer à la chaîne** : après « Arrêter » (ou Entrée), le bouton de la ligne suivante est sélectionné ; Entrée relance l'enregistrement. 90 secondes au plus par texte.
+- **Le micro ne fonctionne que sur votre poste** (celui qui héberge), dans l'espace enseignant ouvert depuis l'application. Ailleurs, le navigateur interdit le micro : importez des fichiers enregistrés avec un autre outil.
+- **Un enregistrement suit le texte exact.** Si vous corrigez une question, l'ancienne voix ne s'applique plus : réenregistrez-la. Les enregistrements devenus inutiles sont signalés ; un bouton les supprime.
+- **Par où commencer** : il y a environ 1 900 textes, vous n'enregistrerez pas tout. Faites d'abord les **mémos** (15), le **village** (environ 50 textes), puis les **boss** des cartes ouvertes. Pour un lieu de 20 questions, comptez une dizaine de minutes.
+- **Côté élève** : le bouton 🔊 apparaît seulement si le texte est enregistré. La touche **L** lit le texte affiché. La **lecture automatique** se règle dans le menu Pause, pour chaque élève, sur le poste où il joue. La voix est jouée même si les sons du jeu sont coupés ; la musique baisse pendant qu'elle parle. Prévoyez des **casques**.
+- Les voix sont copiées sur les postes élèves comme les autres médias. Elles sont enregistrées dans le dossier `medias/` des données, et la liste dans `voix.json` (§ 7).
+
+### Votre profil de jeu (professeur)
+
+Pour tester une carte avant de l'ouvrir, vérifier un boss ou faire une démonstration au vidéoprojecteur, vous avez votre propre héros.
+
+**Deux façons d'entrer :**
+- dans l'espace enseignant, le bouton **« 🎮 Jouer en professeur »** en haut de la page. Pas de mot de passe à retaper ; dans le jeu, **Échap → 📜 Espace enseignant** vous ramène à l'espace enseignant ;
+- sur l'écran de connexion du jeu, le bouton discret **« 🔑 Professeur »**, puis le mot de passe de l'espace enseignant. C'est utile sur un poste élève, où l'espace enseignant est masqué.
+
+**Ce qui change pour ce profil :**
+- toutes les cartes sont ouvertes, même celles que vous avez scellées pour les élèves, et tous les lieux sont accessibles sans avoir fait les donjons ;
+- il n'y a ni attente après une défaite, ni temps de lecture imposé, ni limite de tentatives aux boss ;
+- vos réponses ne comptent **nulle part** : ni dans le suivi, ni dans les erreurs fréquentes, ni dans l'export tableur, ni dans le raid. Vous n'apparaissez pas dans la liste des élèves ;
+- un bandeau **« 🔑 Mode professeur »** reste affiché en haut de l'écran.
+
+Dans **Réglages**, le cadre « Mon profil de jeu » résume votre héros et permet de remettre votre progression à zéro (le héros est gardé). « Remettre tous les élèves à zéro » ne touche pas à votre profil.
+
+Ne laissez pas le jeu ouvert sur votre profil devant un élève : il aurait accès à toutes les cartes. Depuis la 2.7.1, **Échap → Retour au menu principal** (ou **Se déconnecter**) vous déconnecte entièrement : profil de jeu et espace enseignant. Le mot de passe sera redemandé. Seul le menu Échap, puis « 📜 Espace enseignant », vous fait passer du jeu à l'espace enseignant sans mot de passe. Fermer la fenêtre de l'application revient au même : la session n'est gardée que dans cette fenêtre.
+
+### Deux classes (6e A, 6e B)
+
+1. Onglet **Classe** → cadre « Classes » : tapez `6e A` → **＋ Créer la classe** ; recommencez pour `6e B`.
+2. Pour ajouter des élèves, choisissez la classe dans **« Dans la classe »** avant de cliquer sur **Ajouter**. Deux élèves peuvent porter le même pseudo s'ils sont dans deux classes différentes (une Léa en 6e A, une Léa en 6e B), pas dans la même.
+3. Pour changer un élève de classe : le menu déroulant de sa ligne (l'effet est immédiat). Pour plusieurs élèves d'un coup : cochez-les (la case en tête de colonne coche toute la liste), choisissez la classe en haut du tableau → **« Ranger dans cette classe »**.
+4. Le sélecteur **« Afficher »** (Classe), **« Classe »** (Suivi, Erreurs fréquentes) ou **« Ouverture des cartes pour »** (Cartes) choisit la classe affichée. Le choix est gardé d'un onglet à l'autre.
+
+**Les cartes, classe par classe.** Choisissez la classe dans l'onglet **Cartes**, puis **Ouvrir** : la carte s'ouvre pour cette classe seulement. Sur « Toutes les classes », l'état indique par exemple « ouverte : 6e A », et le bouton devient **Ouvrir partout** / **Sceller partout**. Une nouvelle classe démarre avec les cartes ouvertes pour les élèves sans classe.
+
+**Supprimer une classe** ne supprime aucun élève : ses élèves passent « sans classe » et gardent leur progression. Ils voient alors les cartes ouvertes pour les élèves sans classe.
+
+**Ce qui reste commun aux deux classes** : les questions, les boss, les réglages de punition et de récompenses, les musiques, et le **raid de classe** (une seule jauge pour tous les élèves).
+
+### Sons
+
+**Réglages → Sons** : déposez vos MP3 (20 Mo maximum chacun) :
+
+| Son | Quand |
+|---|---|
+| Musique du menu | En boucle sur l'écran titre de l'application. |
+| Clic | Boutons et onglets : menu titre, navigation dans le jeu, onglets de l'espace enseignant. **Jamais pendant une question de combat.** |
+| Victoire / Défaite | À la fin d'un combat. |
+| Musique d'exploration | En boucle pendant l'exploration, sur les cartes qui n'ont pas leur propre musique. |
+| Musique de combat | En boucle pendant les combats de donjon. |
+| Musique des boss | En boucle pendant les combats de boss (à défaut : la musique de combat). |
+| Musique de la boutique | En boucle chez le Magicien Berbra (à défaut : la musique de la carte continue). |
+| Ouverture d'un coffre | Son court joué quand un élève ouvre un coffre. |
+
+**Musique propre à une carte** (exploration) : onglet **Cartes** → tableau « Musique de chaque carte » → « Importer un MP3… » sur la ligne de la carte. Quand l'élève passe d'une carte à l'autre, la musique change avec un fondu. Pendant un combat, elle s'interrompt (musique de combat ou de boss) puis reprend là où elle s'était arrêtée. Le village a aussi sa ligne.
+
+**Qui joue quoi ?** Exploration : musique de la carte, sinon musique d'exploration, sinon silence. Combat : musique de la zone, sinon musique des boss (pour un boss), sinon musique de combat, sinon silence.
+
+Pour l'exploration, choisissez des musiques **instrumentales et calmes** : des paroles entrent en concurrence avec la lecture des consignes et des mémos.
+
+**Musique et image propres à un boss** : onglet **Contenu** → la carte → le boss → **① Nom et apparence** → « Image importée et musique du combat ». Une musique propre remplace la musique par défaut pour ce seul combat. Une image (PNG à fond transparent conseillé, JPEG, GIF ou WebP, 5 Mo maximum) remplace le monstre dessiné en combat, sur la carte et devant l'entrée. Les fichiers sont stockés dans `donnees/medias/`. Utilisez des images et musiques libres de droits ou créées par vous ou vos élèves.
+
+- Les sons, musiques et images sont stockés sur votre PC (`donnees/sons/` et `donnees/medias/`). Vous n'avez rien à copier à la main : chaque poste élève en garde une copie (voir ci-dessous).
+- La musique du menu est copiée sur un poste élève dès que celui-ci trouve votre serveur (« Jouer »). Elle reste ensuite disponible même quand votre PC est éteint.
+- Sur chaque poste : **Paramètres** de l'application → volume de la musique et des effets (0 = coupé). Dans le jeu : **Menu (Échap) → Sons activés / coupés**.
+- Un fichier qui n'est pas un MP3 est refusé.
+
+### Postes élèves et Wi-Fi faible
+
+Le jeu est servi par votre poste. Pour ne pas charger le Wi-Fi pendant la séance, **chaque poste élève garde une copie** des images et musiques (images des boss, musiques des cartes et des combats, sons) :
+
+- La copie se fait **toute seule** quand l'élève clique sur « Jouer », en arrière-plan : il peut commencer à jouer pendant ce temps. Ensuite, seuls les fichiers **nouveaux ou modifiés** sont copiés ; un fichier que vous retirez est aussi effacé des postes.
+- Un fichier ajouté en cours de séance passe une fois par le réseau, à sa première lecture, puis il est lu sur le poste.
+- **Pour préparer la salle avant la séance** (recommandé après avoir ajouté des musiques) : lancez « Héberger la partie » sur votre poste, puis, sur chaque PC élève, **Paramètres → « Copier maintenant depuis le serveur de la classe »**. Une barre montre l'avancement ; le message « ✔ … à jour » confirme la fin.
+- Le même cadre, dans Paramètres, indique ce qui est déjà copié sur le poste (nombre de fichiers, taille, date).
+- Les copies sont dans `~/.local/share/quete-du-grimoire/cache-medias` sur chaque poste élève. On peut effacer ce dossier sans risque : il se reconstitue à la connexion suivante.
+
+Ce qui passe encore par le Wi-Fi : les questions, les réponses et la progression, c'est-à-dire de tout petits messages. Votre poste doit donc rester allumé, avec le serveur lancé, pendant toute la séance.
+
+### Mot de passe oublié
+
+Sur **votre** PC (celui qui héberge) : menu → **Héberger la partie** → **Lancer** → **🔑 Mot de passe oublié**. Choisissez un nouveau mot de passe (6 caractères minimum) : vous entrez directement dans l'espace enseignant, et toutes les sessions enseignant ouvertes ailleurs sont déconnectées.
+
+Sans l'application : ouvrez `http://localhost:8000/prof?oubli` dans un navigateur **de ce même PC**.
+
+Depuis un poste élève, c'est **refusé** : la réinitialisation ne fonctionne que sur le PC hôte. Conséquence : ne laissez pas un élève seul sur votre session.
+
+**RGPD** : utilisez des pseudonymes. Toutes les données restent sur votre poste.
+
+## 5. Règles du jeu
+
+- **Donjons et gardiens = entraînement** (essais illimités). **Boss = évaluation** (2 tentatives, questions tirées au hasard, score qui vous remonte).
+- Avant chaque réponse, l'élève choisit **« Je suis sûr(e) »** (gains et pertes forts) ou **« J'hésite »** (gains et pertes réduits).
+- Un temps de lecture minimal de 3 s bloque les clics précipités.
+- Après une erreur, la réponse attendue et l'**explication** s'affichent obligatoirement.
+- **Monstres de rappel** : chaque question ratée revient 1, 2, 4, 7 puis 14 jours plus tard (répétition espacée).
+- **Défaite** (réglages par défaut) : −50 % d'or, −40 XP (jamais de perte de niveau), 2 minutes de récupération. Fuir compte comme une défaite.
+- **Maîtrise d'une notion** : 8 réussites sur les 10 dernières réponses, **sur au moins deux jours différents**. Les objets « récompenses » (🏆) de l'avatar s'obtiennent par la maîtrise et les boss.
+- **Effets visuels** : Menu (Échap) → « Effets visuels complets / réduits ». En mode réduit : plus de tremblements d'écran, d'arrêts sur image ni de ralentis, pas de météo (neige, pluie, braises…), flashs très atténués, trois fois moins de particules. Les informations utiles (dégâts, PV, correction) restent identiques. Le mode réduit s'active aussi tout seul si le système demande de limiter les animations (réglage d'accessibilité). Le réglage est mémorisé pour chaque élève, sur le poste. À proposer à un élève que les flashs gênent ou fatiguent, ou si un PC ralentit.
+- **Raid de classe** : un boss collectif qui perd 1 PV à chaque bonne réponse de n'importe quel élève.
+
+### Boutique et coffres
+
+La boutique est tenue par le **Magicien Berbra**, sur la place du village (ou bouton **🔮 Boutique**). Elle a quatre onglets : **Coffres**, **Objets**, **Potions** et **Ma collection**.
+
+Il y a trois façons d'obtenir un objet :
+
+| Origine | Raretés | Comment |
+|---|---|---|
+| 🪙 À acheter | commun, rare | Directement chez Berbra, de 20 à 120 or. Ces objets peuvent aussi sortir d'un coffre. |
+| 🎁 Coffres uniquement | rare, épique, légendaire | Seulement en ouvrant des coffres. |
+| 🏆 Récompenses | rare, épique, légendaire | Maîtrise des notions, boss, niveau. **Jamais dans les coffres, jamais à vendre.** |
+
+Les chances de chaque coffre sont **affichées aux élèves** :
+
+| Coffre | Prix | Commun | Rare | Épique | Légendaire |
+|---|---|---|---|---|---|
+| Petit | 50 or | 65 % | 27 % | 7 % | 1 % |
+| Gros | 100 or | — | 55 % | 35 % | 10 % |
+
+- **Pas de doublon** : un coffre ne donne jamais un objet déjà possédé. Si tous les objets de la rareté tirée sont déjà à l'élève, il reçoit un objet de la rareté la plus proche. Quand toute la collection est complète, les coffres sont refusés et l'or n'est pas débité.
+- Le tirage est fait par votre poste (le serveur), pas par le poste de l'élève.
+- **Réglages → Boutique du Magicien Berbra** : fermer les coffres et changer leurs prix.
+- Dans le **vestiaire**, l'élève ne fait défiler que les objets qu'il possède. Le compteur indique sa collection, par exemple « 3/17 ».
+
+## 6. Modifier le contenu (onglet Contenu)
+
+**1. Choisir la carte** dans la colonne de gauche. En haut, **« ✎ Renommer la carte / modifier son mémo »** change :
+- le nom de la carte (affiché quand l'élève y arrive et sur la carte du monde) ;
+- le titre de la leçon ;
+- le **mémo de la stèle du savoir**, c'est-à-dire la règle que l'élève relit sur place. Écrivez-la avec les mots de votre cours.
+
+Un champ vidé reprend le texte d'origine ; le lien « rétablir » fait de même.
+
+**2. Choisir un lieu.** Les lieux de la carte s'affichent avec leur monstre, leur nombre de questions et un ⚠ si des questions sont illisibles. **« ＋ Ajouter un lieu »** crée un donjon ou un boss : il suffit de lui donner un nom. Un nouveau boss exige d'office tous les donjons de la carte.
+
+**3. Modifier le lieu, en trois étapes :**
+
+| Étape | Ce qu'on y règle |
+|---|---|
+| **① Nom et apparence** | **Nom du lieu** : écrit à l'entrée sur la carte, dans la liste des lieux et en petit pendant le combat. **Nom du monstre / du boss** : écrit en grand au-dessus de lui pendant le combat. L'aperçu à droite montre le résultat. Puis : dessin (8 monstres au choix) et couleur, image importée, musique du combat. |
+| **② Questions** | La liste des questions, lisible telle que l'élève la verra. **＋ Ajouter une question**, **Modifier**, **Dupliquer** (pour faire une variante), **Supprimer**. |
+| **③ Règles du combat** | Type (donjon ou boss), points de vie, tentatives (boss), lieux à vaincre avant d'entrer, réponses proposées pour les questions « classe d'un mot ». Dans « Réglages avancés » : déplacer le lieu sur une autre carte, ou le supprimer. |
+
+**Rien ne part au jeu avant « Enregistrer »**, dans le bandeau en bas de page. Le bandeau devient orange tant qu'il reste des modifications ; « Annuler les modifications » revient au dernier enregistrement. Exception : une image ou une musique importée est enregistrée tout de suite.
+
+Les élèves voient les nouveaux noms et les nouvelles questions dès qu'ils reviennent dans le monde : à la fin d'un combat, en quittant la carte, le grimoire ou la boutique, ou à leur prochaine connexion.
+
+**Les quatre sortes de questions** (formulaire de « ＋ Ajouter une question ») :
+- **Classe d'un mot** : tapez la phrase, **cliquez sur le mot** à identifier, choisissez sa classe. Pour un groupe de mots, maintenez Maj en cliquant.
+- **Trouver des mots** : une consigne, une phrase, puis cliquez sur tous les mots que l'élève doit trouver.
+- **Choix multiple** : la question, la bonne réponse, des mauvaises réponses (prenez les erreurs que font vraiment vos élèves : c'est là que la question apprend quelque chose).
+- **Réponse à écrire** : la question et la réponse attendue. Plusieurs réponses acceptées : séparez-les par « ; ». Les majuscules ne comptent pas.
+
+L'**explication** (facultative) s'affiche après la réponse. Donnez la procédure (« on peut mettre un déterminant devant : c'est un nom »), pas seulement la solution.
+
+**Coller une liste toute prête** : bouton **« Texte brut »**. Une question par ligne ; les lignes qui commencent par `#` sont des commentaires ; une ligne mal écrite est signalée pendant la frappe :
+
+```
+classe  | Le dragon [la] poursuit. | pronom | Devant un verbe, « la » est un pronom.
+trouver | Clique sur tous les adjectifs. | Un {grand} dragon {rouge} dort.
+qcm     | Quel mot est un adverbe ? | lentement | lent ; lenteur
+saisie  | Quel est l'infinitif de « nous finissons » ? | finir
+```
+
+**Longueur des combats.** Chaque donjon fourni contient **20 questions**, chaque boss **24**. Un combat s'arrête quand le monstre n'a plus de PV. L'étape ③ indique combien de bonnes réponses il faut : avec les réglages par défaut (20 dégâts par bonne réponse « sûr »), 100 PV = **5 bonnes réponses**, tirées au hasard parmi les questions du lieu. Les questions ratées reviennent en priorité les jours suivants. Un boss perd s'il épuise ses questions : l'étape ③ vous prévient si ses PV le rendent impossible à vaincre.
+
+### Modifier les questions en masse (fichiers texte)
+
+Les questions des points 2 à 15 sont dans `outils/points/p02.txt` … `p15.txt` (sources), un fichier par carte, au même format, avec un en-tête par zone :
+
+```
+@donjon p05-gn | Le Lac Gelé du Groupe Nominal | accord dans le groupe nominal | Consigne affichée | chauvesouris | Givreuse | #a29bfe
+qcm | Choisis la bonne forme : « des épées … » | tranchantes | tranchant ; tranchants | Explication.
+@boss p05-boss | Le Gardien des Glaces | accord | Consigne | dragon | Le Gardien des Glaces | #0984e3
+```
+
+Monstres possibles : slime, chauvesouris, golem, spectre, araignee, loup, dragon, livre.
+Après modification : `python3 outils/generer_contenu.py`, qui vérifie chaque ligne et réécrit `donnees/contenu.json`. Ensuite, il faut reconstruire l'AppImage (§ 9). Pour une retouche ponctuelle, l'onglet Contenu suffit et ne demande rien de tout cela.
+
+**Mise à jour depuis la 2.9.1** : relancez `bash installer.sh` sur chaque poste, le vôtre d'abord. Rien à faire de plus : l'onglet Voix est vide au départ.
+
+**Mise à jour depuis la 2.9.0** : relancez `bash installer.sh` sur chaque poste, le vôtre d'abord. Les interactions d'origine dont vous n'aviez pas changé l'or prennent les nouvelles valeurs (0 or, ou +10 / −5 pour les questions). Celles que vous aviez créées ou modifiées gardent leur or et ne coûtent rien en cas d'erreur : réglez-les dans l'onglet Village si vous le souhaitez.
+
+**Mise à jour depuis la 2.8** : relancez `bash installer.sh` avec le nouveau fichier sur chaque poste, le vôtre d'abord. Au premier lancement de votre poste, les lieux de la fable sont retirés (y compris une image ou une musique que vous leur aviez donnée). Si l'un de vos lieux exigeait le boss de la fable, cette condition disparaît. Le village reçoit ses 18 interactions. Un héros qui portait l'Agneau n'a plus de familier : l'élève en choisit un autre au vestiaire. Tous vos autres lieux, questions et réglages sont conservés.
+
+**Mise à jour depuis la 2.7** : relancez `bash installer.sh` avec le nouveau fichier sur chaque poste, le vôtre d'abord. Les objets déjà achetés par les élèves sont conservés. Les héros reçoivent l'emplacement « Aura », vide au départ.
+
+**Mise à jour depuis la 2.7.0** : relancez `bash installer.sh` avec le nouveau fichier, sur votre poste d'abord. Le jeu étant servi par votre poste, la déconnexion automatique fonctionne dès que le vôtre est à jour. Mettez quand même les postes élèves à jour.
+
+**Mise à jour depuis la 2.6** : relancez `bash installer.sh` avec le nouveau fichier sur chaque poste. Rien à convertir. Votre profil de jeu se crée à votre première entrée.
+
+**Mise à jour depuis la 2.5** : relancez `bash installer.sh` avec le nouveau fichier sur chaque poste. Rien à convertir : vos lieux, questions, images et musiques sont conservés, et l'éditeur relit à l'identique les questions déjà écrites.
+
+**Mise à jour depuis la 2.4.1** : relancez `bash installer.sh` avec le nouveau fichier sur chaque poste (le vôtre d'abord). Vos élèves existants apparaissent « sans classe » : créez vos classes, affichez « Sans classe », cochez les élèves de la 6e A → « Ranger dans cette classe », puis ceux de la 6e B. Leurs cartes ouvertes, leur progression et leurs codes sont conservés. Comme le jeu est servi par votre poste, l'écran de connexion par classe apparaît même sur un poste élève resté en 2.4.1. Mettez-le quand même à jour.
+
+**Mise à jour depuis la 2.4.0** : relancez `bash installer.sh` avec le nouveau fichier sur chaque poste. La première connexion de chaque poste élève copie les images et musiques ; faites-la de préférence avant la séance (voir « Postes élèves et Wi-Fi faible »).
+
+**Mise à jour depuis la 2.3** : relancez simplement `bash installer.sh` avec le nouveau fichier sur chaque poste (le vôtre compris). Rien à convertir : élèves, progression, questions, images et musiques sont conservés. Les cartes ayant été redessinées, un élève qui reprend la partie peut réapparaître sur la place centrale de sa carte au lieu de l'endroit exact où il s'était arrêté.
+
+**Mise à jour depuis la 2.2** : au premier lancement, chaque zone fournie **que vous n'avez pas modifiée** reçoit ses nouvelles questions (20 par donjon). Une zone dont vous avez changé les questions est **laissée telle quelle** : ajoutez-y vous-même des questions si vous le souhaitez (les fichiers `outils/points/` contiennent la version complète).
+
+**Mise à jour depuis la 2.1** : au premier lancement, les zones existantes sont rangées sur la bonne carte et les 84 nouvelles zones sont ajoutées. **Vos zones et vos modifications sont conservées** ; une zone que vous aviez créée vous-même va sur la carte 1 si sa région était « Royaume de la Grammaire », sinon au village.
+
+> Les 1 736 questions des points 2 à 15 ont été rédigées par une IA. Elles ont été vérifiées automatiquement (format, doublons, cibles des clics), **pas linguistiquement par un enseignant : relisez chaque carte avant de l'ouvrir.**
+
+## 7. Sauvegarde
+
+Les données sont sur **votre poste** (celui qui héberge), dans `~/.local/share/quete-du-grimoire/donnees/`. Le bouton **« Dossier des données »** de l'écran « Héberger » l'ouvre directement.
+
+**Copiez ce dossier sur une clé USB régulièrement.**
+
+## 8. Sans l'application (dépannage)
+
+Le serveur peut aussi se lancer seul sur votre poste : `python3 serveur.py`, depuis le dossier du projet. Les élèves jouent alors dans Firefox, à l'adresse affichée. Attention : dans ce mode, les données sont dans le sous-dossier `donnees/` du projet, pas dans celui de l'application.
+
+## 9. Reconstruire l'AppImage (pour un informaticien)
+
+```
+cd application && npm install && npx electron-builder --linux AppImage
+```

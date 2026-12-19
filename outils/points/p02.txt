@@ -1,0 +1,130 @@
+@donjon p02-sujet | Le Col du Sujet | sujet | Qui est-ce qui fait l'action ? Le sujet commande le verbe. | slime | Gluant Sujet | #6ab04c
+trouver | Clique sur le sujet du verbe « galope ». | {Le} {cheval} galope dans la prairie. | Qui est-ce qui galope ? Le cheval. Le sujet est le groupe nominal « Le cheval ».
+trouver | Clique sur le sujet du verbe « marchent ». | Dans la forêt marchent {les} {chevaliers}. | Qui est-ce qui marche ? Les chevaliers. Le sujet est inversé : il est placé après le verbe.
+qcm | Dans « Nous partirons demain », quel est le sujet ? | Nous | partirons ; demain | Qui est-ce qui partira ? Nous. Le sujet est ici un pronom personnel.
+qcm | Dans « Les élèves de la classe chantent », quel est le sujet de « chantent » ? | Les élèves de la classe | la classe ; chantent | Tout le groupe nominal « Les élèves de la classe » est sujet. Ce n'est pas « la classe » qui chante.
+qcm | Dans « Le sorcier et son apprenti préparent une potion », quel est le sujet ? | Le sorcier et son apprenti | Le sorcier ; une potion | Deux personnages font l'action : le sujet est « Le sorcier et son apprenti », d'où le verbe au pluriel.
+qcm | Quelle question permet de trouver le sujet ? | Qui est-ce qui (ou qu'est-ce qui) + verbe ? | Verbe + quoi ? ; Où ? Quand ? Comment ? ; Verbe + à qui ? | On pose « Qui est-ce qui… ? » ou « Qu'est-ce qui… ? » devant le verbe.
+trouver | Clique sur le sujet du verbe « brille ». | Au loin brille {la} {lune}. | Qu'est-ce qui brille ? La lune. Le sujet est placé après le verbe.
+qcm | Dans « Courir vite fatigue le dragon », quel est le sujet de « fatigue » ? | Courir vite | le dragon ; vite | Qu'est-ce qui fatigue le dragon ? Courir vite. Un verbe à l'infinitif peut être sujet.
+trouver | Clique sur le sujet. | {Elle} raconte une histoire aux enfants. | Qui est-ce qui raconte ? Elle. C'est un pronom personnel sujet.
+qcm | Dans « Les loups attaquent le troupeau », quel est le sujet ? | Les loups | le troupeau ; attaquent | Qui est-ce qui attaque ? Les loups. « le troupeau » subit l'action : c'est le COD.
+qcm | Dans « Demain, mes cousins viendront », quel est le sujet ? | mes cousins | Demain ; viendront | Qui est-ce qui viendra ? Mes cousins. « Demain » indique le moment : c'est un complément circonstanciel.
+trouver | Clique sur tout le sujet du verbe « tombent ». | Chaque automne, {les} {feuilles} {du} {chêne} tombent. | Qu'est-ce qui tombe ? Les feuilles du chêne : tout le groupe nominal est sujet.
+trouver | Clique sur le sujet du verbe « hurle ». | Dans la nuit, {le} {vent} hurle. | Qu'est-ce qui hurle ? Le vent.
+qcm | Dans « Mon frère et moi construisons une cabane », quel est le sujet ? | Mon frère et moi | une cabane ; moi | Qui est-ce qui construit ? Mon frère et moi (= nous).
+qcm | Dans « Où vont les oiseaux ? », quel est le sujet de « vont » ? | les oiseaux | Où ; vont | Qui est-ce qui va ? Les oiseaux : le sujet est inversé dans la question.
+trouver | Clique sur le sujet du verbe « garde ». | {Un} {dragon} {redoutable} garde le trésor. | Qui est-ce qui garde ? Un dragon redoutable : tout le groupe nominal.
+qcm | Dans « Lire des contes me plaît », quel est le sujet de « plaît » ? | Lire des contes | me ; des contes | Qu'est-ce qui plaît ? Lire des contes : un groupe infinitif sujet.
+qcm | Dans « Le roi les remercie », quel est le sujet ? | Le roi | les ; remercie | « les » est un pronom COD placé devant le verbe ; il n'est pas sujet.
+trouver | Clique sur le sujet du verbe « arrivent ». | Ce soir arrivent {nos} {invités}. | Qui est-ce qui arrive ? Nos invités, placés après le verbe.
+qcm | Le sujet peut-il être placé après le verbe ? | Oui | Non, jamais ; Seulement dans les poèmes | On parle alors de sujet inversé : « Au loin brille la lune. »
+@donjon p02-cod | La Grotte du COD | COD | Le complément d'objet direct se rattache au verbe sans préposition. | chauvesouris | Chiroptère Direct | #8e44ad
+trouver | Clique sur le COD. | Le chevalier tire {son} {épée}. | Le chevalier tire quoi ? Son épée. Le COD complète le verbe sans préposition.
+qcm | Dans « La sorcière prépare une potion », quelle est la fonction de « une potion » ? | COD | sujet ; COI ; complément circonstanciel | Elle prépare quoi ? Une potion : c'est un complément d'objet direct.
+qcm | Dans « Le roi regarde ses soldats », quel est le COD ? | ses soldats | Le roi ; regarde | Le roi regarde qui ? Ses soldats.
+trouver | Clique sur le COD. | Nous avons trouvé {un} {coffre} dans la grotte. | Nous avons trouvé quoi ? Un coffre. « dans la grotte » dit où : c'est un complément circonstanciel de lieu.
+qcm | Dans « Je la vois », quelle est la fonction de « la » ? | COD | sujet ; déterminant ; COI | Je vois qui ? « la ». Placé devant un verbe, « la » est un pronom COD.
+qcm | Dans « Le garçon mange le soir », « le soir » est-il COD ? | Non, c'est un complément circonstanciel de temps | Oui, c'est le COD ; Non, c'est le sujet | « le soir » répond à « quand ? », pas à « quoi ? ». On peut le déplacer : Le soir, le garçon mange.
+trouver | Clique sur le COD. | Les enfants construisent {une} {cabane} au fond du jardin. | Ils construisent quoi ? Une cabane.
+qcm | Quelle question permet de trouver le COD ? | Sujet + verbe + qui ? ou quoi ? | Qui est-ce qui + verbe ? ; Verbe + à qui ? de quoi ? ; Où ? Quand ? | Le COD répond à « qui ? » ou « quoi ? » posé juste après le verbe, sans préposition.
+qcm | Dans « Le dragon dévore les moutons du berger », quel est le COD ? | les moutons du berger | du berger ; Le dragon | Le dragon dévore quoi ? Les moutons du berger : tout le groupe nominal est COD.
+qcm | Dans « Mon frère adore lire », quel est le COD ? | lire | Mon frère ; adore | Mon frère adore quoi ? Lire. Un verbe à l'infinitif peut être COD.
+qcm | Dans « Le loup les a mangés », quelle est la fonction de « les » ? | COD | déterminant ; sujet | « les » remplace un nom et se place devant le verbe : c'est un pronom COD. Devant un nom, ce serait un déterminant.
+trouver | Clique sur le COD. | Chaque matin, le boulanger prépare {du} {pain}. | Il prépare quoi ? Du pain.
+qcm | Dans « Le chevalier brandit son épée », quel est le COD ? | son épée | Le chevalier ; brandit | Il brandit quoi ? Son épée.
+trouver | Clique sur le COD. | Les enfants regardent {les} {étoiles}. | Ils regardent quoi ? Les étoiles.
+qcm | Dans « Nous les attendons », quelle est la fonction de « les » ? | COD | sujet ; déterminant | Nous attendons qui ? Les (pronom placé devant le verbe).
+qcm | Dans « Elle mange une pomme », peut-on supprimer « une pomme » ? | Non, le sens serait incomplet ou changé | Oui, sans problème ; Oui, et on peut la déplacer | Le COD est un complément essentiel : on ne le déplace pas et on le supprime rarement.
+trouver | Clique sur le COD. | La sorcière prépare {une} {potion} {magique}. | Elle prépare quoi ? Une potion magique.
+qcm | Dans « Le loup parle au renard », y a-t-il un COD ? | Non | Oui : au renard ; Oui : le loup | « au renard » est introduit par « à » : c'est un COI.
+qcm | Dans « Nous avons trouvé un trésor », quel est le COD ? | un trésor | Nous ; avons trouvé | Nous avons trouvé quoi ? Un trésor.
+qcm | Comment trouve-t-on le COD ? | Sujet + verbe + « qui ? » ou « quoi ? » | « Où ? » ou « quand ? » ; « Qui est-ce qui ? » devant le verbe | Le COD répond à « qui ? / quoi ? » sans préposition.
+@donjon p02-coi | Le Gouffre du COI | COI | Le complément d'objet indirect se rattache au verbe par une préposition (à, de). | spectre | Spectre Indirect | #74b9ff
+qcm | Dans « Le prince pense à sa promise », quelle est la fonction de « à sa promise » ? | COI | COD ; sujet ; complément circonstanciel de lieu | Il pense à qui ? À sa promise. Le COI est relié au verbe par une préposition.
+trouver | Clique sur le COI. | Le chevalier obéit {au} {roi}. | Il obéit à qui ? Au roi (« au » = à + le).
+qcm | Dans « Les enfants parlent de leurs vacances », quel est le COI ? | de leurs vacances | Les enfants ; parlent | Ils parlent de quoi ? De leurs vacances.
+qcm | Qu'est-ce qui distingue un COI d'un COD ? | Le COI est introduit par une préposition | Le COI est toujours placé avant le verbe ; Le COI est toujours un pronom | Le COD se rattache directement au verbe ; le COI s'y rattache indirectement, par une préposition (à, de).
+trouver | Clique sur le COI. | Ce livre appartient {à} {ma} {sœur}. | Il appartient à qui ? À ma sœur.
+qcm | Dans « Il se souvient de son grand-père », quelle est la fonction de « de son grand-père » ? | COI | COD ; sujet ; complément circonstanciel de temps | Il se souvient de qui ? De son grand-père.
+qcm | Dans « Il mange à midi », « à midi » est-il un COI ? | Non, c'est un complément circonstanciel de temps | Oui, c'est un COI ; Non, c'est un COD | « à midi » répond à « quand ? ». La préposition ne suffit pas : il faut un verbe qui se construit avec « à » ou « de » (penser à, parler de).
+qcm | Dans « Je lui écris », quelle est la fonction de « lui » ? | COI | COD ; sujet | J'écris à qui ? À lui. « lui » est un pronom COI.
+trouver | Clique sur le COI. | La fée a besoin {de} {sa} {baguette}. | Elle a besoin de quoi ? De sa baguette.
+qcm | Dans « Le maître donne un livre à l'élève », quel est le COI ? | à l'élève | un livre ; Le maître | Il donne quoi ? Un livre (COD). À qui ? À l'élève (COI). Un verbe peut avoir à la fois un COD et un COI.
+qcm | Dans « Le maître donne un livre à l'élève », quelle est la fonction de « un livre » ? | COD | COI ; sujet | Il donne quoi ? Un livre : pas de préposition, c'est le COD.
+qcm | Dans « Nous rêvons d'aventures », quel est le COI ? | d'aventures | Nous ; rêvons | Nous rêvons de quoi ? D'aventures.
+qcm | Dans « Il pense à son voyage », quel est le COI ? | à son voyage | Il ; pense | Il pense à quoi ? À son voyage.
+trouver | Clique sur les mots du COI. | Le prince obéit {à} {son} {père}. | Il obéit à qui ? À son père.
+qcm | Dans « Elle lui écrit », quelle est la fonction de « lui » ? | COI | COD ; sujet | Elle écrit à qui ? À lui : « lui » est un pronom COI.
+qcm | Dans « Nous parlons de la tempête », quel est le COI ? | de la tempête | Nous ; la tempête seulement | Nous parlons de quoi ? De la tempête : la préposition fait partie du COI.
+trouver | Clique sur les mots du COI. | Le chevalier se souvient {de} {sa} {promesse}. | Il se souvient de quoi ? De sa promesse.
+qcm | Dans « Le marchand vend des épées aux soldats », quel est le COI ? | aux soldats | des épées ; Le marchand | Il vend à qui ? Aux soldats. « des épées » est COD.
+qcm | Dans « Il ressemble à son grand-père », quelle est la fonction de « à son grand-père » ? | COI | COD ; complément circonstanciel de lieu | Il ressemble à qui ? À son grand-père.
+qcm | Par quoi le COI est-il souvent introduit ? | à ou de | dans ou sur ; et ou mais | Le COI se rattache au verbe par une préposition, le plus souvent à ou de.
+@donjon p02-attribut | Le Pic de l'Attribut | attribut du sujet | Après un verbe d'état, l'attribut dit comment est le sujet. | golem | Golem d'État | #95a5a6
+qcm | Dans « Le dragon est furieux », quelle est la fonction de « furieux » ? | attribut du sujet | COD ; épithète ; complément circonstanciel de manière | « furieux » dit comment est le sujet « le dragon », par l'intermédiaire du verbe d'état « être ».
+qcm | Lequel de ces verbes est un verbe d'état ? | sembler | manger ; courir ; regarder | Verbes d'état : être, paraître, sembler, devenir, demeurer, rester, avoir l'air. Ils introduisent un attribut du sujet.
+trouver | Clique sur l'attribut du sujet. | Ce chevalier semble {courageux}. | « sembler » est un verbe d'état : « courageux » est attribut du sujet « Ce chevalier ».
+qcm | Dans « Mon oncle est devenu médecin », quelle est la fonction de « médecin » ? | attribut du sujet | COD ; sujet | « devenir » est un verbe d'état : « médecin » dit ce qu'est le sujet. Un nom peut être attribut.
+qcm | Dans « La princesse mange une pomme », « une pomme » est-il attribut du sujet ? | Non, c'est un COD | Oui, c'est l'attribut du sujet ; Non, c'est un COI | « manger » n'est pas un verbe d'état : « une pomme » est COD (elle mange quoi ?). La princesse n'est pas une pomme !
+trouver | Clique sur l'attribut du sujet. | Les nuits d'hiver restent {froides}. | « rester » est ici un verbe d'état : « froides » qualifie le sujet « Les nuits d'hiver ».
+qcm | Dans « Ces enfants paraissent fatigués », quel est l'attribut du sujet ? | fatigués | Ces enfants ; paraissent | « paraître » est un verbe d'état. L'attribut s'accorde avec le sujet : fatigués (masculin pluriel).
+qcm | Quel test permet de vérifier qu'un mot est attribut du sujet ? | Remplacer le verbe par « être » | Supprimer le mot ; Déplacer le mot en début de phrase | Ce chevalier semble courageux → Ce chevalier est courageux : le sens reste proche, c'est un attribut. Un attribut ne se supprime pas.
+qcm | Dans « Le ciel est bleu », quelle est la fonction de « bleu » ? | attribut du sujet | épithète du nom « ciel » ; COD | Relié au sujet par « être », l'adjectif est attribut. Dans « le ciel bleu », sans verbe, il serait épithète.
+trouver | Clique sur l'attribut du sujet. | Ma grand-mère était {une} {célèbre} {exploratrice}. | « était » (être) relie le sujet à l'attribut « une célèbre exploratrice ».
+qcm | Dans « Le magicien a l'air inquiet », quel est l'attribut du sujet ? | inquiet | l'air ; Le magicien | « avoir l'air » fonctionne comme un verbe d'état : « inquiet » qualifie le magicien.
+qcm | Dans « Les soldats sont dans la cour », « dans la cour » est-il attribut du sujet ? | Non, il indique un lieu | Oui, c'est un attribut du sujet ; Non, c'est un COD | Ici « être » signifie « se trouver » : « dans la cour » dit où sont les soldats, pas comment ils sont.
+qcm | Dans « Le ciel devient sombre », quelle est la fonction de « sombre » ? | attribut du sujet | COD ; épithète | « devenir » est un verbe d'état : « sombre » dit comment est le ciel.
+trouver | Clique sur l'attribut du sujet. | Ce chevalier semble {fatigué}. | « sembler » est un verbe d'état : fatigué est attribut de « Ce chevalier ».
+qcm | Lequel est un verbe d'état ? | rester | courir ; manger | Être, paraître, sembler, devenir, rester, demeurer…
+qcm | Dans « Ma sœur est infirmière », « infirmière » est… | attribut du sujet | COD ; complément du nom | Un nom peut aussi être attribut : ma sœur = infirmière.
+trouver | Clique sur l'attribut du sujet. | La reine paraît {inquiète}. | « paraître » : verbe d'état.
+qcm | Dans « Il regarde le ciel bleu », « bleu » est-il attribut du sujet ? | Non, il est épithète du nom « ciel » | Oui ; Il est COD | Pas de verbe d'état : l'adjectif est collé au nom.
+qcm | Dans « Ils restent calmes », avec quoi s'accorde « calmes » ? | avec le sujet « Ils » | avec le verbe ; il ne s'accorde pas | L'attribut s'accorde avec le sujet.
+qcm | Dans « Le dragon est devenu un ami », quelle est la fonction de « un ami » ? | attribut du sujet | COD ; COI | Le dragon = un ami, après « devenir ».
+@donjon p02-cc | La Vallée des Circonstances | complément circonstanciel | Où ? Quand ? Comment ? Ces compléments se déplacent et se suppriment. | araignee | Tisseuse de Circonstances | #d35400
+qcm | Dans « Hier, nous sommes allés au château », quelle est la fonction de « Hier » ? | complément circonstanciel de temps | complément circonstanciel de lieu ; sujet ; COD | « Hier » répond à « quand ? ».
+qcm | Dans « Le chat dort sous la table », quelle est la fonction de « sous la table » ? | complément circonstanciel de lieu | COI ; complément circonstanciel de manière ; COD | Il dort où ? Sous la table.
+qcm | Dans « Le chevalier combat avec courage », quelle est la fonction de « avec courage » ? | complément circonstanciel de manière | COI ; complément circonstanciel de temps ; COD | Il combat comment ? Avec courage.
+trouver | Clique sur le complément circonstanciel de lieu. | Les pirates ont caché le trésor {sur} {l'île}. | Où ? Sur l'île.
+trouver | Clique sur le complément circonstanciel de temps. | {Chaque} {soir}, la reine lit un roman. | Quand ? Chaque soir.
+qcm | Que peut-on souvent faire avec un complément circonstanciel ? | Le déplacer ou le supprimer | Rien : il est obligatoire ; Le mettre au pluriel | Le chat dort sous la table → Sous la table, le chat dort → Le chat dort. On ne peut pas faire cela avec un COD.
+qcm | Dans « Le lion rugit violemment », quelle est la fonction de « violemment » ? | complément circonstanciel de manière | COD ; attribut du sujet | Il rugit comment ? Violemment. Un adverbe peut être complément circonstanciel.
+qcm | Dans « En été, les oiseaux chantent dans les arbres », combien y a-t-il de compléments circonstanciels ? | 2 | 1 ; 3 ; 0 | « En été » (temps) et « dans les arbres » (lieu).
+trouver | Clique sur le complément circonstanciel de manière. | Le voleur entre {sans} {bruit} dans la maison. | Il entre comment ? Sans bruit. « dans la maison » est un complément de lieu.
+qcm | Dans « Pendant la nuit, le hibou chasse », quelle est la fonction de « Pendant la nuit » ? | complément circonstanciel de temps | complément circonstanciel de lieu ; sujet | Quand ? Pendant la nuit.
+qcm | Dans « Il mange à midi », quelle est la fonction de « à midi » ? | complément circonstanciel de temps | COI ; complément circonstanciel de lieu | « à midi » répond à « quand ? ». La préposition « à » ne suffit pas à faire un COI.
+qcm | Dans « Le prince a mangé une pomme dans le jardin », quelle est la fonction de « dans le jardin » ? | complément circonstanciel de lieu | COD ; COI | Où ? Dans le jardin. « une pomme » est le COD.
+qcm | Dans « Le soir, les loups hurlent », quelle est la fonction de « Le soir » ? | complément circonstanciel de temps | sujet ; COD | Quand hurlent-ils ? Le soir.
+trouver | Clique sur le complément circonstanciel de lieu. | Le dragon dort {dans} {sa} {caverne}. | Où dort-il ? Dans sa caverne.
+qcm | Dans « Il marche avec prudence », quelle est la fonction de « avec prudence » ? | complément circonstanciel de manière | COI ; COD | Comment marche-t-il ? Avec prudence.
+qcm | Quel complément peut-on déplacer ou supprimer ? | le complément circonstanciel | le sujet ; le COD | La phrase reste correcte sans lui.
+trouver | Clique sur le complément circonstanciel de temps. | {Hier}, nous avons visité le château. | Quand ? Hier.
+qcm | Dans « Il est rentré à cause de la pluie », « à cause de la pluie » est un complément circonstanciel de… | cause | lieu ; temps | Pourquoi est-il rentré ? À cause de la pluie.
+qcm | Dans « En hiver, le lac gèle », combien y a-t-il de compléments circonstanciels ? | un | aucun ; deux | « En hiver » (temps) seulement.
+qcm | Dans « Il va à Paris », « à Paris » répond à la question… | Où ? | Quand ? ; À qui ? | Complément circonstanciel de lieu.
+@boss p02-boss | Le Trône des Fonctions | fonctions | Évaluation : sujet, COD, COI, attribut, compléments circonstanciels. Deux tentatives seulement. | dragon | Fonctionnor le Juge | #2e86de
+qcm | Dans « Le géant soulève un rocher », quelle est la fonction de « Le géant » ? | sujet | COD ; attribut du sujet ; COI | Qui est-ce qui soulève ? Le géant.
+qcm | Dans « Le géant soulève un rocher », quelle est la fonction de « un rocher » ? | COD | sujet ; COI ; complément circonstanciel | Il soulève quoi ? Un rocher.
+qcm | Dans « Cette potion paraît dangereuse », quelle est la fonction de « dangereuse » ? | attribut du sujet | COD ; épithète | « paraître » est un verbe d'état.
+qcm | Dans « Nous jouerons au parc samedi », quelle est la fonction de « samedi » ? | complément circonstanciel de temps | COD ; sujet ; complément circonstanciel de lieu | Quand ? Samedi.
+qcm | Dans « Nous jouerons au parc samedi », quelle est la fonction de « au parc » ? | complément circonstanciel de lieu | COI ; COD | Où ? Au parc.
+qcm | Dans « Elle téléphone à son amie », quelle est la fonction de « à son amie » ? | COI | COD ; complément circonstanciel de lieu | Elle téléphone à qui ? À son amie.
+trouver | Clique sur le sujet du verbe « s'envolent ». | Du haut de la tour s'envolent {des} {corbeaux}. | Qui est-ce qui s'envole ? Des corbeaux. Le sujet est inversé.
+trouver | Clique sur le COD. | Le marchand vend {des} {épices} au marché. | Il vend quoi ? Des épices.
+trouver | Clique sur l'attribut du sujet. | Cette forêt devient {inquiétante} la nuit. | « devenir » est un verbe d'état.
+qcm | Dans « Je leur parle », quelle est la fonction de « leur » ? | COI | COD ; déterminant ; sujet | Je parle à qui ? À eux : « leur » est un pronom COI.
+qcm | Dans « Je les vois », quelle est la fonction de « les » ? | COD | COI ; déterminant | Je vois qui ? « les » : c'est un pronom COD.
+qcm | Dans « Le petit lutin danse joyeusement », quelle est la fonction de « joyeusement » ? | complément circonstanciel de manière | attribut du sujet ; COD | Il danse comment ? Joyeusement.
+qcm | Dans « Le roi reste silencieux », quelle est la fonction de « silencieux » ? | attribut du sujet | complément circonstanciel de manière ; COD | « rester » est un verbe d'état.
+qcm | Dans « Mes parents ont acheté une maison à la campagne », quelle est la fonction de « une maison » ? | COD | COI ; sujet ; complément circonstanciel | Ils ont acheté quoi ? Une maison.
+qcm | Dans « Les élèves écoutent attentivement leur professeur », quelle est la fonction de « leur professeur » ? | COD | COI ; sujet | Ils écoutent qui ? Leur professeur, sans préposition.
+qcm | Dans « Les élèves écoutent attentivement leur professeur », quelle est la fonction de « attentivement » ? | complément circonstanciel de manière | COD ; attribut du sujet | Ils écoutent comment ? Attentivement.
+qcm | Dans « Ce bateau appartient à un pirate », quelle est la fonction de « à un pirate » ? | COI | complément circonstanciel de lieu ; COD | Il appartient à qui ? À un pirate.
+qcm | Dans « Partir est difficile », quel est le sujet ? | Partir | difficile ; est | Qu'est-ce qui est difficile ? Partir.
+qcm | Dans « Partir est difficile », quelle est la fonction de « difficile » ? | attribut du sujet | COD ; sujet | Relié au sujet par « être », l'adjectif est attribut.
+trouver | Clique sur le COI. | Le héros se méfie {du} {sorcier}. | Il se méfie de qui ? Du sorcier (« du » = de + le).
+trouver | Clique sur le complément circonstanciel de temps. | Ce château fut construit {au} {Moyen} {Âge}. | Quand ? Au Moyen Âge.
+qcm | Dans « La neige tombe depuis ce matin », quel est le sujet ? | La neige | ce matin ; tombe | Qu'est-ce qui tombe ? La neige.
+qcm | Dans « Les spectateurs semblent ravis », quel est le verbe d'état ? | semblent | spectateurs ; ravis | « sembler » est un verbe d'état ; « ravis » est attribut du sujet.
+qcm | Dans « Mon chien attend son maître devant la porte », quelle est la fonction de « devant la porte » ? | complément circonstanciel de lieu | COD ; COI | Où ? Devant la porte. « son maître » est le COD (il attend qui ?).

@@ -1,0 +1,1108 @@
+/* Donjons et Conjugaisons — client élève */
+"use strict";
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const el = (tag, attrs = {}, ...enfants) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (k === "html") e.innerHTML = v;
+    else if (v !== false && v != null) e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of enfants.flat()) if (c != null) e.append(c.nodeType ? c : document.createTextNode(c));
+  return e;
+};
+
+let JETON = sessionStorage.getItem("grimoire-jeton");
+let ETAT = null;
+
+async function api(chemin, corps) {
+  const opts = { method: corps === undefined ? "GET" : "POST", headers: { "Content-Type": "application/json" } };
+  if (JETON) opts.headers["X-Jeton"] = JETON;
+  if (corps !== undefined) opts.body = JSON.stringify(corps);
+  let rep;
+  try { rep = await fetch(chemin, opts); }
+  catch (e) { throw new Error("Impossible de joindre le serveur du professeur. Vérifie le réseau."); }
+  const data = await rep.json().catch(() => ({}));
+  if (rep.status === 401 && chemin !== "/api/connexion") { deconnexion(); throw new Error(data.erreur || "Session expirée"); }
+  if (!rep.ok) { const err = new Error(data.erreur || "Erreur " + rep.status); err.code = rep.status; throw err; }
+  return data;
+}
+
+function montrer(id) {
+  if (id !== "boutique" && $("#ecran-boutique").classList.contains("actif")) Son.quitterBoutique();
+  $$(".ecran").forEach(e => e.classList.toggle("actif", e.id === "ecran-" + id));
+  document.body.classList.toggle("en-monde", id === "monde");
+  if (id === "monde") Monde.demarrer(); else Monde.arreter();
+  window.scrollTo(0, 0);
+}
+
+function majBourses() {
+  if (!ETAT) return;
+  $$(".bourse").forEach(b => b.textContent = "🪙 " + ETAT.eleve.or + " or   🧪 " + ETAT.eleve.potions);
+}
+
+function peindre(canvas, grille, echelle) { grille.peindre(canvas, echelle); }
+
+function texteCondition(cond) {
+  if (!cond) return "";
+  if (cond.or) return "à acheter : " + cond.or + " or";
+  if (cond.coffre) return "dans les coffres du Magicien Berbra";
+  if (cond.maitrise) return "maîtriser " + cond.maitrise + " notion" + (cond.maitrise > 1 ? "s" : "");
+  if (cond.boss) { const z = ETAT.zones.find(z => z.id === cond.boss); return "vaincre « " + (z ? z.nom : cond.boss) + " »"; }
+  if (cond.niveau) return "atteindre le niveau " + cond.niveau;
+  return "";
+}
+
+/* ============================================================ CONNEXION */
+/* Étape 1 : la classe (6e A, 6e B…) — étape 2 : le nom — étape 3 : le code.
+   « groupe » = classe d'élèves ; le mot « classe » désigne déjà la classe du héros. */
+let eleveChoisi = null, pin = "";
+let ELEVES = [], GROUPES = [], groupeChoisi = null;   // groupeChoisi : nom de la classe, "" = sans classe, null = pas de choix
+const SANS_CLASSE = "";
+
+(function boutonMenu() {
+  const app = window.grimoireApp;
+  const b = $("#btn-connexion-menu");
+  if (!app || !b) return;            // navigateur seul : pas de menu à rejoindre
+  b.classList.remove("cache");
+  b.addEventListener("click", () => { revoquerSessions(); app.menu(); });
+})();
+$("#btn-changer-classe").addEventListener("click", () => { groupeChoisi = null; afficherClasses(); });
+
+/* Profil professeur : mot de passe de l'espace enseignant, puis le jeu sans verrou ni statistiques. */
+let vueAvantProf = null;
+function ouvrirBlocProf() {
+  vueAvantProf = ["#liste-classes", "#liste-eleves", "#connexion-fil", "#bloc-pin"].filter(s => !$(s).classList.contains("cache"));
+  vueAvantProf.forEach(s => $(s).classList.add("cache"));
+  $("#btn-connexion-prof").classList.add("cache");
+  $("#bloc-prof").classList.remove("cache");
+  $("#prof-erreur").textContent = ""; $("#prof-mdp").value = ""; $("#prof-mdp").focus();
+}
+function fermerBlocProf() {
+  $("#bloc-prof").classList.add("cache"); $("#btn-connexion-prof").classList.remove("cache");
+  (vueAvantProf || ["#liste-eleves"]).forEach(s => $(s).classList.remove("cache"));
+}
+async function entrerProf() {
+  try {
+    const r = await api("/api/prof/jouer", { mot_de_passe: $("#prof-mdp").value });
+    JETON = r.jeton; sessionStorage.setItem("grimoire-jeton", JETON);
+    fermerBlocProf(); appliquerEtat(r.etat); demarrer();
+  } catch (e) { $("#prof-erreur").textContent = e.message; $("#prof-mdp").select(); }
+}
+$("#btn-connexion-prof").addEventListener("click", ouvrirBlocProf);
+$("#btn-prof-annuler").addEventListener("click", fermerBlocProf);
+$("#btn-prof-entrer").addEventListener("click", entrerProf);
+$("#prof-mdp").addEventListener("keydown", e => { if (e.key === "Enter") entrerProf(); else if (e.key === "Escape") fermerBlocProf(); });
+
+function regrouper(eleves) {
+  const parNom = new Map();
+  for (const e of eleves) {
+    const nom = e.classe || SANS_CLASSE;
+    if (!parNom.has(nom)) parNom.set(nom, { nom, rang: e.classe ? (e.rang ?? 999) : 9999, eleves: [] });
+    parNom.get(nom).eleves.push(e);
+  }
+  return [...parNom.values()].sort((a, b) => a.rang - b.rang || a.nom.localeCompare(b.nom, "fr"));
+}
+
+async function initConnexion() {
+  montrer("connexion");
+  $("#bloc-pin").classList.add("cache");
+  $("#bloc-prof").classList.add("cache"); $("#btn-connexion-prof").classList.remove("cache");
+  const liste = $("#liste-eleves");
+  $("#liste-classes").classList.add("cache");
+  $("#connexion-fil").classList.add("cache");
+  liste.classList.remove("cache");
+  liste.innerHTML = "Chargement…";
+  try {
+    ELEVES = await api("/api/eleves");
+    GROUPES = regrouper(ELEVES);
+  } catch (e) { liste.innerHTML = ""; liste.append(el("p", { class: "erreur" }, e.message)); return; }
+  // La classe choisie reste mémorisée le temps de la séance (retour après déconnexion).
+  if (groupeChoisi == null) groupeChoisi = sessionStorage.getItem("grimoire-classe");
+  if (groupeChoisi != null && !GROUPES.some(g => g.nom === groupeChoisi)) groupeChoisi = null;
+  if (GROUPES.length <= 1) { groupeChoisi = GROUPES.length ? GROUPES[0].nom : null; afficherNoms(); }
+  else if (groupeChoisi != null) afficherNoms();
+  else afficherClasses();
+}
+
+function afficherClasses() {
+  sessionStorage.removeItem("grimoire-classe");
+  $("#bloc-pin").classList.add("cache");
+  $("#liste-eleves").classList.add("cache");
+  $("#connexion-fil").classList.add("cache");
+  $("#connexion-consigne").textContent = "Choisis ta classe";
+  const box = $("#liste-classes");
+  box.innerHTML = "";
+  box.classList.remove("cache");
+  for (const g of GROUPES) {
+    box.append(el("button", { class: g.nom ? "" : "sans-classe", onclick: () => choisirClasse(g.nom) },
+      el("span", { class: "nom-classe" }, g.nom || "Élèves sans classe"),
+      el("small", {}, g.eleves.length + " élève" + (g.eleves.length > 1 ? "s" : ""))));
+  }
+}
+
+function choisirClasse(nom) {
+  groupeChoisi = nom;
+  sessionStorage.setItem("grimoire-classe", nom);
+  afficherNoms();
+}
+
+function afficherNoms() {
+  const liste = $("#liste-eleves");
+  $("#bloc-pin").classList.add("cache");
+  $("#liste-classes").classList.add("cache");
+  liste.classList.remove("cache");
+  liste.innerHTML = "";
+  $("#connexion-consigne").textContent = "Choisis ton nom d'aventurier";
+  const fil = $("#connexion-fil");
+  if (GROUPES.length > 1) {
+    fil.classList.remove("cache");
+    $("#connexion-classe").textContent = groupeChoisi ? "Classe : " + groupeChoisi : "Élèves sans classe";
+  } else fil.classList.add("cache");
+  if (!ELEVES.length) { liste.append(el("p", { class: "aide" }, "Aucun élève inscrit. Le professeur doit d'abord créer la liste de la classe.")); return; }
+  const g = GROUPES.find(g => g.nom === groupeChoisi) || GROUPES[0];
+  g.eleves.forEach(e => liste.append(el("button", { onclick: () => choisirEleve(e) }, e.pseudo)));
+}
+
+function choisirEleve(e) {
+  eleveChoisi = e; pin = "";
+  $("#pin-pseudo").textContent = e.pseudo;
+  $("#pin-erreur").textContent = "";
+  $("#liste-eleves").classList.add("cache");
+  $("#connexion-fil").classList.add("cache");
+  $("#bloc-pin").classList.remove("cache");
+  majPin();
+}
+
+function majPin() { $$(".pin-points span").forEach((s, i) => s.classList.toggle("plein", i < pin.length)); }
+
+$$(".pave button").forEach(b => b.addEventListener("click", () => toucheePin(b.dataset.k || b.textContent)));
+document.addEventListener("keydown", ev => {
+  if (!$("#ecran-connexion").classList.contains("actif")) return;
+  if (!$("#bloc-prof").classList.contains("cache")) return;
+  if ($("#bloc-pin").classList.contains("cache")) {
+    // Échap sur la liste des noms : retour au choix de la classe
+    if (ev.key === "Escape" && GROUPES.length > 1 && !$("#liste-eleves").classList.contains("cache")) { groupeChoisi = null; afficherClasses(); }
+    return;
+  }
+  if (/^[0-9]$/.test(ev.key)) toucheePin(ev.key);
+  else if (ev.key === "Backspace") toucheePin("retour");
+  else if (ev.key === "Escape") toucheePin("annuler");
+});
+
+async function toucheePin(k) {
+  if (k === "annuler") { pin = ""; afficherNoms(); return; }   // retour à la liste de SA classe
+  if (k === "retour") { pin = pin.slice(0, -1); majPin(); return; }
+  if (pin.length >= 4) return;
+  pin += k; majPin();
+  if (pin.length === 4) {
+    try {
+      const r = await api("/api/connexion", { id: eleveChoisi.id, pin });
+      JETON = r.jeton; sessionStorage.setItem("grimoire-jeton", JETON);
+      appliquerEtat(r.etat);
+      demarrer();
+    } catch (e) { $("#pin-erreur").textContent = e.message; pin = ""; majPin(); }
+  }
+}
+
+// Ferme les sessions de cet onglet, côté serveur aussi : la session de jeu et, s'il y en a une,
+// la session enseignant (profil prof). Après un retour au menu, le mot de passe est redemandé.
+function revoquerSessions() {
+  const jetonProf = sessionStorage.getItem("grimoire-prof");
+  if (JETON || jetonProf) {
+    const h = { "Content-Type": "application/json" };
+    if (JETON) h["X-Jeton"] = JETON;
+    fetch("/api/deconnexion", { method: "POST", headers: h, body: JSON.stringify({ jeton_prof: jetonProf || "" }), keepalive: true }).catch(() => {});
+  }
+  sessionStorage.removeItem("grimoire-jeton"); sessionStorage.removeItem("grimoire-prof");
+}
+
+function deconnexion() {
+  revoquerSessions();
+  JETON = null; ETAT = null; Monde.arreter();
+  document.body.classList.remove("mode-prof"); $("#bandeau-prof").classList.add("cache");
+  document.body.classList.remove("aere");
+  initConnexion();
+}
+
+function effetsReduits() { return localStorage.getItem("grimoire-effets-" + ETAT.eleve.id) === "reduits"; }
+function appliquerEtat(etat) {
+  ETAT = etat;
+  const prof = !!(ETAT.eleve && ETAT.eleve.prof);
+  document.body.classList.toggle("mode-prof", prof);
+  $("#bandeau-prof").classList.toggle("cache", !prof);
+  document.body.classList.toggle("aere", localStorage.getItem("grimoire-aere-" + ETAT.eleve.id) === "1");
+  Arene.effetsReduits(effetsReduits()); Monde.effetsReduits(effetsReduits() || Arene.estReduit());
+  majBourses();
+}
+
+function demarrer() {
+  if (!ETAT.eleve.heros) ouvrirVestiaire(true);
+  else rendreCarte();
+}
+
+$$("[data-vers]").forEach(b => b.addEventListener("click", () => {
+  const v = b.dataset.vers;
+  if (v === "carte") rendreCarte();
+  else if (v === "liste") rendreListeZones();
+  else if (v === "boutique") rendreBoutique();
+  else if (v === "grimoire") rendreGrimoire();
+  else if (v === "vestiaire") ouvrirVestiaire(false);
+}));
+
+/* ============================================================ MONDE OUVERT */
+async function rafraichir() { appliquerEtat(await api("/api/etat")); }
+
+Monde.init($("#canvas-monde"), {
+  onProche(o) {
+    const inv = $("#invite");
+    if (!o) { inv.classList.add("cache"); return; }
+    let txt = "<b>E</b> : " + (o.genre === "zone" ? "entrer dans « " + o.nom + " »"
+      : o.genre === "village" ? ({ pnj: "parler à ", maison: "entrer : ", objet: "examiner : " }[o.obj.type] || "") + o.obj.nom + (o.obj.fait ? " ✓" : " ❗")
+      : o.nom);
+    if (o.genre === "zone") {
+      const s = o.obj.zone.statut;
+      if (s.verrouillee) txt = "🔒 " + o.nom + " — scellé";
+      else if (s.rappels) txt += " · ⟳ " + s.rappels + " rappel(s)";
+    }
+    inv.innerHTML = txt; inv.classList.remove("cache");
+  },
+  onZone(z) { confirmerCombat(z); },
+  onVillage(it) { ouvrirInteraction(it); },
+  onScelle(c) {
+    afficherMessage("🔒 Passage scellé", (c.point ? "Point " + c.point + " — " + c.lecon + ". " : "") +
+      "Cette carte est encore scellée : ton professeur l'ouvrira quand la classe aura étudié cette leçon. En attendant, entraîne-toi sur les cartes ouvertes.");
+  },
+  onPnj(id) {
+    if (id === "memo") { const c = Monde.carteCourante(), cc = (ETAT.cartes || []).find(x => x.id === c.id) || c; afficherMessage("📜 " + (c.lecon || c.nom), c.memo, cc.memo_voix); return; }
+    if (id === "boutique") rendreBoutique();
+    else if (id === "vestiaire") ouvrirVestiaire(false);
+    else if (id === "grimoire") rendreGrimoire();
+    else if (id === "carte") rendreListeZones();
+  },
+  onPause: ouvrirPause,
+});
+
+/* ============================================================ VILLAGE : PARLER, ENTRER, TOUCHER */
+let dialogue = null;   // { it, pages, i, anim, touche }
+function sonInteraction(it) {
+  if (it.son === "mp3" && it.son_v) Son.jouerUrl("/medias/vil-" + it.id + "?v=" + it.son_v);
+  else if (it.son) Son.bruitage(it.son);
+}
+function fermerDialogue() {
+  if (!dialogue) return;
+  cancelAnimationFrame(dialogue.anim); document.removeEventListener("keydown", dialogue.touche, true); Son.arreterVoix();
+  $("#modale-contenu").classList.remove("modale-village");
+  dialogue = null; fermerModale();
+}
+function ouvrirInteraction(it) {
+  const maison = it.type === "maison";
+  const pages = String(it.texte || "").split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+  const c = $("#modale-contenu"); c.className = "panneau modale-contenu modale-village"; c.innerHTML = "";
+  const scene = el("canvas", { class: maison ? "vil-interieur" : "vil-portrait", width: maison ? 128 : 16, height: maison ? 80 : 24 });
+  const titre = el("h2", {}, (maison ? "🏠 " : it.type === "objet" ? "🔎 " : "💬 ") + it.nom);
+  const bulle = el("div", { class: "vil-bulle", "aria-live": "polite" });
+  const bas = el("div", { class: "actions-bas" });
+  c.append(titre, el("div", { class: "vil-scene" }, scene), bulle, bas);
+  dialogue = { it, pages, i: 0, anim: 0, touche: null };
+  // la scène est animée : flammes de l'intérieur, l'occupant qui respire
+  const ctx = scene.getContext("2d"), t0 = performance.now();
+  const dessiner = () => {
+    if (!dialogue) return;
+    const t = (performance.now() - t0) / 1000;
+    if (maison) ctx.drawImage(Village.interieur(it.interieur, it.apparence, effetsReduits() ? 0 : t), 0, 0);
+    else { ctx.clearRect(0, 0, 16, 24); ctx.drawImage(it.type === "objet" ? Village.objet(it.apparence) : Village.personnage(it.apparence), 0, 0); }
+    if (maison && !effetsReduits()) dialogue.anim = requestAnimationFrame(dessiner);
+  };
+  dessiner();
+  if (maison) { Son.bruitage("porte"); if (it.son && it.son !== "porte") setTimeout(() => dialogue && dialogue.it === it && sonInteraction(it), 900); }
+  else sonInteraction(it);
+
+  const bouton = (txt, f, principal = true) => el("button", { class: "btn " + (principal ? "principal" : "secondaire"), onclick: f }, txt);
+  const fin = maison ? "🚪 Sortir de la maison" : it.type === "objet" ? "Continuer" : "Au revoir !";
+  const terminer = async (reponse) => {
+    try {
+      const corps = { id: it.id }; if (reponse !== undefined) corps.reponse = reponse;
+      const res = await api("/api/village/interagir", corps);
+      appliquerEtat(res.etat); Monde.charger(ETAT);
+      return res;
+    } catch (e) { bulle.append(el("p", { class: "erreur" }, e.message)); return null; }
+  };
+  const recompense = res => {
+    if (res && res.gain > 0) { Son.bruitage("piece"); bulle.append(el("p", { class: "vil-gain" }, "🪙 +" + res.gain + " or : bien joué, une découverte de plus !")); }
+    else if (res && res.deja) bulle.append(el("p", { class: "vil-deja" }, "✓ Tu avais déjà fait cette découverte."));
+  };
+  const montrerFin = (res) => {
+    bas.innerHTML = ""; recompense(res);
+    bas.append(bouton(fin, fermerDialogue));
+  };
+  const poserQuestion = () => {
+    const q = it.question;
+    bulle.innerHTML = ""; bas.innerHTML = "";
+    bulle.append(el("p", { class: "vil-question" }, boutonVoix(q.voix), "❓ " + q.enonce)); lireAuto(q.voix);
+    if (it.perte > 0 || (it.or > 0 && !it.fait)) bulle.append(el("p", { class: "vil-enjeu" },
+      (it.or > 0 && !it.fait ? "Bonne réponse : +" + it.or + " or. " : "") + (it.perte > 0 ? "Attention : chaque erreur te coûte " + it.perte + " or." : "")));
+    const choix = el("div", { class: "vil-choix" });
+    q.choix.forEach((txt, k) => {
+      const b = el("button", { class: "btn", title: "Touche " + (k + 1) }, el("kbd", {}, String(k + 1)), " " + txt);
+      b.onclick = async () => {
+        choix.querySelectorAll("button").forEach(x => x.disabled = true);
+        const res = await terminer(txt); if (!res) { choix.querySelectorAll("button").forEach(x => x.disabled = false); return; }
+        if (res.ok) {
+          b.classList.add("bon");
+          bulle.append(el("p", { class: "vil-bravo" }, "✔ Bonne réponse !" + (res.explication ? " " + res.explication : "")));
+          montrerFin(res);
+        } else {
+          b.classList.add("faux"); Son.jouer("defaite");
+          bulle.querySelectorAll(".vil-rate").forEach(x => x.remove());
+          bulle.append(el("p", { class: "vil-rate" }, "✘ Pas tout à fait." + (res.perte > 0 ? " Tu perds " + res.perte + " or." : "") +
+            " Relis la question et essaie une autre réponse."));
+          choix.querySelectorAll("button").forEach(x => { if (!x.classList.contains("faux")) x.disabled = false; });
+        }
+      };
+      choix.append(b);
+    });
+    bulle.append(choix);
+    bas.append(bouton("Plus tard", fermerDialogue, false));
+  };
+  const montrerPage = async () => {
+    bulle.innerHTML = ""; bas.innerHTML = "";
+    const v = (it.voix || [])[dialogue.i];
+    bulle.append(el("p", {}, boutonVoix(v), pages[dialogue.i] || "")); lireAuto(v);
+    if (pages.length > 1) bulle.append(el("small", { class: "vil-pages" }, (dialogue.i + 1) + " / " + pages.length));
+    if (dialogue.i < pages.length - 1) { bas.append(bouton("Suite ▸", () => { dialogue.i++; montrerPage(); })); return; }
+    if (it.question) { bas.append(bouton("Répondre ▸", poserQuestion)); return; }
+    montrerFin(await terminer());
+  };
+  // au clavier comme dans le monde : E, Entrée ou Espace pour avancer ; 1 à 4 pour répondre
+  dialogue.touche = ev => {
+    if (!dialogue || ev.repeat || $("#modale").classList.contains("cache")) return;
+    const n = parseInt(ev.key, 10);
+    if (n >= 1 && n <= 4) { const b = c.querySelectorAll(".vil-choix button")[n - 1]; if (b && !b.disabled) { ev.preventDefault(); b.click(); } return; }
+    if (["e", "E", "Enter", " "].includes(ev.key)) { const b = bas.querySelector(".btn.principal"); if (b) { ev.preventDefault(); ev.stopPropagation(); b.click(); } }
+    else if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); fermerDialogue(); }
+  };
+  document.addEventListener("keydown", dialogue.touche, true);
+  montrerPage();
+  ouvrirModale();
+}
+
+async function rendreCarte(recharger = true) {
+  if (recharger) { try { await rafraichir(); } catch (e) { alert(e.message); return; } }
+  const e = ETAT.eleve, h = e.heros;
+  peindre($("#mini-avatar"), Sprites.dessinerAvatar(h.avatar, ETAT.palettes), 2);
+  $("#carte-nom").textContent = h.nom;
+  $("#carte-niveau").textContent = ETAT.classes[h.classe].nom + " · niv. " + e.niveau + " · " + e.nb_maitrise + "/8 notions";
+  $("#jauge-xp").style.width = (e.xp % 100) + "%";
+  $("#txt-xp").textContent = (e.xp % 100) + " / 100 XP";
+  const r = ETAT.raid, rm = $("#raid-mini");
+  rm.classList.toggle("cache", !r.actif);
+  if (r.actif) {
+    const restant = Math.max(0, r.pv_max - r.degats);
+    rm.innerHTML = "";
+    rm.append(el("small", {}, "Raid : " + r.nom), el("div", { class: "jauge raid-j" }, el("div", { style: "width:" + (100 * restant / r.pv_max) + "%" })));
+    rm.title = restant + " PV restants. Chaque bonne réponse de la classe lui retire 1 PV.";
+  }
+  Monde.charger(ETAT);
+  montrer("monde");
+}
+
+function afficherMessage(titre, texte, voixUrl) {
+  const c = $("#modale-contenu"); c.className = "panneau modale-contenu"; c.innerHTML = "";
+  c.append(el("h2", {}, titre), el("p", { class: "memo" }, boutonVoix(voixUrl), texte),
+    el("button", { class: "btn principal", onclick: () => { Son.arreterVoix(); fermerModale(); } }, "Compris"));
+  ouvrirModale(); lireAuto(voixUrl);
+}
+
+/* ============================================================ LECTURE À VOIX HAUTE */
+// 🔊 à côté d'un texte que l'enseignant a enregistré ; touche L pour l'écouter ; lecture automatique au choix de l'élève.
+const lectureAuto = () => !!(ETAT && ETAT.eleve && localStorage.getItem("grimoire-voix-" + ETAT.eleve.id) === "1");
+function boutonVoix(url) {
+  if (!url) return null;
+  return el("button", { class: "btn-voix", type: "button", title: "Écouter (touche L)", "aria-label": "Écouter ce texte",
+    onclick: ev => { ev.stopPropagation(); Son.voix(url); } }, "🔊");
+}
+function lireAuto(url) { if (url && lectureAuto()) Son.voix(url); else Son.arreterVoix(); }
+document.addEventListener("keydown", ev => {
+  if (ev.key !== "l" && ev.key !== "L") return;
+  if (ev.target && (ev.target.tagName === "INPUT" || ev.target.tagName === "TEXTAREA")) return;
+  const b = $$(".btn-voix").find(x => x.offsetParent !== null);
+  if (b) { ev.preventDefault(); b.click(); }
+});
+
+let carteChoisie = null;
+function rendreListeZones() {
+  montrer("carte"); majBourses();
+  const r = ETAT.raid, raid = $("#raid");
+  raid.classList.toggle("cache", !r.actif);
+  if (r.actif) {
+    raid.innerHTML = "";
+    const cv = el("canvas");
+    peindre(cv, Sprites.dessinerMonstre("dragon", "#6e1010"), 3);
+    const restant = Math.max(0, r.pv_max - r.degats);
+    raid.append(cv, el("div", { class: "info" },
+      el("b", {}, "Raid de classe : " + r.nom),
+      el("div", { class: "jauge" }, el("div", { style: "width:" + (100 * restant / r.pv_max) + "%" })),
+      el("small", {}, restant > 0 ? "Chaque bonne réponse de la classe lui retire 1 PV. Il lui reste " + restant + " PV."
+        : "VAINCU ! Toute la classe a triomphé ensemble.")));
+  }
+  const regions = $("#regions"); regions.innerHTML = "";
+  const ici = Monde.carteCourante();
+  if (!carteChoisie || !ETAT.cartes.some(c => c.id === carteChoisie)) carteChoisie = ici ? ici.id : "village";
+  // grille du monde
+  const grille = el("div", { class: "grille-monde" });
+  ETAT.cartes.slice().sort((a, b) => a.gy - b.gy || a.gx - b.gx).forEach(c => {
+    const zs = ETAT.zones.filter(z => z.carte === c.id);
+    const donjons = zs.filter(z => !estBossZ(z)), boss = zs.filter(estBossZ);
+    const faits = donjons.filter(z => z.statut.victoires > 0).length;
+    const bossOk = boss.length && boss.every(z => z.statut.victoires > 0);
+    const ouverte = c.ouverte || c.id === "village";
+    grille.append(el("button", {
+      class: "case-monde biome-" + c.biome + (ouverte ? "" : " scellee") + (c.id === carteChoisie ? " choisie" : "") + (ici && ici.id === c.id ? " ici" : ""),
+      style: "grid-column:" + (c.gx + 1) + ";grid-row:" + (c.gy + 1),
+      onclick: () => { carteChoisie = c.id; rendreListeZones(); },
+    }, el("div", { class: "num" }, c.point ? c.point : "⌂"), el("div", { class: "titre" }, c.point ? c.lecon : c.nom),
+      el("div", { class: "etat" }, !ouverte ? "🔒 scellée" : c.point ? (bossOk ? "👑 boss vaincu" : faits + "/" + donjons.length + " donjons") : "village"),
+      ici && ici.id === c.id ? el("div", { class: "vous" }, "● tu es ici") : null));
+  });
+  // détail de la carte choisie
+  const c = ETAT.cartes.find(x => x.id === carteChoisie), ouverte = c.ouverte || c.id === "village";
+  const chemin = el("div", { class: "chemin" });
+  ETAT.zones.filter(z => z.carte === c.id).forEach(z => chemin.append(noeudZone(z)));
+  const detail = el("div", { class: "region panneau" },
+    el("h3", {}, (c.point ? "Point " + c.point + " — " + c.lecon + " · " : "") + c.nom),
+    ouverte ? el("button", { class: "btn principal", onclick: () => { Monde.allerCarte(c.id); rendreCarte(false); } }, "➜ Voyager jusqu'ici")
+      : el("p", { class: "aide" }, "🔒 Carte scellée : ton professeur l'ouvrira quand la classe aura étudié cette leçon."),
+    c.point ? el("details", {}, el("summary", {}, "📜 Mémo de la leçon"), el("p", { class: "memo" }, boutonVoix(c.memo_voix), c.memo)) : null,
+    chemin);
+  regions.append(el("div", { class: "monde-carte" }, grille, detail));
+}
+function estBossZ(z) { return z.type === "boss" || z.type === "boss_lecon"; }
+
+function noeudZone(z) {
+  const s = z.statut, estBoss = z.type === "boss" || z.type === "boss_lecon";
+  const surCarte = Monde.estSurCarte(z.id), connu = !surCarte || Monde.decouverte(z.id);
+  const cv = el("canvas");
+  Sprites.peindreMonstreZone(cv, z, 3, connu ? null : "#2a2633");
+  const etat = el("div", { class: "etat" });
+  if (s.scellee) etat.append("🔒 Carte scellée");
+  else if (!connu) etat.append("❔ Lieu pas encore découvert : explore le monde !");
+  else if (s.verrouillee) etat.append("🔒 Bats d'abord : " + s.manque.join(", "));
+  else if (estBoss) {
+    etat.append(el("span", { class: "badge eval" }, "ÉVALUATION"), " ",
+      el("span", { class: "badge boss" }, s.tentatives_restantes + " tentative" + (s.tentatives_restantes > 1 ? "s" : "")));
+    if (s.meilleur != null) etat.append(el("div", {}, "Meilleur score : " + s.meilleur + " %"));
+  } else {
+    etat.append("Victoires : " + s.victoires + " · Défaites : " + s.defaites);
+    if (s.rappels) etat.append(el("div", {}, el("span", { class: "badge rappel" }, "⟳ " + s.rappels + " monstre" + (s.rappels > 1 ? "s" : "") + " de rappel")));
+  }
+  if (s.attente_s > 0) etat.append(el("div", { class: "erreur" }, "Récupération : " + Math.ceil(s.attente_s / 60) + " min"));
+  const classes = ["noeud", z.type === "gardien" ? "gardien" : "", estBoss ? "boss" : "", (s.verrouillee || !connu) ? "verrou" : "", s.victoires ? "vaincu" : ""].join(" ");
+  return el("button", { class: classes, onclick: () => {
+    if (!connu) return;
+    if (surCarte) { if (Monde.teleporter(z.id)) rendreCarte(false); }
+    else if (!s.verrouillee) confirmerCombat(z);
+  } }, cv, el("div", { class: "nom" }, connu ? z.nom : "???"), el("div", { class: "desc" }, connu ? z.description : ""), etat,
+    connu && surCarte ? el("div", { class: "etat" }, "➜ S'y rendre") : null);
+}
+
+function ouvrirPause() {
+  const c = $("#modale-contenu"); c.className = "panneau modale-contenu"; c.innerHTML = "";
+  const app = window.grimoireApp;
+  c.append(el("h2", {}, "Pause"),
+    el("div", { class: "menu-pause" },
+      el("button", { class: "btn principal", onclick: fermerModale }, "Reprendre"),
+      el("button", { class: "btn", onclick: () => {
+        const on = !document.body.classList.contains("aere");
+        document.body.classList.toggle("aere", on);
+        localStorage.setItem("grimoire-aere-" + ETAT.eleve.id, on ? "1" : "0");
+      } }, "Aa  Texte plus grand et aéré (activer / désactiver)"),
+      el("button", { class: "btn", onclick: e => { const on = Son.basculer(); e.currentTarget.textContent = libelleSon(on); } }, libelleSon(Son.estActif())),
+      el("button", { class: "btn", onclick: e => {
+        const on = !lectureAuto(); localStorage.setItem("grimoire-voix-" + ETAT.eleve.id, on ? "1" : "0");
+        e.currentTarget.textContent = libelleVoix(on);
+      } }, libelleVoix(lectureAuto())),
+      el("button", { class: "btn", onclick: e => {
+        const red = !effetsReduits();
+        localStorage.setItem("grimoire-effets-" + ETAT.eleve.id, red ? "reduits" : "complets");
+        Arene.effetsReduits(red); Monde.effetsReduits(red || Arene.estReduit());
+        e.currentTarget.textContent = libelleEffets(red);
+      } }, libelleEffets(effetsReduits())),
+      el("button", { class: "btn", onclick: () => { Monde.retourVillage(); fermerModale(); } }, "⌂ Retourner au village"),
+      app ? el("button", { class: "btn", onclick: () => app.pleinEcran() }, "⛶ Plein écran (activer / désactiver)") : null,
+      ETAT.eleve.prof ? el("button", { class: "btn", onclick: () => { location.href = "/prof"; } }, "📜 Espace enseignant") : null,
+      el("button", { class: "btn danger", onclick: () => { fermerModale(); deconnexion(); } }, "Se déconnecter"),
+      app ? el("button", { class: "btn danger", onclick: () => { deconnexion(); app.menu(); } }, "Retour au menu principal") : null),
+    el("p", { class: "aide", style: "text-align:center;margin-top:10px" }, "Donjons et Conjugaisons — version " + (ETAT.version || "?")));
+  ouvrirModale();
+}
+$("#btn-pause").addEventListener("click", ouvrirPause);
+function libelleEffets(red) { return red ? "✨ Effets visuels réduits (cliquer pour tout afficher)" : "✨ Effets visuels complets (cliquer pour réduire)"; }
+function libelleVoix(on) { return on ? "🗣 Lecture à voix haute automatique : activée (cliquer pour arrêter)" : "🗣 Lecture à voix haute automatique : désactivée (le bouton 🔊 ou la touche L restent disponibles)"; }
+function libelleSon(on) { return on ? "🔊 Sons activés (cliquer pour couper)" : "🔇 Sons coupés (cliquer pour activer)"; }
+
+/* Son de clic sur les boutons de navigation. Jamais pendant la question d'un combat :
+   le seul retour sonore doit y rester la victoire ou la défaite. */
+document.addEventListener("click", e => {
+  const b = e.target.closest("button, [data-vers], .noeud");
+  if (!b || b.disabled || b.closest("#ecran-combat")) return;
+  Son.jouer("clic");
+}, true);
+
+function confirmerCombat(z) {
+  const p = ETAT.punition, s = z.statut, estBoss = z.type === "boss" || z.type === "boss_lecon";
+  const contenu = $("#modale-contenu"); contenu.className = "panneau modale-contenu"; contenu.innerHTML = "";
+  const cv = el("canvas"); Sprites.peindreMonstreZone(cv, z, 4);
+  contenu.append(cv, el("h2", {}, z.monstre.nom), el("p", {}, z.nom + " — " + z.description));
+  const regles = el("div", { class: "aide", style: "text-align:left" },
+    el("div", {}, "• Bonne réponse : " + p.degats_bonne_sur + " dégâts si tu es sûr(e), " + p.degats_bonne_hesitant + " si tu hésites."),
+    el("div", {}, "• Erreur : tu perds " + p.degats_erreur_sur + " PV si tu étais sûr(e), " + p.degats_erreur + " si tu hésitais."),
+    el("div", {}, "• Défaite : tu perds " + p.perte_or_pct + " % de ton or et " + p.perte_xp + " XP."),
+    estBoss ? el("div", { style: "color:#ffb3a7;font-weight:bold" }, "• ÉVALUATION : il te reste " + s.tentatives_restantes +
+      " tentative(s). Commencer le combat en consomme une, même si tu fuis.") : null);
+  contenu.append(regles);
+  if (s.attente_s > 0) contenu.append(el("p", { class: "erreur" }, "Tu récupères de ta dernière défaite : encore " + s.attente_s + " secondes."));
+  if (estBoss && s.tentatives_restantes <= 0) contenu.append(el("p", { class: "erreur" }, "Plus de tentative : demande à ton professeur."));
+  const ok = el("button", { class: "btn principal", onclick: () => { fermerModale(); lancerCombat(z); } }, "⚔ Combattre");
+  if (s.attente_s > 0 || (estBoss && s.tentatives_restantes <= 0)) ok.disabled = true;
+  if (s.verrouillee) { ok.disabled = true; contenu.append(el("p", { class: "erreur" }, "🔒 Ce lieu est scellé. Bats d'abord : " + s.manque.join(", "))); }
+  contenu.append(el("div", { class: "actions-bas" }, el("button", { class: "btn secondaire", onclick: fermerModale }, "Pas maintenant"), ok));
+  ouvrirModale();
+}
+function ouvrirModale() { Monde.arreter(); $("#modale").classList.remove("cache"); }
+function fermerModale() {
+  $("#modale").classList.add("cache");
+  if ($("#ecran-monde").classList.contains("actif")) Monde.demarrer();
+}
+
+/* ============================================================ VESTIAIRE */
+let brouillon = null;
+const CATS_ITEMS = [["coiffure", "Coiffure"], ["tenue", "Tenue"], ["chapeau", "Couvre-chef"], ["arme", "Arme"],
+  ["cape", "Cape"], ["accessoire", "Accessoire"], ["familier", "Familier"], ["aura", "Aura"]];
+const CATS_COULEURS = [["teint", "teint", "Peau"], ["yeux", "yeux", "Yeux"], ["cheveux", "cheveux", "Cheveux"],
+  ["couleur_tenue", "tenue", "Couleur de la tenue"], ["bas", "bas", "Pantalon"]];
+
+function ouvrirVestiaire(creation) {
+  const h = ETAT.eleve.heros;
+  brouillon = h ? { nom: h.nom, classe: h.classe, avatar: Object.assign({}, h.avatar) }
+    : { nom: ETAT.eleve.pseudo, classe: "guerrier", avatar: { teint: 1, yeux: 0, cheveux: 1, coiffure: "court", tenue: "tunique", couleur_tenue: 5, bas: 0, chapeau: "aucun", arme: "epee", cape: "aucune", accessoire: "aucun", familier: "aucun", aura: "aucune" } };
+  $("#vestiaire-titre").textContent = creation ? "Crée ton héros" : "🎨 Vestiaire";
+  $("#btn-vestiaire-retour").classList.toggle("cache", creation);
+  $("#nom-heros").value = brouillon.nom;
+  rendreVestiaire();
+  montrer("vestiaire");
+}
+
+function rendreVestiaire() {
+  const cc = $("#choix-classe"); cc.innerHTML = "";
+  for (const [id, c] of Object.entries(ETAT.classes)) {
+    cc.append(el("button", { class: brouillon.classe === id ? "sel" : "", title: c.desc, onclick: () => { brouillon.classe = id; rendreVestiaire(); } },
+      el("b", {}, c.nom), c.competence + " : " + c.desc));
+  }
+  const opts = $("#options-avatar"); opts.innerHTML = "";
+  for (const [cle, pal, titre] of CATS_COULEURS) {
+    const past = el("div", { class: "pastilles" });
+    ETAT.palettes[pal].forEach((col, i) => past.append(el("button", {
+      class: brouillon.avatar[cle] === i ? "sel" : "", style: "background:" + col, title: titre,
+      onclick: () => { brouillon.avatar[cle] = i; rendreVestiaire(); }
+    })));
+    opts.append(el("div", { class: "opt" }, el("h4", {}, titre), past));
+  }
+  let bloque = [];
+  for (const [cat, titre] of CATS_ITEMS) {
+    const tous = ETAT.catalogue[cat], items = tous.filter(it => it.dispo || it.id === brouillon.avatar[cat]);
+    let idx = items.findIndex(it => it.id === brouillon.avatar[cat]); if (idx < 0) idx = 0;
+    const it = items[idx];
+    if (!it.dispo) bloque.push(it.nom + " (" + texteCondition(it.cond) + ")");
+    const changer = d => { brouillon.avatar[cat] = items[(idx + d + items.length) % items.length].id; rendreVestiaire(); };
+    const nb = tous.filter(x => x.dispo).length;
+    opts.append(el("div", { class: "opt" }, el("h4", {}, titre, el("small", { class: "compte-objets" }, " " + nb + "/" + tous.length)), el("div", { class: "selecteur" },
+      el("button", { onclick: () => changer(-1), "aria-label": "précédent" }, "◀"),
+      el("span", { class: (it.dispo ? "" : "bloque ") + "r-" + (it.rarete || "base") }, (it.dispo ? "" : "🔒 ") + it.nom),
+      el("button", { onclick: () => changer(1), "aria-label": "suivant" }, "▶"))));
+  }
+  peindre($("#apercu-avatar"), Sprites.dessinerAvatar(brouillon.avatar, ETAT.palettes), 8);
+  const msg = $("#vestiaire-msg");
+  msg.textContent = bloque.length ? "Pas encore débloqué : " + bloque.join(" · ") : "";
+  $("#btn-vestiaire-ok").disabled = bloque.length > 0;
+  majBourses();
+}
+
+$("#btn-vestiaire-ok").addEventListener("click", async () => {
+  brouillon.nom = $("#nom-heros").value;
+  try { appliquerEtat(await api("/api/profil", brouillon)); rendreCarte(false); }
+  catch (e) { $("#vestiaire-msg").textContent = e.message; }
+});
+$("#btn-vestiaire-retour").addEventListener("click", () => rendreCarte(false));
+
+/* ============================================================ BOUTIQUE DU MAGICIEN BERBRA */
+const RARETES = { commun: { nom: "Commun", ordre: 0 }, rare: { nom: "Rare", ordre: 1 }, epique: { nom: "Épique", ordre: 2 }, legendaire: { nom: "Légendaire", ordre: 3 } };
+const PAROLES_BERBRA = {
+  accueil: ["Ah, un aventurier ! Entre, entre… mais essuie tes bottes, les grimoires détestent la boue.",
+    "Bienvenue dans mon échoppe. Tout ce qui brille ici a été gagné à la sueur des conjugaisons.",
+    "Hmm… je sens l'odeur de l'or bien gagné. Que puis-je pour toi ?",
+    "Mes coffres sont pleins de surprises. Certains disent qu'un légendaire dort au fond du gros…",
+    "Un bon aventurier connaît ses classes grammaticales. Un grand aventurier a aussi une belle cape."],
+  pauvre: ["Ta bourse sonne creux, mon ami. Retourne combattre : chaque bonne réponse te rapproche de mes trésors.",
+    "Pas assez d'or… mais l'or se gagne dans les donjons, pas en me regardant avec ces yeux-là."],
+  achat: ["Excellent choix ! Il te va à ravir.", "Vendu ! Prends-en soin, c'est du fait main.", "Marché conclu. Reviens quand ta bourse sera pleine !"],
+  commun: ["Un classique ! Tout bon héros en a besoin.", "Simple, solide, efficace."],
+  rare: ["Oh, un objet rare ! La chance te sourit.", "Pas mal du tout… ça ne se trouve pas sous le sabot d'un cheval."],
+  epique: ["ÉPIQUE ! Même moi, je suis un peu jaloux.", "Par ma barbe ! Un objet épique !"],
+  legendaire: ["LÉGENDAIRE !!! Je… je n'en avais pas vu sortir depuis des lunes !", "Incroyable ! Les bardes chanteront ce jour-là !"],
+  prof: ["Ah, Professeur ! Tout est à vous, bien sûr. Les coffres s'ouvrent gratuitement pour la démonstration."],
+};
+const auHasard = t => t[Math.floor(Math.random() * t.length)];
+let ongletBoutique = "coffres", filtreBoutique = "tout", animBerbra = null;
+
+function direBerbra(cle, texte) {
+  const b = $("#berbra-bulle"); if (!b) return;
+  b.textContent = texte || auHasard(PAROLES_BERBRA[cle] || PAROLES_BERBRA.accueil);
+  b.classList.remove("parle"); void b.offsetWidth; b.classList.add("parle");
+}
+function peindreBerbra() {
+  const cv = $("#berbra-portrait"); if (!cv) return;
+  clearInterval(animBerbra);
+  let pas = 0; Sprites.dessinerBerbra(0).peindre(cv, 5);
+  if (effetsReduits()) return;
+  animBerbra = setInterval(() => {
+    if (!$("#ecran-boutique").classList.contains("actif")) { clearInterval(animBerbra); return; }
+    pas = 1 - pas; Sprites.dessinerBerbra(pas).peindre(cv, 5);
+  }, 700);
+}
+/* Petit et gros coffres, dessinés en pixels. */
+function dessinerCoffre(cv, gros, ouvert) {
+  const w = 20, h = 16; cv.width = w; cv.height = h;
+  const c = cv.getContext("2d"), r = (x, y, ww, hh, col) => { c.fillStyle = col; c.fillRect(x, y, ww, hh); };
+  const B = gros ? "#4a2a6a" : "#7a4a24", Bd = gros ? "#2e1845" : "#4e2e14", M = gros ? "#f1c40f" : "#b2bec3", Md = gros ? "#b7950b" : "#636e72";
+  r(1, 7, 18, 8, B); r(1, 13, 18, 2, Bd); r(1, 7, 18, 1, M); r(1, 14, 18, 1, Md); r(4, 7, 2, 8, M); r(14, 7, 2, 8, M);
+  if (ouvert) { r(1, 1, 18, 4, Bd); r(2, 5, 16, 2, "#ffe066"); r(4, 4, 12, 1, "#fff7c2"); }
+  else { r(1, 2, 18, 5, B); r(2, 1, 16, 1, B); r(1, 2, 18, 1, M); r(4, 1, 2, 6, M); r(14, 1, 2, 6, M); r(8, 5, 4, 4, M); r(9, 6, 2, 2, "#1a1424"); }
+  c.strokeStyle = "#1a1424"; c.lineWidth = 1; c.strokeRect(0.5, ouvert ? 0.5 : 0.5, w - 1, h - 1.5);
+}
+function apercuObjet(cat, id, echelle) {
+  const cv = el("canvas", { class: "apercu-objet" });
+  const av = Object.assign({}, ETAT.eleve.heros ? ETAT.eleve.heros.avatar : {}, { [cat]: id });
+  Sprites.dessinerAvatar(av, ETAT.palettes).peindre(cv, echelle || 3);
+  return cv;
+}
+const nomCategorie = cat => (CATS_ITEMS.find(c => c[0] === cat) || [cat, cat])[1];
+async function equiper(cat, id) {
+  const h = ETAT.eleve.heros; if (!h) return;
+  const avatar = Object.assign({}, h.avatar, { [cat]: id });
+  appliquerEtat(await api("/api/profil", { nom: h.nom, classe: h.classe, avatar }));
+}
+
+function rendreBoutique() {
+  const premiere = !$("#ecran-boutique").classList.contains("actif");
+  montrer("boutique"); majBourses();
+  if (premiere) { peindreBerbra(); direBerbra(ETAT.eleve.prof ? "prof" : "accueil"); Son.musiqueBoutique(); }
+  const ong = $("#onglets-boutique"); ong.innerHTML = "";
+  [["coffres", "🎁 Coffres"], ["objets", "✨ Objets"], ["potions", "🧪 Potions"], ["collection", "📜 Ma collection"]].forEach(([id, t]) =>
+    ong.append(el("button", { class: "btn petit" + (ongletBoutique === id ? " sel" : ""), onclick: () => { ongletBoutique = id; rendreBoutique(); Son.jouer("clic"); } }, t)));
+  const box = $("#boutique-contenu"); box.innerHTML = "";
+  ({ coffres: vueCoffres, objets: vueObjets, potions: vuePotions, collection: vueCollection })[ongletBoutique](box);
+}
+
+function vueCoffres(box) {
+  const C = ETAT.coffres, prof = ETAT.eleve.prof;
+  if (!C.actifs && !prof) { box.append(el("p", { class: "aide" }, "Le Magicien Berbra a rangé ses coffres pour le moment : ton professeur les a fermés.")); return; }
+  const grille = el("div", { class: "coffres" });
+  for (const [taille, nom, desc] of [["petit", "Petit coffre", "Surtout des objets communs, parfois un rare… et qui sait ?"],
+    ["gros", "Gros coffre", "Jamais d'objet commun : rare au minimum, et de vraies chances d'épique ou de légendaire."]]) {
+    const prix = C.prix[taille], cv = el("canvas", { class: "img-coffre" + (taille === "gros" ? " gros" : "") }); dessinerCoffre(cv, taille === "gros", false);
+    const taux = C.taux[taille];
+    const ok = prof || (ETAT.eleve.or >= prix && C.restants > 0);
+    grille.append(el("div", { class: "coffre-carte " + taille }, cv, el("h3", {}, nom), el("p", { class: "aide" }, desc),
+      el("ul", { class: "taux" }, ...Object.keys(RARETES).filter(k => taux[k] > 0).map(k => el("li", { class: "r-" + k }, el("span", {}, RARETES[k].nom), el("b", {}, taux[k] + " %")))),
+      el("button", { class: "btn principal", disabled: !ok, onclick: () => ouvrirCoffre(taille) }, prof ? "Ouvrir (démonstration)" : "Ouvrir — " + prix + " or")));
+  }
+  box.append(grille);
+  box.append(el("p", { class: "aide centre" }, prof ? "Profil professeur : les coffres sont gratuits et ne modifient rien." :
+    C.restants > 0 ? "Un coffre ne contient jamais un objet que tu possèdes déjà. Il te reste " + C.restants + " objet(s) à découvrir sur " + C.total + "."
+      : "Collection complète : tu possèdes tous les objets des coffres. Respect !"));
+  if (!prof && ETAT.eleve.or < C.prix.petit) direBerbra("pauvre");
+}
+
+async function ouvrirCoffre(taille) {
+  let r;
+  try { r = await api("/api/acheter", { item: "coffre:" + taille }); }
+  catch (e) { direBerbra(null, e.message); return; }
+  appliquerEtat(r.etat); majBourses();
+  const g = r.gain, R = RARETES[g.rarete];
+  const cv = el("canvas", { class: "img-coffre grand" + (taille === "gros" ? " gros" : "") }); dessinerCoffre(cv, taille === "gros", false);
+  const scene = el("div", { class: "scene-coffre" }, cv);
+  const c = $("#modale-contenu"); c.className = "panneau modale-contenu modale-coffre r-" + g.rarete; c.innerHTML = "";
+  c.append(el("h2", {}, taille === "gros" ? "Gros coffre" : "Petit coffre"), scene);
+  ouvrirModale();
+  Son.jouer("coffre");
+  const reveler = () => {
+    dessinerCoffre(cv, taille === "gros", true);
+    scene.classList.remove("secoue"); scene.classList.add("ouvert");
+    const dejaPorte = ETAT.eleve.heros && ETAT.eleve.heros.avatar[g.cat] === g.id;
+    c.append(el("div", { class: "gain" }, apercuObjet(g.cat, g.id, 5),
+      el("div", { class: "rarete r-" + g.rarete }, R.nom), el("h3", {}, g.nom), el("small", {}, nomCategorie(g.cat) + (r.demo ? " · démonstration, rien n'est enregistré" : ""))),
+      el("div", { class: "actions" },
+        r.demo || dejaPorte ? null : el("button", { class: "btn principal", onclick: async () => { try { await equiper(g.cat, g.id); } catch (e) {} fermerModale(); rendreBoutique(); direBerbra("achat"); } }, "Équiper maintenant"),
+        el("button", { class: "btn", onclick: () => { fermerModale(); rendreBoutique(); } }, "Fermer")));
+    if (g.rarete === "epique" || g.rarete === "legendaire") Son.jouer("victoire");
+    direBerbra(g.rarete);
+  };
+  if (effetsReduits()) reveler();
+  else { scene.classList.add("secoue"); setTimeout(reveler, 1300); }
+}
+
+function carteObjet(cat, it) {
+  const prof = ETAT.eleve.prof, h = ETAT.eleve.heros, porte = h && h.avatar[cat] === it.id;
+  const cond = it.cond || {};
+  let bas;
+  if (porte) bas = el("span", { class: "etat-objet" }, "✔ Porté");
+  else if (it.dispo) bas = el("button", { class: "btn", onclick: async () => { try { await equiper(cat, it.id); rendreBoutique(); direBerbra("achat"); } catch (e) { direBerbra(null, e.message); } } }, "Équiper");
+  else if (cond.or) bas = el("button", { class: "btn principal", disabled: ETAT.eleve.or < cond.or, onclick: () => acheterObjet(cat, it) }, "Acheter · " + cond.or + " or");
+  else if (cond.coffre) bas = el("span", { class: "etat-objet" }, "🎁 Dans les coffres uniquement");
+  else bas = el("span", { class: "etat-objet" }, "🏆 " + texteCondition(cond));
+  return el("div", { class: "objet r-" + (it.rarete || "base") + (it.dispo ? " possede" : " manquant") },
+    apercuObjet(cat, it.id, 3),
+    el("div", { class: "rarete r-" + (it.rarete || "base") }, it.rarete ? RARETES[it.rarete].nom : "De base"),
+    el("b", {}, it.nom), el("small", {}, nomCategorie(cat)), bas);
+}
+async function acheterObjet(cat, it) {
+  try { appliquerEtat(await api("/api/acheter", { item: cat + ":" + it.id })); Son.jouer("clic"); rendreBoutique(); direBerbra("achat"); }
+  catch (e) { direBerbra(null, e.message); }
+}
+
+function vueObjets(box) {
+  const filtres = el("div", { class: "filtres-boutique" });
+  [["tout", "Tout"], ...CATS_ITEMS].forEach(([id, t]) =>
+    filtres.append(el("button", { class: "puce" + (filtreBoutique === id ? " sel" : ""), onclick: () => { filtreBoutique = id; rendreBoutique(); } }, t)));
+  box.append(filtres);
+  const grille = el("div", { class: "grille-objets" }), liste = [];
+  for (const [cat] of CATS_ITEMS) {
+    if (filtreBoutique !== "tout" && filtreBoutique !== cat) continue;
+    for (const it of ETAT.catalogue[cat]) if (it.rarete) liste.push([cat, it]);
+  }
+  // à acheter d'abord (par prix), puis coffres, puis récompenses ; à rareté égale, l'ordre du catalogue
+  const rang = ([, it]) => (it.cond.or ? 0 : it.cond.coffre ? 1 : 2) * 10 + RARETES[it.rarete].ordre;
+  liste.sort((a, b) => rang(a) - rang(b));
+  liste.forEach(([cat, it]) => grille.append(carteObjet(cat, it)));
+  box.append(grille);
+}
+
+function vuePotions(box) {
+  box.append(el("div", { class: "grille-objets" }, el("div", { class: "objet r-base" },
+    el("div", { class: "fiole" }, "🧪"), el("b", {}, "Potion de soin"),
+    el("small", {}, "Rend 30 PV. Une seule par combat. Ton sac en contient 3 au maximum (" + ETAT.eleve.potions + "/3)."),
+    el("button", { class: "btn principal", disabled: ETAT.eleve.or < ETAT.prix_potion || ETAT.eleve.potions >= 3,
+      onclick: async () => { try { appliquerEtat(await api("/api/acheter", { item: "potion" })); rendreBoutique(); direBerbra("achat"); } catch (e) { direBerbra(null, e.message); } } },
+    "Acheter — " + ETAT.prix_potion + " or"))));
+}
+
+function vueCollection(box) {
+  const tab = el("table", { class: "collection" });
+  tab.append(el("tr", {}, el("th", {}, ""), ...Object.keys(RARETES).map(k => el("th", { class: "r-" + k }, RARETES[k].nom)), el("th", {}, "Total")));
+  let tot = 0, totMax = 0;
+  for (const [cat, titre] of CATS_ITEMS) {
+    const items = ETAT.catalogue[cat].filter(it => it.rarete);
+    const cell = k => { const l = items.filter(it => it.rarete === k); return el("td", { class: "r-" + k }, l.length ? l.filter(it => it.dispo).length + " / " + l.length : "—"); };
+    const n = items.filter(it => it.dispo).length; tot += n; totMax += items.length;
+    tab.append(el("tr", {}, el("th", {}, titre), ...Object.keys(RARETES).map(cell), el("td", {}, n + " / " + items.length)));
+  }
+  box.append(el("p", {}, "Objets spéciaux possédés : ", el("b", {}, tot + " sur " + totMax)), tab,
+    el("p", { class: "aide" }, "Les objets « 🏆 » ne s'achètent pas et ne sortent pas des coffres : ils se méritent en maîtrisant les notions et en battant certains boss."));
+}
+
+/* ============================================================ GRIMOIRE */
+async function rendreGrimoire() {
+  try { await rafraichir(); } catch (e) { alert(e.message); return; }
+  montrer("grimoire");
+  const box = $("#grimoire-notions"); box.innerHTML = "";
+  for (const [notion, ok] of Object.entries(ETAT.eleve.maitrise)) {
+    const hist = ETAT.eleve.progression[notion] || [];
+    const pts = el("div", { class: "points" });
+    for (let i = 0; i < 10; i++) { const h = hist[i]; pts.append(el("i", { class: h ? (h[1] ? "v" : "r") : "" })); }
+    const jours = new Set(hist.filter(h => h[1]).map(h => h[0])).size;
+    box.append(el("div", { class: "notion" + (ok ? " ok" : "") }, el("b", {}, (ok ? "✔ " : "") + notion[0].toUpperCase() + notion.slice(1)),
+      pts, el("small", {}, ok ? "Maîtrisée !" : hist.length + "/10 réponses récentes · réussites sur " + jours + " jour(s) différent(s)")));
+  }
+  const rec = $("#grimoire-recompenses"); rec.innerHTML = "";
+  for (const [cat, titre] of CATS_ITEMS) for (const it of ETAT.catalogue[cat]) {
+    if (!it.cond || it.cond.or || it.cond.coffre || it.dispo) continue;
+    rec.append(el("div", { class: "article" }, el("b", {}, "🔒 " + it.nom), el("span", {}, titre), el("small", {}, "Pour l'obtenir : " + texteCondition(it.cond))));
+  }
+  if (!rec.children.length) rec.append(el("p", {}, "Tu as tout débloqué. Respect."));
+}
+
+/* ============================================================ COMBAT */
+let C = null;             // état du combat
+let zoneC = null;
+let selection = null;     // string | Set
+let minuteur = null;
+let enAttente = false;
+
+async function lancerCombat(z) {
+  try { C = await api("/api/combat/debut", { zone: z.id }); }
+  catch (e) { alert(e.message); return; }
+  zoneC = z;
+  const h = ETAT.eleve.heros;
+  peindre($("#c-heros"), Sprites.dessinerAvatar(h.avatar, ETAT.palettes), 5);
+  Sprites.peindreMonstreZone($("#c-monstre"), z, 6);
+  $("#c-nom-heros").textContent = h.nom;
+  $("#c-nom-monstre").textContent = z.monstre.nom;
+  $("#c-zone").textContent = z.nom;
+  const arene = $("#arene");
+  arene.className = "arene " + (z.type === "boss" || z.type === "boss_lecon" ? "boss-fond" : z.type === "gardien" ? "" : "donjon-sombre");
+  montrer("combat");
+  const carte = ETAT.cartes.find(c => c.id === (z.carte || "village"));
+  Arene.demarrer(z, carte ? carte.biome : "village", h.avatar, ETAT.palettes);
+  Son.musiqueCombat(z);
+  majCombat();
+  rendreQuestion();
+}
+
+function majCombat() {
+  $("#pv-heros").style.width = (100 * C.pv_e / C.pv_e_max) + "%";
+  $("#pv-heros-txt").textContent = C.pv_e + " / " + C.pv_e_max + " PV";
+  $("#pv-monstre").style.width = (100 * C.pv_m / C.pv_m_max) + "%";
+  // la traînée claire rattrape la barre avec un temps de retard : on « voit » les dégâts
+  $("#pv-heros-tr").style.width = (100 * C.pv_e / C.pv_e_max) + "%";
+  $("#pv-monstre-tr").style.width = (100 * C.pv_m / C.pv_m_max) + "%";
+  Arene.pv(C.pv_m / C.pv_m_max);
+  $("#pv-monstre-txt").textContent = C.pv_m + " / " + C.pv_m_max + " PV";
+  const cl = ETAT.classes[ETAT.eleve.heros.classe];
+  const bc = $("#btn-competence");
+  bc.textContent = "✨ " + cl.competence + (C.esquive ? " (prête)" : C.cri ? " (prêt)" : "");
+  bc.title = cl.desc;
+  bc.disabled = C.competence_utilisee || enAttente;
+  const bp = $("#btn-potion");
+  bp.textContent = "🧪 Potion (" + ETAT.eleve.potions + ")";
+  bp.disabled = C.potion_utilisee || ETAT.eleve.potions <= 0 || enAttente || C.pv_e >= C.pv_e_max;
+}
+
+function rendreQuestion() {
+  const q = C.question;
+  selection = q.type === "trouver" ? new Set() : null;
+  enAttente = false;
+  $("#retour").classList.add("cache");
+  $("#q-certitude").classList.remove("cache");
+  $("#tag-rappel").classList.toggle("cache", !q.rappel);
+  const consigne = $("#q-consigne"), phrase = $("#q-phrase"), choix = $("#q-choix"), saisie = $("#q-saisie");
+  phrase.innerHTML = ""; choix.innerHTML = ""; saisie.classList.add("cache");
+  if (q.type === "classe") {
+    consigne.textContent = "Quelle est la classe grammaticale du mot surligné ?";
+    rendrePhrase(q, false);
+    rendreChoix(q.choix);
+  } else if (q.type === "trouver") {
+    consigne.textContent = q.consigne + "  (" + q.nb + " mot" + (q.nb > 1 ? "s" : "") + " à trouver)";
+    rendrePhrase(q, true);
+  } else if (q.type === "qcm") {
+    consigne.textContent = q.enonce;
+    rendreChoix(q.choix);
+  } else {
+    consigne.textContent = q.enonce;
+    saisie.classList.remove("cache");
+    const inp = $("#q-input"); inp.value = ""; inp.disabled = false;
+    inp.oninput = () => { selection = inp.value.trim() || null; majBoutons(); };
+    setTimeout(() => inp.focus(), 50);
+  }
+  if (q.voix) consigne.prepend(boutonVoix(q.voix));
+  lireAuto(q.voix);
+  majEnjeux();
+  // délai de lecture obligatoire
+  const delai = ETAT.punition.delai_min_reponse_s;
+  let reste = delai;
+  clearInterval(minuteur);
+  const tic = () => {
+    $("#btn-sur").dataset.attente = reste > 0 ? "1" : "";
+    $("#btn-sur").textContent = reste > 0 ? "Lis bien… " + reste : "⚔ Je suis sûr(e)";
+    $("#btn-hesite").textContent = reste > 0 ? "…" : "🛡 J'hésite";
+    majBoutons();
+    if (reste <= 0) clearInterval(minuteur);
+    reste--;
+  };
+  tic(); minuteur = setInterval(tic, 1000);
+  majCombat();
+}
+
+function majEnjeux() {
+  const p = ETAT.punition;
+  let t = "Sûr(e) : " + p.degats_bonne_sur + " dégâts si juste, −" + p.degats_erreur_sur + " PV si faux · " +
+    "J'hésite : " + p.degats_bonne_hesitant + " dégâts si juste, −" + p.degats_erreur + " PV si faux.";
+  if (C.cri) t += " CRI DE GUERRE actif : dégâts doublés !";
+  if (C.esquive) t += " ESQUIVE prête : ta prochaine erreur ne te coûtera rien.";
+  $("#enjeux").textContent = t;
+}
+
+function rendrePhrase(q, cliquable) {
+  const phrase = $("#q-phrase");
+  q.jetons.forEach((j, i) => {
+    if (j.e && i > 0) phrase.append(" ");
+    const span = el("span", { class: j.m ? "j" : "j ponct" }, j.t);
+    if (!cliquable && q.cibles.includes(i)) span.classList.add("cible");
+    if (cliquable && j.m) {
+      span.classList.add("cliquable");
+      span.addEventListener("click", () => {
+        if (enAttente) return;
+        selection.has(i) ? selection.delete(i) : selection.add(i);
+        span.classList.toggle("choisi", selection.has(i));
+        majBoutons();
+      });
+    }
+    span.dataset.i = i;
+    phrase.append(span);
+  });
+}
+
+function rendreChoix(liste) {
+  const box = $("#q-choix");
+  liste.forEach(c => {
+    const b = el("button", { onclick: () => {
+      if (enAttente) return;
+      selection = c;
+      $$("#q-choix button").forEach(x => x.classList.toggle("sel", x === b));
+      majBoutons();
+    } }, c);
+    b.dataset.val = c;
+    if ((C.retires || []).includes(c)) { b.classList.add("retire"); b.disabled = true; }
+    box.append(b);
+  });
+}
+
+function majBoutons() {
+  const attente = $("#btn-sur").dataset.attente === "1";
+  const vide = selection == null || (selection instanceof Set && selection.size === 0);
+  $("#btn-sur").disabled = $("#btn-hesite").disabled = attente || vide || enAttente;
+}
+
+$("#btn-sur").addEventListener("click", () => repondre("sur"));
+$("#btn-hesite").addEventListener("click", () => repondre("hesitant"));
+
+async function repondre(certitude) {
+  if (enAttente) return;
+  enAttente = true; majBoutons();
+  const reponse = selection instanceof Set ? Array.from(selection) : selection;
+  let r;
+  try { r = await api("/api/combat/repondre", { cid: C.cid, reponse, certitude }); }
+  catch (e) { enAttente = false; majBoutons(); alert(e.message); return; }
+  afficherRetour(r);
+}
+
+function flottant(texte, couleur, cote) { Arene.texte(texte, couleur, cote); }
+
+function rejouer(elem, classe) { elem.classList.remove(classe); void elem.offsetWidth; elem.classList.add(classe); }
+
+function afficherRetour(r) {
+  const q = C.question;
+  clearInterval(minuteur);
+  $("#q-certitude").classList.add("cache");
+  $("#q-input").disabled = true;
+  // marquage visuel
+  if (q.type === "classe" || q.type === "qcm") {
+    $$("#q-choix button").forEach(b => {
+      b.disabled = true;
+      if (b.dataset.val === r.solution) b.classList.add("bon");
+      else if (b.classList.contains("sel")) b.classList.add("faux");
+    });
+  }
+  if (q.type === "trouver" && r.cibles) {
+    $$("#q-phrase .j").forEach(s => {
+      const i = +s.dataset.i;
+      if (r.cibles.includes(i)) s.classList.add(selection.has(i) ? "bon" : "manque");
+    });
+  }
+  // animation : élan, impact, et si c'est fini, la chute du vaincu
+  const fin = r.fini && r.resultat, victoire = fin && r.resultat.victoire;
+  if (r.correct) Arene.attaqueHeros(r.degats_m, victoire);
+  else Arene.attaqueMonstre(r.degats_e, r.esquive, fin && !victoire);
+  if (fin && victoire !== r.correct) setTimeout(() => Arene.fin(victoire), 700);
+  const box = $("#retour");
+  box.classList.remove("cache", "bien", "mal");
+  box.classList.add(r.correct ? "bien" : "mal");
+  $("#retour-titre").textContent = r.correct ? "✔ Bonne réponse ! (" + r.degats_m + " dégâts)" :
+    (r.esquive ? "✘ Erreur… mais tu l'as esquivée." : "✘ Erreur : tu perds " + r.degats_e + " PV.");
+  $("#retour-solution").textContent = r.correct ? "" : "Réponse attendue : " + r.solution;
+  $("#retour-expl").textContent = r.explication || "";
+  $("#retour-expl").classList.toggle("cache", !r.explication);
+  if (r.etat) { C = Object.assign(C, r.etat); C.question = r.etat.question; }
+  if (!C.cri && !C.esquive) setTimeout(() => Arene.aura(null), 500);
+  setTimeout(majCombat, 250);
+  const bc = $("#btn-continuer");
+  // une erreur oblige à lire l'explication quelques secondes
+  bc.disabled = !r.correct;
+  if (!r.correct) setTimeout(() => bc.disabled = false, 2500);
+  bc.onclick = () => {
+    if (r.fini) finCombat(r.resultat);
+    else rendreQuestion();
+  };
+  bc.textContent = r.fini ? "Voir le bilan" : "Continuer";
+}
+
+document.addEventListener("keydown", ev => {
+  if (!$("#ecran-combat").classList.contains("actif")) return;
+  if (ev.key === "Enter" && !$("#retour").classList.contains("cache") && !$("#btn-continuer").disabled) $("#btn-continuer").click();
+});
+
+$("#btn-competence").addEventListener("click", async () => {
+  try {
+    const nv = await api("/api/combat/competence", { cid: C.cid });
+    const q = C.question; C = Object.assign(C, nv); C.question = q;
+    if (ETAT.eleve.heros.classe === "mage") {
+      $$("#q-choix button").forEach(b => { if (C.retires.includes(b.dataset.val)) { b.classList.add("retire"); b.disabled = true; b.classList.remove("sel"); if (selection === b.dataset.val) selection = null; } });
+    }
+    const cl = ETAT.eleve.heros.classe;
+    if (cl === "druide") Arene.soin(25);
+    else if (cl === "mage") Arene.magie();
+    else if (C.cri) Arene.aura("#ff5a3a");
+    else if (C.esquive) Arene.aura("#8ad0ff");
+    majEnjeux(); majCombat(); majBoutons();
+  } catch (e) { alert(e.message); }
+});
+
+$("#btn-potion").addEventListener("click", async () => {
+  try {
+    const nv = await api("/api/combat/potion", { cid: C.cid });
+    const q = C.question; C = Object.assign(C, nv); C.question = q;
+    ETAT.eleve.potions--; Arene.soin(30); majCombat();
+  } catch (e) { alert(e.message); }
+});
+
+$("#btn-fuir").addEventListener("click", async () => {
+  if (!confirm("Fuir compte comme une DÉFAITE (perte d'or et d'XP" + (zoneC.type.startsWith("boss") ? ", tentative perdue" : "") + "). Fuir quand même ?")) return;
+  try { const r = await api("/api/combat/abandon", { cid: C.cid }); finCombat(r.resultat); }
+  catch (e) { alert(e.message); }
+});
+
+function finCombat(res) {
+  Arene.arreter();
+  Son.arreterMusique();
+  Son.jouer(res.victoire ? "victoire" : "defaite");
+  clearInterval(minuteur);
+  const c = $("#modale-contenu"); c.innerHTML = "";
+  c.className = "panneau modale-contenu " + (res.victoire ? "victoire" : "defaite");
+  const cv = el("canvas");
+  if (res.victoire) peindre(cv, Sprites.dessinerAvatar(ETAT.eleve.heros.avatar, ETAT.palettes), 4);
+  else Sprites.peindreMonstreZone(cv, zoneC, 4);
+  c.append(cv, el("h2", {}, res.victoire ? "Victoire !" : "Défaite…"));
+  if (res.motif) c.append(el("p", {}, res.motif));
+  const ligne = (a, b) => el("div", { class: "ligne-bilan" }, el("span", {}, a), el("b", {}, b));
+  c.append(ligne("Bonnes réponses", res.ok + " / " + res.n));
+  if (res.score != null) c.append(ligne("Score d'évaluation", res.score + " %"));
+  c.append(ligne("Expérience", (res.xp - res.xp_avant >= 0 ? "+" : "") + (res.xp - res.xp_avant) + " XP"));
+  c.append(ligne("Or", (res.or - res.or_avant >= 0 ? "+" : "") + (res.or - res.or_avant)));
+  if (res.niveau > res.niveau_avant) c.append(el("p", { class: "gros" }, "⭐ Niveau " + res.niveau + " atteint !"));
+  if (!res.victoire) c.append(el("p", { class: "aide", style: "text-align:left" },
+    "Les questions ratées reviendront sous forme de monstres de rappel. Relis les explications : c'est en comprenant tes erreurs que tu progresses."));
+  else if (res.premiere) c.append(el("p", { class: "gros" }, "Première victoire dans cette zone : récompense complète !"));
+  c.append(el("button", { class: "btn principal", onclick: () => { fermerModale(); rendreCarte(); } }, "Retour au monde"));
+  ouvrirModale();
+}
+
+/* ============================================================ DÉMARRAGE */
+(async function () {
+  if (JETON) {
+    try { await rafraichir(); demarrer(); return; } catch (e) { /* session expirée */ }
+  }
+  initConnexion();
+})();

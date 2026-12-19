@@ -1,0 +1,130 @@
+@donjon p05-sujet-verbe | La Crevasse du Verbe | accord sujet-verbe | Le verbe s'accorde avec son sujet. | slime | Gluant Glacé | #74b9ff
+qcm | Choisis la bonne forme : « Les chevaliers … le pont. » | traversent | traverse ; traverses | Le sujet « Les chevaliers » est au pluriel (ils) : le verbe prend -ent.
+qcm | Choisis la bonne forme : « Le loup et le renard … la nuit. » | chassent | chasse ; chasses | Deux sujets coordonnés : le verbe est au pluriel (ils chassent).
+qcm | Choisis la bonne forme : « Tu … avec le chat. » | joues | joue ; jouent | Avec « tu », le verbe se termine par -s.
+qcm | Choisis la bonne forme : « Mon frère et moi … demain. » | partons | partent ; part | « Mon frère et moi » = nous : nous partons.
+qcm | Choisis la bonne forme : « Toi et ta sœur … invités. » | êtes | sont ; est | « Toi et ta sœur » = vous : vous êtes.
+saisie | Accorde le verbe « chanter » au présent : « Les oiseaux … dans les arbres. » | chantent | Les oiseaux = ils : ils chantent.
+saisie | Accorde le verbe « finir » au présent : « La fée … son travail. » | finit | La fée = elle : elle finit.
+qcm | Choisis la bonne forme : « La foule … le héros. » | applaudit | applaudissent | « La foule » est un nom singulier, même s'il désigne beaucoup de personnes.
+qcm | Choisis la bonne forme : « On … le départ. » | attend | attendent ; attends | « On » se conjugue comme « il » : on attend.
+qcm | Comment trouve-t-on le sujet pour accorder le verbe ? | On pose la question « Qui est-ce qui… ? » devant le verbe | On prend le mot juste avant le verbe ; On prend toujours le premier mot de la phrase | Le mot juste avant le verbe n'est pas toujours le sujet !
+saisie | Accorde le verbe « être » au présent : « Les portes du château … fermées. » | sont | Qu'est-ce qui est fermé ? Les portes (pluriel) : sont.
+qcm | Choisis la bonne forme : « Vous … la vérité. » | dites | disez ; dit | Attention : vous dites, comme vous faites et vous êtes.
+qcm | Choisis la bonne forme : « Les marchands … leurs étals. » | installent | installe ; installes | Sujet pluriel : -ent.
+qcm | Choisis la bonne forme : « Ma tante et mon oncle … à la campagne. » | habitent | habite ; habitons | Deux sujets coordonnés = ils.
+qcm | Choisis la bonne forme : « Nous … la montagne. » | gravissons | gravissent ; gravit | Nous → -ons.
+saisie | Accorde le verbe « aimer » au présent : « Les dragons … l'or. » | aiment | Ils aiment.
+qcm | Choisis la bonne forme : « Personne ne … la réponse. » | connaît | connaissent ; connais | « Personne » est singulier.
+qcm | Choisis la bonne forme : « Le chien, le chat et le lapin … » | dorment | dort ; dors | Trois sujets coordonnés : pluriel.
+saisie | Accorde le verbe « dormir » au présent : « Le chat … sur le coussin. » | dort | Le chat = il : il dort.
+qcm | Choisis la bonne forme : « Vous … très vite ! » | courez | courrez ; courent | Présent : vous courez (un seul r).
+@donjon p05-gn | Le Lac Gelé du Groupe Nominal | accord dans le groupe nominal | Déterminant et adjectif s'accordent avec le nom. | chauvesouris | Givreuse | #a29bfe
+qcm | Choisis la bonne forme : « des épées … » | tranchantes | tranchant ; tranchants | « épées » est féminin pluriel : l'adjectif prend -es.
+qcm | Choisis la bonne forme : « une … princesse » | belle | beau ; beaux | « princesse » est féminin singulier : belle.
+qcm | Choisis la bonne forme : « des chevaux … » | blancs | blanc ; blanches | « chevaux » est masculin pluriel : blancs.
+qcm | Choisis la bonne forme : « … dragons rugissent. » | Ces | Ce ; Cet | Le déterminant s'accorde avec le nom : « dragons » est au pluriel.
+qcm | Choisis la bonne forme : « une forêt … et … » | sombre et silencieuse | sombres et silencieux ; sombre et silencieux | « forêt » est féminin singulier : sombre (même forme) et silencieuse.
+saisie | Accorde l'adjectif « vert » : « des collines … » | vertes | « collines » est féminin pluriel : vertes.
+saisie | Accorde l'adjectif « heureux » : « des fillettes … » | heureuses | Féminin pluriel : heureux → heureuses.
+qcm | Choisis la bonne forme : « un garçon et une fille … » | courageux | courageuses ; courageuse | Un masculin et un féminin ensemble : l'adjectif se met au masculin pluriel.
+qcm | Choisis la bonne forme : « des yeux … » | bleus | bleu ; bleues | « yeux » est masculin pluriel : bleus.
+saisie | Accorde l'adjectif « ancien » : « une … légende » | ancienne | Féminin : ancien → ancienne (on double le n).
+qcm | Dans le groupe nominal, avec quoi s'accordent le déterminant et l'adjectif ? | avec le nom | avec le verbe ; avec le sujet de la phrase | Le nom commande : il donne son genre et son nombre.
+qcm | Choisis la bonne forme : « de … maisons » | vieilles | vieux ; vieille | « maisons » est féminin pluriel : vieilles.
+qcm | Choisis la bonne forme : « des montagnes … » | enneigées | enneigés ; enneigée | Féminin pluriel.
+qcm | Choisis la bonne forme : « un … arbre » | bel | beau ; belle | Devant une voyelle, « beau » devient « bel ».
+saisie | Accorde l'adjectif « doux » : « une … musique » | douce | Doux → douce.
+saisie | Accorde l'adjectif « long » : « de … nuits » | longues | Féminin pluriel : longues.
+qcm | Choisis la bonne forme : « des chemins … » | étroits | étroites ; étroit | Masculin pluriel.
+qcm | Choisis la bonne forme : « … aventures » | ces | ce ; cet | Pluriel : ces.
+saisie | Accorde l'adjectif « neuf » : « une robe … » | neuve | Neuf → neuve.
+qcm | Choisis la bonne forme : « une … nouvelle » | bonne | bon ; bonnes | Féminin singulier.
+@donjon p05-attribut | Le Pic de l'Attribut Gelé | accord de l'attribut | L'attribut s'accorde avec le sujet. | spectre | Spectre de Givre | #dfe6e9
+qcm | Choisis la bonne forme : « Les sorcières sont … » | méchantes | méchant ; méchants | L'attribut s'accorde avec le sujet « Les sorcières » (féminin pluriel).
+qcm | Choisis la bonne forme : « La reine semble … » | fatiguée | fatigué ; fatigués | Sujet féminin singulier : fatiguée.
+qcm | Choisis la bonne forme : « Ces chemins deviennent … » | dangereux | dangereuses ; dangereuse | Sujet masculin pluriel : dangereux (même forme qu'au singulier).
+saisie | Accorde l'adjectif « prêt » : « Les soldats sont … » | prêts | Sujet masculin pluriel : prêts.
+saisie | Accorde l'adjectif « joyeux » : « Mes cousines paraissent … » | joyeuses | Sujet féminin pluriel : joyeuses.
+qcm | Choisis la bonne forme : « Elle est restée … » | calme | calmes | Sujet féminin singulier : « calme » ne change pas au féminin.
+qcm | Choisis la bonne forme : « Mon père et ma mère sont … » | contents | content ; contentes | Masculin + féminin : masculin pluriel.
+saisie | Accorde l'adjectif « inquiet » : « La princesse a l'air … » | inquiète | Féminin : inquiet → inquiète.
+qcm | Avec quel mot s'accorde l'attribut du sujet ? | avec le sujet | avec le verbe ; avec le COD | L'attribut donne une caractéristique du sujet : il s'accorde avec lui.
+qcm | Choisis la bonne forme : « Les nuits sont … en hiver. » | froides | froid ; froids | Sujet féminin pluriel : froides.
+saisie | Accorde l'adjectif « gentil » : « Ces filles sont … » | gentilles | Féminin pluriel : gentil → gentilles.
+qcm | Choisis la bonne forme : « Vous êtes …, les garçons ! » | forts | fort ; fortes | « Vous » désigne ici plusieurs garçons : masculin pluriel.
+qcm | Choisis la bonne forme : « Les rues semblent … » | désertes | désert ; déserts | Sujet féminin pluriel.
+saisie | Accorde l'adjectif « sérieux » : « Ces élèves sont … » (des filles) | sérieuses | Féminin pluriel.
+qcm | Choisis la bonne forme : « La soupe est … » | chaude | chaud ; chaudes | Féminin singulier.
+qcm | Choisis la bonne forme : « Les chevaliers deviennent … » | célèbres | célèbre | Pluriel.
+saisie | Accorde l'adjectif « muet » : « Elle reste … » | muette | Muet → muette.
+qcm | Choisis la bonne forme : « Ma sœur et ma cousine sont … » | grandes | grands ; grande | Deux féminins : féminin pluriel.
+qcm | Choisis la bonne forme : « Ce gâteau paraît … » | délicieux | délicieuse ; délicieuxs | Masculin singulier : délicieux (avec x).
+saisie | Accorde l'adjectif « vif » : « Ces flammes sont … » | vives | Vif → vive → vives.
+@donjon p05-pieges | Le Labyrinthe des Pièges | sujet éloigné ou inversé | Le mot juste avant le verbe n'est pas toujours son sujet ! | araignee | Piégeuse | #e84393
+qcm | Choisis la bonne forme : « Le cri des oiseaux … le roi. » | réveille | réveillent | Qu'est-ce qui réveille ? Le cri (singulier). Les oiseaux ne sont pas le sujet.
+qcm | Choisis la bonne forme : « Les feuilles de cet arbre … » | tombent | tombe | Qu'est-ce qui tombe ? Les feuilles (pluriel), pas l'arbre.
+qcm | Choisis la bonne forme : « Dans la forêt … des lutins. » | vivent | vit | Sujet inversé : qui est-ce qui vit dans la forêt ? Des lutins (pluriel).
+qcm | Choisis la bonne forme : « Je les … » | regarde | regardent | « les » est un pronom COD : le sujet est « je ».
+qcm | Choisis la bonne forme : « Ils le … » | mangent | mange | Le sujet est « ils » ; « le » est COD.
+qcm | Choisis la bonne forme : « Le chevalier, malgré ses blessures, … le combat. » | continue | continuent | Le sujet est « Le chevalier » ; « ses blessures » est placé entre les deux mais n'est pas sujet.
+qcm | Choisis la bonne forme : « Au sommet de la tour … deux lanternes. » | brillent | brille | Sujet inversé : qu'est-ce qui brille ? Deux lanternes.
+qcm | Choisis la bonne forme : « La maîtresse leur … un livre. » | donne | donnent | « leur » est un pronom COI ; le sujet est « La maîtresse ».
+qcm | Choisis la bonne forme : « Le troupeau de moutons … la route. » | traverse | traversent | Le sujet est « Le troupeau » (singulier).
+qcm | Choisis la bonne forme : « Que … les enfants ? » | font | fait | Sujet inversé : les enfants (pluriel) → font.
+qcm | Choisis la bonne forme : « Tu nous … une histoire. » | racontes | raconte ; racontent | Le sujet est « tu » ; « nous » est COI.
+qcm | Choisis la bonne forme : « Chaque soir, les loups du village … » | hurlent | hurle | Qui est-ce qui hurle ? Les loups (pluriel).
+qcm | Choisis la bonne forme : « La couleur de ses yeux … » | change | changent | Qu'est-ce qui change ? La couleur.
+qcm | Choisis la bonne forme : « Les cris de l'enfant … la maison. » | réveillent | réveille | Les cris (pluriel).
+qcm | Choisis la bonne forme : « Je vous … » | écoute | écoutez ; écoutent | Sujet « je » ; « vous » est COD.
+qcm | Choisis la bonne forme : « Derrière la colline … les ruines. » | se cachent | se cache | Sujet inversé : les ruines.
+qcm | Choisis la bonne forme : « Les gardes du roi les … » | arrêtent | arrête | Sujet « Les gardes ».
+qcm | Choisis la bonne forme : « Le bruit des vagues … le marin. » | berce | bercent | Le bruit (singulier).
+qcm | Choisis la bonne forme : « Que … tes parents ? » | disent | dit | Sujet inversé : tes parents.
+qcm | Choisis la bonne forme : « Cette bande de voleurs … le village. » | menace | menacent | Le sujet est « Cette bande ».
+@donjon p05-participe | La Grotte des Participes | participe passé avec être | Avec être, le participe passé s'accorde avec le sujet. | golem | Golem Figé | #81ecec
+qcm | Choisis la bonne forme : « La princesse est … » | partie | parti ; parties | Avec être, le participe passé s'accorde avec le sujet (féminin singulier).
+qcm | Choisis la bonne forme : « Les chevaliers sont … » | arrivés | arrivé ; arrivées | Sujet masculin pluriel : arrivés.
+qcm | Choisis la bonne forme : « Mes sœurs sont … » | venues | venus ; venu | Sujet féminin pluriel : venues.
+saisie | Accorde le participe passé de « tomber » : « Les feuilles sont … » | tombées | Sujet féminin pluriel : tombées.
+saisie | Accorde le participe passé de « sortir » : « Elle est … » | sortie | Sujet féminin singulier : sortie.
+qcm | Choisis la bonne forme : « Pierre et Léa sont … » | allés | allées ; allé | Masculin + féminin : masculin pluriel.
+qcm | Avec l'auxiliaire être, le participe passé s'accorde… | avec le sujet | avec le COD ; jamais | Ex. : elles sont parties.
+saisie | Accorde le participe passé de « rentrer » : « Nous, les filles, sommes … tard. » | rentrées | « Nous » désigne ici des filles : féminin pluriel.
+qcm | Choisis la bonne forme : « La porte est … » | fermée | fermé ; fermés | Sujet féminin singulier : fermée.
+qcm | Choisis la bonne forme : « Les dragons sont … dans la montagne. » | nés | né ; nées | Sujet masculin pluriel : nés.
+saisie | Accorde le participe passé de « partir » : « Les reines sont … » | parties | Sujet féminin pluriel : parties.
+qcm | Choisis la bonne forme : « Elles sont … au château. » | restées | resté ; restés | Sujet féminin pluriel : restées.
+saisie | Accorde le participe passé de « venir » : « Ils sont … » | venus | Masculin pluriel.
+saisie | Accorde le participe passé de « naître » : « Elle est … en hiver. » | née | Féminin singulier.
+qcm | Choisis la bonne forme : « Les feuilles sont … par le vent. » | emportées | emporté ; emportés | Avec être : accord avec « Les feuilles ».
+qcm | Choisis la bonne forme : « Mon frère est … tôt. » | rentré | rentrée ; rentrés | Avec être : masculin singulier.
+saisie | Accorde le participe passé de « mourir » : « Les fleurs sont … » | mortes | Féminin pluriel.
+qcm | Choisis la bonne forme : « Vous êtes …, mes amies. » | arrivées | arrivés ; arrivé | « Vous » désigne des amies : féminin pluriel.
+qcm | Choisis la bonne forme : « La lettre est … ce matin. » | partie | parti ; parties | Féminin singulier.
+saisie | Accorde le participe passé de « entrer » : « Les sorcières sont … » | entrées | Féminin pluriel.
+@boss p05-boss | Le Gardien des Glaces | accord | Évaluation : tous les accords. Deux tentatives seulement. | dragon | Le Gardien des Glaces | #0984e3
+qcm | Choisis la bonne forme : « Les étoiles … dans le ciel. » | brillent | brille | Sujet pluriel : brillent.
+qcm | Choisis la bonne forme : « Le chant des sirènes … les marins. » | attire | attirent | Qu'est-ce qui attire ? Le chant (singulier).
+qcm | Choisis la bonne forme : « Toi et moi … au bal. » | irons | iront | Toi et moi = nous : nous irons.
+qcm | Choisis la bonne forme : « des robes … » | élégantes | élégant ; élégants | Féminin pluriel : élégantes.
+qcm | Choisis la bonne forme : « une … cabane » | vieille | vieux ; vieilles | Féminin singulier : vieille.
+qcm | Choisis la bonne forme : « Ces montagnes sont … » | enneigées | enneigé ; enneigés | Attribut d'un sujet féminin pluriel.
+qcm | Choisis la bonne forme : « Le prince et la princesse sont … » | heureux | heureuses ; heureuse | Masculin + féminin : masculin pluriel.
+qcm | Choisis la bonne forme : « Les lettres sont … » | arrivées | arrivé ; arrivés | Avec être : accord avec « Les lettres » (féminin pluriel).
+qcm | Choisis la bonne forme : « Sur la colline … trois moulins. » | se dressent | se dresse | Sujet inversé : trois moulins (pluriel).
+qcm | Choisis la bonne forme : « Je les … » | écoute | écoutent | « les » est COD ; le sujet est « je ».
+saisie | Accorde le verbe « avoir » au présent : « Les enfants … faim. » | ont | Les enfants = ils : ils ont.
+saisie | Accorde l'adjectif « blanc » : « des colombes … » | blanches | Féminin pluriel : blanches.
+saisie | Accorde le participe passé de « descendre » : « Les marchandes sont … » | descendues | Avec être : féminin pluriel, descendues.
+saisie | Accorde l'adjectif « fier » : « Ma mère est … » | fière | Féminin : fier → fière.
+qcm | Choisis la bonne forme : « La meute de loups … » | approche | approchent | Le sujet est « La meute » (singulier).
+qcm | Choisis la bonne forme : « Les murs du vieux château … » | s'écroulent | s'écroule | Le sujet est « Les murs » (pluriel).
+qcm | Choisis la bonne forme : « Où … passés mes gants ? » | sont | est | Sujet inversé : mes gants (pluriel).
+qcm | Choisis la bonne forme : « des chats … et … » | noirs et blancs | noir et blanc ; noires et blanches | « chats » est masculin pluriel.
+qcm | Choisis la bonne forme : « Elle est … reine. » | devenue | devenu ; devenues | Avec être : accord avec « elle ».
+qcm | Choisis la bonne forme : « Nous … nos devoirs. » | finissons | finissent ; finit | Sujet « nous » : finissons.
+qcm | Choisis la bonne forme : « Les invités semblent … » | ravis | ravi ; ravie | Attribut d'un sujet masculin pluriel.
+qcm | Choisis la bonne forme : « On … les loups. » | entend | entendent | « On » se conjugue comme « il ».
+qcm | Choisis la bonne forme : « Les filles sont … dans le piège. » | tombées | tombé ; tombés | Avec être : féminin pluriel.
+qcm | Dans le groupe nominal, quel mot commande l'accord ? | le nom | l'adjectif ; le déterminant | Le nom donne son genre et son nombre au déterminant et à l'adjectif.

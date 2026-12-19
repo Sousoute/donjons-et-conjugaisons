@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donjons et Conjugaisons</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bandeau-prof" class="cache">🔑 Mode professeur — toutes les cartes ouvertes · rien n'est compté dans le suivi</div>
+<div id="app">
+
+  <!-- ===================== CONNEXION ===================== -->
+  <section id="ecran-connexion" class="ecran actif">
+    <button id="btn-connexion-menu" class="btn petit retour-menu cache" title="Revenir au menu de l'application">← Menu principal</button>
+    <h1 class="titre-jeu">Donjons et Conjugaisons</h1>
+    <p class="sous-titre" id="connexion-consigne">Choisis ton nom d'aventurier</p>
+    <div id="connexion-fil" class="fil-connexion cache">
+      <span id="connexion-classe"></span>
+      <button id="btn-changer-classe" class="btn petit secondaire">← Changer de classe</button>
+    </div>
+    <div id="liste-classes" class="grille-classes cache"></div>
+    <div id="liste-eleves" class="grille-eleves"></div>
+    <div id="bloc-pin" class="panneau cache">
+      <p>Bonjour <b id="pin-pseudo"></b> ! Tape ton code secret :</p>
+      <div class="pin-points"><span></span><span></span><span></span><span></span></div>
+      <div class="pave">
+        <button>1</button><button>2</button><button>3</button>
+        <button>4</button><button>5</button><button>6</button>
+        <button>7</button><button>8</button><button>9</button>
+        <button data-k="retour">⌫</button><button>0</button><button data-k="annuler">✕</button>
+      </div>
+      <p id="pin-erreur" class="erreur"></p>
+    </div>
+    <div id="bloc-prof" class="panneau cache">
+      <p><b>Profil professeur</b> : toutes les cartes et tous les lieux sont ouverts, sans délai ni limite de tentatives.
+        Vos réponses ne comptent ni dans le suivi des élèves ni dans le raid.</p>
+      <p><input type="password" id="prof-mdp" placeholder="Mot de passe de l'espace enseignant" autocomplete="off"></p>
+      <p><button id="btn-prof-entrer" class="btn principal">Entrer</button> <button id="btn-prof-annuler" class="btn">Annuler</button></p>
+      <p id="prof-erreur" class="erreur"></p>
+    </div>
+    <button id="btn-connexion-prof" class="btn petit lien-prof" title="Jouer avec le profil du professeur">🔑 Professeur</button>
+  </section>
+
+  <!-- ===================== CRÉATION / VESTIAIRE ===================== -->
+  <section id="ecran-vestiaire" class="ecran">
+    <header class="barre"><h2 id="vestiaire-titre">Crée ton héros</h2><div class="bourse"></div></header>
+    <div class="vestiaire">
+      <div class="apercu panneau">
+        <canvas id="apercu-avatar"></canvas>
+        <label>Nom du héros <input id="nom-heros" maxlength="20" autocomplete="off"></label>
+        <div id="choix-classe" class="choix-classe"></div>
+      </div>
+      <div class="options panneau" id="options-avatar"></div>
+    </div>
+    <div class="actions-bas">
+      <button id="btn-vestiaire-retour" class="btn secondaire">Retour</button>
+      <span id="vestiaire-msg" class="erreur"></span>
+      <button id="btn-vestiaire-ok" class="btn principal">Valider mon héros</button>
+    </div>
+  </section>
+
+  <!-- ===================== MONDE OUVERT ===================== -->
+  <section id="ecran-monde" class="ecran plein">
+    <canvas id="canvas-monde"></canvas>
+    <div class="hud">
+      <div class="profil-mini"><canvas id="mini-avatar"></canvas>
+        <div><b id="carte-nom"></b><br><small id="carte-niveau"></small>
+          <div class="jauge"><div id="jauge-xp"></div></div><small id="txt-xp"></small></div></div>
+      <div class="bourse"></div>
+      <div id="raid-mini" class="raid-mini"></div>
+      <nav>
+        <button class="btn petit" data-vers="liste" title="Touche M">🗺 Carte</button>
+        <button class="btn petit" data-vers="grimoire">📖 Grimoire</button>
+        <button class="btn petit" data-vers="boutique">🔮 Boutique</button>
+        <button class="btn petit" data-vers="vestiaire">🎨 Vestiaire</button>
+        <button class="btn petit" id="btn-pause" title="Échap">☰ Menu</button>
+      </nav>
+    </div>
+    <div id="invite" class="invite cache"></div>
+    <div class="aide-touches">ZQSD ou flèches : se déplacer · clic : aller ici · <b>E</b> : interagir · <b>M</b> : carte · <b>Échap</b> : menu</div>
+  </section>
+
+  <!-- ===================== CARTE (voyage rapide) ===================== -->
+  <section id="ecran-carte" class="ecran">
+    <header class="barre"><h2>🗺 Carte du monde — voyage rapide</h2><div class="bourse"></div>
+      <button class="btn petit" data-vers="carte">Retour au monde</button></header>
+    <p class="aide">Choisis une carte pour voir ses donjons. Tu peux voyager vers toute carte ouverte ; les lieux déjà découverts sont accessibles directement.</p>
+    <div id="raid" class="raid panneau"></div>
+    <div id="regions"></div>
+  </section>
+
+  <!-- ===================== COMBAT ===================== -->
+  <section id="ecran-combat" class="ecran">
+    <div class="arene" id="arene">
+      <canvas id="arene-cv"></canvas>
+      <div class="combattant heros">
+        <div class="nom-c" id="c-nom-heros"></div>
+        <div class="pv"><div class="pv-trainee" id="pv-heros-tr"></div><div class="pv-barre" id="pv-heros"></div><span id="pv-heros-txt"></span></div>
+        <canvas id="c-heros"></canvas>
+      </div>
+      <div class="centre-arene"><div id="tag-rappel" class="tag cache">⟳ Monstre de rappel</div><div id="c-zone"></div></div>
+      <div class="combattant monstre">
+        <div class="nom-c" id="c-nom-monstre"></div>
+        <div class="pv"><div class="pv-trainee" id="pv-monstre-tr"></div><div class="pv-barre ennemi" id="pv-monstre"></div><span id="pv-monstre-txt"></span></div>
+        <canvas id="c-monstre"></canvas>
+      </div>
+      <div id="degats-flottants"></div>
+    </div>
+    <div class="zone-question panneau">
+      <div id="q-consigne" class="consigne"></div>
+      <div id="q-phrase" class="phrase"></div>
+      <div id="q-choix" class="choix"></div>
+      <div id="q-saisie" class="cache"><input id="q-input" autocomplete="off" spellcheck="false" placeholder="Écris ta réponse ici"></div>
+      <div id="q-certitude" class="certitude">
+        <button id="btn-sur" class="btn principal" disabled>⚔ Je suis sûr(e)</button>
+        <button id="btn-hesite" class="btn secondaire" disabled>🛡 J'hésite</button>
+        <div id="enjeux" class="enjeux"></div>
+      </div>
+      <div id="retour" class="retour cache">
+        <h3 id="retour-titre"></h3>
+        <p id="retour-solution"></p>
+        <p id="retour-expl" class="explication"></p>
+        <button id="btn-continuer" class="btn principal">Continuer</button>
+      </div>
+    </div>
+    <div class="actions-combat">
+      <button id="btn-competence" class="btn"></button>
+      <button id="btn-potion" class="btn"></button>
+      <button id="btn-fuir" class="btn danger">Fuir (= défaite)</button>
+    </div>
+  </section>
+
+  <!-- ===================== BOUTIQUE ===================== -->
+  <section id="ecran-boutique" class="ecran">
+    <header class="barre"><h2>🔮 L'Échoppe du Magicien Berbra</h2><div class="bourse"></div>
+      <button class="btn petit" data-vers="carte">Retour au monde</button></header>
+    <div class="berbra">
+      <canvas id="berbra-portrait" aria-label="Le Magicien Berbra"></canvas>
+      <div class="bulle-berbra"><b>Magicien Berbra</b><p id="berbra-bulle"></p></div>
+    </div>
+    <nav id="onglets-boutique" class="onglets-boutique"></nav>
+    <div id="boutique-contenu"></div>
+  </section>
+
+  <!-- ===================== GRIMOIRE ===================== -->
+  <section id="ecran-grimoire" class="ecran">
+    <header class="barre"><h2>📖 Mon Grimoire</h2>
+      <button class="btn petit" data-vers="carte">Retour au monde</button></header>
+    <p class="aide">Une notion est <b>maîtrisée</b> quand tu réussis au moins 8 de tes 10 dernières réponses, <b>sur au moins deux jours différents</b>.
+      Réussir beaucoup en une seule fois ne suffit pas : ton cerveau a besoin de revoir pour retenir.</p>
+    <div id="grimoire-notions" class="notions"></div>
+    <h3>Prochaines récompenses</h3>
+    <div id="grimoire-recompenses" class="grille-boutique"></div>
+  </section>
+
+  <!-- ===================== FIN DE COMBAT ===================== -->
+  <div id="modale" class="modale cache"><div class="panneau modale-contenu" id="modale-contenu"></div></div>
+</div>
+<script src="son.js"></script>
+<script src="sprites.js"></script>
+<script src="decor.js"></script>
+<script src="arene.js"></script>
+<script src="village.js"></script>
+<script src="monde.js"></script>
+<script src="jeu.js"></script>
+</body>
+</html>

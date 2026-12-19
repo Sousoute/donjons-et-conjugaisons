@@ -1,0 +1,387 @@
+/* Donjons et Conjugaisons — arène de combat animée (canvas).
+   Décor selon la carte, entrée en scène, attaque avec élan, impact (gel, flash blanc, recul,
+   écrasement, étincelles, débris), mort du monstre en éclats de pixels, chute du héros, soins.
+   Les animations restent courtes (moins d'une seconde) : elles ne retardent jamais la correction. */
+"use strict";
+
+const Arene = (function () {
+  let cv = null, ctx = null, actif = false, raf = 0, dernier = 0, tA = 0, gel = 0, vitesse = 1, ralentiJusqua = 0;
+  let fond = null, infoFond = null, meteo = null, zone = null, boss = false, typeMonstre = "slime";
+  let reduit = false;
+  let H = null, Mo = null;            // héros et monstre
+  let tweens = [], parts = [], textes = [], effets = [];
+  let secousse = 0, flashEcran = null, voileRouge = 0, banniere = null;
+  const REDUIT_SYS = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ------------------------------------------------------------------ outils */
+  const E = {
+    lin: x => x,
+    sortie: x => 1 - Math.pow(1 - x, 3),
+    entree: x => x * x,
+    rebond: x => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); },
+    elastique: x => x === 0 || x === 1 ? x : Math.pow(2, -10 * x) * Math.sin((x * 10 - 0.75) * (2 * Math.PI / 3)) + 1,
+  };
+  // la valeur de départ est lue au moment où l'animation commence (utile avec un délai)
+  function tween(obj, vers, duree, ease, delai, fin) {
+    tweens.push({ obj, de: null, vers, t0: tA + (delai || 0), duree, ease: E[ease || "sortie"], fin });
+  }
+  function apres(s, fn) { tweens.push({ obj: {}, de: null, vers: {}, t0: tA + s, duree: 0, ease: E.lin, fin: fn }); }
+  const r = Math.random;
+  function silhouette(src, coul) {
+    const c = document.createElement("canvas"); c.width = src.width; c.height = src.height;
+    const x = c.getContext("2d"); x.drawImage(src, 0, 0); x.globalCompositeOperation = "source-in"; x.fillStyle = coul; x.fillRect(0, 0, c.width, c.height);
+    return c;
+  }
+  function posDe(id) {
+    const a = cv.getBoundingClientRect(), b = document.getElementById(id).getBoundingClientRect();
+    return { x: b.left - a.left + b.width / 2, y: b.top - a.top + b.height, w: b.width, h: b.height };
+  }
+
+  /* ------------------------------------------------------------------ mise en place */
+  function dimensionner() {
+    const a = cv.parentElement.getBoundingClientRect();
+    const w = Math.max(200, Math.round(a.width)), h = Math.max(150, Math.round(a.height));
+    if (cv.width !== w || cv.height !== h || !fond) {
+      cv.width = w; cv.height = h;
+      fond = document.createElement("canvas"); fond.width = w; fond.height = h;
+      infoFond = Decor.peindreArene(fond, (zone && zone.biome) || "village", boss);
+    }
+    if (H) { const p = posDe("c-heros"); H.bx = p.x; H.by = p.y; H.ech = Math.max(2, Math.floor(Math.min(p.w / 32, p.h / 40))); }
+    if (Mo) { const p = posDe("c-monstre"); Mo.bx = p.x; Mo.by = p.y; Mo.taille = Math.max(64, Math.floor(Math.min(p.w, p.h) / 32) * 32); }
+  }
+
+  function demarrer(z, biome, avatar, palettes) {
+    cv = document.getElementById("arene-cv"); ctx = cv.getContext("2d");
+    zone = Object.assign({}, z, { biome }); boss = z.type === "boss" || z.type === "boss_lecon";
+    typeMonstre = z.image ? "image" : z.monstre.type;
+    tweens = []; parts = []; textes = []; effets = []; secousse = 0; flashEcran = null; voileRouge = 0; gel = 0; vitesse = 1; tA = 0;
+    fond = null;
+    const poses = [0, 1, 2, 3, 4].map(pas => { const c = document.createElement("canvas"); Sprites.dessinerAvatar(avatar, palettes, { vue: "profil", pas, garde: true }).peindre(c, 1); return c; });
+    H = { poses, rouges: [], dx: -260, dy: 0, sx: 1, sy: 1, rot: 0, alpha: 1, flash: 0, rouge: 0, gris: 0, marche: true, aura: null, fantomes: [] };
+    const spr = document.createElement("canvas");
+    const majSilhouettes = () => { Mo.blanc = silhouette(spr, "#ffffff"); Mo.rougeC = silhouette(spr, "#ff2a1a"); };
+    Sprites.peindreMonstreZone(spr, z, 6, null, () => { if (Mo && Mo.spr === spr) majSilhouettes(); });
+    Mo = { spr, dx: 0, dy: 0, sx: 1, sy: 1, rot: 0, alpha: 0, flash: 0, rouge: 0, mort: false, pvRatio: 1, couleur: z.monstre.couleur };
+    majSilhouettes();
+    dimensionner();
+    meteo = reduit ? null : Decor.creerMeteo(infoFond.meteo, 0.6);
+    // entrée en scène
+    tween(H, { dx: 0 }, 0.5, "sortie", 0, () => { H.marche = false; });
+    if (boss) {
+      Mo.dy = -cv.height; Mo.alpha = 1;
+      tween(Mo, { dy: 0 }, 0.42, "entree", 0.25, () => {
+        secouer(14); poussiere(Mo.bx, Mo.by, 22, infoFond.poussiere);
+        Mo.sx = 1.25; Mo.sy = 0.75; tween(Mo, { sx: 1, sy: 1 }, 0.5, "elastique");
+        flashEcran = { c: "200,20,10", a: reduit ? 0.15 : 0.45 }; banniere = { t0: tA, txt: "BOSS", sous: z.monstre.nom };
+      });
+    } else {
+      Mo.dx = 60; Mo.sx = 0.4; Mo.sy = 1.6;
+      tween(Mo, { alpha: 1, dx: 0 }, 0.35, "sortie", 0.15);
+      tween(Mo, { sx: 1, sy: 1 }, 0.55, "elastique", 0.15);
+      apres(0.18, () => fumee(Mo.bx, Mo.by - 40, 16, "#b0a8c0"));
+    }
+    if (!actif) { actif = true; dernier = performance.now(); raf = requestAnimationFrame(boucle); }
+  }
+
+  function arreter() { actif = false; cancelAnimationFrame(raf); }
+
+  /* ------------------------------------------------------------------ particules et effets */
+  function ajouter(p) { if (reduit && parts.length > 40) return; parts.push(Object.assign({ age: 0, g: 0, frot: 0, add: false, taille: 4 }, p)); }
+  function etincelles(x, y, n, coul) {
+    for (let i = 0; i < (reduit ? n / 3 : n); i++) { const a = r() * Math.PI * 2, v = 220 + r() * 380;
+      ajouter({ type: "trait", x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vie: 0.25 + r() * 0.2, coul: coul || (r() < 0.5 ? "#fff6c0" : "#ffd040"), add: true, frot: 4, taille: 3 }); }
+  }
+  function debris(x, y, n, coul) {
+    for (let i = 0; i < (reduit ? n / 3 : n); i++) ajouter({ type: "carre", x: x + (r() - 0.5) * 40, y: y + (r() - 0.5) * 40, vx: 60 + r() * 260, vy: -160 - r() * 240, g: 900, vie: 0.6 + r() * 0.4, coul, taille: 4 + (r() * 3 | 0) * 2 });
+  }
+  function poussiere(x, y, n, coul) {
+    for (let i = 0; i < (reduit ? n / 3 : n); i++) { const s = r() < 0.5 ? -1 : 1;
+      ajouter({ type: "nuage", x: x + s * r() * 30, y: y - 4, vx: s * (80 + r() * 160), vy: -20 - r() * 50, frot: 3, vie: 0.5 + r() * 0.4, coul: coul || "#a09080", taille: 8 + r() * 10 }); }
+  }
+  function fumee(x, y, n, coul) {
+    for (let i = 0; i < n; i++) { const a = r() * Math.PI * 2, v = 40 + r() * 90;
+      ajouter({ type: "nuage", x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 20, frot: 2.5, vie: 0.5 + r() * 0.3, coul, taille: 10 + r() * 12 }); }
+  }
+  function etoiles(x, y, n, coul) {
+    for (let i = 0; i < (reduit ? n / 2 : n); i++) ajouter({ type: "lueur", x: x + (r() - 0.5) * 70, y: y - r() * 90, vx: (r() - 0.5) * 20, vy: -50 - r() * 60, vie: 0.7 + r() * 0.5, coul, add: true, taille: 4 });
+  }
+  function secouer(a) { if (!reduit) secousse = Math.max(secousse, a); }
+  function texte(txt, coul, cote, gros) {
+    const ancre = cote === "g" ? H : Mo;
+    const haut = cote === "g" ? (H.ech || 5) * 40 * 0.62 : (Mo.taille || 192) * 0.62;
+    textes.push({ txt, coul, x: ancre.bx + (r() - 0.5) * 30, y: ancre.by - haut, age: 0, vie: 1.1, gros: gros || 1 });
+  }
+
+  /* ------------------------------------------------------------------ actions */
+  function impactMonstre(degats, fatal) {
+    const cx = Mo.bx + Mo.dx, cy = Mo.by - Mo.taille * 0.45;
+    if (!reduit) gel = 0.09;                       // arrêt sur image : l'impact « pèse »
+    Mo.flash = 1; tween(Mo, { flash: 0 }, 0.3, "entree", 0.09);
+    Mo.dx = 34; tween(Mo, { dx: 0 }, 0.55, "elastique", 0.09);
+    Mo.sx = 1.22; Mo.sy = 0.8; tween(Mo, { sx: 1, sy: 1 }, 0.5, "elastique", 0.09);
+    Mo.rouge = 0.7; tween(Mo, { rouge: 0 }, 0.5, "entree", 0.1);
+    effets.push({ type: "entaille", x: cx, y: cy, age: 0, vie: 0.32 });
+    etincelles(cx - 20, cy, 16);
+    debris(cx, cy, 8, Mo.couleur || "#8a7a9a");
+    secouer(fatal ? 12 : 7);
+    texte("−" + degats, "#ffe066", "d", Math.min(1.8, 1 + degats / 40));
+    if (fatal) apres(0.35, mortMonstre);
+  }
+  function attaqueHeros(degats, fatal) {
+    const portee = Math.max(40, (Mo.bx - H.bx) - Mo.taille * 0.45 - 40);
+    tween(H, { dx: -16, sx: 0.9, sy: 1.08 }, 0.1, "sortie");                       // élan
+    apres(0.1, () => { H.marche = true; tween(H, { dx: portee, sx: 1.05, sy: 0.95 }, 0.13, "entree"); });
+    apres(0.23, () => { effets.push({ type: "arc", x: H.bx + H.dx + 30, y: H.by - 100, age: 0, vie: 0.2 }); impactMonstre(degats, fatal); });
+    apres(0.36, () => { tween(H, { dx: 0, sx: 1, sy: 1 }, 0.3, "sortie", 0, () => { H.marche = false; }); });
+  }
+  function attaqueMonstre(degats, esquive, fatal) {
+    const portee = -Math.max(40, (Mo.bx - H.bx) - 120);
+    Mo.rouge = 0; tween(Mo, { dx: 22, sx: 0.88, sy: 1.12, rouge: 0.55 }, 0.2, "sortie");   // il prend son élan
+    apres(0.2, () => tween(Mo, { dx: portee, sx: 1.1, sy: 0.92 }, 0.12, "entree"));
+    apres(0.32, () => {
+      if (esquive) {
+        tween(H, { dx: -70, dy: -40 }, 0.16, "sortie"); tween(H, { dy: 0 }, 0.18, "entree", 0.16); tween(H, { dx: 0 }, 0.35, "sortie", 0.36);
+        H.fantomes = [0.05, 0.1, 0.15].map(d => ({ retard: d }));
+        apres(0.55, () => { H.fantomes = []; });
+        texte("Esquive !", "#9fd3ff", "g", 1.2);
+      } else {
+        const x = H.bx, y = H.by - 110;
+        effets.push({ type: "griffes", x, y, age: 0, vie: 0.4 });
+        H.flash = 1; tween(H, { flash: 0 }, 0.35, "entree");
+        H.dx = -36; tween(H, { dx: 0 }, 0.5, "elastique");
+        H.sx = 0.85; H.sy = 1.12; tween(H, { sx: 1, sy: 1 }, 0.45, "elastique");
+        etincelles(x, y, 10, "#ff6b5b");
+        secouer(fatal ? 14 : 10); voileRouge = reduit ? 0.25 : 0.55;
+        texte("−" + degats, "#ff6b5b", "g", Math.min(1.8, 1 + degats / 30));
+        if (fatal) apres(0.3, chuteHeros);
+      }
+      tween(Mo, { dx: 0, sx: 1, sy: 1, rouge: 0 }, 0.35, "sortie", 0.05);
+    });
+  }
+  function mortMonstre() {
+    Mo.mort = true;
+    let n = 0;
+    const clign = () => { Mo.flash = n % 2 ? 0 : 1; if (++n < 6) apres(0.07, clign); else eclater(); };
+    clign();
+    secouer(boss ? 10 : 6);
+  }
+  // le monstre éclate en morceaux de pixels
+  function eclater() {
+    Mo.flash = 0;
+    const s = Mo.spr, x = s.getContext("2d"), d = x.getImageData(0, 0, s.width, s.height).data;
+    const pas = Math.max(6, s.width / 16 | 0), k = Mo.taille / s.width;
+    const ox = Mo.bx + Mo.dx - Mo.taille / 2, oy = Mo.by - Mo.taille;
+    const cx = Mo.bx, cy = Mo.by - Mo.taille / 2;
+    for (let j = 0; j < s.height; j += pas) for (let i = 0; i < s.width; i += pas) {
+      const q = ((j + (pas >> 1)) * s.width + i + (pas >> 1)) * 4;
+      if (d[q + 3] < 128) continue;
+      if (reduit && r() < 0.6) continue;
+      const px = ox + (i + pas / 2) * k, py = oy + (j + pas / 2) * k, a = Math.atan2(py - cy, px - cx), v = 120 + r() * (boss ? 420 : 260);
+      ajouter({ type: "carre", x: px, y: py, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 140, g: 520, frot: 0.6, vie: 0.9 + r() * 0.6, coul: "rgb(" + d[q] + "," + d[q + 1] + "," + d[q + 2] + ")", taille: pas * k * 0.9 });
+    }
+    Mo.alpha = 0;
+    effets.push({ type: "onde", x: cx, y: cy, age: 0, vie: boss ? 0.8 : 0.5, r: boss ? 320 : 180 });
+    etincelles(cx, cy, boss ? 40 : 20, "#ffffff");
+    if (boss) { flashEcran = { c: "255,255,255", a: reduit ? 0.2 : 0.7 }; secouer(16); if (!reduit) { vitesse = 0.4; ralentiJusqua = tA + 0.5; } etoiles(cx, cy, 30, "#ffe066"); }
+    fumee(cx, cy, 12, "#8a8090");
+  }
+  function chuteHeros() {
+    tween(H, { rot: -Math.PI / 2, dy: -10, gris: 1 }, 0.5, "rebond");
+    tween(H, { alpha: 0.55 }, 0.8, "lin", 0.4);
+    poussiere(H.bx, H.by, 10, infoFond && infoFond.poussiere);
+  }
+  function soin(n) { etoiles(H.bx, H.by - 20, 18, "#5be38d"); texte("+" + n, "#5be38d", "g", 1.1); H.sx = 1.08; H.sy = 1.08; tween(H, { sx: 1, sy: 1 }, 0.4, "elastique"); }
+  function magie() { etoiles(Mo.bx, Mo.by - 40, 16, "#8ab4ff"); etoiles(H.bx, H.by - 20, 10, "#8ab4ff"); }
+  function aura(coul) { if (!H) return; H.aura = coul; if (coul) etoiles(H.bx, H.by - 20, 16, coul); }
+  // fin de combat qui ne découle pas du dernier coup (ex. : le boss n'a plus de questions)
+  function fin(victoire) { if (victoire) { if (Mo && !Mo.mort) mortMonstre(); } else if (H && H.gris === 0) chuteHeros(); }
+  function pv(ratio) { if (Mo) Mo.pvRatio = ratio; }
+
+  /* ------------------------------------------------------------------ boucle */
+  function maj(dt) {
+    if (gel > 0) { gel -= dt; return; }
+    if (vitesse < 1 && tA > ralentiJusqua) vitesse = 1;
+    dt *= vitesse; tA += dt;
+    for (const tw of tweens) {
+      if (tA < tw.t0) continue;
+      if (!tw.de) { tw.de = {}; for (const c in tw.vers) tw.de[c] = tw.obj[c]; }
+      const k = tw.duree ? Math.min(1, (tA - tw.t0) / tw.duree) : 1, e = tw.ease(k);
+      for (const c in tw.vers) tw.obj[c] = tw.de[c] + (tw.vers[c] - tw.de[c]) * e;
+      if (k >= 1) { tw.fini = true; tw.fin && tw.fin(); }
+    }
+    tweens = tweens.filter(tw => !tw.fini);
+    for (const p of parts) { p.age += dt; p.vy += p.g * dt; p.vx *= 1 - Math.min(1, p.frot * dt); p.vy *= 1 - Math.min(1, p.frot * dt * 0.5); p.x += p.vx * dt; p.y += p.vy * dt; }
+    parts = parts.filter(p => p.age < p.vie);
+    for (const t of textes) t.age += dt; textes = textes.filter(t => t.age < t.vie);
+    for (const e of effets) e.age += dt; effets = effets.filter(e => e.age < e.vie);
+    secousse *= Math.pow(0.0008, dt); if (secousse < 0.3) secousse = 0;
+    voileRouge = Math.max(0, voileRouge - dt * 1.4);
+    if (flashEcran) { flashEcran.a -= dt * 1.8; if (flashEcran.a <= 0) flashEcran = null; }
+    // les combattants respirent
+    if (Mo && !Mo.mort) {
+      Mo.ph = (Mo.ph || 0) + dt * (Mo.pvRatio < 0.35 ? 1.7 : 1);
+    }
+    if (H) H.ph = (H.ph || 0) + dt;
+  }
+
+  function dessinerHeros(t) {
+    const e = H.ech, ip = H.marche ? Math.floor(t * 14) % 4 : (H.ph % 1.4) < 0.9 ? 4 : 0, img = H.poses[ip];
+    const w = img.width * e, h = img.height * e;
+    const resp = H.marche ? 0 : Math.sin(H.ph * 4.5) * 0.015;
+    const x = H.bx + H.dx, y = H.by + H.dy;
+    // ombre
+    ctx.fillStyle = "rgba(0,0,0,.45)"; ctx.beginPath(); ctx.ellipse(H.bx + H.dx, H.by - 2, w * 0.3 * Math.max(0.3, 1 + H.dy / 120), 7, 0, 0, Math.PI * 2); ctx.fill();
+    if (H.aura) {
+      const g = ctx.createRadialGradient(x, y - h * 0.45, 4, x, y - h * 0.45, h * 0.6);
+      g.addColorStop(0, H.aura + "55"); g.addColorStop(1, H.aura + "00");
+      ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = 0.7 + 0.3 * Math.sin(t * 6); ctx.fillStyle = g; ctx.fillRect(x - h, y - h * 1.2, 2 * h, 1.4 * h);
+      ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;
+    }
+    const peindre = (dx, a) => {
+      ctx.save(); ctx.translate(x + dx, y); ctx.rotate(H.rot); ctx.scale(H.sx * (1 - resp), H.sy * (1 + resp));
+      ctx.globalAlpha = H.alpha * a;
+      if (H.gris > 0) ctx.filter = "grayscale(" + H.gris + ") brightness(" + (1 - H.gris * 0.3) + ")";
+      ctx.drawImage(img, -w / 2, -h, w, h);
+      ctx.filter = "none";
+      if (H.flash > 0) { ctx.globalAlpha = H.flash * 0.85; ctx.drawImage(H.rouges[ip] || (H.rouges[ip] = silhouette(img, "#ff3020")), -w / 2, -h, w, h); }
+      ctx.restore();
+    };
+    H.fantomes.forEach((f, i) => peindre(30 + i * 22, 0.25));
+    peindre(0, 1);
+  }
+
+  function dessinerMonstre(t) {
+    if (Mo.alpha <= 0) return;
+    const ph = Mo.ph || 0, lent = Mo.pvRatio < 0.35 ? 1.4 : 1;
+    let idx = 0, idy = 0, isx = 0, isy = 0, irot = 0, ialpha = 1;
+    switch (typeMonstre) {
+      case "chauvesouris": idy = Math.sin(ph * 6) * 7; isx = Math.sin(ph * 12) * 0.06; break;
+      case "spectre": idy = Math.sin(ph * 1.6) * 9; ialpha = 0.82 + 0.18 * Math.sin(ph * 2.3); idx = Math.sin(ph * 0.9) * 5; break;
+      case "slime": isy = Math.sin(ph * 3) * 0.08; isx = -isy * 0.8; break;
+      case "livre": idy = Math.sin(ph * 2) * 6; irot = Math.sin(ph * 1.3) * 0.05; break;
+      case "golem": irot = Math.sin(ph * 1.1) * 0.02; isy = Math.sin(ph * 2.2) * 0.015; break;
+      case "dragon": isy = Math.sin(ph * 1.8) * 0.035; isx = -isy * 0.6; idy = Math.sin(ph * 1.8) * 2; break;
+      default: isy = Math.sin(ph * 2.4) * 0.035 * lent; isx = -isy * 0.7;
+    }
+    const T = Mo.taille, x = Mo.bx + Mo.dx + idx, y = Mo.by + Mo.dy + idy;
+    // ombre au sol (plus petite quand il flotte)
+    const vol = typeMonstre === "chauvesouris" || typeMonstre === "spectre" || typeMonstre === "livre";
+    ctx.fillStyle = "rgba(0,0,0,.45)"; ctx.beginPath();
+    ctx.ellipse(Mo.bx + Mo.dx, Mo.by - 2, T * (vol ? 0.24 : 0.36) * Math.min(1, 1 + Mo.dy / 400), 9, 0, 0, Math.PI * 2); ctx.fill();
+    if (boss) {   // aura menaçante
+      const g = ctx.createRadialGradient(x, y - T * 0.45, 10, x, y - T * 0.45, T * 0.85);
+      g.addColorStop(0, "rgba(220,30,10," + (0.28 + 0.12 * Math.sin(t * 3)) + ")"); g.addColorStop(1, "rgba(220,30,10,0)");
+      ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = g; ctx.fillRect(x - T, y - T * 1.4, 2 * T, 1.6 * T); ctx.globalCompositeOperation = "source-over";
+      if (!reduit && r() < 0.25) ajouter({ type: "lueur", x: x + (r() - 0.5) * T * 0.8, y: y - r() * 20, vx: 0, vy: -40 - r() * 50, vie: 0.8, coul: "#ff5a1a", add: true, taille: 3 });
+    }
+    ctx.save(); ctx.translate(x, y); ctx.rotate(Mo.rot + irot); ctx.scale(Mo.sx * (1 + isx), Mo.sy * (1 + isy));
+    ctx.globalAlpha = Mo.alpha * ialpha;
+    ctx.imageSmoothingEnabled = Mo.spr.width > 200;
+    ctx.filter = "brightness(.86) saturate(.85) contrast(1.12)";
+    ctx.drawImage(Mo.spr, -T / 2, -T, T, T);
+    ctx.filter = "none";
+    // PV bas : il rougeoie par à-coups
+    const rouge = Math.max(Mo.rouge, Mo.pvRatio < 0.35 && !Mo.mort ? 0.18 + 0.15 * Math.sin(t * 7) : 0);
+    if (rouge > 0) { ctx.globalAlpha = Mo.alpha * rouge; ctx.drawImage(Mo.rougeC, -T / 2, -T, T, T); }
+    if (Mo.flash > 0) { ctx.globalAlpha = Mo.alpha * Mo.flash; ctx.drawImage(Mo.blanc, -T / 2, -T, T, T); }
+    ctx.restore(); ctx.imageSmoothingEnabled = false;
+  }
+
+  function dessinerEffets() {
+    for (const e of effets) {
+      const k = e.age / e.vie;
+      ctx.save(); ctx.globalCompositeOperation = "lighter";
+      if (e.type === "arc") {
+        // l'arc du coup d'arme
+        for (let i = 0; i < 4; i++) {
+          ctx.strokeStyle = i ? "rgba(255,240,180," + (0.5 - i * 0.1) * (1 - k) + ")" : "rgba(255,255,255," + (1 - k) + ")";
+          ctx.lineWidth = 12 - i * 3; ctx.beginPath();
+          ctx.arc(e.x, e.y, 70 + i * 6, -1.9 + k * 0.6, -1.9 + k * 0.6 + 2.6 * Math.min(1, k * 3)); ctx.stroke();
+        }
+      } else if (e.type === "entaille") {
+        ctx.strokeStyle = "rgba(255,255,255," + (1 - k) + ")"; ctx.lineCap = "round";
+        [[-1, 0], [1, 14]].forEach(([s, o]) => { ctx.lineWidth = 7 * (1 - k) + 1; ctx.beginPath(); ctx.moveTo(e.x - 55 * s, e.y - 55 + o); ctx.lineTo(e.x + 55 * s * Math.min(1, k * 4), e.y + 45 * Math.min(1, k * 4) + o); ctx.stroke(); });
+      } else if (e.type === "griffes") {
+        ctx.globalCompositeOperation = "source-over"; ctx.strokeStyle = "rgba(255,60,40," + (1 - k) + ")"; ctx.lineCap = "round"; ctx.lineWidth = 6 * (1 - k) + 2;
+        for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(e.x + 30 - i * 16, e.y - 50); ctx.lineTo(e.x - 20 - i * 16, e.y - 50 + 100 * Math.min(1, k * 5)); ctx.stroke(); }
+      } else if (e.type === "onde") {
+        ctx.strokeStyle = "rgba(255,240,200," + (1 - k) + ")"; ctx.lineWidth = 10 * (1 - k) + 1;
+        ctx.beginPath(); ctx.ellipse(e.x, e.y, e.r * E.sortie(k), e.r * 0.45 * E.sortie(k), 0, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+
+  function dessinerParticules() {
+    for (const p of parts) {
+      const a = 1 - p.age / p.vie;
+      if (p.add) ctx.globalCompositeOperation = "lighter";
+      ctx.globalAlpha = Math.max(0, a);
+      if (p.type === "trait") { ctx.strokeStyle = p.coul; ctx.lineWidth = p.taille; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * 0.03, p.y - p.vy * 0.03); ctx.stroke(); }
+      else if (p.type === "nuage") { ctx.globalAlpha = 0.45 * a; ctx.fillStyle = p.coul; const s = p.taille * (1 + p.age * 2); ctx.beginPath(); ctx.arc(p.x, p.y, s / 2, 0, Math.PI * 2); ctx.fill(); }
+      else if (p.type === "lueur") { const s = p.taille * 5; ctx.drawImage(Decor.lueur(p.coul), p.x - s, p.y - s, 2 * s, 2 * s); ctx.fillStyle = "#fff"; ctx.fillRect(p.x - 1, p.y - 1, 2, 2); }
+      else { ctx.fillStyle = p.coul; ctx.fillRect(Math.round(p.x - p.taille / 2), Math.round(p.y - p.taille / 2), p.taille, p.taille); }
+      ctx.globalCompositeOperation = "source-over";
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function dessinerTextes() {
+    ctx.textAlign = "center";
+    for (const t of textes) {
+      const k = t.age / t.vie, pop = k < 0.15 ? E.rebond(k / 0.15) : 1, taille = Math.round(30 * t.gros * pop);
+      ctx.globalAlpha = k > 0.7 ? (1 - k) / 0.3 : 1;
+      ctx.font = "bold " + taille + "px 'DejaVu Serif', serif";
+      const y = t.y - E.sortie(k) * 50;
+      ctx.lineWidth = 6; ctx.strokeStyle = "#000"; ctx.strokeText(t.txt, t.x, y);
+      ctx.fillStyle = t.coul; ctx.fillText(t.txt, t.x, y);
+    }
+    ctx.globalAlpha = 1; ctx.textAlign = "left";
+  }
+
+  function boucle(ts) {
+    if (!actif) return;
+    if (!cv.isConnected || !cv.closest(".ecran.actif")) { arreter(); return; }
+    const dt = Math.min(0.05, (ts - dernier) / 1000 || 0); dernier = ts;
+    const a = cv.parentElement.getBoundingClientRect();
+    if (Math.round(a.width) !== cv.width || Math.round(a.height) !== cv.height) dimensionner();
+    maj(dt);
+    const t = ts / 1000, w = cv.width, h = cv.height;
+    ctx.save();
+    if (secousse) ctx.translate((r() - 0.5) * secousse * 2, (r() - 0.5) * secousse * 2);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(fond, 0, 0);
+    if (meteo) { meteo.maj(dt, 0, 0, w, h, t); }
+    if (H && Mo) {
+      // le plus en avant est dessiné en dernier
+      dessinerMonstre(t); dessinerHeros(t);
+    }
+    dessinerEffets(); dessinerParticules();
+    if (meteo) meteo.dessiner(ctx, t, 3);
+    dessinerTextes();
+    ctx.restore();
+    if (voileRouge > 0) {
+      const g = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.3, w / 2, h / 2, Math.max(w, h) * 0.7);
+      g.addColorStop(0, "rgba(200,0,0,0)"); g.addColorStop(1, "rgba(200,0,0," + voileRouge + ")"); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    }
+    if (flashEcran) { ctx.fillStyle = "rgba(" + flashEcran.c + "," + Math.max(0, flashEcran.a) + ")"; ctx.fillRect(0, 0, w, h); }
+    if (banniere) {
+      const k = (tA - banniere.t0) / 1.6;
+      if (k >= 1) banniere = null;
+      else {
+        ctx.globalAlpha = Math.min(1, k * 6, (1 - k) * 4); ctx.textAlign = "center";
+        ctx.fillStyle = "rgba(0,0,0,.6)"; ctx.fillRect(0, h * 0.36, w, 64);
+        ctx.font = "bold " + Math.round(40 + 8 * E.rebond(Math.min(1, k * 5))) + "px 'DejaVu Serif', serif"; ctx.fillStyle = "#ff4a3a"; ctx.fillText(banniere.txt, w / 2, h * 0.36 + 42);
+        ctx.font = "15px 'DejaVu Sans', sans-serif"; ctx.fillStyle = "#f0d8c0"; ctx.fillText(banniere.sous, w / 2, h * 0.36 + 60);
+        ctx.globalAlpha = 1; ctx.textAlign = "left";
+      }
+    }
+    raf = requestAnimationFrame(boucle);
+  }
+
+  return {
+    demarrer, arreter, attaqueHeros, attaqueMonstre, soin, magie, aura, pv, texte, fin,
+    effetsReduits(on) { reduit = !!on || REDUIT_SYS; },
+    estReduit() { return reduit; },
+  };
+})();

@@ -1,0 +1,355 @@
+/* Donjons et Conjugaisons — application de bureau (Electron) : menu titre, découverte du serveur, hébergement. */
+"use strict";
+const { app, BrowserWindow, ipcMain, shell, Menu, net, session } = require("electron");
+const path = require("path");
+const fs = require("fs");
+const os = require("os");
+const dgram = require("dgram");
+const http = require("http");
+const { spawn } = require("child_process");
+
+const PORT_DECOUVERTE = 47800;
+const PORT_DEFAUT = 8000;
+const DOSSIER_DONNEES = path.join(os.homedir(), ".local", "share", "quete-du-grimoire", "donnees");
+const FICHIER_REGLAGES = path.join(app.getPath("userData"), "reglages.json");
+// Le jeu s'appelait « La Quête du Grimoire » : on reprend les réglages de ce poste (poste élève, adresse, volumes).
+(function migrerReglages() {
+  const ancien = path.join(app.getPath("appData"), "La Quête du Grimoire", "reglages.json");
+  try {
+    if (!fs.existsSync(FICHIER_REGLAGES) && fs.existsSync(ancien)) {
+      fs.mkdirSync(path.dirname(FICHIER_REGLAGES), { recursive: true });
+      fs.copyFileSync(ancien, FICHIER_REGLAGES);
+    }
+  } catch (e) {}
+})();
+// sons du menu : ceux déposés sur ce poste (s'il héberge), sinon la copie rapportée du serveur de la classe
+const DOSSIER_SONS = path.join(DOSSIER_DONNEES, "sons");
+const DOSSIER_CACHE_SONS = path.join(os.homedir(), ".local", "share", "quete-du-grimoire", "cache-sons");
+const SONS_MENU = ["menu", "clic"];
+// images et musiques du jeu (boss, cartes, combats) : copie locale sur les postes qui n'hébergent pas
+const DOSSIER_CACHE_MEDIAS = path.join(os.homedir(), ".local", "share", "quete-du-grimoire", "cache-medias");
+const INDEX_MEDIAS = path.join(DOSSIER_CACHE_MEDIAS, "index.json");
+const CHEMIN_MEDIA = /^\/(sons\/[a-z]+\.mp3|medias\/(carte|img|mus|vil|voix)-[a-z0-9\-]+)$/;
+const TAILLE_MAX_MEDIA = 21 * 1024 * 1024;
+
+let fen = null;
+let serveur = null;          // processus python
+let infoServeur = null;      // { port, ips }
+let journal = [];
+
+/* ------------------------------------------------------------ réglages */
+function lireReglages() {
+  const defaut = { adresse: "", pleinEcran: true, posteEleve: false, volumeMusique: 0.5, volumeEffets: 0.8 };
+  try { return Object.assign(defaut, JSON.parse(fs.readFileSync(FICHIER_REGLAGES, "utf8"))); }
+  catch (e) { return defaut; }
+}
+function ecrireReglages(r) {
+  fs.mkdirSync(path.dirname(FICHIER_REGLAGES), { recursive: true });
+  fs.writeFileSync(FICHIER_REGLAGES, JSON.stringify(r, null, 1));
+}
+
+/* ------------------------------------------------------------ chemins du serveur embarqué */
+function dossierServeur() {
+  return app.isPackaged ? path.join(process.resourcesPath, "serveur") : path.join(__dirname, "..");
+}
+function contenuDefaut() {
+  return app.isPackaged ? path.join(dossierServeur(), "contenu_defaut.json") : path.join(__dirname, "..", "donnees", "contenu.json");
+}
+
+/* ------------------------------------------------------------ fenêtre */
+function creerFenetre() {
+  const r = lireReglages();
+  fen = new BrowserWindow({
+    width: 1366, height: 820, minWidth: 1000, minHeight: 640, backgroundColor: "#08070c",
+    fullscreen: !!r.pleinEcran, autoHideMenuBar: true, title: "Donjons et Conjugaisons",
+    icon: path.join(__dirname, "icone.png"),
+    webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, nodeIntegration: false, sandbox: true, backgroundThrottling: false, autoplayPolicy: "no-user-gesture-required" },
+  });
+  Menu.setApplicationMenu(null);
+  fen.loadFile(path.join(__dirname, "menu", "index.html"));
+  // empêcher l'ouverture de fenêtres externes depuis le jeu
+  fen.webContents.setWindowOpenHandler(({ url }) => {
+    if (url.startsWith("http://")) fen.loadURL(url);
+    return { action: "deny" };
+  });
+  fen.webContents.on("before-input-event", (ev, input) => {
+    if (input.type === "keyDown" && input.key === "F11") { fen.setFullScreen(!fen.isFullScreen()); ev.preventDefault(); }
+  });
+  fen.webContents.on("did-fail-load", (ev, code, desc, url) => {
+    if (url && url.startsWith("http")) {
+      const pourquoi = /UNEXPECTED|FAILED|CONNECTION|TIMED_OUT|UNREACHABLE/.test(desc) ? "le poste du professeur ne répond pas : son serveur est-il lancé ?" : desc;
+      fen.loadFile(path.join(__dirname, "menu", "index.html"), { query: { erreur: "Impossible de joindre " + url + " (" + pourquoi + ")" } });
+    }
+  });
+}
+
+/* ------------------------------------------------------------ sécurité : seules les pages du menu (file://) peuvent piloter le serveur */
+function depuisMenu(ev) {
+  const url = ev.senderFrame ? ev.senderFrame.url : "";
+  if (!url.startsWith("file://")) throw new Error("action réservée au menu de l'application");
+}
+
+/* ------------------------------------------------------------ découverte du serveur sur le réseau */
+function adressesDiffusion() {
+  const res = new Set(["255.255.255.255"]);
+  for (const liste of Object.values(os.networkInterfaces())) for (const i of liste || []) {
+    if (i.family !== "IPv4" || i.internal) continue;
+    const ip = i.address.split(".").map(Number), masque = i.netmask.split(".").map(Number);
+    res.add(ip.map((o, k) => (o & masque[k]) | (~masque[k] & 255)).join("."));
+  }
+  return Array.from(res);
+}
+
+function decouvrir(duree = 1500) {
+  return new Promise(resolve => {
+    const trouves = new Map();
+    const s = dgram.createSocket("udp4");
+    s.on("message", (msg, rinfo) => {
+      try {
+        const d = JSON.parse(msg.toString());
+        if (d.grimoire) trouves.set(rinfo.address + ":" + d.port, { ip: rinfo.address, port: d.port, nom: d.nom || rinfo.address });
+      } catch (e) { /* ignorer */ }
+    });
+    s.on("error", () => { try { s.close(); } catch (e) {} resolve(Array.from(trouves.values())); });
+    s.bind(0, () => {
+      s.setBroadcast(true);
+      const msg = Buffer.from("GRIMOIRE?");
+      const envoyer = () => adressesDiffusion().forEach(a => s.send(msg, PORT_DECOUVERTE, a, () => {}));
+      envoyer(); setTimeout(envoyer, 500);
+    });
+    setTimeout(() => {
+      try { s.close(); } catch (e) {}
+      const liste = Array.from(trouves.values());
+      if (infoServeur && !liste.some(x => x.port === infoServeur.port && (infoServeur.ips.includes(x.ip) || x.ip.startsWith("127.")))) {
+        liste.unshift({ ip: "127.0.0.1", port: infoServeur.port, nom: "Ce poste (" + os.hostname() + ")" });
+      }
+      resolve(liste);
+    }, duree);
+  });
+}
+
+function tester(adresse) {
+  return new Promise(resolve => {
+    let url;
+    try { url = new URL(adresse.startsWith("http") ? adresse : "http://" + adresse); } catch (e) { return resolve({ ok: false, erreur: "adresse invalide" }); }
+    if (!url.port) url.port = String(PORT_DEFAUT);
+    const req = http.get({ hostname: url.hostname, port: url.port, path: "/api/eleves", timeout: 2500 }, rep => {
+      rep.resume();
+      resolve(rep.statusCode === 200 ? { ok: true, url: "http://" + url.hostname + ":" + url.port } : { ok: false, erreur: "réponse " + rep.statusCode });
+    });
+    req.on("timeout", () => { req.destroy(); resolve({ ok: false, erreur: "pas de réponse" }); });
+    req.on("error", e => resolve({ ok: false, erreur: e.code === "ECONNREFUSED" ? "connexion refusée" : e.message }));
+  });
+}
+
+/* ------------------------------------------------------------ hébergement (poste enseignant) */
+function heberger(port) {
+  if (serveur && infoServeur) return Promise.resolve(infoServeur);
+  return new Promise((resolve, reject) => {
+    fs.mkdirSync(DOSSIER_DONNEES, { recursive: true });
+    journal = [];
+    const env = Object.assign({}, process.env, {
+      GRIMOIRE_DONNEES: DOSSIER_DONNEES, GRIMOIRE_CONTENU_DEFAUT: contenuDefaut(), PYTHONUNBUFFERED: "1", GRIMOIRE_VERSION: app.getVersion(), PYTHONIOENCODING: "utf-8", GRIMOIRE_PARENT: String(process.pid),
+    });
+    let fini = false;
+    const p = spawn("python3", [path.join(dossierServeur(), "serveur.py"), String(port || PORT_DEFAUT)], { env, cwd: DOSSIER_DONNEES });
+    serveur = p;
+    const lire = data => {
+      const txt = data.toString();
+      journal.push(txt); if (journal.length > 200) journal.shift();
+      const m = txt.match(/GRIMOIRE_PRET (\d+) ?(.*)/);
+      if (m && !fini) {
+        fini = true;
+        infoServeur = { port: +m[1], ips: m[2].trim().split(/\s+/).filter(Boolean), dossier: DOSSIER_DONNEES };
+        resolve(infoServeur);
+      }
+    };
+    p.stdout.on("data", lire); p.stderr.on("data", lire);
+    p.on("error", e => {
+      serveur = null; infoServeur = null;
+      if (!fini) { fini = true; reject(new Error(e.code === "ENOENT" ? "Python 3 est introuvable sur ce poste (sudo apt install python3)." : e.message)); }
+    });
+    p.on("exit", code => {
+      serveur = null; infoServeur = null;
+      if (!fini) { fini = true; reject(new Error(journal.join("").trim().split("\n").pop() || "Le serveur s'est arrêté (code " + code + ").")); }
+    });
+    setTimeout(() => { if (!fini) { fini = true; reject(new Error("Le serveur ne répond pas.")); } }, 10000);
+  });
+}
+
+/* ------------------------------------------------------------ sons du menu */
+function lireSonMenu(nom) {
+  if (!SONS_MENU.includes(nom)) return null;
+  for (const d of [DOSSIER_SONS, DOSSIER_CACHE_SONS]) {
+    try { return fs.readFileSync(path.join(d, nom + ".mp3")); } catch (e) {}
+  }
+  return null;
+}
+function telecharger(url, max) {
+  return new Promise((ok, ko) => {
+    const req = http.get(url, { timeout: 15000 }, rep => {
+      if (rep.statusCode !== 200) { rep.resume(); return ko(new Error("HTTP " + rep.statusCode)); }
+      const morceaux = []; let n = 0;
+      rep.on("data", c => { n += c.length; if (n > max) { req.destroy(); ko(new Error("trop gros")); } else morceaux.push(c); });
+      rep.on("end", () => { const b = Buffer.concat(morceaux); b.type = rep.headers["content-type"] || ""; ok(b); });
+    });
+    req.on("error", ko); req.on("timeout", () => req.destroy(new Error("délai dépassé")));
+  });
+}
+// Rapporte du serveur de la classe la musique et le clic du menu, pour les postes qui n'hébergent pas.
+async function synchroniserSons(base) {
+  try {
+    const liste = JSON.parse((await telecharger(base + "/api/sons", 100000)).toString("utf8"));
+    fs.mkdirSync(DOSSIER_CACHE_SONS, { recursive: true });
+    const versions = path.join(DOSSIER_CACHE_SONS, "versions.json");
+    let connues = {}; try { connues = JSON.parse(fs.readFileSync(versions, "utf8")); } catch (e) {}
+    for (const nom of SONS_MENU) {
+      const f = path.join(DOSSIER_CACHE_SONS, nom + ".mp3");
+      if (!liste[nom]) { fs.rmSync(f, { force: true }); delete connues[nom]; continue; }
+      if (connues[nom] === liste[nom].v && fs.existsSync(f)) continue;
+      const b = await telecharger(base + "/sons/" + nom + ".mp3?v=" + liste[nom].v, 21 * 1024 * 1024);
+      fs.writeFileSync(f + ".tmp", b); fs.renameSync(f + ".tmp", f);
+      connues[nom] = liste[nom].v;
+    }
+    fs.writeFileSync(versions, JSON.stringify(connues));
+    return true;
+  } catch (e) { return false; }
+}
+
+/* ------------------------------------------------------------ copie locale des images et musiques
+   Le jeu est servi par le poste du professeur. Sur un Wi-Fi faible, les fichiers lourds (MP3, images des boss) sont
+   copiés une fois sur chaque poste élève ; ensuite, le jeu les lit sur le disque tant que leur version ne change pas.
+   Toute requête http passe ici : un média connu et à jour est servi depuis le disque, le reste part sur le réseau. */
+function lireIndexMedias() {
+  try { const d = JSON.parse(fs.readFileSync(INDEX_MEDIAS, "utf8")); if (d && d.fichiers) return d; } catch (e) {}
+  return { fichiers: {}, derniere: null };
+}
+let medias = lireIndexMedias();
+let synchro = null, progression = { enCours: false, fait: 0, total: 0, octets: 0, octetsTotal: 0, erreur: null };
+function sauverIndexMedias() {
+  fs.mkdirSync(DOSSIER_CACHE_MEDIAS, { recursive: true });
+  fs.writeFileSync(INDEX_MEDIAS + ".tmp", JSON.stringify(medias)); fs.renameSync(INDEX_MEDIAS + ".tmp", INDEX_MEDIAS);
+}
+const nomFichierMedia = chemin => chemin.slice(1).replace(/[^a-z0-9.\-]/gi, "-");
+function estCeServeur(hote) {      // le poste qui héberge a déjà les fichiers : pas de copie
+  return !!infoServeur && (hote === "127.0.0.1" || hote === "localhost" || infoServeur.ips.includes(hote));
+}
+function mediaAJour(chemin, v) {
+  const e = medias.fichiers[chemin];
+  return !!e && String(e.v) === String(v) && fs.existsSync(path.join(DOSSIER_CACHE_MEDIAS, e.fichier));
+}
+function rangerMedia(chemin, v, buf, type) {
+  fs.mkdirSync(DOSSIER_CACHE_MEDIAS, { recursive: true });
+  const fichier = nomFichierMedia(chemin), f = path.join(DOSSIER_CACHE_MEDIAS, fichier);
+  const tmp = f + "." + process.pid + "." + Date.now() + ".tmp";
+  fs.writeFileSync(tmp, buf); fs.renameSync(tmp, f);
+  medias.fichiers[chemin] = { v, fichier, type: type || "application/octet-stream", taille: buf.length };
+  sauverIndexMedias();
+}
+function resumeMedias() {
+  const l = Object.values(medias.fichiers);
+  return Object.assign({}, progression, { nb: l.length, taille: l.reduce((s, e) => s + (e.taille || 0), 0), derniere: medias.derniere, heberge: !!infoServeur });
+}
+function signalerMedias() {
+  if (fen && !fen.isDestroyed()) fen.webContents.send("medias-progression", resumeMedias());
+}
+function synchroniserMedias(base) {
+  if (synchro) return synchro;
+  if (estCeServeur(new URL(base).hostname)) return Promise.resolve(resumeMedias());
+  synchro = (async () => {
+    progression = { enCours: true, fait: 0, total: 0, octets: 0, octetsTotal: 0, erreur: null };
+    signalerMedias();
+    try {
+      const liste = JSON.parse((await telecharger(base + "/api/medias", 2000000)).toString("utf8")).fichiers
+        .filter(f => CHEMIN_MEDIA.test(f.chemin) && f.v);
+      const manquants = liste.filter(f => !mediaAJour(f.chemin, f.v));
+      progression.total = manquants.length;
+      progression.octetsTotal = manquants.reduce((s, f) => s + (f.taille || 0), 0);
+      signalerMedias();
+      for (const f of manquants) {           // un fichier à la fois : on ne sature pas le Wi-Fi
+        const b = await telecharger(base + f.chemin + "?v=" + f.v, TAILLE_MAX_MEDIA);
+        rangerMedia(f.chemin, f.v, b, b.type);
+        progression.fait++; progression.octets += b.length; signalerMedias();
+      }
+      // fichiers retirés par l'enseignant : on efface la copie
+      const presents = new Set(liste.map(f => f.chemin));
+      for (const [chemin, e] of Object.entries(medias.fichiers)) {
+        if (presents.has(chemin)) continue;
+        fs.rmSync(path.join(DOSSIER_CACHE_MEDIAS, e.fichier), { force: true }); delete medias.fichiers[chemin];
+      }
+      medias.derniere = new Date().toISOString(); sauverIndexMedias();
+    } catch (e) {
+      progression.erreur = e.message || String(e);
+    }
+    progression.enCours = false; synchro = null; signalerMedias();
+    return resumeMedias();
+  })();
+  return synchro;
+}
+function installerCacheMedias() {
+  const reseau = req => net.fetch(req, { bypassCustomProtocolHandlers: true });
+  session.defaultSession.protocol.handle("http", async req => {
+    let u = null; try { u = new URL(req.url); } catch (e) {}
+    const v = u && u.searchParams.get("v");
+    if (!u || req.method !== "GET" || !v || !CHEMIN_MEDIA.test(u.pathname) || estCeServeur(u.hostname)) return reseau(req);
+    const e = medias.fichiers[u.pathname];
+    if (e && String(e.v) === v) {
+      try {
+        const b = await fs.promises.readFile(path.join(DOSSIER_CACHE_MEDIAS, e.fichier));
+        return new Response(b, { status: 200, headers: { "Content-Type": e.type, "Cache-Control": "no-store" } });
+      } catch (err) { /* copie effacée : on repasse par le réseau */ }
+    }
+    // pas encore copié : on le prend sur le réseau et on garde la copie au passage
+    const r = await reseau(req);
+    if (r.status !== 200) return r;
+    const b = Buffer.from(await r.arrayBuffer()), type = r.headers.get("content-type") || "application/octet-stream";
+    if (b.length <= TAILLE_MAX_MEDIA) { try { rangerMedia(u.pathname, Number(v), b, type); } catch (err) {} }
+    return new Response(b, { status: 200, headers: { "Content-Type": type, "Cache-Control": "no-store" } });
+  });
+}
+
+function arreterServeur() {
+  if (serveur) { try { serveur.kill("SIGINT"); } catch (e) {} }
+  serveur = null; infoServeur = null;
+}
+
+/* ------------------------------------------------------------ IPC */
+ipcMain.handle("reglages", () => lireReglages());
+ipcMain.handle("reglages-ecrire", (ev, r) => { depuisMenu(ev); const n = Object.assign(lireReglages(), r); ecrireReglages(n); return n; });
+ipcMain.handle("decouvrir", ev => { depuisMenu(ev); return decouvrir(); });
+ipcMain.handle("tester", (ev, adr) => { depuisMenu(ev); return tester(String(adr || "")); });
+ipcMain.handle("aller", (ev, url) => {
+  depuisMenu(ev);
+  if (!/^http:\/\/[\w.\-]+:\d+\/?(prof(\?oubli)?)?$/.test(url)) throw new Error("adresse refusée");
+  const base = url.match(/^http:\/\/[^/]+/)[0];
+  synchroniserSons(base);
+  synchroniserMedias(base);      // en arrière-plan : l'élève joue pendant la copie
+  fen.loadURL(url);
+});
+ipcMain.handle("heberger", (ev, port) => { depuisMenu(ev); return heberger(port); });
+ipcMain.handle("etat-serveur", ev => { depuisMenu(ev); return infoServeur; });
+ipcMain.handle("arreter-serveur", ev => { depuisMenu(ev); arreterServeur(); return true; });
+ipcMain.handle("ouvrir-donnees", ev => { depuisMenu(ev); fs.mkdirSync(DOSSIER_DONNEES, { recursive: true }); shell.openPath(DOSSIER_DONNEES); });
+ipcMain.handle("version", () => app.getVersion());
+ipcMain.handle("son-menu", (ev, nom) => { depuisMenu(ev); return lireSonMenu(String(nom)); });
+ipcMain.handle("medias-etat", ev => { depuisMenu(ev); return resumeMedias(); });
+ipcMain.handle("medias-synchroniser", (ev, base) => {
+  depuisMenu(ev);
+  if (!/^http:\/\/[\w.\-]+:\d+$/.test(String(base))) throw new Error("adresse refusée");
+  return synchroniserMedias(String(base));
+});
+ipcMain.handle("synchroniser-sons", (ev, base) => {
+  depuisMenu(ev);
+  if (!/^http:\/\/[\w.\-]+:\d+$/.test(String(base))) return false;
+  return synchroniserSons(String(base));
+});
+// actions accessibles aussi depuis le jeu
+ipcMain.handle("menu", () => { fen.loadFile(path.join(__dirname, "menu", "index.html")); });
+ipcMain.handle("plein-ecran", () => { fen.setFullScreen(!fen.isFullScreen()); });
+ipcMain.handle("quitter", () => { app.quit(); });
+
+/* ------------------------------------------------------------ cycle de vie */
+app.whenReady().then(() => { installerCacheMedias(); creerFenetre(); });
+app.on("window-all-closed", () => app.quit());
+app.on("before-quit", arreterServeur);
+process.on("exit", arreterServeur);

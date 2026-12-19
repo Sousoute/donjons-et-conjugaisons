@@ -1,0 +1,44 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #050308; color: #d8cfbf; font-family: "Ubuntu", "DejaVu Sans", sans-serif; overflow: hidden; }
+#fond { position: fixed; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+main { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
+h1 { font-family: "DejaVu Serif", Georgia, serif; font-variant: small-caps; text-align: center; margin: 0; font-size: 3.6rem; line-height: 1; letter-spacing: .08em;
+  color: #e9d3a1; text-shadow: 0 3px 0 #000, 0 0 30px #b3312a99; }
+h1 span { font-size: 4.6rem; color: #f0c776; }
+h2 { font-family: "DejaVu Serif", Georgia, serif; color: #d4a84a; margin-top: 0; }
+.devise { font-style: italic; color: #8f8576; margin: 10px 0 22px; }
+.panneau { display: none; width: min(560px, 92vw); background: linear-gradient(#17131ecc, #0d0b12ee); border: 2px solid #5a4128;
+  box-shadow: 0 0 0 1px #000, 0 20px 60px #000; padding: 22px; }
+.panneau.actif { display: block; animation: ap .3s ease-out; }
+@keyframes ap { from { opacity: 0; transform: translateY(8px); } }
+.entree { display: block; width: 100%; margin: 8px 0; padding: 14px; font: inherit; font-size: 1.2rem; font-family: "DejaVu Serif", Georgia, serif;
+  background: linear-gradient(#2a2333, #18141f); color: #e9dcc4; border: 1px solid #4a3d5a; cursor: pointer; text-align: left; letter-spacing: .03em; }
+.entree:hover, .entree:focus { border-color: #d9822b; box-shadow: 0 0 18px #d9822b55; outline: none; color: #fff; }
+.entree small { color: #8f8576; font-size: .75em; }
+.entree.sombre { background: #0d0b12; }
+body.poste-eleve .prof { display: none; }
+.bouton { font: inherit; padding: 10px 16px; cursor: pointer; background: linear-gradient(#8a2a1e, #5e1712); color: #f4e6cf; border: 1px solid #c4553a; font-weight: bold; }
+.bouton.sombre { background: linear-gradient(#2a2333, #18141f); border-color: #4a3d5a; font-weight: normal; }
+.bouton:hover { filter: brightness(1.2); }
+.ligne { display: flex; gap: 10px; justify-content: space-between; margin-top: 14px; align-items: center; }
+.grille { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.liste { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+.liste button { text-align: left; }
+input { font: inherit; padding: 9px; background: #0b0910; color: #e9dcc4; border: 1px solid #4a3d5a; flex: 1; width: 100%; }
+label { display: block; margin: 10px 0; }
+label.case { display: flex; gap: 8px; align-items: center; }
+label.case input { flex: 0; width: auto; }
+details { margin-top: 10px; } summary { cursor: pointer; color: #b8ad9c; }
+.etat { color: #9c9284; font-size: .92em; }
+.ok { color: #7fd18b; font-weight: bold; }
+.erreur { color: #ff8a7a; background: #2a0d0d; border: 1px solid #6e2a2a; padding: 8px 12px; max-width: 560px; }
+.adresses { font-family: "DejaVu Sans Mono", monospace; font-size: 1.3rem; color: #f0c776; background: #000; padding: 8px 12px; border: 1px solid #5a4128; }
+.cache { display: none !important; }
+.version { margin: 14px 0 6px; color: #e6c35c; font-size: 1em; letter-spacing: .08em; text-align: center; opacity: .9; }
+label.curseur input[type=range] { display: block; width: 100%; accent-color: #d9822b; margin-top: 4px; }
+
+.medias { margin: 14px 0; padding: 10px 12px; border: 1px solid #3a2c1e; background: #0d0b10cc; }
+.medias p { margin: 4px 0; }
+.jauge-medias { height: 8px; background: #000; border: 1px solid #5a4128; margin: 6px 0; display: none; }
+.jauge-medias div { height: 100%; width: 0; background: linear-gradient(90deg, #a2581c, #e6c35c); transition: width .3s; }
+.medias.en-cours .jauge-medias { display: block; }
