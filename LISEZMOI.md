@@ -1,9 +1,14 @@
-# Donjons et Conjugaisons — guide de l'enseignant (version 2.11.0)
+# Donjons et Conjugaisons — guide de l'enseignant (version 2.11.1)
 
 > Ancien nom : « La Quête du Grimoire ». Le dossier de données garde son nom d'origine (`quete-du-grimoire`) : la progression des élèves est conservée.
 
 RPG de classe pour réviser la grammaire (niveau 6e).
 Le jeu se présente comme une **application unique (AppImage)**, la même sur les 6 PC. Aucune connexion Internet n'est nécessaire.
+
+### Nouveautés de la version 2.11.1
+
+- **Plus besoin de `installer.sh`** : un double-clic sur le fichier `.AppImage` suffit. Au premier lancement, le jeu s'installe sur le poste et crée son icône dans le menu des applications et sur le bureau. Pour une mise à jour, même geste avec le nouveau fichier : l'icône lance ensuite la nouvelle version (§ 1).
+- **Protection contre les anciennes versions** : si vous ouvrez par erreur un fichier plus ancien que la version installée, le menu l'affiche en orange et rien n'est remplacé.
 
 ### Nouveautés de la version 2.11
 
@@ -75,22 +80,21 @@ Version de fiabilité : presque rien ne change à l'écran, mais des défauts r�
 
 ---
 
-## 1. Installation sur chacun des 6 PC (5 minutes par poste)
+## 1. Installation sur chacun des 6 PC (2 minutes par poste)
 
-Copiez sur une clé USB les trois fichiers du dossier `distribution/` :
-- `Donjons-et-Conjugaisons-2.11.0.AppImage`
-- `installer.sh`
-- `icone.png`
+Un seul fichier est nécessaire : `Donjons-et-Conjugaisons-2.11.1.AppImage` (page « Releases » du dépôt GitHub, ou clé USB).
 
-Puis, sur chaque PC :
-1. Copiez ces trois fichiers dans un dossier, par exemple `~/Téléchargements`.
-2. Clic droit dans ce dossier → « Ouvrir dans un terminal », puis tapez :
-   ```
-   bash installer.sh
-   ```
-3. L'icône **« Donjons et Conjugaisons »** (l'ancienne icône est retirée automatiquement) apparaît dans le menu des applications (et sur le bureau).
+Sur chaque PC :
+1. Copiez le fichier dans un dossier, par exemple `~/Téléchargements`.
+2. **Une seule fois par fichier** : clic droit sur le fichier → **Propriétés** → onglet **Permissions** → cochez **« Autoriser l'exécution du fichier comme un programme »**. Linux impose ce geste pour tout programme téléchargé : sans lui, le double-clic ne fait rien.
+3. Double-cliquez sur le fichier. Le jeu s'ouvre et s'installe : le menu affiche en vert « ✔ Installé sur ce poste ». L'icône **« Donjons et Conjugaisons »** est désormais dans le menu des applications et sur le bureau (sur le bureau, un premier clic droit → « Autoriser le lancement » peut être demandé).
+4. Les fois suivantes, lancez le jeu **par son icône**. Le fichier téléchargé peut être supprimé.
 
-> Pourquoi un script plutôt qu'un double-clic sur l'AppImage ? Zorin 17 n'a souvent pas la bibliothèque `libfuse2` qu'exigent les AppImage. Le script le détecte et installe alors l'application sans en avoir besoin. Si `libfuse2` est présente, l'AppImage s'ouvre aussi directement par double-clic (après « Propriétés → Autoriser l'exécution »).
+**Mettre à jour** : mêmes étapes 1 à 3 avec le nouveau fichier. Le menu affiche « ✔ Mise à jour installée (ancienne → nouvelle) » et l'icône lance la nouvelle version. Commencez par **votre** poste.
+
+Pour vérifier la version d'un poste : elle est écrite sous le titre du menu. Si le menu affiche en **orange** « Ce fichier est une ANCIENNE version », vous avez ouvert un vieux fichier : quittez et passez par l'icône.
+
+**Si le double-clic ne fait toujours rien** (étape 2 faite) : il manque sur ce PC la bibliothèque `libfuse2`, absente de certaines installations de Zorin 17. Dans ce cas seulement, utilisez le script de secours : mettez `installer.sh` à côté de l'AppImage, clic droit dans le dossier → « Ouvrir dans un terminal », tapez `bash installer.sh` puis Entrée. Le terminal doit finir par « Terminé ». Un double-clic sur `installer.sh` ne fait rien : c'est normal, il doit être lancé depuis le terminal.
 
 **Sur les 5 PC élèves** : dans le jeu, ouvrez **Paramètres** et cochez **« Poste élève »**. Les boutons « Héberger » et « Espace enseignant » disparaissent alors du menu.
 
@@ -376,7 +380,9 @@ qcm | Choisis la bonne forme : « des épées … » | tranchantes | tranchant ;
 Monstres possibles : slime, chauvesouris, golem, spectre, araignee, loup, dragon, livre.
 Après modification : `python3 outils/generer_contenu.py`, qui vérifie chaque ligne et réécrit `donnees/contenu.json`. Ensuite, il faut reconstruire l'AppImage (§ 9). Pour une retouche ponctuelle, l'onglet Contenu suffit et ne demande rien de tout cela.
 
-**Mise à jour depuis la 2.10.0** : relancez `bash installer.sh` sur chaque poste, **le vôtre d'abord**. Votre mot de passe ne change pas, mais il est remplacé par une empreinte au premier lancement : ne revenez pas ensuite à la 2.10.0, qui ne le reconnaîtrait plus (utilisez alors « Mot de passe oublié »).
+**Mise à jour depuis la 2.11.0** : double-cliquez sur le nouveau fichier (§ 1). L'ancienne installation, y compris celle faite par `installer.sh`, est remplacée automatiquement.
+
+**Mise à jour depuis la 2.10.0** : double-cliquez sur le nouveau fichier sur chaque poste (§ 1), **le vôtre d'abord**. Votre mot de passe ne change pas, mais il est remplacé par une empreinte au premier lancement : ne revenez pas ensuite à la 2.10.0, qui ne le reconnaîtrait plus (utilisez alors « Mot de passe oublié »).
 
 **Mise à jour depuis la 2.9.1** : relancez `bash installer.sh` sur chaque poste, le vôtre d'abord. Rien à faire de plus : l'onglet Voix est vide au départ.
 

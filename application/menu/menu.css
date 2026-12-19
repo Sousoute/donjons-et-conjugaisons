@@ -42,3 +42,5 @@ label.curseur input[type=range] { display: block; width: 100%; accent-color: #d9
 .jauge-medias { height: 8px; background: #000; border: 1px solid #5a4128; margin: 6px 0; display: none; }
 .jauge-medias div { height: 100%; width: 0; background: linear-gradient(90deg, #a2581c, #e6c35c); transition: width .3s; }
 .medias.en-cours .jauge-medias { display: block; }
+.installation { margin: 0 auto 8px; max-width: 560px; text-align: center; font-size: .9em; color: #9fd49a; }
+.installation.alerte { color: #ffb36b; font-weight: bold; }

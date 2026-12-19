@@ -6,7 +6,7 @@ const fs = require("fs");
 const os = require("os");
 const dgram = require("dgram");
 const http = require("http");
-const { spawn } = require("child_process");
+const { spawn, execFile, execFileSync } = require("child_process");
 
 const PORT_DECOUVERTE = 47800;
 const PORT_DEFAUT = 8000;
@@ -331,6 +331,7 @@ ipcMain.handle("etat-serveur", ev => { depuisMenu(ev); return infoServeur; });
 ipcMain.handle("arreter-serveur", ev => { depuisMenu(ev); arreterServeur(); return true; });
 ipcMain.handle("ouvrir-donnees", ev => { depuisMenu(ev); fs.mkdirSync(DOSSIER_DONNEES, { recursive: true }); shell.openPath(DOSSIER_DONNEES); });
 ipcMain.handle("version", () => app.getVersion());
+ipcMain.handle("installation", ev => { depuisMenu(ev); return installation || { etat: "sans-objet" }; });
 ipcMain.handle("son-menu", (ev, nom) => { depuisMenu(ev); return lireSonMenu(String(nom)); });
 ipcMain.handle("medias-etat", ev => { depuisMenu(ev); return resumeMedias(); });
 ipcMain.handle("medias-synchroniser", (ev, base) => {
@@ -348,8 +349,74 @@ ipcMain.handle("menu", () => { fen.loadFile(path.join(__dirname, "menu", "index.
 ipcMain.handle("plein-ecran", () => { fen.setFullScreen(!fen.isFullScreen()); });
 ipcMain.handle("quitter", () => { app.quit(); });
 
+/* ------------------------------------------------------------ installation sur ce poste
+   Lancée par double-clic sur le fichier .AppImage, l'application se copie dans
+   ~/.local/share/quete-du-grimoire/app et crée son icône (menu des applications + bureau).
+   Une version plus ancienne ne remplace jamais une plus récente. */
+const DOSSIER_APP = path.join(os.homedir(), ".local", "share", "quete-du-grimoire", "app");
+const APPIMAGE_INSTALLEE = path.join(DOSSIER_APP, "Donjons-et-Conjugaisons.AppImage");
+const FICHIER_VERSION = path.join(DOSSIER_APP, "version.txt");
+function comparerVersions(a, b) {
+  const x = String(a).split(".").map(n => parseInt(n, 10) || 0), y = String(b).split(".").map(n => parseInt(n, 10) || 0);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d; }
+  return 0;
+}
+function dossierBureau() {
+  try { const d = execFileSync("xdg-user-dir", ["DESKTOP"], { encoding: "utf8", timeout: 2000 }).trim(); if (d && d !== os.homedir() && fs.existsSync(d)) return d; }
+  catch (e) {}
+  for (const n of ["Bureau", "Desktop"]) { const d = path.join(os.homedir(), n); if (fs.existsSync(d)) return d; }
+  return null;
+}
+function ecrireRaccourcis() {
+  const icone = path.join(DOSSIER_APP, "icone.png");
+  try { fs.copyFileSync(path.join(__dirname, "icone.png"), icone); fs.chmodSync(icone, 0o644); } catch (e) {}
+  const entree = ["[Desktop Entry]", "Type=Application", "Name=Donjons et Conjugaisons", "Comment=RPG de classe : grammaire et lecture",
+    `Exec="${APPIMAGE_INSTALLEE}"`, `Icon=${icone}`, "Terminal=false", "Categories=Education;Game;", ""].join("\n");
+  const apps = path.join(os.homedir(), ".local", "share", "applications");
+  fs.mkdirSync(apps, { recursive: true });
+  fs.writeFileSync(path.join(apps, "donjons-et-conjugaisons.desktop"), entree);
+  try { fs.rmSync(path.join(apps, "quete-du-grimoire.desktop"), { force: true }); } catch (e) {}
+  const bureau = dossierBureau();
+  if (bureau) {
+    const f = path.join(bureau, "donjons-et-conjugaisons.desktop");
+    fs.writeFileSync(f, entree, { mode: 0o755 }); fs.chmodSync(f, 0o755);
+    try { fs.rmSync(path.join(bureau, "quete-du-grimoire.desktop"), { force: true }); } catch (e) {}
+    execFile("gio", ["set", f, "metadata::trusted", "true"], () => {});
+  }
+}
+async function installerSurCePoste() {
+  const source = process.env.APPIMAGE, version = app.getVersion();
+  if (!app.isPackaged || !source || !fs.existsSync(source)) return { etat: "sans-objet" };
+  let installee = null;
+  try { installee = fs.readFileSync(FICHIER_VERSION, "utf8").trim() || null; } catch (e) {}
+  try {
+    if (path.resolve(source) === APPIMAGE_INSTALLEE) {             // lancée par l'icône : rien à copier
+      if (!fs.existsSync(path.join(os.homedir(), ".local", "share", "applications", "donjons-et-conjugaisons.desktop"))) ecrireRaccourcis();
+      return { etat: "a-jour", version };
+    }
+    if (installee && comparerVersions(version, installee) < 0) return { etat: "plus-recente", version, installee };
+    let etat = "a-jour";
+    if (!(installee === version && fs.existsSync(APPIMAGE_INSTALLEE))) {
+      fs.mkdirSync(DOSSIER_APP, { recursive: true });
+      const tmp = APPIMAGE_INSTALLEE + ".copie-" + process.pid;
+      await fs.promises.copyFile(source, tmp);
+      fs.chmodSync(tmp, 0o755);
+      fs.renameSync(tmp, APPIMAGE_INSTALLEE);
+      fs.writeFileSync(FICHIER_VERSION, version + "\n");
+      // ancienne installation par installer.sh (application extraite, ancien nom) : remplacée
+      for (const v of ["squashfs-root", "Quete-du-Grimoire.AppImage"]) fs.rmSync(path.join(DOSSIER_APP, v), { recursive: true, force: true });
+      etat = installee ? "mise-a-jour" : "installee";
+    }
+    ecrireRaccourcis();
+    return { etat, version, avant: installee };
+  } catch (e) {
+    return { etat: "erreur", message: e.message };
+  }
+}
+let installation = null;
+
 /* ------------------------------------------------------------ cycle de vie */
-app.whenReady().then(() => { installerCacheMedias(); creerFenetre(); });
+app.whenReady().then(() => { installation = installerSurCePoste(); installerCacheMedias(); creerFenetre(); });
 app.on("window-all-closed", () => app.quit());
 app.on("before-quit", arreterServeur);
 process.on("exit", arreterServeur);

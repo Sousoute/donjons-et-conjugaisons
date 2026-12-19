@@ -231,6 +231,16 @@ $("#btn-medias").addEventListener("click", async () => {
   reglages = await A.reglages();
   document.body.classList.toggle("poste-eleve", !!reglages.posteEleve);
   $("#version").textContent = "Version " + await A.version();
+  A.installation().then(i => {
+    const p = $("#installation"), txt = {
+      "installee": "✔ Installé sur ce poste : l'icône « Donjons et Conjugaisons » est dans le menu des applications et sur le bureau.",
+      "mise-a-jour": "✔ Mise à jour installée (" + i.avant + " → " + i.version + ") : l'icône lance désormais cette version.",
+      "plus-recente": "⚠ Ce fichier est une ANCIENNE version (" + i.version + "). La version " + i.installee + " est installée sur ce poste : quittez et lancez le jeu par son icône.",
+      "erreur": "⚠ Installation sur ce poste impossible : " + i.message,
+    }[i.etat];
+    if (!txt) return;
+    p.textContent = txt; p.classList.remove("cache"); p.classList.toggle("alerte", i.etat === "plus-recente" || i.etat === "erreur");
+  }).catch(() => {});
   const q = new URLSearchParams(location.search);
   if (q.get("erreur")) erreur(q.get("erreur"));
   majHote();

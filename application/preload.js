@@ -13,6 +13,7 @@ contextBridge.exposeInMainWorld("grimoireApp", {
   arreterServeur: () => ipcRenderer.invoke("arreter-serveur"),
   ouvrirDonnees: () => ipcRenderer.invoke("ouvrir-donnees"),
   version: () => ipcRenderer.invoke("version"),
+  installation: () => ipcRenderer.invoke("installation"),
   sonMenu: nom => ipcRenderer.invoke("son-menu", nom),
   synchroniserSons: base => ipcRenderer.invoke("synchroniser-sons", base),
   etatMedias: () => ipcRenderer.invoke("medias-etat"),

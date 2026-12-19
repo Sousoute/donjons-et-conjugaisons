@@ -24,6 +24,7 @@ else
   EXEC="\"$DEST/squashfs-root/AppRun\" --no-sandbox"
   echo "Application extraite."
 fi
+VERSION="$(basename "$IMG" .AppImage)"; echo "${VERSION#Donjons-et-Conjugaisons-}" > "$DEST/version.txt"
 ICONE="$DEST/icone.png"
 if [ -d "$DEST/squashfs-root" ]; then cp -f "$DEST/squashfs-root/quete-du-grimoire.png" "$ICONE" 2>/dev/null || true; fi
 [ -f "$ICONE" ] || cp -f "$(dirname "$0")/icone.png" "$ICONE" 2>/dev/null || true
