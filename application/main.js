@@ -286,11 +286,30 @@ function synchroniserMedias(base) {
   })();
   return synchro;
 }
+// Leçons (diapositives du cours) : elles voyagent dans l'AppImage, on les lit sur le disque du poste
+// tant que leur empreinte est la même que celle du serveur — sinon, réseau.
+const CHEMIN_LECON = /^\/lecons\/(p\d\d)\/(\d\d\.webp)$/;
+let indexLeconsLocal;
+function empreinteLeconLocale(carte, fichier) {
+  if (indexLeconsLocal === undefined) {
+    try { indexLeconsLocal = JSON.parse(fs.readFileSync(path.join(dossierServeur(), "web", "lecons", "index.json"), "utf8")); }
+    catch (e) { indexLeconsLocal = null; }
+  }
+  const L = indexLeconsLocal && indexLeconsLocal[carte], pg = L && (L.pages || []).find(x => x.f === fichier);
+  return pg ? String(pg.v) : null;
+}
 function installerCacheMedias() {
   const reseau = req => net.fetch(req, { bypassCustomProtocolHandlers: true });
   session.defaultSession.protocol.handle("http", async req => {
     let u = null; try { u = new URL(req.url); } catch (e) {}
     const v = u && u.searchParams.get("v");
+    const ml = u && req.method === "GET" && v && !estCeServeur(u.hostname) && CHEMIN_LECON.exec(u.pathname);
+    if (ml && empreinteLeconLocale(ml[1], ml[2]) === v) {
+      try {
+        const b = await fs.promises.readFile(path.join(dossierServeur(), "web", "lecons", ml[1], ml[2]));
+        return new Response(b, { status: 200, headers: { "Content-Type": "image/webp", "Cache-Control": "no-store" } });
+      } catch (err) { /* fichier absent : réseau */ }
+    }
     if (!u || req.method !== "GET" || !v || !CHEMIN_MEDIA.test(u.pathname) || estCeServeur(u.hostname)) return reseau(req);
     const e = medias.fichiers[u.pathname];
     if (e && String(e.v) === v) {

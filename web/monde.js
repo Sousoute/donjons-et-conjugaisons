@@ -233,7 +233,7 @@ const Monde = (function () {
       ];
     } else {
       m.pnjs = [
-        { id: "memo", nom: "Stèle du savoir : " + (def.lecon || def.nom), x: 21, y: 14.6, type: "stele" },
+        { id: "memo", nom: "Stèle du savoir (la leçon) : " + (def.lecon || def.nom), x: 21, y: 14.6, type: "stele" },
         { id: "carte", nom: "Table des cartes (voyage rapide)", x: 26, y: 19.4, type: "table" },
       ];
     }

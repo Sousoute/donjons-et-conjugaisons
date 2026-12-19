@@ -1,9 +1,17 @@
-# Donjons et Conjugaisons — guide de l'enseignant (version 2.12.0)
+# Donjons et Conjugaisons — guide de l'enseignant (version 2.13.0)
 
 > Ancien nom : « La Quête du Grimoire ». Le dossier de données garde son nom d'origine (`quete-du-grimoire`) : la progression des élèves est conservée.
 
 RPG de classe pour réviser la grammaire (niveau 6e).
 Le jeu se présente comme une **application unique (AppImage)**, la même sur les 6 PC. Aucune connexion Internet n'est nécessaire.
+
+### Nouveautés de la version 2.13
+
+- **La stèle du savoir contient la leçon complète** : chaque carte affiche les diapositives de votre cours (les 15 fichiers PowerPoint du Drive, 183 pages au total), page par page. ◀ ▶ ou les flèches ← → du clavier pour tourner les pages, Échap pour fermer. Le mémo « À retenir » reste disponible sous la leçon.
+- Le jeu retient la page où chaque élève s'est arrêté ; une leçon lue jusqu'au bout reprend à la première page.
+- Bouton **📖 Lire la leçon** aussi dans la table des cartes (touche M).
+- Vos notes d'orateur ne sont **pas** reprises : l'élève ne voit que les diapositives.
+- Les pages sont dans l'AppImage : les postes élèves les lisent sur leur propre disque, sans charger le Wi-Fi. Pour mettre à jour une leçon, voir § 6 « Mettre à jour les leçons de la stèle ».
 
 ### Nouveautés de la version 2.12
 
@@ -88,7 +96,7 @@ Version de fiabilité : presque rien ne change à l'écran, mais des défauts r�
 
 ## 1. Installation sur chacun des 6 PC (2 minutes par poste)
 
-Un seul fichier est nécessaire : `Donjons-et-Conjugaisons-2.12.0.AppImage` (page « Releases » du dépôt GitHub, ou clé USB).
+Un seul fichier est nécessaire : `Donjons-et-Conjugaisons-2.13.0.AppImage` (page « Releases » du dépôt GitHub, ou clé USB).
 
 Sur chaque PC :
 1. Copiez le fichier dans un dossier, par exemple `~/Téléchargements`.
@@ -372,6 +380,16 @@ saisie  | Quel est l'infinitif de « nous finissons » ? | finir
 ```
 
 **Longueur des combats.** Chaque donjon fourni contient **20 questions**, chaque boss **24**. Un combat s'arrête quand le monstre n'a plus de PV. L'étape ③ indique combien de bonnes réponses il faut : avec les réglages par défaut (20 dégâts par bonne réponse « sûr »), 100 PV = **5 bonnes réponses**, tirées au hasard parmi les questions du lieu. Les questions ratées reviennent en priorité les jours suivants. Un boss perd s'il épuise ses questions : l'étape ③ vous prévient si ses PV le rendent impossible à vaincre.
+
+### Mettre à jour les leçons de la stèle (diapositives)
+
+Les leçons affichées par la stèle du savoir sont des images tirées de vos fichiers PowerPoint, rangées dans `web/lecons/` (une page `.webp` par diapositive, plus `index.json`). Après avoir modifié un cours :
+
+1. Téléchargez les 15 fichiers `.pptx` dans un même dossier, en gardant leur numéro en tête du nom (`001 …pptx` → carte du point 1, `015 …pptx` → point 15).
+2. Sur un PC où LibreOffice est installé : `python3 outils/lecons_pptx.py DOSSIER` (il faut aussi `pdftoppm`, paquet `poppler-utils`, et Python Pillow).
+3. Publiez une nouvelle version (les leçons voyagent dans l'AppImage).
+
+Les diapositives masquées et les notes d'orateur sont ignorées ; l'ordre est celui du diaporama. Le texte de chaque page est gardé comme texte alternatif de l'image.
 
 ### Modifier les questions en masse (fichiers texte)
 

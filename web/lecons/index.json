@@ -1,0 +1,1007 @@
+{
+ "p01": {
+  "titre": "Les classes grammaticales",
+  "source": "001.pptx",
+  "pages": [
+   {
+    "f": "01.webp",
+    "v": "9edc5acd06",
+    "texte": "001\nLes classes grammaticales\nÀ quelle famille appartient chaque mot ?\nN\nD\nAdj\nPro\nV\nAdv\nPrép\nCC\nCS"
+   },
+   {
+    "f": "02.webp",
+    "v": "49c88aa754",
+    "texte": "Ce que je saurai faire\n1\nDire à quelle classe appartient un mot dans une phrase.\n2\nProuver ma réponse avec un test (une manipulation).\n3\nNe pas confondre la classe d'un mot et sa fonction."
+   },
+   {
+    "f": "03.webp",
+    "v": "71c8e90df6",
+    "texte": "Classe ou fonction ?\nLA CLASSE\nCe que le mot EST.\nElle ne change pas tant que le mot garde le même sens. Le dictionnaire l'indique : n. m., adj., v.\nLA FONCTION\nCe que le mot FAIT dans la phrase.\nElle change selon la phrase. On l'étudiera au point 002.\n« Le chat dort. » / « Je caresse le chat. » → chat est toujours un nom, mais il ne joue pas le même rôle."
+   },
+   {
+    "f": "04.webp",
+    "v": "e332f12b52",
+    "texte": "Neuf classes, deux familles\nLes mots VARIABLES\nIls changent de forme (genre, nombre, personne, temps).\nN\nLe nom\nD\nLe déterminant\nAdj\nL'adjectif\nPro\nLe pronom\nV\nLe verbe\nLes mots INVARIABLES\nIls ne changent jamais de forme.\nAdv\nL'adverbe\nPrép\nLa préposition\nCC\nLa conjonction de coordination\nCS\nLa conjonction de subordination\n+ l'interjection (oh ! hélas ! aïe !), invariable, qui exprime une émotion."
+   },
+   {
+    "f": "05.webp",
+    "v": "d07abc02a5",
+    "texte": "N\nLe nom\nVARIABLE\nIl désigne un être, une chose, un lieu, une idée ou une action.\nNom commun (un chat, la colère) ou nom propre (Lyon, Ulysse : majuscule). Le nom a son propre genre ; il varie en nombre.\nLE TEST\nJe peux placer un déterminant devant : un / le ___.\nEXEMPLE\nLe courage d'Ulysse étonne ses compagnons.\nATTENTION, PIÈGE\n« manger » n'est pas un nom (*un manger) : c'est un verbe à l'infinitif."
+   },
+   {
+    "f": "06.webp",
+    "v": "c927aa89c7",
+    "texte": "D\nLe déterminant\nVARIABLE\nIl se place devant le nom et indique son genre et son nombre.\nArticles (le, la, l', les, un, une, des, du), possessifs (mon, ta, leurs), démonstratifs (ce, cet, cette, ces), mais aussi deux, chaque, quel…\nLE TEST\nJe ne peux pas le supprimer : *Chat dort. → Le chat dort.\nEXEMPLE\nCette nuit, mon frère a vu des étoiles.\nATTENTION, PIÈGE\n« Je la regarde » : « la » n'est suivi d'aucun nom → c'est un pronom."
+   },
+   {
+    "f": "07.webp",
+    "v": "2e914a7479",
+    "texte": "Adj\nL'adjectif\nVARIABLE\nIl précise une caractéristique du nom.\nIl s'accorde en genre et en nombre avec le nom qu'il qualifie : un chat noir, des chattes noires.\nLE TEST\nJe peux souvent ajouter « très » devant, et le mettre au féminin.\nEXEMPLE\nUne immense vague engloutit le petit navire.\nATTENTION, PIÈGE\n« mon », « ce » ne sont pas des adjectifs : ce sont des déterminants."
+   },
+   {
+    "f": "08.webp",
+    "v": "b2369f12bc",
+    "texte": "Pro\nLe pronom\nVARIABLE\nIl reprend un nom ou un groupe nominal, ou désigne les personnes qui parlent (je, tu, nous, vous).\nPersonnels (il, la, lui, leur), possessifs (le mien), démonstratifs (celui-ci, cela), relatifs (qui, que, dont, où).\nLE TEST\nJe peux le remplacer par le groupe nominal qu'il reprend.\nEXEMPLE\nLe loup aperçoit l'agneau ; il le dévore.\nATTENTION, PIÈGE\n« le loup » : « le » est suivi d'un nom → déterminant, pas pronom."
+   },
+   {
+    "f": "09.webp",
+    "v": "11989f31b6",
+    "texte": "V\nLe verbe\nVARIABLE\nIl exprime une action ou un état (être, sembler, devenir, paraître, rester).\nIl se conjugue : il change selon la personne, le nombre, le temps et le mode. Sa forme de dictionnaire est l'infinitif.\nLE TEST\nJe change le temps (hier / demain) : seul le verbe change. Je peux l'encadrer par ne… pas.\nEXEMPLE\nLes Grecs construisent un cheval de bois.\nATTENTION, PIÈGE\n« le dîner » est un nom (déterminant devant) ; « nous dînons » est un verbe."
+   },
+   {
+    "f": "10.webp",
+    "v": "4e56dab684",
+    "texte": "Adv\nL'adverbe\nINVARIABLE\nIl modifie le sens d'un verbe, d'un adjectif, d'un autre adverbe ou de toute la phrase.\nManière (vite, lentement), temps (hier, souvent), lieu (ici, loin), intensité (très, trop), négation (ne… pas).\nLE TEST\nIl ne s'accorde jamais, et on peut souvent le supprimer.\nEXEMPLE\nLe héros avance très prudemment.\nATTENTION, PIÈGE\n« un homme fort » : adjectif (il s'accorde : une femme forte). « Il parle fort » : adverbe."
+   },
+   {
+    "f": "11.webp",
+    "v": "6e8888ae9e",
+    "texte": "Prép\nLa préposition\nINVARIABLE\nElle introduit un complément (nom, groupe nominal, pronom, infinitif).\nà, de, dans, par, pour, en, vers, avec, sans, sous, sur, chez, entre… Formes contractées : au (à + le), du (de + le), aux, des.\nLE TEST\nElle est toujours suivie de son complément ; elle ne finit jamais un groupe.\nEXEMPLE\nUlysse navigue vers Ithaque avec ses marins.\nATTENTION, PIÈGE\n« Il mange du pain » : « du » = déterminant. « Le chien du voisin » : « du » = de + le."
+   },
+   {
+    "f": "12.webp",
+    "v": "f74f10afd4",
+    "texte": "CC\nLa conjonction de coordination\nINVARIABLE\nElle relie deux éléments de même nature : deux mots, deux groupes, deux propositions.\nmais, ou, et, or, ni, car. On y ajoute souvent « donc », mais il peut se déplacer (il est donc parti) : il se comporte comme un adverbe.\nLE TEST\nElle se place entre les deux éléments qu'elle relie et ne peut pas se déplacer.\nEXEMPLE\nIl a froid mais il continue.\nATTENTION, PIÈGE\n« ou » (= ou bien) est une conjonction ; « où », avec un accent, indique le lieu : ce n'en est pas une."
+   },
+   {
+    "f": "13.webp",
+    "v": "b21b60a4df",
+    "texte": "CS\nLa conjonction de subordination\nINVARIABLE\nElle introduit une proposition subordonnée qui dépend d'une autre proposition.\nque, quand, lorsque, si, comme, puisque, parce que… En 6e : on apprend à la repérer.\nLE TEST\nElle ouvre une proposition qui contient un verbe conjugué.\nEXEMPLE\nQuand la nuit tombe, les loups sortent.\nATTENTION, PIÈGE\n« le livre que je lis » : « que » reprend « livre » → c'est un pronom relatif, pas une conjonction."
+   },
+   {
+    "f": "14.webp",
+    "v": "6e1e6e5904",
+    "texte": "Un même mot peut changer de classe\n« la »\nLa porte grince.\ndéterminant\nJe la ferme.\npronom\n« dîner »\nLe dîner est prêt.\nnom\nNous allons dîner.\nverbe\n« fort »\nUn homme fort.\nadjectif\nIl parle fort.\nadverbe\n« du »\nIl boit du lait.\ndéterminant\nLe chien du voisin.\npréposition (de + le)"
+   },
+   {
+    "f": "15.webp",
+    "v": "a29424541f",
+    "texte": "Ma méthode en 3 étapes\n1\nJe lis toute la phrase.\nUn mot isolé ne suffit pas : « la » peut être déterminant ou pronom.\n2\nJ'applique un test.\nDéterminant devant ? Changement de temps ? Accord ? Suppression ?\n3\nJe justifie.\n« C'est un verbe, car il change si je dis hier. »"
+   },
+   {
+    "f": "16.webp",
+    "v": "ba342515ff",
+    "texte": "Ce que je retiens\n1\nLa classe dit ce qu'est le mot ; la fonction dit ce qu'il fait.\n2\n5 classes variables : nom, déterminant, adjectif, pronom, verbe. 4 invariables : adverbe, préposition, conjonctions de coordination et de subordination.\n3\nJe prouve toujours ma réponse par un test, en regardant toute la phrase.\nRévise avec les flashcards : demain, dans 3 jours, dans une semaine."
+   }
+  ]
+ },
+ "p02": {
+  "titre": "Les fonctions grammaticales",
+  "source": "002.pptx",
+  "pages": [
+   {
+    "f": "01.webp",
+    "v": "9bbcc4de89",
+    "texte": "002\nLes fonctions grammaticales\nQuel rôle joue chaque groupe dans la phrase ?\nS\nCOD\nCOI\nAtt\nCC\nÉp\nCdN"
+   },
+   {
+    "f": "02.webp",
+    "v": "60838d15aa",
+    "texte": "Ce que je saurai faire\n1\nTrouver le verbe conjugué, puis son sujet.\n2\nIdentifier les compléments du verbe, les compléments de phrase et l'attribut du sujet.\n3\nIdentifier l'épithète et le complément du nom dans un groupe nominal."
+   },
+   {
+    "f": "03.webp",
+    "v": "abb20230fb",
+    "texte": "Complément du verbe ou complément de phrase ?\nCOMPLÉMENT DU VERBE\nLié au verbe : on ne peut ni le supprimer ni le déplacer.\nCOD, COI. Sans lui, la phrase perd son sens ou devient incorrecte.\nCOMPLÉMENT DE PHRASE\nSupprimable et déplaçable.\nOn l'appelle aussi complément circonstanciel : il indique le lieu, le temps, la manière…\n« Ulysse raconte son voyage le soir. » → « Ulysse raconte le soir » perd son sens. « Le soir, Ulysse raconte son voyage » : correct."
+   },
+   {
+    "f": "04.webp",
+    "v": "34e95fbb1e",
+    "texte": "Sept fonctions, deux niveaux\nDans la PHRASE (autour du verbe)\nCes fonctions se définissent par rapport au verbe.\nS\nLe sujet\nCOD\nLe complément d'objet direct (COD)\nCOI\nLe complément d'objet indirect (COI)\nAtt\nL'attribut du sujet\nCC\nLe complément de phrase (circonstanciel)\nDans le GROUPE NOMINAL\nCes fonctions se définissent par rapport au nom.\nÉp\nL'épithète\nCdN\nLe complément du nom"
+   },
+   {
+    "f": "05.webp",
+    "v": "4c8fd90d35",
+    "texte": "S\nLe sujet\nPHRASE\nIl indique de qui ou de quoi on parle ; il commande l'accord du verbe.\nIl peut être un groupe nominal, un nom propre, un pronom ou un verbe à l'infinitif. Il est souvent avant le verbe, mais pas toujours.\nLE TEST\nJe l'encadre par « c'est… qui » : C'est Ulysse qui navigue.\nEXEMPLE\nLes marins hissent la voile.\nATTENTION, PIÈGE\n« Dans la grotte vit un cyclope. » : le sujet est placé APRÈS le verbe."
+   },
+   {
+    "f": "06.webp",
+    "v": "e18e7e46bf",
+    "texte": "COD\nLe complément d'objet direct (COD)\nPHRASE\nIl complète le verbe directement, sans préposition.\nIl est en général ni supprimable ni déplaçable. Il peut être remplacé par le, la, l', les.\nLE TEST\nJe le remplace par le / la / les : Ulysse aveugle le cyclope → Ulysse l'aveugle.\nEXEMPLE\nUlysse aveugle le cyclope.\nATTENTION, PIÈGE\n« Il est marin » : après le verbe être, ce n'est pas un COD mais un attribut du sujet."
+   },
+   {
+    "f": "07.webp",
+    "v": "be50ca774b",
+    "texte": "COI\nLe complément d'objet indirect (COI)\nPHRASE\nIl complète le verbe par l'intermédiaire d'une préposition (à, de…).\nIl n'est ni supprimable ni déplaçable. Il peut être remplacé par lui, leur, en, y.\nLE TEST\nJe repère la préposition imposée par le verbe : obéir à, parler de, penser à.\nEXEMPLE\nLes marins obéissent à Ulysse.\nATTENTION, PIÈGE\n« Il part à l'aube » : supprimable et déplaçable → complément de phrase, pas COI."
+   },
+   {
+    "f": "08.webp",
+    "v": "c58572f2eb",
+    "texte": "Att\nL'attribut du sujet\nPHRASE\nIl exprime une qualité ou une identité du sujet, par l'intermédiaire d'un verbe d'état.\nVerbes d'état : être, paraître, sembler, devenir, demeurer, rester, avoir l'air. L'attribut s'accorde avec le sujet.\nLE TEST\nJe remplace le verbe par « être » : si le sens reste proche, c'est un attribut.\nEXEMPLE\nLe cyclope semble furieux.\nATTENTION, PIÈGE\n« Ulysse voit un géant » : « voir » n'est pas un verbe d'état → COD."
+   },
+   {
+    "f": "09.webp",
+    "v": "f182e02a00",
+    "texte": "CC\nLe complément de phrase (circonstanciel)\nPHRASE\nIl apporte une précision sur les circonstances : lieu, temps, manière, cause, but…\nIl peut être un groupe nominal, un groupe prépositionnel, un adverbe ou une proposition.\nLE TEST\nJe peux le supprimer ET le déplacer en tête de phrase.\nEXEMPLE\nAu lever du soleil, la flotte quitte le port.\nATTENTION, PIÈGE\n« Il va à Ithaque » : non supprimable (*Il va.) → complément du verbe, pas de phrase."
+   },
+   {
+    "f": "10.webp",
+    "v": "02cf8e657c",
+    "texte": "Ép\nL'épithète\nGROUPE NOMINAL\nL'adjectif épithète est placé à côté du nom qu'il qualifie, sans verbe entre les deux.\nIl appartient au groupe nominal et s'accorde avec le nom. Il est souvent supprimable.\nLE TEST\nJe vérifie qu'aucun verbe ne sépare l'adjectif du nom.\nEXEMPLE\nUn immense cheval de bois entre dans Troie.\nATTENTION, PIÈGE\n« Le cheval est immense » : un verbe d'état sépare → attribut du sujet."
+   },
+   {
+    "f": "11.webp",
+    "v": "2dea2917b9",
+    "texte": "CdN\nLe complément du nom\nGROUPE NOMINAL\nIl précise le nom, le plus souvent à l'aide d'une préposition (de, à, en, sans…).\nIl appartient au groupe nominal : nom + préposition + nom, GN ou infinitif (une machine à coudre).\nLE TEST\nJe supprime : le nom reste, mais il est moins précis.\nEXEMPLE\nLe cheval de bois cache des soldats.\nATTENTION, PIÈGE\n« Il parle de la guerre » : la préposition dépend du verbe (parler de) → COI."
+   },
+   {
+    "f": "12.webp",
+    "v": "e55f1e4817",
+    "texte": "Un même groupe, des fonctions différentes\n« furieux »\nLe cyclope furieux crie.\népithète\nLe cyclope est furieux.\nattribut du sujet\n« la nuit »\nIl redoute la nuit.\nCOD\nLa nuit, il veille.\ncomplément de phrase\n« de Troie »\nLa ville de Troie brûle.\ncomplément du nom\nIls parlent de Troie.\nCOI\n« un roi »\nIl rencontre un roi.\nCOD\nIl devient un roi.\nattribut du sujet"
+   },
+   {
+    "f": "13.webp",
+    "v": "930c410de0",
+    "texte": "Ma méthode en 3 étapes\n1\nJe trouve le verbe conjugué.\nJe change le temps : le mot qui change est le verbe.\n2\nJe trouve le sujet.\n« C'est … qui » + verbe.\n3\nJe teste chaque groupe.\nSupprimer ? Déplacer ? Remplacer par le / lui ? Verbe d'état ?"
+   },
+   {
+    "f": "14.webp",
+    "v": "27c20d901a",
+    "texte": "Ce que je retiens\n1\nLa fonction dit le rôle d'un mot ou d'un groupe dans la phrase.\n2\nComplément du verbe (COD, COI) : ni supprimable ni déplaçable. Complément de phrase : supprimable et déplaçable.\n3\nAttribut : après un verbe d'état. Épithète et complément du nom : dans le groupe nominal.\nRévise avec les flashcards : demain, dans 3 jours, dans une semaine."
+   }
+  ]
+ },
+ "p03": {
+  "titre": "Les temps de l'indicatif",
+  "source": "003.pptx",
+  "pages": [
+   {
+    "f": "01.webp",
+    "v": "de000ee197",
+    "texte": "003\nLes temps de l'indicatif\nComment reconnaître le temps d'un verbe ?\nPrés\nImp\nPS\nFut\nPC\nPQP"
+   },
+   {
+    "f": "02.webp",
+    "v": "8adc2c592c",
+    "texte": "Ce que je saurai faire\n1\nReconnaître les six temps de l'indicatif étudiés en 6e.\n2\nDistinguer un temps simple d'un temps composé.\n3\nConjuguer un verbe à un temps donné en m'appuyant sur ses terminaisons."
+   },
+   {
+    "f": "03.webp",
+    "v": "b77167e9ce",
+    "texte": "Temps simple ou temps composé ?\nTEMPS SIMPLE\nLe verbe est en un seul mot.\nRadical + terminaison : il chante, il chantait, il chanta, il chantera.\nTEMPS COMPOSÉ\nAuxiliaire (avoir ou être) + participe passé.\nC'est le temps de l'auxiliaire qui donne le nom du temps composé.\n« il a chanté » : auxiliaire au présent → passé composé. « il avait chanté » : auxiliaire à l'imparfait → plus-que-parfait."
+   },
+   {
+    "f": "04.webp",
+    "v": "6f7828ec6f",
+    "texte": "Six temps de l'indicatif en 6e\nLes temps SIMPLES\nUn seul mot : radical + terminaison.\nPrés\nLe présent\nImp\nL'imparfait\nPS\nLe passé simple\nFut\nLe futur simple\nLes temps COMPOSÉS\nAuxiliaire avoir ou être + participe passé.\nPC\nLe passé composé\nPQP\nLe plus-que-parfait\nLe futur antérieur (il aura chanté) et le passé antérieur seront étudiés au cycle 4."
+   },
+   {
+    "f": "05.webp",
+    "v": "3a4b9c4892",
+    "texte": "Prés\nLe présent\nSIMPLE\nIl exprime une action qui se déroule au moment où l'on parle, une habitude ou une vérité générale.\n1er groupe : -e, -es, -e, -ons, -ez, -ent. 2e groupe : -is, -is, -it, -issons, -issez, -issent. 3e groupe : -s, -s, -t / -d (souvent).\nLE TEST\nJ'ajoute « en ce moment » ou « aujourd'hui » : la phrase garde son sens.\nEXEMPLE\nUlysse raconte ses aventures.\nATTENTION, PIÈGE\n« il finit » : même forme au présent et au passé simple. Seul le contexte permet de trancher."
+   },
+   {
+    "f": "06.webp",
+    "v": "76b417d13f",
+    "texte": "Imp\nL'imparfait\nSIMPLE\nIl exprime une action passée qui dure, qui se répète, ou une description dans le passé.\nTerminaisons identiques pour tous les verbes : -ais, -ais, -ait, -ions, -iez, -aient.\nLE TEST\nJe repère les terminaisons -ais, -ait, -ions, -iez, -aient.\nEXEMPLE\nLe cyclope gardait ses moutons.\nATTENTION, PIÈGE\n« nous chantions » (imparfait) ≠ « nous chantons » (présent) : regarde le -i-."
+   },
+   {
+    "f": "07.webp",
+    "v": "2114e1a684",
+    "texte": "PS\nLe passé simple\nSIMPLE\nIl exprime une action passée, brève et achevée, qui fait avancer le récit.\n1er groupe : -ai, -as, -a, -âmes, -âtes, -èrent. 2e groupe et beaucoup du 3e : -is, -is, -it, -îmes, -îtes, -irent. Autres : -us… (il fut, il eut) ou -ins… (il vint).\nLE TEST\nJe repère les terminaisons -a, -èrent, -it, -irent, -ut, -urent.\nEXEMPLE\nSoudain, Ulysse saisit un pieu.\nATTENTION, PIÈGE\n« je chantai » (passé simple) ≠ « je chantais » (imparfait) : un seul -s change tout."
+   },
+   {
+    "f": "08.webp",
+    "v": "40c6771d9a",
+    "texte": "Fut\nLe futur simple\nSIMPLE\nIl exprime une action qui se déroulera dans l'avenir.\nInfinitif (ou radical) + -ai, -as, -a, -ons, -ez, -ont. On entend souvent le -r- : il chantera, il finira, il prendra.\nLE TEST\nJ'ajoute « demain » : la phrase garde son sens.\nEXEMPLE\nDemain, les Grecs partiront.\nATTENTION, PIÈGE\n« je chanterai » (futur) ≠ « je chanterais » (conditionnel) : remplace par « il » → il chantera."
+   },
+   {
+    "f": "09.webp",
+    "v": "35ca58dedf",
+    "texte": "PC\nLe passé composé\nCOMPOSÉ\nIl exprime une action passée et achevée, souvent dans un dialogue ou un récit au présent.\nAuxiliaire avoir ou être AU PRÉSENT + participe passé : il a mangé, elle est partie.\nLE TEST\nJe repère l'auxiliaire et je vérifie qu'il est au présent.\nEXEMPLE\nUlysse a vaincu le cyclope.\nATTENTION, PIÈGE\n« Il est parti » n'est pas un présent : « est » est ici l'auxiliaire, suivi du participe « parti »."
+   },
+   {
+    "f": "10.webp",
+    "v": "505fa82119",
+    "texte": "PQP\nLe plus-que-parfait\nCOMPOSÉ\nIl exprime une action passée qui a eu lieu AVANT une autre action passée.\nAuxiliaire avoir ou être À L'IMPARFAIT + participe passé : il avait mangé, elle était partie.\nLE TEST\nJe repère l'auxiliaire et je vérifie qu'il est à l'imparfait.\nEXEMPLE\nLes Grecs avaient caché des soldats dans le cheval.\nATTENTION, PIÈGE\n« il avait faim » : un seul verbe (avoir) à l'imparfait, ce n'est pas un plus-que-parfait."
+   },
+   {
+    "f": "11.webp",
+    "v": "e29fb130a9",
+    "texte": "Des formes qui se ressemblent\nfinir\nAujourd'hui, il finit.\nprésent\nHier, il finit son repas.\npassé simple\nchanter\nJe chantai une fois.\npassé simple\nJe chantais souvent.\nimparfait\nchanter\nNous chantons.\nprésent\nNous chantions.\nimparfait\npartir\nIl est parti.\npassé composé\nIl était parti.\nplus-que-parfait"
+   },
+   {
+    "f": "12.webp",
+    "v": "50ba1e7bf0",
+    "texte": "Ma méthode en 3 étapes\n1\nJe compte les mots du verbe.\nUn mot : temps simple. Deux mots (auxiliaire + participe) : temps composé.\n2\nJ'observe la terminaison.\nOu, pour un temps composé, le temps de l'auxiliaire.\n3\nJe vérifie avec le sens.\nHier, aujourd'hui, demain ? Action brève ou qui dure ?"
+   },
+   {
+    "f": "13.webp",
+    "v": "4848c26016",
+    "texte": "Ce que je retiens\n1\nTemps simples : présent, imparfait, passé simple, futur. Temps composés : passé composé, plus-que-parfait.\n2\nUn temps composé = auxiliaire avoir ou être + participe passé ; le temps de l'auxiliaire donne son nom.\n3\nImparfait : -ais, -ait, -ions, -iez, -aient pour tous les verbes.\nRévise avec les flashcards : demain, dans 3 jours, dans une semaine."
+   }
+  ]
+ },
+ "p04": {
+  "titre": "Les types de phrase",
+  "source": "004.pptx",
+  "pages": [
+   {
+    "f": "01.webp",
+    "v": "599de780e7",
+    "texte": "004\nLes types de phrase\nQue veut faire celui qui parle ?\nDécl\nInter\nImpér\nExcl\nNég"
+   },
+   {
+    "f": "02.webp",
+    "v": "e0cf8a0955",
+    "texte": "Ce que je saurai faire\n1\nReconnaître les trois types de phrase et leur ponctuation.\n2\nReconnaître une phrase exclamative et une phrase négative.\n3\nTransformer une phrase d'un type ou d'une forme à l'autre."
+   },
+   {
+    "f": "03.webp",
+    "v": "2c5b00e113",
+    "texte": "Le type ou la forme ?\nLE TYPE\nCe que veut faire celui qui parle.\nInformer (déclarative), questionner (interrogative), donner un ordre (impérative). Toute phrase a un type, et un seul.\nLA FORME\nCe qui s'ajoute au type.\nUne phrase peut être négative ou affirmative, exclamative ou non.\n« Ne pars pas ! » → type impératif, forme négative et exclamative."
+   },
+   {
+    "f": "04.webp",
+    "v": "ffdd5b1541",
+    "texte": "Trois types, deux formes\nLes TYPES\nToute phrase en a un, et un seul.\nDécl\nLa phrase déclarative\nInter\nLa phrase interrogative\nImpér\nLa phrase impérative\nLes FORMES\nElles s'ajoutent au type.\nExcl\nLa forme exclamative\nNég\nLa forme négative"
+   },
+   {
+    "f": "05.webp",
+    "v": "3be1972b20",
+    "texte": "Décl\nLa phrase déclarative\nTYPE\nElle donne une information, raconte ou décrit.\nElle se termine le plus souvent par un point. C'est le type le plus fréquent dans les récits.\nLE TEST\nJe me demande : celui qui parle informe-t-il ? Ni question ni ordre.\nEXEMPLE\nUlysse retrouve enfin Ithaque.\nATTENTION, PIÈGE\n« Comme la mer est belle ! » : c'est une déclarative, à la forme exclamative."
+   },
+   {
+    "f": "06.webp",
+    "v": "d0052c0788",
+    "texte": "Inter\nLa phrase interrogative\nTYPE\nElle pose une question.\nElle se termine par « ? ». Trois constructions : intonation (Tu viens ?), est-ce que (Est-ce que tu viens ?), inversion du sujet (Viens-tu ?).\nLE TEST\nJe cherche le point d'interrogation, « est-ce que », un mot interrogatif (qui, où, quand, pourquoi) ou l'inversion du sujet.\nEXEMPLE\nOù se cache le cyclope ?\nATTENTION, PIÈGE\n« Je me demande où il est. » : pas de « ? » → c'est une déclarative (question indirecte)."
+   },
+   {
+    "f": "07.webp",
+    "v": "053411d7fe",
+    "texte": "Impér\nLa phrase impérative\nTYPE\nElle donne un ordre, un conseil ou une interdiction (on dit aussi injonctive).\nLe verbe est souvent à l'impératif, sans sujet exprimé : Pars ! Partons ! Partez ! Elle se termine par un point ou par « ! ».\nLE TEST\nJe cherche un verbe à l'impératif sans sujet, ou un ordre.\nEXEMPLE\nBouchez vos oreilles.\nATTENTION, PIÈGE\n« Tu fermeras la porte. » : futur avec sujet, mais c'est bien un ordre → impérative par le sens."
+   },
+   {
+    "f": "08.webp",
+    "v": "57b113835a",
+    "texte": "Excl\nLa forme exclamative\nFORME\nElle exprime un sentiment fort : joie, colère, peur, surprise, admiration.\nElle se termine par « ! » et contient souvent comme, que, quel(le) : Quel monstre ! Que tu es courageux !\nLE TEST\nJe vérifie le « ! » et l'émotion, puis je cherche le type de la phrase.\nEXEMPLE\nQuel géant terrifiant !\nATTENTION, PIÈGE\n« Sortez ! » : le « ! » ne suffit pas, c'est d'abord une impérative."
+   },
+   {
+    "f": "09.webp",
+    "v": "61564ec7b0",
+    "texte": "Nég\nLa forme négative\nFORME\nElle nie ce que dit la phrase affirmative.\nElle utilise deux mots : ne… pas, ne… plus, ne… jamais, ne… rien, ne… personne, ne… guère. À l'oral, le « ne » disparaît souvent : il faut l'écrire.\nLE TEST\nJe cherche les deux éléments de la négation autour du verbe.\nEXEMPLE\nLe cyclope ne voit plus rien.\nATTENTION, PIÈGE\n« On a vu » / « On n'a vu » : devant une voyelle, le « n' » s'entend à peine. Remplace « on » par « il »."
+   },
+   {
+    "f": "10.webp",
+    "v": "84be322171",
+    "texte": "Même ponctuation, types différents\n« ! »\nQuelle tempête !\ndéclarative exclamative\nFuyez !\nimpérative exclamative\n« ? »\nViens-tu ?\ninterrogative\nJe me demande s'il vient.\ndéclarative\nordre\nFermez la porte.\nimpérative (impératif)\nVous fermerez la porte.\nimpérative (futur)\n« n' »\nOn n'entend rien.\nforme négative\nOn entend tout.\nforme affirmative"
+   },
+   {
+    "f": "11.webp",
+    "v": "6fbd77881f",
+    "texte": "Ma méthode en 3 étapes\n1\nJe me demande ce que veut le locuteur.\nInformer ? Questionner ? Ordonner ?\n2\nJe vérifie les indices.\nPonctuation, est-ce que, inversion, impératif, mots exclamatifs.\n3\nJ'ajoute la forme.\nNégative (ne… pas) ? Exclamative (« ! ») ?"
+   },
+   {
+    "f": "12.webp",
+    "v": "eaacef07f5",
+    "texte": "Ce que je retiens\n1\nTrois types : déclarative (informer), interrogative (questionner), impérative (ordonner).\n2\nLa forme exclamative et la forme négative s'ajoutent au type.\n3\nLa ponctuation est un indice ; c'est l'intention qui donne le type.\nRévise avec les flashcards : demain, dans 3 jours, dans une semaine."
+   }
+  ]
+ },
+ "p05": {
+  "titre": "L'accord grammatical",
+  "source": "005.pptx",
+  "pages": [
+   {
+    "f": "01.webp",
+    "v": "004d9c6500",
+    "texte": "005\nL'accord grammatical\nQui commande l'accord de ce mot ?\nGN\nAdj\nS-V\nPiège\nPP"
+   },
+   {
+    "f": "02.webp",
+    "v": "bf5bb1bec5",
+    "texte": "Ce que je saurai faire\n1\nAccorder le déterminant et l'adjectif avec le nom.\n2\nAccorder le verbe avec son sujet, même quand il est difficile à trouver.\n3\nAccorder le participe passé employé avec être."
+   },
+   {
+    "f": "03.webp",
+    "v": "9dd2b00b80",
+    "texte": "Qui commande ? Qui obéit ?\nLE DONNEUR D'ACCORD\nLe nom (ou le pronom) donne son genre et son nombre.\nDans la phrase, c'est le sujet qui donne sa personne et son nombre au verbe.\nLE RECEVEUR D'ACCORD\nDéterminant, adjectif, verbe, participe passé.\nIls prennent les marques du donneur : -s, -e, -es, -nt…\n« Les vagues immenses frappent le navire. » → vagues (fém. plur.) commande : immenses, frappent."
+   },
+   {
+    "f": "04.webp",
+    "v": "80155beea1",
+    "texte": "Deux grandes chaînes d'accord\nDans le GROUPE NOMINAL\nLe nom commande le déterminant et l'adjectif.\nGN\nL'accord dans le groupe nominal\nAdj\nL'accord de l'adjectif\nDans la PHRASE\nLe sujet commande le verbe et l'attribut.\nS-V\nL'accord du verbe avec son sujet\nPiège\nLes sujets difficiles\nPP\nLe participe passé avec être"
+   },
+   {
+    "f": "05.webp",
+    "v": "bb4b26500e",
+    "texte": "GN\nL'accord dans le groupe nominal\nGN\nLe déterminant et l'adjectif prennent le genre et le nombre du nom.\nPluriel : -s le plus souvent (-x pour beaucoup de noms en -eau, -eu, -al → -aux). Féminin de l'adjectif : -e le plus souvent (grand → grande).\nLE TEST\nJe trouve le nom noyau, son genre et son nombre, puis je trace une flèche vers chaque mot à accorder.\nEXEMPLE\nLes vieilles légendes grecques\nATTENTION, PIÈGE\n« des chevaux » mais « des festivals » : le pluriel en -aux a des exceptions."
+   },
+   {
+    "f": "06.webp",
+    "v": "049bd846c5",
+    "texte": "Adj\nL'accord de l'adjectif\nGN / PHRASE\nL'adjectif s'accorde avec le nom ou le pronom qu'il qualifie, qu'il soit épithète ou attribut.\nAttribut : il s'accorde avec le sujet (Les sirènes sont dangereuses). Un adjectif qui qualifie un nom masculin et un nom féminin se met au masculin pluriel.\nLE TEST\nJe demande « qui est … ? » : Qui est dangereuses ? → les sirènes.\nEXEMPLE\nLes sirènes semblent dangereuses.\nATTENTION, PIÈGE\n« Un roi et une reine puissants » : masculin et féminin réunis → masculin pluriel."
+   },
+   {
+    "f": "07.webp",
+    "v": "09d308b3a0",
+    "texte": "S-V\nL'accord du verbe avec son sujet\nPHRASE\nLe verbe s'accorde en personne et en nombre avec son sujet.\n3e personne du pluriel : -nt (ils chantent, ils finissaient, ils partirent). Deux sujets singuliers → verbe au pluriel.\nLE TEST\nJe trouve le sujet avec « c'est … qui » puis je le remplace par il / ils.\nEXEMPLE\nUlysse et ses compagnons naviguent.\nATTENTION, PIÈGE\n« Ils les regardent » : « les » est COD, pas sujet. Le sujet est « ils »."
+   },
+   {
+    "f": "08.webp",
+    "v": "4e22dbec20",
+    "texte": "Piège\nLes sujets difficiles\nPHRASE\nLe sujet peut être placé loin du verbe, après lui, ou caché par un pronom.\nSujet inversé (Dans la grotte vivent des géants), éloigné (Les marins, épuisés par le voyage, dorment), pronom écran (Il les voit), sujet « qui » (C'est moi qui suis là).\nLE TEST\nJe cherche le sujet APRÈS avoir trouvé le verbe, jamais en prenant simplement le mot d'avant.\nEXEMPLE\nSur l'île vivent des cyclopes.\nATTENTION, PIÈGE\n« C'est moi qui suis venu » : « qui » reprend « moi » → 1re personne du singulier."
+   },
+   {
+    "f": "09.webp",
+    "v": "0e3cf09ebd",
+    "texte": "PP\nLe participe passé avec être\nPHRASE\nEmployé avec l'auxiliaire être, le participe passé s'accorde avec le sujet.\nElle est partie. Ils sont arrivés. Elles sont venues. Avec avoir, il ne s'accorde pas avec le sujet : Elles ont mangé.\nLE TEST\nJe vérifie l'auxiliaire : être → j'accorde avec le sujet.\nEXEMPLE\nLes princesses sont arrivées.\nATTENTION, PIÈGE\n« Elles ont chanté » : auxiliaire avoir → pas d'accord avec le sujet."
+   },
+   {
+    "f": "10.webp",
+    "v": "da0ab8ccab",
+    "texte": "Les pièges les plus fréquents\nproximité\nLe chef des soldats parle.\naccord avec « chef »\nLes soldats du chef parlent.\naccord avec « soldats »\npronom\nIl les regarde.\nsujet « il » → -e\nIls le regardent.\nsujet « ils » → -ent\nauxiliaire\nElles sont parties.\nêtre → accord\nElles ont parlé.\navoir → pas d'accord\ngenre\nUn roi et une reine fiers.\nmasculin pluriel\nUne reine et une princesse fières.\nféminin pluriel"
+   },
+   {
+    "f": "11.webp",
+    "v": "435f88c101",
+    "texte": "Ma méthode en 3 étapes\n1\nJe trouve le donneur.\nLe nom noyau dans le GN ; le sujet dans la phrase.\n2\nJe trace la chaîne.\nUne flèche du donneur vers chaque receveur.\n3\nJe relis en vérifiant.\nGenre ? Nombre ? Personne ? Auxiliaire être ?"
+   },
+   {
+    "f": "12.webp",
+    "v": "5826cca72c",
+    "texte": "Ce que je retiens\n1\nLe nom commande le déterminant et l'adjectif ; le sujet commande le verbe et l'attribut.\n2\nJe cherche toujours le sujet à partir du verbe, jamais en prenant le mot le plus proche.\n3\nParticipe passé avec être : il s'accorde avec le sujet. Avec avoir : pas avec le sujet.\nRévise avec les flashcards : demain, dans 3 jours, dans une semaine."
+   }
+  ]
+ },
+ "p06": {
+  "titre": "Les homophones grammaticaux",
+  "source": "006.pptx",
+  "pages": [
+   {
+    "f": "01.webp",
+    "v": "27ab3d4604",
+    "texte": "006\nLes homophones grammaticaux\nIls se prononcent pareil : comment choisir ?\na/à\net/est\nson/sont\non/ont\nou/où\nce/se\nces/ses"
+   },
+   {
+    "f": "02.webp",
+    "v": "02d7ac184b",
+    "texte": "Ce que je saurai faire\n1\nDistinguer a / à, et / est, son / sont, on / ont, ou / où, ce / se, ces / ses.\n2\nUtiliser un test de remplacement pour justifier mon choix.\n3\nRelier chaque homophone à sa classe grammaticale (point 001)."
+   },
+   {
+    "f": "03.webp",
+    "v": "10ef933479",
+    "texte": "Même son, classe différente\nLE PRINCIPE\nDeux mots qui se prononcent pareil n'ont pas la même classe.\n« a » est un verbe, « à » est une préposition. Ce n'est pas l'oreille qui décide.\nLA MÉTHODE\nJe remplace par un mot qui, lui, s'entend différemment.\nSi le remplacement fonctionne, j'ai trouvé le bon homophone.\n« Ulysse a un arc. » → Ulysse avait un arc : ça marche → « a » verbe avoir."
+   },
+   {
+    "f": "04.webp",
+    "v": "529659d49e",
+    "texte": "Sept paires d'homophones\nVERBE ou mot-outil ?\nL'un des deux est une forme d'avoir ou d'être.\na/à\na / à\net/est\net / est\nson/sont\nson / sont\non/ont\non / ont\nAutres paires\nDéterminants, pronoms, conjonctions.\nou/où\nou / où\nce/se\nce / se\nces/ses\nces / ses"
+   },
+   {
+    "f": "05.webp",
+    "v": "b05590971d",
+    "texte": "a/à\na / à\nVERBE / PRÉP.\n« a » est le verbe avoir ; « à » est une préposition.\na = avoir au présent (il a). à = préposition (aller à Troie, une machine à coudre).\nLE TEST\nJe remplace par « avait » : si ça marche → a.\nEXEMPLE\nUlysse a un plan. Il va à Ithaque.\nATTENTION, PIÈGE\n« Il a à faire » : les deux se suivent ! Il avait à faire."
+   },
+   {
+    "f": "06.webp",
+    "v": "01567a9fde",
+    "texte": "et/est\net / est\nCONJ. / VERBE\n« et » est une conjonction de coordination ; « est » est le verbe être.\net = relie deux éléments (et puis). est = être au présent (il est).\nLE TEST\nJe remplace par « était » (→ est) ou par « et puis » (→ et).\nEXEMPLE\nLe géant est grand et fort.\nATTENTION, PIÈGE\n« C'est » contient « est » : C'était."
+   },
+   {
+    "f": "07.webp",
+    "v": "8f7762ba0c",
+    "texte": "son/sont\nson / sont\nDÉT. / VERBE\n« son » est un déterminant possessif ; « sont » est le verbe être.\nson = devant un nom (son arc). sont = être au présent, 3e pers. du pluriel (ils sont).\nLE TEST\nJe remplace par « étaient » (→ sont) ou par « mon » (→ son).\nEXEMPLE\nSes compagnons sont fidèles à son projet.\nATTENTION, PIÈGE\n« Ils sont son espoir » : les deux dans la même phrase."
+   },
+   {
+    "f": "08.webp",
+    "v": "cf12dc404f",
+    "texte": "on/ont\non / ont\nPRON. / VERBE\n« on » est un pronom sujet ; « ont » est le verbe avoir.\non = pronom personnel (il, quelqu'un). ont = avoir au présent, 3e pers. du pluriel (ils ont).\nLE TEST\nJe remplace par « il » (→ on) ou par « avaient » (→ ont).\nEXEMPLE\nOn dit que les dieux ont peur.\nATTENTION, PIÈGE\n« On n'a rien vu » : la négation « n' » s'entend à peine."
+   },
+   {
+    "f": "09.webp",
+    "v": "bb556c0103",
+    "texte": "ou/où\nou / où\nCONJ. / LIEU\n« ou » marque un choix ; « où » indique le lieu ou le temps.\nou = conjonction de coordination (ou bien). où = pronom relatif ou adverbe interrogatif (Où vas-tu ? La ville où il vit).\nLE TEST\nJe remplace par « ou bien » : si ça marche → ou.\nEXEMPLE\nOù vas-tu : à Troie ou à Sparte ?\nATTENTION, PIÈGE\n« Le jour où il partit » : où peut indiquer le temps."
+   },
+   {
+    "f": "10.webp",
+    "v": "51a0af6d97",
+    "texte": "ce/se\nce / se\nDÉT. / PRON.\n« ce » est un déterminant ou un pronom démonstratif ; « se » est un pronom placé devant un verbe.\nce = devant un nom (ce héros) ou dans c'est, ce que. se = devant un verbe pronominal (il se cache).\nLE TEST\nJe conjugue avec « je » : il se cache → je me cache → se.\nEXEMPLE\nCe héros se cache dans la grotte.\nATTENTION, PIÈGE\n« Ce qui » / « ce que » : ce est un pronom démonstratif, pas « se »."
+   },
+   {
+    "f": "11.webp",
+    "v": "261838d78c",
+    "texte": "ces/ses\nces / ses\nDÉT. DÉM. / POSS.\n« ces » est un déterminant démonstratif ; « ses » est un déterminant possessif.\nces = ceux-là, que l'on montre (ces navires-là). ses = les siens (ses navires à lui).\nLE TEST\nJ'ajoute « -là » après le nom (→ ces) ou je remplace par « les siens » (→ ses).\nEXEMPLE\nUlysse regarde ses compagnons sur ces rochers.\nATTENTION, PIÈGE\n« C'est » / « s'est » : autre paire, à ne pas confondre avec ces / ses."
+   },
+   {
+    "f": "12.webp",
+    "v": "bbf0de0cf6",
+    "texte": "Le test décide, pas l'oreille\na / à\nIl a peur.\nil avait peur → a\nIl pense à elle.\n*il pense avait → à\nson / sont\nSon arc est prêt.\nmon arc → son\nIls sont prêts.\nils étaient → sont\non / ont\nOn part.\nil part → on\nIls ont fui.\nils avaient fui → ont\nce / se\nCe soir.\ncela, devant un nom → ce\nIl se lève.\nje me lève → se"
+   },
+   {
+    "f": "13.webp",
+    "v": "51679c5e60",
+    "texte": "Ma méthode en 3 étapes\n1\nJe repère l'homophone.\nJe regarde le mot qui suit : nom ? verbe ?\n2\nJe fais le test.\nImparfait (avait, était, étaient, avaient), il, mon, ou bien, me, -là.\n3\nJ'écris et je justifie.\n« C'est sont, car je peux dire étaient. »"
+   },
+   {
+    "f": "14.webp",
+    "v": "52c3697d5f",
+    "texte": "Ce que je retiens\n1\nLes homophones se prononcent pareil mais n'ont pas la même classe.\n2\nQuatre paires opposent un verbe (avoir, être) à un autre mot : je mets le verbe à l'imparfait pour vérifier.\n3\nJe justifie toujours mon choix par un remplacement.\nRévise avec les flashcards : demain, dans 3 jours, dans une semaine."
+   }
+  ]
+ },
+ "p07": {
+  "titre": "Synonymes, antonymes, paronymes",
+  "source": "007.pptx",
+  "pages": [
+   {
+    "f": "01.webp",
+    "v": "c10a1fbbdc",
+    "texte": "007\nSynonymes, antonymes, paronymes\nQuel lien unit ces deux mots ?\nSyn\nAnt\nPar\nHom"
+   },
+   {
+    "f": "02.webp",
+    "v": "879d75b1f3",
+    "texte": "Ce que je saurai faire\n1\nTrouver un synonyme ou un antonyme de même classe grammaticale.\n2\nChoisir le mot exact en fonction du contexte.\n3\nNe pas confondre deux paronymes."
+   },
+   {
+    "f": "03.webp",
+    "v": "5551bc5cd2",
+    "texte": "Lien de sens ou lien de forme ?\nLIEN DE SENS\nSynonymes et antonymes.\nLe sens est proche (synonyme) ou contraire (antonyme). La forme peut être très différente.\nLIEN DE FORME\nParonymes (et homonymes).\nLes mots se ressemblent ou se prononcent pareil, mais leur sens n'a rien à voir.\n« effrayer / terrifier » : sens proche. « éruption / irruption » : forme proche, sens différent."
+   },
+   {
+    "f": "04.webp",
+    "v": "61e1d21ad3",
+    "texte": "Quatre relations entre les mots\nRelations de SENS\nCe que les mots veulent dire.\nSyn\nLe synonyme\nAnt\nL'antonyme\nRelations de FORME\nComment les mots s'écrivent ou se prononcent.\nPar\nLe paronyme\nHom\nL'homonyme"
+   },
+   {
+    "f": "05.webp",
+    "v": "a031ae042a",
+    "texte": "Syn\nLe synonyme\nSENS\nDeux synonymes ont un sens très proche et appartiennent à la même classe grammaticale.\nLes synonymes parfaits sont rares : il existe des nuances d'intensité (peur, terreur), de registre (voiture, bagnole) ou d'emploi.\nLE TEST\nJe remplace le mot dans la phrase : le sens doit rester presque le même.\nEXEMPLE\nLe cyclope est effrayant → terrifiant.\nATTENTION, PIÈGE\n« rapide » (adjectif) n'a pas pour synonyme « vite » (adverbe) : il faut garder la classe."
+   },
+   {
+    "f": "06.webp",
+    "v": "a096fc12b0",
+    "texte": "Ant\nL'antonyme\nSENS\nDeux antonymes ont des sens contraires et appartiennent à la même classe grammaticale.\nOn les forme avec un préfixe (possible → impossible, faire → défaire) ou avec un mot différent (courageux → lâche).\nLE TEST\nJe remplace le mot : la phrase doit dire le contraire.\nEXEMPLE\nLe héros est courageux → lâche.\nATTENTION, PIÈGE\nLe contraire de « monter » n'est pas « ne pas monter » : c'est « descendre »."
+   },
+   {
+    "f": "07.webp",
+    "v": "5df3fa0756",
+    "texte": "Par\nLe paronyme\nFORME\nDeux paronymes se ressemblent par la forme et le son, mais ont des sens différents.\nExemples : éruption / irruption, conjecture / conjoncture, affliger / infliger, recouvrir / recouvrer, collision / collusion.\nLE TEST\nJe vérifie le sens exact dans le dictionnaire avant d'employer le mot.\nEXEMPLE\nLe volcan entre en éruption ; les soldats font irruption.\nATTENTION, PIÈGE\n« Infliger une punition » (on l'impose) ≠ « affliger » quelqu'un (on le rend triste)."
+   },
+   {
+    "f": "08.webp",
+    "v": "5fffb3bfeb",
+    "texte": "Hom\nL'homonyme\nFORME\nDeux homonymes se prononcent de la même façon, mais n'ont pas le même sens.\nIls peuvent s'écrire pareil (une mousse / un mousse) ou différemment (verre, vert, ver, vers). Les homophones grammaticaux (point 006) en sont un cas.\nLE TEST\nJe regarde le contexte et l'orthographe.\nEXEMPLE\nLe mousse du navire boit un verre.\nATTENTION, PIÈGE\nParonymes : sons proches. Homonymes : sons identiques."
+   },
+   {
+    "f": "09.webp",
+    "v": "cac7cedc94",
+    "texte": "Bonne réponse ou piège ?\nrapide\nvéloce (adjectif)\nsynonyme correct\nvite (adverbe)\nclasse différente : refusé\nheureux\nmalheureux\nantonyme par préfixe\ntriste\nantonyme par un autre mot\néruption\nLe volcan entre en éruption.\nsortie violente\nLes soldats font irruption.\nentrée brusque\nver / vers\nUn ver de terre.\nhomonyme : animal\nIl écrit des vers.\nhomonyme : ligne de poème"
+   },
+   {
+    "f": "10.webp",
+    "v": "3ea80396d9",
+    "texte": "Ma méthode en 3 étapes\n1\nJ'identifie la classe du mot.\nNom, adjectif, verbe ? Ma réponse doit être de la même classe.\n2\nJe cherche le lien demandé.\nSens proche, sens contraire, forme proche ?\n3\nJe vérifie dans la phrase.\nJe remplace : la phrase reste-t-elle correcte ?"
+   },
+   {
+    "f": "11.webp",
+    "v": "140de1c029",
+    "texte": "Ce que je retiens\n1\nSynonymes : sens proche. Antonymes : sens contraire. Toujours dans la même classe grammaticale.\n2\nParonymes : forme proche, sens différent. Homonymes : même son, sens différent.\n3\nJe vérifie toujours ma réponse en remplaçant le mot dans la phrase.\nRévise avec les flashcards : demain, dans 3 jours, dans une semaine."
+   }
+  ]
+ },
+ "p08": {
+  "titre": "Sens propre et sens figuré",
+  "source": "008.pptx",
+  "pages": [
+   {
+    "f": "01.webp",
+    "v": "edeb270d35",
+    "texte": "008\nSens propre et sens figuré\nCe mot est-il pris au pied de la lettre ?\nPropre\nFiguré\nPoly\nExpr"
+   },
+   {
+    "f": "02.webp",
+    "v": "d9e79a3785",
+    "texte": "Ce que je saurai faire\n1\nDistinguer le sens propre et le sens figuré d'un mot grâce au contexte.\n2\nExpliquer le sens figuré d'un mot ou d'une expression.\n3\nRepérer un mot polysémique dans le dictionnaire."
+   },
+   {
+    "f": "03.webp",
+    "v": "b1b9fec6fd",
+    "texte": "Concret ou imagé ?\nSENS PROPRE\nLe sens premier, concret, souvent le plus ancien.\nC'est le sens donné en premier dans le dictionnaire. On peut souvent le voir ou le toucher.\nSENS FIGURÉ\nUn sens imagé, qui découle du sens propre.\nIl garde une idée du sens propre (une ressemblance) mais l'applique à autre chose, souvent d'abstrait.\n« Le cyclope a un cœur de pierre. » → il n'est pas en pierre : il est dur, sans pitié (sens figuré)."
+   },
+   {
+    "f": "04.webp",
+    "v": "108505846b",
+    "texte": "Un mot, plusieurs sens\nLes deux SENS\nLe même mot change de sens selon le contexte.\nPropre\nLe sens propre\nFiguré\nLe sens figuré\nCe qui en découle\nDes mots et des expressions à plusieurs sens.\nPoly\nLa polysémie\nExpr\nLes expressions imagées"
+   },
+   {
+    "f": "05.webp",
+    "v": "704d7ba123",
+    "texte": "Propre\nLe sens propre\nSENS\nC'est le sens premier et concret du mot.\nIl est donné en premier dans l'article du dictionnaire. Il désigne souvent une réalité matérielle.\nLE TEST\nJe me demande si la phrase peut être prise au pied de la lettre et imaginée telle quelle.\nEXEMPLE\nUlysse plonge dans une mer glacée.\nATTENTION, PIÈGE\n« Un accueil glacé » : on ne parle pas de température, mais de froideur → sens figuré."
+   },
+   {
+    "f": "06.webp",
+    "v": "307aff9d62",
+    "texte": "Figuré\nLe sens figuré\nSENS\nC'est un sens imagé, qui garde une idée du sens propre et l'applique à autre chose.\nIl exprime souvent des sentiments, des qualités morales, des idées. Le dictionnaire l'indique par « fig. ».\nLE TEST\nJe cherche le point commun avec le sens propre.\nEXEMPLE\nLe héros a une volonté de fer.\nATTENTION, PIÈGE\n« un fer à repasser » : objet réel en fer → sens propre."
+   },
+   {
+    "f": "07.webp",
+    "v": "5104893e4b",
+    "texte": "Poly\nLa polysémie\nMOT\nUn mot polysémique a plusieurs sens, tous rassemblés dans un même article du dictionnaire.\nLes sens sont numérotés : 1, 2, 3… Ex. « feuille » : feuille d'arbre, feuille de papier, feuille de métal.\nLE TEST\nJe lis tous les sens numérotés du dictionnaire et je choisis celui qui convient au contexte.\nEXEMPLE\nLa tête d'Ulysse / la tête du cortège.\nATTENTION, PIÈGE\n« Un avocat (fruit) / un avocat (métier) » : deux articles séparés → homonymes, pas polysémie."
+   },
+   {
+    "f": "08.webp",
+    "v": "aca16630c8",
+    "texte": "Expr\nLes expressions imagées\nEXPRESSION\nCertaines expressions figées ne se comprennent qu'au sens figuré.\nAvoir le cœur sur la main, tomber des nues, prendre ses jambes à son cou, avoir un chat dans la gorge, tirer les vers du nez.\nLE TEST\nJe ne traduis pas mot à mot : je cherche le sens global de l'expression.\nEXEMPLE\nLes Grecs prennent leurs jambes à leur cou.\nATTENTION, PIÈGE\nBeaucoup viennent de la mythologie : le talon d'Achille, la boîte de Pandore, un travail de Titan."
+   },
+   {
+    "f": "09.webp",
+    "v": "17dd2a682c",
+    "texte": "Même mot, deux sens\n« glacé »\nUne eau glacée.\nsens propre (température)\nUn regard glacé.\nsens figuré (froideur)\n« dévorer »\nLe loup dévore l'agneau.\nsens propre (manger)\nIl dévore les livres.\nsens figuré (lire avec passion)\n« pierre »\nUne maison de pierre.\nsens propre (matière)\nUn cœur de pierre.\nsens figuré (insensible)\n« talon »\nIl s'est blessé au talon.\nsens propre (partie du pied)\nC'est son talon d'Achille.\nexpression : point faible"
+   },
+   {
+    "f": "10.webp",
+    "v": "ac0bc9d14e",
+    "texte": "Ma méthode en 3 étapes\n1\nJe lis toute la phrase.\nC'est le contexte qui indique le sens.\n2\nJe teste le sens propre.\nPuis-je imaginer la scène au pied de la lettre ?\n3\nJ'explique le sens figuré.\nJe trouve le point commun avec le sens propre."
+   },
+   {
+    "f": "11.webp",
+    "v": "878b3adfa1",
+    "texte": "Ce que je retiens\n1\nSens propre : premier et concret. Sens figuré : imagé, il garde une idée du sens propre.\n2\nUn mot polysémique a plusieurs sens numérotés dans le même article du dictionnaire.\n3\nLes expressions imagées se comprennent dans leur ensemble, jamais mot à mot.\nRévise avec les flashcards : demain, dans 3 jours, dans une semaine."
+   }
+  ]
+ },
+ "p09": {
+  "titre": "Champ lexical, mots génériques et spécifiques",
+  "source": "009.pptx",
+  "pages": [
+   {
+    "f": "01.webp",
+    "v": "f9811915db",
+    "texte": "009\nChamp lexical, mots génériques et spécifiques\nComment les mots s'organisent-ils autour d'une idée ?\nCL\nGén\nSpéc\nRep"
+   },
+   {
+    "f": "02.webp",
+    "v": "1e766aa920",
+    "texte": "Ce que je saurai faire\n1\nRelever le champ lexical d'un thème dans un texte.\n2\nDistinguer un mot générique de mots spécifiques.\n3\nUtiliser des reprises pour éviter les répétitions dans mes écrits."
+   },
+   {
+    "f": "03.webp",
+    "v": "90f1ca8920",
+    "texte": "Champ lexical ou famille de mots ?\nCHAMP LEXICAL\nDes mots liés par le SENS, autour d'un même thème.\nMer : vague, navire, marin, tempête, écume, sel. Les mots ne se ressemblent pas forcément.\nFAMILLE DE MOTS\nDes mots liés par la FORME : ils ont le même radical.\nMer : marin, marée, maritime, amerrir. On l'étudiera au point 010.\n« tempête » appartient au champ lexical de la mer, mais pas à la famille du mot « mer »."
+   },
+   {
+    "f": "04.webp",
+    "v": "4f555f7f80",
+    "texte": "Organiser le vocabulaire\nAutour d'un THÈME\nDes mots liés par le sens.\nCL\nLe champ lexical\nDu GÉNÉRAL au PARTICULIER\nDes mots emboîtés comme des poupées russes.\nGén\nLe mot générique\nSpéc\nLe mot spécifique\nRep\nLes reprises"
+   },
+   {
+    "f": "05.webp",
+    "v": "cab87c1a37",
+    "texte": "CL\nLe champ lexical\nTHÈME\nC'est l'ensemble des mots qui se rapportent à un même thème dans un texte.\nIl peut réunir des mots de classes différentes : noms, verbes, adjectifs, adverbes (la peur : terreur, trembler, effrayé, craintivement).\nLE TEST\nJe choisis le thème, puis je relève tous les mots qui l'évoquent, quelle que soit leur classe.\nEXEMPLE\nTremblant, le marin sent la terreur l'envahir.\nATTENTION, PIÈGE\n« effroi » et « effrayer » : même champ lexical ET même famille. Les deux notions peuvent se croiser."
+   },
+   {
+    "f": "06.webp",
+    "v": "87e9de12c7",
+    "texte": "Gén\nLe mot générique\nGÉNÉRAL\nC'est un mot de sens large qui englobe d'autres mots plus précis.\nMonstre est le générique de cyclope, hydre, Minotaure. Arme est le générique de épée, lance, arc.\nLE TEST\nJe vérifie : « un cyclope est un monstre » → monstre est générique.\nEXEMPLE\nLe monstre surgit : c'est l'hydre de Lerne.\nATTENTION, PIÈGE\nLe générique est relatif : « animal » englobe « chien », qui englobe « caniche »."
+   },
+   {
+    "f": "07.webp",
+    "v": "c9c73f193b",
+    "texte": "Spéc\nLe mot spécifique\nPARTICULIER\nC'est un mot de sens précis, englobé dans un mot générique.\nÉpée, lance, arc, glaive sont des spécifiques du générique « arme ».\nLE TEST\nJe vérifie qu'il entre dans la formule « un … est un [générique] ».\nEXEMPLE\nUlysse prend son arc et ses flèches.\nATTENTION, PIÈGE\nUne liste de spécifiques doit être de la même catégorie : « épée, bouclier » → bouclier n'est pas une arme d'attaque."
+   },
+   {
+    "f": "08.webp",
+    "v": "d8471b7458",
+    "texte": "Rep\nLes reprises\nÉCRITURE\nPour éviter les répétitions, on reprend un mot par un générique, un synonyme ou une périphrase.\nLe cyclope… le monstre… le géant… le fils de Poséidon. Le générique sert souvent de reprise.\nLE TEST\nJe vérifie que la reprise désigne bien la même chose sans ambiguïté.\nEXEMPLE\nPolyphème s'endort. Le géant ronfle bruyamment.\nATTENTION, PIÈGE\nTrop de pronoms « il » rendent un texte confus : varier avec des reprises nominales."
+   },
+   {
+    "f": "09.webp",
+    "v": "9d8335d1b3",
+    "texte": "Bien classer les mots\nmer\nvague, marin, tempête\nchamp lexical\nmarin, marée, maritime\nfamille de mots\narme\narme → épée, arc, lance\ngénérique\népée → glaive, sabre\népée devient générique\nreprise\nUlysse… le héros…\nreprise par un générique\nUlysse… il… il… il…\ntrop de pronoms\nintrus\nrose, tulipe, chêne\nchêne = arbre\nrose, tulipe, lys\nfleurs : pas d'intrus"
+   },
+   {
+    "f": "10.webp",
+    "v": "253b12c317",
+    "texte": "Ma méthode en 3 étapes\n1\nJe trouve le thème ou la catégorie.\nDe quoi parlent tous ces mots ?\n2\nJe teste chaque mot.\n« un … est un … » pour le générique ; le thème pour le champ lexical.\n3\nJe vérifie l'intrus.\nUn mot qui n'entre pas dans la catégorie est un intrus."
+   },
+   {
+    "f": "11.webp",
+    "v": "e177f20888",
+    "texte": "Ce que je retiens\n1\nChamp lexical : mots liés par le sens autour d'un thème, de classes variées.\n2\nGénérique : sens large qui englobe. Spécifique : sens précis, englobé. Test : « un … est un … ».\n3\nEn écriture, j'utilise des génériques et des synonymes pour reprendre un mot sans le répéter.\nRévise avec les flashcards : demain, dans 3 jours, dans une semaine."
+   }
+  ]
+ },
+ "p10": {
+  "titre": "Préfixes et suffixes",
+  "source": "010.pptx",
+  "pages": [
+   {
+    "f": "01.webp",
+    "v": "5b0606bde1",
+    "texte": "010\nPréfixes et suffixes\nComment un mot est-il fabriqué ?\nRad\nPréf\nSuf\nFam"
+   },
+   {
+    "f": "02.webp",
+    "v": "9832c1025b",
+    "texte": "Ce que je saurai faire\n1\nDécomposer un mot en préfixe, radical et suffixe.\n2\nDonner le sens d'un préfixe ou d'un suffixe courant.\n3\nRetrouver les mots d'une même famille."
+   },
+   {
+    "f": "03.webp",
+    "v": "d0fdbba664",
+    "texte": "Devant ou derrière le radical ?\nLE PRÉFIXE\nPlacé AVANT le radical.\nIl modifie le sens du mot mais ne change pas sa classe : faire → défaire (deux verbes).\nLE SUFFIXE\nPlacé APRÈS le radical.\nIl change souvent la classe du mot : lent (adj.) → lentement (adv.), chanter (verbe) → chanteur (nom).\n« im-patient-ce » → préfixe im- (contraire) + radical patient + suffixe -ce (nom)."
+   },
+   {
+    "f": "04.webp",
+    "v": "374c1599c2",
+    "texte": "Comment un mot se construit\nLe CŒUR du mot\nCe qui porte le sens de base.\nRad\nLe radical\nFam\nLa famille de mots\nCe qu'on AJOUTE\nLes éléments qui modifient le mot.\nPréf\nLe préfixe\nSuf\nLe suffixe"
+   },
+   {
+    "f": "05.webp",
+    "v": "49f5332473",
+    "texte": "Rad\nLe radical\nCŒUR\nC'est l'élément qui porte le sens de base du mot.\nIl peut changer légèrement de forme dans la famille : mer → marin, fleur → floral, pied → piéton.\nLE TEST\nJ'enlève ce qui ressemble à un préfixe ou à un suffixe : ce qui reste est le radical.\nEXEMPLE\nim-patient-ce, re-faire, lent-ement\nATTENTION, PIÈGE\n« pierre » / « pétrifier » : le radical a changé de forme (pierre → pétr-)."
+   },
+   {
+    "f": "06.webp",
+    "v": "df1e96eb8d",
+    "texte": "Préf\nLe préfixe\nAVANT\nIl se place avant le radical et en modifie le sens.\nin- / im- / il- / ir- (contraire), dé- / dés- (contraire, enlever), re- / ré- (de nouveau), pré- (avant), mal- / mé- (mal), sur- (au-dessus), sous- (en dessous), anti- (contre).\nLE TEST\nJe l'enlève : le mot qui reste existe et a un sens voisin.\nEXEMPLE\ndésobéir, impossible, revenir\nATTENTION, PIÈGE\n« rester » : « re- » n'est pas un préfixe ici (*ster n'existe pas)."
+   },
+   {
+    "f": "07.webp",
+    "v": "f14e6c9e0d",
+    "texte": "Suf\nLe suffixe\nAPRÈS\nIl se place après le radical et change souvent la classe du mot.\n-ment (adverbe), -eur / -euse (celui qui fait), -age, -tion (action), -able / -ible (qu'on peut), -ette / -et (petit), -ier (arbre fruitier, métier), -ise, -esse (qualité).\nLE TEST\nJe compare avec le mot de base : quelle classe ? quel sens ajouté ?\nEXEMPLE\nlentement, chanteur, maisonnette\nATTENTION, PIÈGE\n« -ment » forme des adverbes (lentement) mais aussi des noms (le jugement)."
+   },
+   {
+    "f": "08.webp",
+    "v": "e822547b70",
+    "texte": "Fam\nLa famille de mots\nCŒUR\nCe sont tous les mots construits sur le même radical.\nTerre : terrain, terrestre, enterrer, atterrir, territoire. Les mots d'une famille partagent une idée commune.\nLE TEST\nJe cherche le radical commun ET l'idée commune.\nEXEMPLE\nterre, terrain, enterrer, atterrir\nATTENTION, PIÈGE\n« mer » et « mère » : même son, mais pas la même famille (sens différent)."
+   },
+   {
+    "f": "09.webp",
+    "v": "bcf626efae",
+    "texte": "Vrai ou faux préfixe ?\nre-\nrefaire\nre- = de nouveau\nrester\nfaux : *ster n'existe pas\nin-\ninutile\nin- = contraire\ninviter\nfaux : *viter n'existe pas\n-ment\nlentement\nsuffixe → adverbe\nun jugement\nsuffixe → nom\nfamille ?\nterre / terrain\nmême famille\nmer / mère\nhomonymes, pas une famille"
+   },
+   {
+    "f": "10.webp",
+    "v": "c384b5e853",
+    "texte": "Ma méthode en 3 étapes\n1\nJe cherche le radical.\nLe cœur du mot, qui porte le sens de base.\n2\nJ'isole ce qui est ajouté.\nAvant : préfixe. Après : suffixe.\n3\nJe vérifie.\nLe mot sans le préfixe existe-t-il ? Le suffixe a-t-il changé la classe ?"
+   },
+   {
+    "f": "11.webp",
+    "v": "28ba79fac8",
+    "texte": "Ce que je retiens\n1\nMot = (préfixe) + radical + (suffixe).\n2\nLe préfixe modifie le sens ; le suffixe change souvent la classe du mot.\n3\nUne famille de mots partage le même radical et une idée commune.\nRévise avec les flashcards : demain, dans 3 jours, dans une semaine."
+   }
+  ]
+ },
+ "p11": {
+  "titre": "Les connecteurs logiques",
+  "source": "011.pptx",
+  "pages": [
+   {
+    "f": "01.webp",
+    "v": "2a3857e3ef",
+    "texte": "011\nLes connecteurs logiques\nQuel lien unit ces deux idées ?\nAdd\nTps\nCause\nCsq\nOpp"
+   },
+   {
+    "f": "02.webp",
+    "v": "088077f14f",
+    "texte": "Ce que je saurai faire\n1\nIdentifier le rapport logique exprimé par un connecteur.\n2\nChoisir le connecteur adapté pour relier deux idées.\n3\nOrganiser un texte avec des connecteurs variés."
+   },
+   {
+    "f": "03.webp",
+    "v": "31f3eac7fb",
+    "texte": "Cause ou conséquence ?\nLA CAUSE\nPourquoi ? Ce qui provoque.\ncar, parce que, puisque, en effet, comme. La cause vient AVANT dans le temps, même si elle est écrite après.\nLA CONSÉQUENCE\nEt alors ? Ce qui en résulte.\ndonc, alors, c'est pourquoi, ainsi, si bien que.\n« Ulysse est rusé, donc il trompe le cyclope. » ↔ « Ulysse trompe le cyclope car il est rusé. »"
+   },
+   {
+    "f": "04.webp",
+    "v": "d81c65a8f1",
+    "texte": "Cinq rapports logiques\nORGANISER le texte\nAjouter, ordonner dans le temps.\nAdd\nL'addition\nTps\nLe temps (chronologie)\nRAISONNER\nExpliquer, déduire, opposer.\nCause\nLa cause\nCsq\nLa conséquence\nOpp\nL'opposition"
+   },
+   {
+    "f": "05.webp",
+    "v": "f58a48fb01",
+    "texte": "Add\nL'addition\nORGANISER\nElle ajoute une idée à une autre.\net, de plus, en outre, aussi, également, non seulement… mais encore.\nLE TEST\nJe peux remplacer par « et en plus ».\nEXEMPLE\nUlysse est rusé ; de plus, il est courageux.\nATTENTION, PIÈGE\n« et » peut parfois exprimer une conséquence : « Il a désobéi et il a été puni. »"
+   },
+   {
+    "f": "06.webp",
+    "v": "d9ec4a621f",
+    "texte": "Tps\nLe temps (chronologie)\nORGANISER\nIl ordonne les actions ou les idées dans le temps.\nd'abord, puis, ensuite, alors, après, enfin, finalement, pendant ce temps, soudain.\nLE TEST\nJe vérifie que le connecteur indique un moment ou un ordre.\nEXEMPLE\nD'abord, il enivre le cyclope ; ensuite, il l'aveugle.\nATTENTION, PIÈGE\n« alors » peut marquer le temps (à ce moment-là) ou la conséquence (donc) : regarde le sens."
+   },
+   {
+    "f": "07.webp",
+    "v": "f4badcb8e4",
+    "texte": "Cause\nLa cause\nRAISONNER\nElle explique pourquoi quelque chose se produit.\ncar, parce que, puisque, comme, en effet, grâce à, à cause de.\nLE TEST\nJe pose la question « pourquoi ? » : la réponse est introduite par le connecteur.\nEXEMPLE\nLes Troyens dorment car ils ont fêté leur victoire.\nATTENTION, PIÈGE\n« grâce à » (cause positive) ≠ « à cause de » (cause souvent négative)."
+   },
+   {
+    "f": "08.webp",
+    "v": "debb6efa03",
+    "texte": "Csq\nLa conséquence\nRAISONNER\nElle indique le résultat, l'effet d'un fait.\ndonc, alors, c'est pourquoi, ainsi, par conséquent, si bien que, de sorte que.\nLE TEST\nJe pose la question « et alors, quel résultat ? ».\nEXEMPLE\nIcare vole trop haut, c'est pourquoi ses ailes fondent.\nATTENTION, PIÈGE\n« Il pleut, donc je prends un parapluie » : la pluie est la cause, le parapluie la conséquence."
+   },
+   {
+    "f": "09.webp",
+    "v": "96421c056d",
+    "texte": "Opp\nL'opposition\nRAISONNER\nElle oppose deux idées ou marque un contraste.\nmais, pourtant, cependant, toutefois, néanmoins, au contraire, alors que, bien que, malgré.\nLE TEST\nJe vérifie que la deuxième idée contredit ou nuance la première.\nEXEMPLE\nLe lièvre est rapide ; pourtant, il perd la course.\nATTENTION, PIÈGE\n« mais » relie deux idées opposées dans la même phrase ; « pourtant » peut ouvrir une nouvelle phrase."
+   },
+   {
+    "f": "10.webp",
+    "v": "853bbd46fe",
+    "texte": "Un même mot, deux rapports\nalors\nIl entra, alors il vit le monstre.\ntemps (à ce moment-là)\nIl avait peur, alors il fuit.\nconséquence (donc)\ncar / donc\nIl fuit car il a peur.\ncause\nIl a peur, donc il fuit.\nconséquence\net\nIl est fort et rusé.\naddition\nIl a désobéi et il a été puni.\nconséquence\ngrâce à\nIl a gagné grâce à sa ruse.\ncause positive\nIl a perdu à cause de sa vanité.\ncause négative"
+   },
+   {
+    "f": "11.webp",
+    "v": "07ae566da7",
+    "texte": "Ma méthode en 3 étapes\n1\nJe lis les deux idées reliées.\nQue dit la première ? Que dit la seconde ?\n2\nJe pose une question.\nEn plus ? Quand ? Pourquoi ? Quel résultat ? Mais ?\n3\nJe choisis ou j'identifie le connecteur.\nJe vérifie que le sens de la phrase est logique."
+   },
+   {
+    "f": "12.webp",
+    "v": "6c6018643b",
+    "texte": "Ce que je retiens\n1\nUn connecteur logique exprime le lien entre deux idées : addition, temps, cause, conséquence, opposition.\n2\nCause : pourquoi ? (car, parce que). Conséquence : quel résultat ? (donc, c'est pourquoi).\n3\nC'est le sens qui compte : un même mot (alors, et) peut exprimer plusieurs rapports.\nRévise avec les flashcards : demain, dans 3 jours, dans une semaine."
+   }
+  ]
+ },
+ "p12": {
+  "titre": "Discours direct, discours indirect",
+  "source": "012.pptx",
+  "pages": [
+   {
+    "f": "01.webp",
+    "v": "7ca3107f96",
+    "texte": "012\nDiscours direct, discours indirect\nComment rapporter les paroles d'un personnage ?\nDD\nDI\nVP\nTransf"
+   },
+   {
+    "f": "02.webp",
+    "v": "ae9d2d1196",
+    "texte": "Ce que je saurai faire\n1\nDistinguer discours direct et discours indirect.\n2\nRepérer les marques du discours direct (ponctuation, verbe de parole).\n3\nTransformer des paroles du discours direct au discours indirect."
+   },
+   {
+    "f": "03.webp",
+    "v": "e26260cf76",
+    "texte": "Paroles citées ou paroles racontées ?\nDISCOURS DIRECT\nLes paroles sont citées telles quelles.\nDeux-points, guillemets, tirets. Le personnage dit « je ».\nDISCOURS INDIRECT\nLe narrateur raconte ce qui a été dit.\nPas de guillemets : un verbe de parole + que, si, ce que, où… Les pronoms et les temps changent.\nUlysse dit : « Je suis Personne. » → Ulysse dit qu'il est Personne."
+   },
+   {
+    "f": "04.webp",
+    "v": "e59c08943d",
+    "texte": "Deux façons de rapporter des paroles\nLes deux DISCOURS\nCiter ou raconter.\nDD\nLe discours direct\nDI\nLe discours indirect\nLes OUTILS\nCe qui introduit et ce qui change.\nVP\nLe verbe de parole\nTransf\nLes transformations"
+   },
+   {
+    "f": "05.webp",
+    "v": "4db9b23488",
+    "texte": "DD\nLe discours direct\nCITER\nIl reproduit les paroles exactement comme elles ont été prononcées.\nMarques : deux-points, guillemets « », tirets pour chaque changement d'interlocuteur. Les pronoms (je, tu, nous) et les temps sont ceux du personnage.\nLE TEST\nJe cherche les guillemets, les tirets ou les deux-points.\nEXEMPLE\nLe cyclope hurle : « Personne m'a crevé l'œil ! »\nATTENTION, PIÈGE\nUne incise peut couper la réplique : « Fuyez, cria Ulysse, vite ! » (sujet inversé)."
+   },
+   {
+    "f": "06.webp",
+    "v": "24ee58e9ac",
+    "texte": "DI\nLe discours indirect\nRACONTER\nLe narrateur rapporte les paroles dans une proposition subordonnée, sans guillemets.\nVerbe de parole + que (déclaration), si (question totale), ce que / où / quand / pourquoi (question partielle). Pas de point d'interrogation ni d'exclamation.\nLE TEST\nJe cherche un verbe de parole suivi de que, si, où, pourquoi…\nEXEMPLE\nLe cyclope crie que Personne lui a crevé l'œil.\nATTENTION, PIÈGE\n« Il demande s'il peut partir » : pas de « ? » au discours indirect."
+   },
+   {
+    "f": "07.webp",
+    "v": "3e0870b55e",
+    "texte": "VP\nLe verbe de parole\nINTRODUIRE\nIl introduit les paroles rapportées et précise la façon de parler.\ndire, demander, répondre, crier, murmurer, s'exclamer, ordonner, supplier, affirmer, chuchoter…\nLE TEST\nJe varie les verbes de parole pour éviter de répéter « dire ».\nEXEMPLE\nUlysse murmure à ses compagnons de se taire.\nATTENTION, PIÈGE\nUn ordre au discours indirect peut se construire avec de + infinitif : Il leur ordonne de fuir."
+   },
+   {
+    "f": "08.webp",
+    "v": "5a835545f0",
+    "texte": "Transf\nLes transformations\nCHANGER\nEn passant au discours indirect, plusieurs éléments changent.\nPronoms : je → il / elle ; nous → ils. Possessifs : mon → son. Ponctuation : guillemets, « ? », « ! » disparaissent. Repères : ici → là, aujourd'hui → ce jour-là (si le récit est au passé).\nLE TEST\nJe me demande qui parle à qui, puis j'adapte les pronoms à la 3e personne.\nEXEMPLE\nIl dit : « Je veux mon arc. » → Il dit qu'il veut son arc.\nATTENTION, PIÈGE\n« Viens ! » → Il lui ordonne de venir (et non *il lui dit que viens)."
+   },
+   {
+    "f": "09.webp",
+    "v": "d2376c22e8",
+    "texte": "Du direct à l'indirect\ndéclaration\nIl dit : « Je pars. »\ndirect\nIl dit qu'il part.\nindirect (que)\nquestion totale\nElle demande : « Viens-tu ? »\ndirect\nElle demande s'il vient.\nindirect (si)\nquestion partielle\nIl demande : « Où vas-tu ? »\ndirect\nIl demande où il va.\nindirect (où)\nordre\nIl crie : « Fuyez ! »\ndirect\nIl leur crie de fuir.\nindirect (de + infinitif)"
+   },
+   {
+    "f": "10.webp",
+    "v": "7ac7a95a39",
+    "texte": "Ma méthode en 3 étapes\n1\nJe repère les marques.\nGuillemets, tirets, deux-points → direct. Verbe de parole + que / si → indirect.\n2\nJ'identifie qui parle à qui.\nPour transformer les pronoms et les possessifs.\n3\nJe transforme et je relis.\nPlus de guillemets, de « ? » ni de « ! » ; pronoms à la 3e personne."
+   },
+   {
+    "f": "11.webp",
+    "v": "e51b509be7",
+    "texte": "Ce que je retiens\n1\nDiscours direct : paroles citées, avec deux-points, guillemets ou tirets.\n2\nDiscours indirect : verbe de parole + que, si, où… ; pas de guillemets ni de « ? ».\n3\nEn passant à l'indirect, les pronoms, les possessifs et la ponctuation changent.\nRévise avec les flashcards : demain, dans 3 jours, dans une semaine."
+   }
+  ]
+ },
+ "p13": {
+  "titre": "Le schéma narratif",
+  "source": "013.pptx",
+  "pages": [
+   {
+    "f": "01.webp",
+    "v": "26233ec31b",
+    "texte": "013\nLe schéma narratif\nComment une histoire est-elle construite ?\nSI\nEP\nPér\nER\nSF"
+   },
+   {
+    "f": "02.webp",
+    "v": "5af87ed871",
+    "texte": "Ce que je saurai faire\n1\nNommer et ordonner les cinq étapes du schéma narratif.\n2\nRetrouver ces étapes dans un récit lu en classe.\n3\nM'appuyer sur le schéma pour écrire un récit complet."
+   },
+   {
+    "f": "03.webp",
+    "v": "07f9fc33e2",
+    "texte": "Équilibre ou déséquilibre ?\nL'ÉQUILIBRE\nUn état stable, au début et à la fin.\nSituation initiale et situation finale : on compare l'avant et l'après.\nLE DÉSÉQUILIBRE\nCe qui transforme la situation.\nÉlément perturbateur, péripéties, élément de résolution : c'est le cœur de l'histoire.\nUlysse vit à Ithaque (équilibre) → la guerre l'éloigne (déséquilibre) → il rentre et retrouve son trône (nouvel équilibre)."
+   },
+   {
+    "f": "04.webp",
+    "v": "d09b6c39c8",
+    "texte": "Cinq étapes dans l'ordre\nDÉBUT\nAvant l'aventure.\nSI\nLa situation initiale\nMILIEU\nL'histoire se transforme.\nEP\nL'élément perturbateur\nPér\nLes péripéties\nER\nL'élément de résolution\nFIN\nAprès l'aventure.\nSF\nLa situation finale"
+   },
+   {
+    "f": "05.webp",
+    "v": "8fe08dddbe",
+    "texte": "SI\nLa situation initiale\nDÉBUT\nElle présente le cadre (lieu, époque), les personnages et leur situation avant l'aventure.\nTemps dominant : l'imparfait (description, habitudes). Formules : Il était une fois, Autrefois, Jadis…\nLE TEST\nJe me demande : rien ne s'est encore produit d'inhabituel ?\nEXEMPLE\nIl était une fois un roi qui avait une fille très belle.\nATTENTION, PIÈGE\nUne situation initiale peut être déjà difficile (Cendrillon est maltraitée) : c'est un état stable, pas forcément heureux."
+   },
+   {
+    "f": "06.webp",
+    "v": "74c621b675",
+    "texte": "EP\nL'élément perturbateur\nMILIEU\nC'est l'événement qui rompt l'équilibre et lance l'histoire.\nSouvent introduit par : un jour, soudain, mais, tout à coup. Temps : le passé simple.\nLE TEST\nJe cherche l'événement sans lequel il n'y aurait pas d'histoire.\nEXEMPLE\nUn jour, la reine demanda à son miroir…\nATTENTION, PIÈGE\nCe n'est pas forcément un malheur : une rencontre, une invitation (le bal) peuvent être perturbatrices."
+   },
+   {
+    "f": "07.webp",
+    "v": "5cb31069a2",
+    "texte": "Pér\nLes péripéties\nMILIEU\nCe sont les actions et les épreuves que vit le héros pour atteindre son but.\nIl peut y en avoir plusieurs. On y trouve des obstacles, des combats, des rencontres, des aides.\nLE TEST\nJe repère les actions successives du héros après l'élément perturbateur.\nEXEMPLE\nUlysse affronte le cyclope, puis les sirènes, puis Charybde.\nATTENTION, PIÈGE\nUne péripétie n'est pas la fin : le problème n'est pas encore résolu."
+   },
+   {
+    "f": "08.webp",
+    "v": "2b1306217f",
+    "texte": "ER\nL'élément de résolution\nMILIEU\nC'est l'événement qui met fin aux péripéties et résout le problème.\nIl peut être un exploit du héros, une aide magique, une révélation. Souvent : enfin, finalement.\nLE TEST\nJe cherche l'action qui règle le problème posé par l'élément perturbateur.\nEXEMPLE\nEnfin, le prince essaie la pantoufle à Cendrillon.\nATTENTION, PIÈGE\nNe pas confondre avec la situation finale : la résolution est une ACTION, la situation finale un ÉTAT."
+   },
+   {
+    "f": "09.webp",
+    "v": "850094b972",
+    "texte": "SF\nLa situation finale\nFIN\nElle présente le nouvel équilibre, après l'aventure.\nOn la compare à la situation initiale : qu'est-ce qui a changé ? Formules : Ils vécurent heureux… Depuis ce jour…\nLE TEST\nJe compare avec la situation initiale : la situation est-elle stable et transformée ?\nEXEMPLE\nIls se marièrent et vécurent heureux.\nATTENTION, PIÈGE\n« Ils vécurent heureux » est au passé simple, mais exprime un état durable."
+   },
+   {
+    "f": "10.webp",
+    "v": "928b0a4aa9",
+    "texte": "Les confusions fréquentes\ndébut\nCendrillon est maltraitée.\nsituation initiale (état)\nUn jour, le roi donne un bal.\nélément perturbateur\naction / état\nLe prince essaie la pantoufle.\nélément de résolution\nIls vécurent heureux.\nsituation finale\npéripétie\nUlysse affronte le cyclope.\npéripétie\nUlysse retrouve Pénélope.\nrésolution\nimparfait\nLe roi régnait sur Ithaque.\nsituation initiale\nSoudain, la tempête éclata.\nélément perturbateur"
+   },
+   {
+    "f": "11.webp",
+    "v": "bdef0e7ab8",
+    "texte": "Ma méthode en 3 étapes\n1\nJe repère le début et la fin.\nSituation initiale et finale : qu'est-ce qui a changé ?\n2\nJe cherche la rupture.\n« Un jour », « soudain » : l'élément perturbateur.\n3\nJe classe les actions.\nÉpreuves → péripéties ; action qui règle tout → résolution."
+   },
+   {
+    "f": "12.webp",
+    "v": "4940d4da17",
+    "texte": "Ce que je retiens\n1\nCinq étapes : situation initiale, élément perturbateur, péripéties, élément de résolution, situation finale.\n2\nLa situation finale est une transformation de la situation initiale.\n3\nRésolution = une action ; situation finale = un état.\nRévise avec les flashcards : demain, dans 3 jours, dans une semaine."
+   }
+  ]
+ },
+ "p14": {
+  "titre": "Les temps du récit",
+  "source": "014.pptx",
+  "pages": [
+   {
+    "f": "01.webp",
+    "v": "0cda6b2e4b",
+    "texte": "014\nLes temps du récit\nPourquoi le narrateur choisit-il ce temps ?\nPS\nImp\nPQP\nPrés\nDial"
+   },
+   {
+    "f": "02.webp",
+    "v": "f2a9ae66ff",
+    "texte": "Ce que je saurai faire\n1\nDistinguer le premier plan (passé simple) et l'arrière-plan (imparfait).\n2\nComprendre l'emploi du plus-que-parfait et du présent de narration.\n3\nChoisir le bon temps quand j'écris un récit au passé."
+   },
+   {
+    "f": "03.webp",
+    "v": "c57d7b6678",
+    "texte": "Premier plan ou arrière-plan ?\nPREMIER PLAN\nLes actions qui font avancer l'histoire.\nBrèves, successives, datées : le passé simple. Si on les supprime, il n'y a plus d'histoire.\nARRIÈRE-PLAN\nLe décor, les descriptions, les habitudes.\nDes actions qui durent ou se répètent : l'imparfait. Il fait comme un décor de théâtre.\nLe cyclope dormait (arrière-plan) quand Ulysse saisit le pieu (premier plan)."
+   },
+   {
+    "f": "04.webp",
+    "v": "e63435c430",
+    "texte": "Cinq temps, cinq rôles\nLe RÉCIT AU PASSÉ\nLe système le plus fréquent dans les contes et les mythes.\nPS\nLe passé simple : premier plan\nImp\nL'imparfait : arrière-plan\nPQP\nLe plus-que-parfait : antériorité\nAutres choix\nRendre le récit vivant ou faire parler les personnages.\nPrés\nLe présent de narration\nDial\nLes temps du dialogue"
+   },
+   {
+    "f": "05.webp",
+    "v": "01a4de57fa",
+    "texte": "PS\nLe passé simple : premier plan\nRÉCIT\nIl exprime les actions principales, brèves et successives, qui font avancer l'histoire.\nOn le trouve surtout dans l'élément perturbateur, les péripéties et la résolution (point 013).\nLE TEST\nJe supprime la phrase : l'histoire perd-elle une étape ? Si oui → premier plan.\nEXEMPLE\nUlysse saisit un pieu, l'enfonça dans l'œil du géant.\nATTENTION, PIÈGE\nUn verbe au passé simple peut exprimer une longue durée vue comme un bloc : Il régna vingt ans."
+   },
+   {
+    "f": "06.webp",
+    "v": "dda590da0b",
+    "texte": "Imp\nL'imparfait : arrière-plan\nRÉCIT\nIl exprime les descriptions, les actions qui durent ou qui se répètent.\nOn le trouve dans la situation initiale, les portraits, les décors. Il peut être interrompu par un passé simple.\nLE TEST\nJe me demande : est-ce un décor, un état, une habitude ?\nEXEMPLE\nLa mer était calme, les marins ramaient en silence.\nATTENTION, PIÈGE\n« Chaque soir, il racontait… » : l'imparfait marque ici l'habitude (répétition)."
+   },
+   {
+    "f": "07.webp",
+    "v": "f240d26fa7",
+    "texte": "PQP\nLe plus-que-parfait : antériorité\nRÉCIT\nIl exprime une action qui s'est passée AVANT le moment du récit.\nIl sert aux retours en arrière et aux explications : il avait promis, ils étaient partis.\nLE TEST\nJe place les actions sur une frise : est-elle avant les autres ?\nEXEMPLE\nUlysse se souvint du serment qu'il avait fait.\nATTENTION, PIÈGE\n« il avait faim » n'est pas un plus-que-parfait (un seul mot : avoir à l'imparfait)."
+   },
+   {
+    "f": "08.webp",
+    "v": "c22f1ed8f9",
+    "texte": "Prés\nLe présent de narration\nAUTRE CHOIX\nDans un récit au passé, le présent rend une action plus vivante, comme si elle se déroulait sous nos yeux.\nIl apparaît souvent dans les moments de tension : Soudain, le géant se lève ! Un récit peut aussi être entièrement au présent.\nLE TEST\nJe vérifie que l'action est passée, mais racontée au présent pour créer un effet.\nEXEMPLE\nLe cyclope dormait. Soudain, il ouvre son œil unique !\nATTENTION, PIÈGE\nLe présent des dialogues n'est pas un présent de narration : c'est le présent du personnage qui parle."
+   },
+   {
+    "f": "09.webp",
+    "v": "0c9257475a",
+    "texte": "Dial\nLes temps du dialogue\nAUTRE CHOIX\nDans les paroles rapportées au discours direct, les personnages utilisent les temps de leur moment de parole.\nPrésent, passé composé, futur : « Je suis Personne. Je t'ai trompé. Tu ne me retrouveras pas. »\nLE TEST\nJe repère les guillemets ou les tirets : à l'intérieur, les temps sont ceux du personnage.\nEXEMPLE\n« Qui t'a aveuglé ? » demandent les cyclopes.\nATTENTION, PIÈGE\nLe passé composé dans un dialogue ne contredit pas le passé simple du récit."
+   },
+   {
+    "f": "10.webp",
+    "v": "a14e32fa49",
+    "texte": "Même verbe, rôle différent\ndormir\nLe géant dormait.\nimparfait : arrière-plan\nLe géant s'endormit.\npassé simple : premier plan\npromettre\nIl promit de revenir.\npassé simple : action\nIl avait promis de revenir.\nplus-que-parfait : avant\nse lever\nSoudain, il se leva.\npassé simple\nSoudain, il se lève !\nprésent de narration\ntromper\nUlysse trompa le géant.\nrécit : passé simple\n« Je t'ai trompé ! »\ndialogue : passé composé"
+   },
+   {
+    "f": "11.webp",
+    "v": "1968a501a0",
+    "texte": "Ma méthode en 3 étapes\n1\nJ'identifie le temps.\nJe m'appuie sur le point 003 (terminaisons, auxiliaire).\n2\nJe regarde le contexte.\nRécit ou dialogue ? Action, décor, retour en arrière ?\n3\nJe justifie le choix.\nPremier plan, arrière-plan, antériorité, effet de vie, parole."
+   },
+   {
+    "f": "12.webp",
+    "v": "190bcfb600",
+    "texte": "Ce que je retiens\n1\nPassé simple : premier plan (actions principales). Imparfait : arrière-plan (décor, durée, habitude).\n2\nPlus-que-parfait : action antérieure au récit. Présent de narration : rendre une action vivante.\n3\nDans les dialogues, les personnages utilisent présent, passé composé et futur.\nRévise avec les flashcards : demain, dans 3 jours, dans une semaine."
+   }
+  ]
+ },
+ "p15": {
+  "titre": "Les expansions du nom",
+  "source": "015.pptx",
+  "pages": [
+   {
+    "f": "01.webp",
+    "v": "81e3ce6936",
+    "texte": "015\nLes expansions du nom\nComment enrichir un groupe nominal ?\nNoyau\nAdj\nCdN\nRel"
+   },
+   {
+    "f": "02.webp",
+    "v": "eabb412de6",
+    "texte": "Ce que je saurai faire\n1\nRepérer le nom noyau d'un groupe nominal.\n2\nIdentifier les trois expansions du nom : adjectif, complément du nom, proposition relative.\n3\nEnrichir mes descriptions avec des expansions variées."
+   },
+   {
+    "f": "03.webp",
+    "v": "33d95326e1",
+    "texte": "Groupe nominal minimal ou enrichi ?\nGN MINIMAL\nDéterminant + nom noyau.\nLe cheval. Un héros. Il donne l'information de base.\nGN ENRICHI\nOn ajoute une ou plusieurs expansions.\nLe grand cheval de bois que les Grecs ont construit. Les expansions sont supprimables.\n« Un géant » → « un géant effrayant » → « un géant effrayant à l'œil unique » → « un géant effrayant à l'œil unique qui vit dans une grotte »."
+   },
+   {
+    "f": "04.webp",
+    "v": "a44188579d",
+    "texte": "Un noyau, trois expansions\nLe NOYAU\nLe mot qui commande le groupe.\nNoyau\nLe nom noyau\nLes EXPANSIONS\nElles précisent le nom ; on peut les supprimer.\nAdj\nL'adjectif épithète\nCdN\nLe complément du nom\nRel\nLa proposition subordonnée relative"
+   },
+   {
+    "f": "05.webp",
+    "v": "dc295050b5",
+    "texte": "Noyau\nLe nom noyau\nNOYAU\nC'est le nom principal du groupe nominal : toutes les expansions dépendent de lui.\nIl commande l'accord du déterminant et de l'adjectif (point 005). On ne peut pas le supprimer.\nLE TEST\nJe supprime tout ce qui peut l'être : il reste le déterminant et le nom noyau.\nEXEMPLE\nle cheval de bois des Grecs\nATTENTION, PIÈGE\nDans « le cheval de bois », « bois » est un nom, mais ce n'est pas le noyau : il fait partie du complément."
+   },
+   {
+    "f": "06.webp",
+    "v": "41a4ce0ad1",
+    "texte": "Adj\nL'adjectif épithète\nEXPANSION\nIl est placé à côté du nom, avant ou après, et s'accorde avec lui.\nOn peut en mettre plusieurs : un immense cheval brun. Un participe passé peut aussi être épithète : une ville endormie.\nLE TEST\nJe vérifie que c'est un adjectif collé au nom, sans verbe entre les deux.\nEXEMPLE\nun immense cheval brun\nATTENTION, PIÈGE\n« Le cheval est immense » : verbe d'état → attribut, pas épithète (point 002)."
+   },
+   {
+    "f": "07.webp",
+    "v": "6aa1c290b2",
+    "texte": "CdN\nLe complément du nom\nEXPANSION\nC'est un groupe introduit par une préposition (de, à, en, sans…) qui précise le nom.\nPréposition + nom, groupe nominal, pronom ou infinitif : le cheval de bois, une machine à écrire, un homme sans peur.\nLE TEST\nJe repère la préposition juste après le nom.\nEXEMPLE\nle cheval de bois\nATTENTION, PIÈGE\n« Il parle de Troie » : la préposition dépend du verbe → COI, pas complément du nom."
+   },
+   {
+    "f": "08.webp",
+    "v": "68b0133c57",
+    "texte": "Rel\nLa proposition subordonnée relative\nEXPANSION\nC'est une proposition introduite par un pronom relatif (qui, que, dont, où) qui complète le nom.\nElle contient un verbe conjugué. Le pronom relatif reprend le nom qu'il complète (l'antécédent).\nLE TEST\nJe repère qui, que, dont, où après un nom, puis un verbe conjugué.\nEXEMPLE\nle cheval que les Grecs ont construit\nATTENTION, PIÈGE\n« Je pense que tu as raison » : « que » suit un verbe, pas un nom → conjonction de subordination, pas pronom relatif."
+   },
+   {
+    "f": "09.webp",
+    "v": "e2e6330720",
+    "texte": "Expansion ou autre chose ?\n« immense »\nUn immense cheval.\nadjectif épithète\nLe cheval est immense.\nattribut du sujet\n« de Troie »\nLa ville de Troie.\ncomplément du nom\nIls parlent de Troie.\nCOI (complément du verbe)\n« que »\nLe cheval que je vois.\npronom relatif (relative)\nJe vois que tu as peur.\nconjonction de subordination\nnoyau\nle casque du guerrier\nnoyau : casque\nle guerrier au casque\nnoyau : guerrier"
+   },
+   {
+    "f": "10.webp",
+    "v": "6753ec05bb",
+    "texte": "Ma méthode en 3 étapes\n1\nJe trouve le nom noyau.\nJe supprime tout ce qui peut l'être.\n2\nJe repère chaque expansion.\nAdjectif ? Préposition + nom ? Pronom relatif + verbe ?\n3\nJe vérifie qu'elle dépend du nom.\nPas d'un verbe : sinon c'est un attribut ou un complément du verbe."
+   },
+   {
+    "f": "11.webp",
+    "v": "7f974d4066",
+    "texte": "Ce que je retiens\n1\nLe groupe nominal = déterminant + nom noyau + expansions (supprimables).\n2\nTrois expansions : adjectif épithète, complément du nom (préposition), proposition relative (qui, que, dont, où).\n3\nLes expansions enrichissent mes descriptions.\nRévise avec les flashcards : demain, dans 3 jours, dans une semaine."
+   }
+  ]
+ }
+}

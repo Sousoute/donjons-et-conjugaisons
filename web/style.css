@@ -366,3 +366,11 @@ body.effets-reduits .scene-coffre .img-coffre { animation: none !important; }
 .btn-voix { font-size: 1.05em; line-height: 1; padding: 3px 7px; margin-right: 8px; border-radius: 50%; border: 2px solid var(--or); background: #2a1c10; color: var(--or); cursor: pointer; vertical-align: middle; }
 .btn-voix:hover, .btn-voix:focus-visible { background: var(--or); color: #1b1300; }
 .vil-bulle .btn-voix { background: #fff8e6; color: #7a5200; border-color: #b89a60; }
+
+/* lecteur de leçon (stèle du savoir) */
+.modale-contenu.modale-lecon { max-width: min(1100px, 96vw); width: 96%; padding: 12px 16px; }
+.modale-lecon h2 { font-size: 1.5rem; margin: 2px 0 8px; }
+.modale-lecon .page-lecon { display: block; margin: 0 auto; max-width: 100%; max-height: calc(92vh - 170px); aspect-ratio: 16 / 9; object-fit: contain; background: #fff; border-radius: 6px; box-shadow: 0 4px 18px #000a; }
+.modale-lecon .nav-lecon { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 10px 0 4px; }
+.modale-lecon .num-page { min-width: 110px; color: var(--texte-doux); }
+.modale-lecon .memo-lecon { text-align: left; margin-top: 6px; }

@@ -15,6 +15,7 @@ RPG de grammaire pour la classe de 6e, joué en salle sur un réseau local (6 PC
 | `serveur.py` | Point d'entrée du serveur (Python 3, bibliothèque standard uniquement) |
 | `grimoire/` | Code du serveur, découpé en modules (voir `grimoire/__init__.py`) |
 | `web/` | Jeu et espace enseignant (HTML, CSS, JavaScript sans framework) |
+| `web/lecons/` | Leçons de la stèle du savoir : diapositives du cours en WebP, produites par `outils/lecons_pptx.py` |
 | `application/` | Application Electron : menu, hébergement, AppImage |
 | `donnees/contenu.json` | Contenu par défaut : cartes, lieux, questions |
 | `outils/` | Génération du contenu à partir des fichiers texte des points de grammaire |

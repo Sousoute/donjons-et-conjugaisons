@@ -277,7 +277,7 @@ Monde.init($("#canvas-monde"), {
       "Cette carte est encore scellée : ton professeur l'ouvrira quand la classe aura étudié cette leçon. En attendant, entraîne-toi sur les cartes ouvertes.");
   },
   onPnj(id) {
-    if (id === "memo") { const c = Monde.carteCourante(), cc = (ETAT.cartes || []).find(x => x.id === c.id) || c; afficherMessage("📜 " + (c.lecon || c.nom), c.memo, cc.memo_voix); return; }
+    if (id === "memo") { const c = Monde.carteCourante(), cc = (ETAT.cartes || []).find(x => x.id === c.id) || c; ouvrirLecon(cc); return; }
     if (id === "boutique") rendreBoutique();
     else if (id === "vestiaire") ouvrirVestiaire(false);
     else if (id === "grimoire") rendreGrimoire();
@@ -417,6 +417,53 @@ function afficherMessage(titre, texte, voixUrl) {
   ouvrirModale(); lireAuto(voixUrl);
 }
 
+/* ============================================================ LEÇON COMPLÈTE (stèle du savoir) */
+// Les diapositives du cours (outils/lecons_pptx.py) : une page par diapositive, flèches ◀ ▶ ou ← →.
+let indexLecons = null, toucheLecon = null;
+async function lecons() {
+  if (indexLecons) return indexLecons;
+  try { const r = await fetch("/lecons/index.json"); indexLecons = r.ok ? await r.json() : {}; }
+  catch (e) { indexLecons = {}; }
+  return indexLecons;
+}
+function fermerLecon() {
+  if (toucheLecon) { document.removeEventListener("keydown", toucheLecon, true); toucheLecon = null; }
+  Son.arreterVoix(); fermerModale();
+}
+async function ouvrirLecon(c) {
+  const L = (await lecons())[c.id];
+  if (!L || !L.pages || !L.pages.length) { afficherMessage("📜 " + (c.lecon || c.nom), c.memo, c.memo_voix); return; }
+  const n = L.pages.length, cle = "grimoire-lecon-" + (ETAT.eleve ? ETAT.eleve.id : "x") + "-" + c.id;
+  let i = parseInt(localStorage.getItem(cle) || "0", 10);
+  if (!(i >= 0 && i < n - 1)) i = 0;   // leçon finie la dernière fois : on repart du début
+  const url = p => "/lecons/" + c.id + "/" + p.f + "?v=" + p.v;
+  const box = $("#modale-contenu"); box.className = "panneau modale-contenu modale-lecon"; box.innerHTML = "";
+  const img = el("img", { class: "page-lecon", alt: "" }), num = el("span", { class: "num-page" });
+  const prec = el("button", { class: "btn secondaire", type: "button", "aria-label": "Page précédente", onclick: () => aller(i - 1) }, "◀ Précédente");
+  const suiv = el("button", { class: "btn principal", type: "button", onclick: () => (i >= n - 1 ? fermerLecon() : aller(i + 1)) });
+  const memo = c.memo ? el("details", { class: "memo-lecon" }, el("summary", {}, "📜 À retenir"), el("p", { class: "memo" }, boutonVoix(c.memo_voix), c.memo)) : null;
+  function aller(j) {
+    if (j < 0 || j >= n) return;
+    i = j; const p = L.pages[i];
+    img.src = url(p); img.alt = p.texte || ("Page " + (i + 1));
+    num.textContent = "Page " + (i + 1) + " / " + n;
+    prec.disabled = i === 0;
+    suiv.textContent = i >= n - 1 ? "✔ Fermer" : "Suivante ▶";
+    localStorage.setItem(cle, String(i));
+    if (i + 1 < n) new Image().src = url(L.pages[i + 1]);   // page suivante déjà prête
+  }
+  box.append(el("h2", {}, "📖 " + (L.titre || c.lecon || c.nom)), img,
+    el("div", { class: "nav-lecon" }, prec, num, suiv), memo);
+  toucheLecon = ev => {
+    if ($("#modale").classList.contains("cache")) return;
+    if (ev.key === "ArrowRight") { ev.preventDefault(); ev.stopPropagation(); aller(i + 1); }
+    else if (ev.key === "ArrowLeft") { ev.preventDefault(); ev.stopPropagation(); aller(i - 1); }
+    else if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); fermerLecon(); }
+  };
+  document.addEventListener("keydown", toucheLecon, true);
+  aller(i); ouvrirModale();
+}
+
 /* ============================================================ LECTURE À VOIX HAUTE */
 // 🔊 à côté d'un texte que l'enseignant a enregistré ; touche L pour l'écouter ; lecture automatique au choix de l'élève.
 const lectureAuto = () => !!(ETAT && ETAT.eleve && localStorage.getItem("grimoire-voix-" + ETAT.eleve.id) === "1");
@@ -476,6 +523,7 @@ function rendreListeZones() {
     el("h3", {}, (c.point ? "Point " + c.point + " — " + c.lecon + " · " : "") + c.nom),
     ouverte ? el("button", { class: "btn principal", onclick: () => { Monde.allerCarte(c.id); rendreCarte(false); } }, "➜ Voyager jusqu'ici")
       : el("p", { class: "aide" }, "🔒 Carte scellée : ton professeur l'ouvrira quand la classe aura étudié cette leçon."),
+    c.point ? el("button", { class: "btn secondaire", onclick: () => ouvrirLecon(c) }, "📖 Lire la leçon") : null,
     c.point ? el("details", {}, el("summary", {}, "📜 Mémo de la leçon"), el("p", { class: "memo" }, boutonVoix(c.memo_voix), c.memo)) : null,
     chemin);
   regions.append(el("div", { class: "monde-carte" }, grille, detail));
@@ -574,6 +622,7 @@ function confirmerCombat(z) {
 }
 function ouvrirModale() { Monde.arreter(); $("#modale").classList.remove("cache"); }
 function fermerModale() {
+  if (toucheLecon) { document.removeEventListener("keydown", toucheLecon, true); toucheLecon = null; }
   $("#modale").classList.add("cache");
   if ($("#ecran-monde").classList.contains("actif")) Monde.demarrer();
 }
