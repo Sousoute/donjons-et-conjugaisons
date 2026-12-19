@@ -745,62 +745,182 @@ const Decor = (function () {
   }
 
   /* ------------------------------------------------------------------ fond d'arène (combat) */
-  function peindreArene(cv, biome, boss) {
-    const u = Object.assign({ nom: biome }, univers(biome)), w = cv.width, h = cv.height, c = cv.getContext("2d");
-    c.imageSmoothingEnabled = false;
-    const sol = h * 0.62, rnd = mulberry32(biome.length * 999 + (boss ? 7 : 0));
-    const ciel = { neige: ["#0e1a34", "#2a4a74"], desert: ["#2a1020", "#c0602a"], volcan: ["#1a0402", "#6a1406"], archipel: ["#0a1a3a", "#2a6a9a"],
-      enchante: ["#10061e", "#3a1a5e"], jardin: ["#1e0e26", "#6a3a5a"], automne: ["#1a0a06", "#6a2e10"], cimetiere: ["#06050e", "#1e1a34"],
-      citadelle: ["#08080e", "#22263a"], lande: ["#120e18", "#3a3046"], montagne: ["#0a1020", "#3a4a66"], marais: ["#060e08", "#1e2e1a"],
-      lac: ["#06101e", "#1a3a4e"], ruines: ["#120a04", "#4a3018"], foret: ["#040a06", "#12261a"], village: ["#080c1e", "#22304e"] }[biome] || ["#080c1e", "#22304e"];
-    let g = c.createLinearGradient(0, 0, 0, sol);
-    g.addColorStop(0, boss ? "#120202" : ciel[0]); g.addColorStop(1, boss ? teinte(ciel[1], -0.2) : ciel[1]);
-    c.fillStyle = g; c.fillRect(0, 0, w, sol);
-    // astre
-    c.fillStyle = biome === "desert" || biome === "volcan" ? "#ffb060" : "#e8ecff"; c.globalAlpha = 0.85;
-    c.beginPath(); c.arc(w * 0.78, sol * 0.28, Math.max(10, h * 0.06), 0, Math.PI * 2); c.fill(); c.globalAlpha = 1;
-    for (let i = 0; i < 40; i++) { c.fillStyle = "rgba(255,255,255," + (0.2 + rnd() * 0.5) + ")"; c.fillRect(rnd() * w | 0, rnd() * sol * 0.6 | 0, 2, 2); }
-    // silhouettes lointaines (deux plans)
-    const plan = (base, ampl, col, forme) => {
-      c.fillStyle = col; c.beginPath(); c.moveTo(0, sol);
-      for (let x = 0; x <= w; x += 4) {
-        let y;
-        if (forme === "pics") y = base - Math.abs(((x * 0.013 + rnd() * 0.02) % 2) - 1) * ampl;
-        else if (forme === "sapins") y = base - ((x / 4) % 7 < 3.5 ? ((x / 4) % 7) : 7 - ((x / 4) % 7)) * ampl / 3.5 - Math.sin(x * 0.01) * ampl * 0.3;
-        else if (forme === "chateau") y = base - (Math.floor(x / 40) % 4 === 1 ? ampl * 1.6 : ampl * 0.6) - ((x % 12) < 6 ? 6 : 0);
-        else if (forme === "tombes") y = base - ((x % 50) < 10 ? ampl * 0.6 : 0) - Math.sin(x * 0.02) * ampl * 0.2;
-        else if (forme === "iles") y = base - Math.max(0, Math.sin(x * 0.01 + 1) * ampl);
-        else y = base - (Math.sin(x * 0.008 + base) * 0.5 + Math.sin(x * 0.021) * 0.3 + 0.5) * ampl;
-        c.lineTo(x, y);
-      }
-      c.lineTo(w, sol); c.closePath(); c.fill();
+  /* ------------------------------------------------------------------ décor de l'arène
+     Scène vue de face, en perspective : ciel, horizon, sol qui fuit vers un point, éléments
+     propres à la carte (arbres, piliers, pics, tombes…) qui encadrent l'arène, puis brume.
+     Peinte en basse résolution puis agrandie sans lissage : même rendu « pixel » que les cartes. */
+  const CIEL = { neige: ["#0e1a34", "#2a4a74"], desert: ["#2a1020", "#c0602a"], volcan: ["#1a0402", "#6a1406"], archipel: ["#0a1a3a", "#2a6a9a"],
+    enchante: ["#10061e", "#3a1a5e"], jardin: ["#1e0e26", "#6a3a5a"], automne: ["#1a0a06", "#6a2e10"], cimetiere: ["#06050e", "#1e1a34"],
+    citadelle: ["#08080e", "#22263a"], lande: ["#120e18", "#3a3046"], montagne: ["#0a1020", "#3a4a66"], marais: ["#060e08", "#1e2e1a"],
+    lac: ["#06101e", "#1a3a4e"], ruines: ["#120a04", "#4a3018"], foret: ["#040a06", "#12261a"], village: ["#080c1e", "#22304e"] };
+  // éléments qui bordent l'arène, du plus fréquent au plus rare
+  const BORDS = { village: ["arbre", "arbre", "rocher"], foret: ["arbre"], montagne: ["pic", "pic", "rocher"], ruines: ["pilierCasse", "pilierCasse", "rocher"],
+    marais: ["arbreMort", "arbre", "arbreMort"], neige: ["sapinNeige", "pic", "sapinNeige"], cimetiere: ["tombe", "croix", "arbreMort"],
+    lac: ["arbre", "rocher"], enchante: ["arbre", "champignon", "arbre"], jardin: ["haie", "colonne", "haie"], desert: ["cactus", "rocher", "cactus"],
+    archipel: ["palmier", "rocher"], volcan: ["pic", "pic", "rocher"], lande: ["menhir", "rocher", "menhir"], automne: ["arbre"], citadelle: ["pilier"] };
+  const LIQ_ARENE = { archipel: "mer", lac: "eau", marais: "marais", volcan: "lave", neige: "glace" };
+
+  function peindreArene(cv, biome, boss, opts) {
+    const u = Object.assign({ nom: biome }, univers(biome)), w = cv.width, h = cv.height;
+    const P = h >= 330 ? 3 : 2, W = Math.ceil(w / P), H = Math.ceil(h / P);
+    const b = document.createElement("canvas"); b.width = W; b.height = H;
+    const c = b.getContext("2d"); c.imageSmoothingEnabled = false;
+    const rnd = mulberry32(biome.length * 999 + (boss ? 7 : 0));
+    const hz = Math.round(H * 0.4), vx = Math.round(W * ((opts && opts.fuite) || 0.5));
+    const ciel = CIEL[biome] || CIEL.village, sombre = boss ? 0.82 : 1;
+    const R = (x, y, l, ht, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), Math.max(1, Math.round(l)), Math.max(1, Math.round(ht))); };
+    // triangle plein, rangée par rangée (bords nets)
+    const tri = (x, yb, l, ht, col, col2) => {
+      for (let r = 0; r < ht; r++) { const lr = l * (r + 1) / ht; R(x - lr / 2, yb - ht + r, lr, 1, col); if (col2) R(x, yb - ht + r, lr / 2, 1, col2); }
     };
-    const forme = { montagne: "pics", neige: "pics", volcan: "pics", foret: "sapins", automne: "sapins", enchante: "sapins", village: "sapins", marais: "sapins",
-      citadelle: "chateau", ruines: "chateau", cimetiere: "tombes", archipel: "iles", lac: "iles" }[biome] || "dunes";
-    plan(sol - h * 0.05, h * 0.22, teinte(ciel[1], -0.35), forme);
-    plan(sol, h * 0.14, teinte(ciel[0], 0.05), forme === "chateau" ? "pics" : forme);
-    if (biome === "volcan") { c.fillStyle = "#ff5010"; c.globalAlpha = 0.5; c.fillRect(w * 0.18, sol - h * 0.24, 6, h * 0.12); c.globalAlpha = 1; }
-    // sol de l'arène : la texture du biome en perspective
-    const S = u.sol.map(rgb);
-    const img = c.getImageData(0, sol | 0, w, h - (sol | 0)), d = img.data, hh = h - (sol | 0);
-    for (let y = 0; y < hh; y++) {
-      const prof = 0.25 + 0.75 * y / hh;
-      for (let x = 0; x < w; x++) {
-        const n = bruit(x / (30 * prof + 6), y / (8 * prof + 3), 5);
-        const col = S[Math.max(0, Math.min(2, Math.floor(n * 2.9 + bayer(x >> 1, y >> 1) - 0.45)))];
-        const k = (y * w + x) * 4, f = 0.55 + 0.45 * prof;
+
+    // ---- ciel
+    let g = c.createLinearGradient(0, 0, 0, hz);
+    g.addColorStop(0, boss ? teinte(ciel[0], -0.4) : ciel[0]); g.addColorStop(1, boss ? teinte(ciel[1], -0.2) : ciel[1]);
+    c.fillStyle = g; c.fillRect(0, 0, W, hz + 1);
+    for (let i = 0; i < 50; i++) R(rnd() * W, rnd() * hz * 0.7, 1, 1, "rgba(255,255,255," + (0.15 + rnd() * 0.5) + ")");
+    c.fillStyle = biome === "desert" || biome === "volcan" ? "#ffb060" : "#e8ecff"; c.globalAlpha = 0.8;
+    c.beginPath(); c.arc(W * 0.8, hz * 0.3, Math.max(4, H * 0.05), 0, Math.PI * 2); c.fill(); c.globalAlpha = 1;
+    // silhouettes lointaines
+    const forme = { montagne: "pics", neige: "pics", volcan: "pics", citadelle: "chateau", ruines: "chateau", archipel: "plat", lac: "plat" }[biome] || "collines";
+    [[0.16, teinte(ciel[1], -0.45)], [0.08, teinte(ciel[0], 0.08)]].forEach(([amp, col], k) => {
+      c.fillStyle = col; c.beginPath(); c.moveTo(0, hz);
+      for (let x = 0; x <= W; x += 2) {
+        let y;
+        if (forme === "pics") y = Math.abs(((x * 0.025 + k * 0.7 + rnd() * 0.03) % 2) - 1) * H * amp * 1.3;
+        else if (forme === "chateau") y = (Math.floor((x + k * 17) / 14) % 5 === 2 ? H * amp * 1.6 : H * amp * 0.5) + ((x % 6) < 3 ? 2 : 0);
+        else if (forme === "plat") y = Math.max(0, Math.sin(x * 0.03 + k * 2)) * H * amp * 0.5;
+        else y = (Math.sin(x * 0.02 + k * 3) * 0.5 + Math.sin(x * 0.053) * 0.3 + 0.6) * H * amp;
+        c.lineTo(x, hz - y);
+      }
+      c.lineTo(W, hz); c.closePath(); c.fill();
+    });
+    if (biome === "volcan") { R(W * 0.2, hz - H * 0.2, 2, H * 0.1, "#ff5010"); R(W * 0.2 - 1, hz - H * 0.21, 4, 2, "#ffb040"); }
+
+    // ---- sol en perspective : chemin au centre, liquide sur les côtés si la carte en a
+    const S = u.sol.map(rgb), CH = (u.chemin || u.sol).map(rgb), liq = LIQ_ARENE[biome] && LIQ[LIQ_ARENE[biome]];
+    const LQ = liq && liq.fond.map(rgb), pave = u.deco === "dalles" || u.deco === "dallesMousse";
+    const img = c.getImageData(0, hz, W, H - hz), d = img.data;
+    for (let y = 0; y < H - hz; y++) {
+      const t = (y + 1) / (H - hz), z = 1 / (t + 0.03), f = (0.35 + 0.65 * t) * sombre;
+      const demiChemin = W * (0.03 + 0.2 * t);
+      for (let x = 0; x < W; x++) {
+        const dx = x - vx, uu = dx / W * z * 5, vv = z * 1.6;
+        let col;
+        if (liq && Math.abs(dx) > (dx < 0 ? vx : W - vx) * (0.3 + 0.5 * t)) {
+          const n = bruit(uu * 1.5, vv * 3 + (dx > 0 ? 40 : 0), 31);
+          col = LQ[Math.max(0, Math.min(2, Math.floor(n * 2.8 + bayer(x, y) - 0.4)))];
+        } else if (Math.abs(dx) < demiChemin) {
+          if (pave) {   // dalles : joints sombres
+            const gx = uu * 2.2, gy = vv * 2.2 + (Math.floor(uu * 2.2) & 1) * 0.5;
+            const joint = (gx - Math.floor(gx)) < 0.08 || (gy - Math.floor(gy)) < 0.1;
+            col = joint ? CH[2] : CH[hash2(Math.floor(gx), Math.floor(gy), 5) < 0.5 ? 0 : 1];
+          } else { const n = bruit(uu * 3, vv * 3, 12); col = CH[Math.max(0, Math.min(2, Math.floor(n * 2.9 + bayer(x, y) - 0.45)))]; }
+          if (Math.abs(dx) > demiChemin - 1) col = CH[2];
+        } else {
+          const n = bruit(uu * 2, vv * 2, 5) * 0.7 + bruit(uu * 7, vv * 7, 6) * 0.3;
+          col = S[Math.max(0, Math.min(2, Math.floor(n * 2.9 + bayer(x, y) - 0.45)))];
+        }
+        const k = (y * W + x) * 4;
         d[k] = col[0] * f; d[k + 1] = col[1] * f; d[k + 2] = col[2] * f; d[k + 3] = 255;
       }
     }
-    c.putImageData(img, 0, sol | 0);
-    if (u.liq === "lave" || u.liq === "mer" || u.liq === "glace") {
-      const L = LIQ[u.liq]; c.fillStyle = L.fond[1]; c.fillRect(0, sol, w, 6); c.fillStyle = L.ecume; c.globalAlpha = 0.6; c.fillRect(0, sol + 6, w, 2); c.globalAlpha = 1;
+    c.putImageData(img, 0, hz);
+    if (liq) { c.globalAlpha = 0.5; for (let i = 0; i < 50; i++) { const t = rnd(), y = hz + t * (H - hz), s = rnd() < 0.5 ? -1 : 1, m = s < 0 ? vx : W - vx, x = vx + s * m * (0.34 + 0.5 * t + rnd() * 0.5); R(x, y, 2 + t * 6, 1, liq.ecume); } c.globalAlpha = 1; }
+
+    // ---- éléments qui encadrent l'arène, du fond vers l'avant
+    const F = u.feuille, PI = u.pierre, TR = u.tronc;
+    const EL = {
+      arbre(x, yb, s) {
+        R(x - 1.5 * s, yb - 12 * s, 3 * s, 12 * s, teinte(TR, -0.2));
+        [[22, 0], [17, 9], [12, 17]].forEach(([l, o], i) => tri(x, yb - 8 * s - o * s, l * s, 12 * s, F[i], F[i + 1]));
+        if (biome === "enchante") for (let i = 0; i < 4; i++) R(x + (rnd() - 0.5) * 16 * s, yb - (10 + rnd() * 22) * s, Math.max(1, s), Math.max(1, s), "#d8b0ff");
+        if (biome === "marais") for (let i = 0; i < 3; i++) R(x + (rnd() - 0.5) * 18 * s, yb - 18 * s, Math.max(1, s * 0.6), 8 * s, "#4a5a2a");
+      },
+      sapinNeige(x, yb, s) { EL.arbre(x, yb, s); tri(x, yb - 25 * s - 12 * s + 5 * s, 7 * s, 5 * s, "#e8f0f8"); R(x - 9 * s, yb - 8 * s - 1, 18 * s, Math.max(1, s), "#dfe8f4"); },
+      arbreMort(x, yb, s) {
+        const T = teinte(TR, -0.35); R(x - s, yb - 26 * s, 2.5 * s, 26 * s, T);
+        [[-1, 18, 8], [1, 14, 9], [-1, 9, 6], [1, 22, 5]].forEach(([sg, y0, l]) => { for (let i = 0; i < l; i++) R(x + sg * i * s, yb - (y0 + i * 0.6) * s, Math.max(1, s), Math.max(1, s), T); });
+      },
+      pilier(x, yb, s) {
+        const l = 9 * s, top = Math.min(yb - 50 * s, -2);
+        R(x - l / 2, top, l, yb - top, PI[0]); R(x + l / 4, top, l / 4, yb - top, PI[1]);
+        for (let y = yb - 4 * s; y > top; y -= 5 * s) R(x - l / 2, y, l, Math.max(1, s * 0.5), PI[1]);
+        R(x - l * 0.7, yb - 3 * s, l * 1.4, 3 * s, PI[1]);
+        // bannière et torche
+        const ban = u.chemin ? u.chemin[1] : "#7a1a1a"; R(x - 3 * s, yb - 46 * s, 6 * s, 16 * s, ban); tri(x, yb - 26 * s, 6 * s, 4 * s, ban);
+        R(x - 3 * s, yb - 44 * s, 6 * s, Math.max(1, s * 0.6), "#d8b040");
+        torches.push([x + (x < vx ? 1 : -1) * l * 0.7, yb - 24 * s, s]);
+      },
+      pilierCasse(x, yb, s) {
+        const l = 9 * s, ht = (22 + rnd() * 22) * s;
+        R(x - l / 2, yb - ht, l, ht, PI[0]); R(x + l / 4, yb - ht, l / 4, ht, PI[1]);
+        for (let i = 0; i < 4; i++) R(x - l / 2 + rnd() * l, yb - ht - rnd() * 3 * s, 2 * s, 3 * s, PI[0]);
+        R(x - l * 0.7, yb - 3 * s, l * 1.4, 3 * s, PI[1]);
+        for (let i = 0; i < 3; i++) R(x - l / 2 + rnd() * l, yb - rnd() * ht, 2 * s, Math.max(1, s), F[2]);
+      },
+      colonne(x, yb, s) { const l = 6 * s; R(x - l / 2, yb - 30 * s, l, 30 * s, "#d8d0c0"); R(x + l / 6, yb - 30 * s, l / 3, 30 * s, "#a8a090"); R(x - l * 0.8, yb - 33 * s, l * 1.6, 3 * s, "#e8e0d0"); },
+      pic(x, yb, s) {
+        const neige = biome === "neige", lave = biome === "volcan";
+        tri(x, yb, 22 * s, 36 * s, neige ? "#8a9ab4" : PI[1], neige ? "#b8c8dc" : PI[0]);
+        if (neige) tri(x, yb - 26 * s, 7 * s, 10 * s, "#f0f6ff");
+        if (lave) for (let i = 0; i < 6; i++) R(x - 3 * s + rnd() * 6 * s, yb - rnd() * 28 * s, Math.max(1, s * 0.6), 3 * s, "#ff6010");
+      },
+      rocher(x, yb, s) { const l = (8 + rnd() * 6) * s; R(x - l / 2, yb - 6 * s, l, 6 * s, PI[1]); R(x - l / 2 + s, yb - 9 * s, l - 3 * s, 3 * s, PI[0]); R(x - l / 4, yb - 10 * s, l / 3, 2 * s, teinte(PI[0], 0.2)); },
+      tombe(x, yb, s) { R(x - 4 * s, yb - 11 * s, 8 * s, 11 * s, PI[1]); R(x - 3 * s, yb - 13 * s, 6 * s, 2 * s, PI[1]); R(x - 3 * s, yb - 11 * s, 5 * s, 10 * s, PI[0]); R(x - 2 * s, yb - 8 * s, 3 * s, Math.max(1, s * 0.5), PI[1]); },
+      croix(x, yb, s) { R(x - s, yb - 16 * s, 2 * s, 16 * s, PI[0]); R(x - 4 * s, yb - 12 * s, 8 * s, 2 * s, PI[0]); },
+      champignon(x, yb, s) { R(x - s, yb - 8 * s, 2.5 * s, 8 * s, "#d8c8e8"); R(x - 6 * s, yb - 12 * s, 12 * s, 4 * s, "#8a3ac0"); R(x - 4 * s, yb - 14 * s, 8 * s, 2 * s, "#b05ae0"); R(x - 3 * s, yb - 11 * s, Math.max(1, s), Math.max(1, s), "#ffe0ff"); },
+      haie(x, yb, s) { R(x - 9 * s, yb - 9 * s, 18 * s, 9 * s, F[1]); R(x - 8 * s, yb - 11 * s, 16 * s, 2 * s, F[2]); for (let i = 0; i < 5; i++) R(x - 8 * s + rnd() * 16 * s, yb - rnd() * 10 * s, Math.max(1, s), Math.max(1, s), rnd() < 0.5 ? "#f090b0" : "#fff0a0"); },
+      cactus(x, yb, s) { const V = "#3a7a2a"; R(x - 2 * s, yb - 20 * s, 4 * s, 20 * s, V); R(x - 6 * s, yb - 13 * s, 2 * s, 6 * s, V); R(x - 6 * s, yb - 9 * s, 4 * s, 2 * s, V); R(x + 4 * s, yb - 16 * s, 2 * s, 6 * s, V); R(x + 2 * s, yb - 12 * s, 4 * s, 2 * s, V); R(x, yb - 20 * s, s, 20 * s, "#5a9a3a"); },
+      palmier(x, yb, s) {
+        for (let i = 0; i < 24; i++) R(x + Math.sin(i / 10) * 4 * s, yb - i * s, 2.5 * s, s + 1, TR);
+        const cx = x + Math.sin(2.4) * 4 * s, cy = yb - 24 * s;
+        [[-1, 0], [1, 0], [-1, 1], [1, 1], [0, -1]].forEach(([sx, sy]) => { for (let i = 0; i < 10; i++) R(cx + sx * i * s, cy + (sy * i * 0.3 + (i * i) * 0.06) * s, Math.max(1, s * 1.5), Math.max(1, s), F[2]); });
+      },
+      menhir(x, yb, s) { R(x - 3 * s, yb - 22 * s, 6 * s, 22 * s, PI[0]); R(x - 2 * s, yb - 25 * s, 4 * s, 3 * s, PI[0]); R(x + s, yb - 22 * s, 2 * s, 22 * s, PI[1]); },
+    };
+    const torches = [], types = BORDS[biome] || BORDS.village, N = 7;
+    for (let i = 0; i < N; i++) {
+      const t = 0.07 + i * 0.148, yb = hz + t * (H - hz), s = (0.22 + 1.5 * t) * H / 140;
+      for (const cote of [-1, 1]) {
+        const ecart = (cote < 0 ? vx : W - vx) * (0.16 + 0.8 * t) * (0.94 + rnd() * 0.1);
+        const type = types[Math.floor(rnd() * types.length)];
+        EL[type](vx + cote * ecart, yb, s);
+      }
     }
-    g = c.createLinearGradient(0, sol - 30, 0, sol + 20);
-    g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,.35)");
-    c.fillStyle = g; c.fillRect(0, sol - 30, w, 50);
-    if (boss) { g = c.createRadialGradient(w * 0.75, sol, 10, w * 0.75, sol, w * 0.5); g.addColorStop(0, "rgba(200,20,10,.35)"); g.addColorStop(1, "rgba(200,20,10,0)"); c.fillStyle = g; c.fillRect(0, 0, w, h); }
-    return { sol, meteo: u.meteo, teinte: u.teinte, poussiere: u.poussiere };
+
+    // ---- brume au ras du sol, plus épaisse sur les cartes brumeuses
+    const fog = (u.brume || "150,150,170").split(",").map(Number), fa = (u.brumeA || 0.04) * 2.4 + 0.12 + (boss ? 0.05 : 0);
+    const im2 = c.getImageData(0, 0, W, H), d2 = im2.data;
+    for (let y = 0; y < H; y++) {
+      const bande = Math.max(0, 1 - Math.abs(y - hz) / (H * 0.22)) + Math.max(0, (y - H * 0.7) / (H * 0.3)) * 0.6;
+      if (bande <= 0) continue;
+      for (let x = 0; x < W; x++) {
+        const n = bruit(x / 34 + y * 0.01, y / 7, 77) * 0.65 + bruit(x / 11, y / 4, 78) * 0.35;
+        let a = Math.max(0, n - 0.3) * bande * fa * 2.2;
+        a = Math.round((a + (bayer(x, y) - 0.5) * 0.12) * 6) / 6;
+        if (a <= 0) continue; a = Math.min(0.75, a);
+        const k = (y * W + x) * 4;
+        d2[k] += (fog[0] - d2[k]) * a; d2[k + 1] += (fog[1] - d2[k + 1]) * a; d2[k + 2] += (fog[2] - d2[k + 2]) * a;
+      }
+    }
+    c.putImageData(im2, 0, 0);
+
+    // ---- agrandissement, lumières et vignette (pleine résolution)
+    const cc = cv.getContext("2d"); cc.imageSmoothingEnabled = false;
+    cc.clearRect(0, 0, w, h); cc.drawImage(b, 0, 0, W * P, H * P);
+    cc.globalCompositeOperation = "lighter";
+    for (const [x, y, s] of torches) {
+      const X = x * P, Y = y * P, rr = 40 * s * P / 2;
+      const gt = cc.createRadialGradient(X, Y, 2, X, Y, rr); gt.addColorStop(0, "rgba(255,150,50,.45)"); gt.addColorStop(1, "rgba(255,150,50,0)");
+      cc.fillStyle = gt; cc.fillRect(X - rr, Y - rr, 2 * rr, 2 * rr);
+      cc.fillStyle = "#ffd070"; cc.fillRect(X - s * P, Y - 3 * s * P, 2 * s * P, 3 * s * P);
+    }
+    cc.globalCompositeOperation = "source-over";
+    if (boss) { const bx = vx * P, by = hz * P + (h - hz * P) * 0.5; g = cc.createRadialGradient(bx, by, 10, bx, by, w * 0.45); g.addColorStop(0, "rgba(200,20,10,.2)"); g.addColorStop(1, "rgba(200,20,10,0)"); cc.fillStyle = g; cc.fillRect(0, 0, w, h); }
+    g = cc.createRadialGradient(w / 2, h * 0.55, Math.min(w, h) * 0.35, w / 2, h * 0.55, Math.max(w, h) * 0.75);
+    g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,.6)"); cc.fillStyle = g; cc.fillRect(0, 0, w, h);
+    return { sol: hz * P, meteo: u.meteo, teinte: u.teinte, poussiere: u.poussiere };
   }
 
   return { TUILES: TU, OBJETS, univers, peindre, lumieres, animerLiquides, flamme, creerMeteo, peindreArene, lueur, hash2, bruit };

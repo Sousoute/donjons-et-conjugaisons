@@ -1,9 +1,15 @@
-# Donjons et Conjugaisons — guide de l'enseignant (version 2.11.1)
+# Donjons et Conjugaisons — guide de l'enseignant (version 2.12.0)
 
 > Ancien nom : « La Quête du Grimoire ». Le dossier de données garde son nom d'origine (`quete-du-grimoire`) : la progression des élèves est conservée.
 
 RPG de classe pour réviser la grammaire (niveau 6e).
 Le jeu se présente comme une **application unique (AppImage)**, la même sur les 6 PC. Aucune connexion Internet n'est nécessaire.
+
+### Nouveautés de la version 2.12
+
+- **Combats de boss vus par-dessus l'épaule** : le héros est de dos, en bas à gauche, face au boss, plus grand, au centre de l'arène. Le héros bondit vers le boss pour frapper ; le boss fond sur le joueur pour attaquer. L'arène est plus haute pendant ces combats, sans jamais masquer la question ni la correction (vérifié en 1280×720, 1366×768 et 1920×1080).
+- **Le décor des combats reprend celui de la carte**, pour tous les combats : sapins de la forêt, piliers et torches de la citadelle, pics enneigés, mer et palmiers de l'archipel, coulées de lave, tombes, cactus… avec la brume et la météo de la carte.
+- Une image de boss que vous avez importée n'est jamais retournée ; les boss dessinés par le jeu sont tournés vers le héros.
 
 ### Nouveautés de la version 2.11.1
 
@@ -82,7 +88,7 @@ Version de fiabilité : presque rien ne change à l'écran, mais des défauts r�
 
 ## 1. Installation sur chacun des 6 PC (2 minutes par poste)
 
-Un seul fichier est nécessaire : `Donjons-et-Conjugaisons-2.11.1.AppImage` (page « Releases » du dépôt GitHub, ou clé USB).
+Un seul fichier est nécessaire : `Donjons-et-Conjugaisons-2.12.0.AppImage` (page « Releases » du dépôt GitHub, ou clé USB).
 
 Sur chaque PC :
 1. Copiez le fichier dans un dossier, par exemple `~/Téléchargements`.
@@ -379,6 +385,8 @@ qcm | Choisis la bonne forme : « des épées … » | tranchantes | tranchant ;
 
 Monstres possibles : slime, chauvesouris, golem, spectre, araignee, loup, dragon, livre.
 Après modification : `python3 outils/generer_contenu.py`, qui vérifie chaque ligne et réécrit `donnees/contenu.json`. Ensuite, il faut reconstruire l'AppImage (§ 9). Pour une retouche ponctuelle, l'onglet Contenu suffit et ne demande rien de tout cela.
+
+**Mise à jour depuis la 2.11** : double-cliquez sur le nouveau fichier (§ 1), sur chaque poste. Rien à convertir.
 
 **Mise à jour depuis la 2.11.0** : double-cliquez sur le nouveau fichier (§ 1). L'ancienne installation, y compris celle faite par `installer.sh`, est remplacée automatiquement.
 

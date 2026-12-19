@@ -158,6 +158,9 @@ h3 { color: var(--or); }
 .arene::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 60%, transparent 40%, #000c 100%); }
 .arene.donjon-sombre { background: linear-gradient(#0b0812 0%, #1a1226 45%, #1f1814 46%, #0d0a08 100%); }
 .arene.boss-fond { background: linear-gradient(#120303 0%, #3a0b0b 45%, #241310 46%, #0d0605 100%); }
+/* boss : vue par-dessus l'épaule, arène plus haute, barres de vie en haut */
+.arene.vue-boss { height: clamp(290px, calc(100vh - 410px), 520px); align-items: start; }
+.arene.vue-boss .combattant canvas { display: none; }
 .combattant { text-align: center; position: relative; z-index: 1; }
 .combattant canvas { display: block; margin: 0 auto; filter: drop-shadow(0 6px 4px #000); }
 .heros canvas { width: 160px; height: 200px; }

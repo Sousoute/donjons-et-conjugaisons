@@ -853,7 +853,7 @@ async function lancerCombat(z) {
   $("#c-nom-monstre").textContent = z.monstre.nom;
   $("#c-zone").textContent = z.nom;
   const arene = $("#arene");
-  arene.className = "arene " + (z.type === "boss" || z.type === "boss_lecon" ? "boss-fond" : z.type === "gardien" ? "" : "donjon-sombre");
+  arene.className = "arene " + (z.type === "boss" || z.type === "boss_lecon" ? "boss-fond vue-boss" : z.type === "gardien" ? "" : "donjon-sombre");
   montrer("combat");
   const carte = ETAT.cartes.find(c => c.id === (z.carte || "village"));
   Arene.demarrer(z, carte ? carte.biome : "village", h.avatar, ETAT.palettes);
