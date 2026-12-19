@@ -26,3 +26,13 @@ cd application
 npm install
 npx electron-builder --linux AppImage
 ```
+
+## Publier une nouvelle version
+
+Les releases sont publiées **automatiquement par GitHub** (`.github/workflows/release.yml`) :
+
+1. changer le numéro de version dans `application/package.json` et dans `serveur.py` (`VERSION_JEU`) ;
+2. ajouter une section « ### Nouveautés de la version X » en tête de `LISEZMOI.md` ;
+3. envoyer sur `main`.
+
+GitHub lance les tests, construit l'AppImage et publie la release `vX` avec ses notes, l'AppImage, `installer.sh` et `icone.png`. À chaque envoi, les tests tournent ; une release n'est créée que si sa version n'existe pas encore.
