@@ -4,7 +4,7 @@ FIX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures")
 tmp = tempfile.mkdtemp(); shutil.copytree(src, tmp + "/g", ignore=shutil.ignore_patterns("node_modules","dist","distribution",".git","tests","*.zip","eleves.json","config.json","journal.jsonl","application","distribution","*.zip","medias","sons"))
 sys.path.insert(0, tmp + "/g"); os.chdir(tmp + "/g")
 import serveur as S
-S.ETAT = S.Etat(); S.ETAT.config["punition"]["delai_min_reponse_s"] = 0
+S.partage.ETAT = S.Etat(); S.partage.ETAT.config["punition"]["delai_min_reponse_s"] = 0
 srv = S.ThreadingHTTPServer(("127.0.0.1", 8799), S.Gestionnaire)
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 def call(p, d=None, j=None, brut=False):
@@ -45,8 +45,8 @@ lignes = b.decode("utf-8-sig").splitlines()
 print("CSV B :", lignes[0].split(";")[:5], [l.split(";")[:2] for l in lignes[1:]], "|", h["Content-Disposition"])
 b, h = call("/api/prof/export.csv?jeton=" + tp, brut=True); print("CSV tous :", len(b.decode("utf-8-sig").splitlines()) - 1, "élèves")
 # remise à zéro de la classe B seulement
-S.ETAT.eleves["eleves"][ines["id"]]["xp"] = 50; S.ETAT.eleves["eleves"][leaA["id"]]["xp"] = 70
-print("RAZ B :", call("/api/prof/eleves/remise_a_zero", {"id": "*", "groupe": B}, tp), "| xp Inès", S.ETAT.eleves["eleves"][ines["id"]]["xp"], "groupe gardé", S.ETAT.eleves["eleves"][ines["id"]].get("groupe") == B, "| xp Léa A", S.ETAT.eleves["eleves"][leaA["id"]]["xp"])
+S.partage.ETAT.eleves["eleves"][ines["id"]]["xp"] = 50; S.partage.ETAT.eleves["eleves"][leaA["id"]]["xp"] = 70
+print("RAZ B :", call("/api/prof/eleves/remise_a_zero", {"id": "*", "groupe": B}, tp), "| xp Inès", S.partage.ETAT.eleves["eleves"][ines["id"]]["xp"], "groupe gardé", S.partage.ETAT.eleves["eleves"][ines["id"]].get("groupe") == B, "| xp Léa A", S.partage.ETAT.eleves["eleves"][leaA["id"]]["xp"])
 print("renommer :", call("/api/prof/groupes/renommer", {"id": A, "nom": "6e B"}, tp), call("/api/prof/groupes/renommer", {"id": A, "nom": "6e Azur"}, tp))
 print("supprimer A :", call("/api/prof/groupes/supprimer", {"id": A}, tp))
 E = call("/api/prof/etat", None, tp)

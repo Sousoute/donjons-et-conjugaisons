@@ -26,6 +26,13 @@
         "to": "serveur/serveur.py"
       },
       {
+        "from": "../grimoire",
+        "to": "serveur/grimoire",
+        "filter": [
+          "**/*.py"
+        ]
+      },
+      {
         "from": "../web",
         "to": "serveur/web"
       },

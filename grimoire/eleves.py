@@ -1,0 +1,214 @@
+"""Élèves, classes et progression : ce que voit un élève de son état."""
+import random
+import re
+import secrets
+
+from . import partage
+from .cartes import CARTES, TEXTES_CARTE, carte_de, cartes_def
+from .medias import url_voix
+from .catalogue import (AVATAR_DEFAUT, CATALOGUE, CLASSES_HEROS, PALETTES, PRIX_POTION, TAUX_COFFRES,
+    pool_coffres, restants_coffres)
+from .config import VERSION_JEU
+from .grammaire import CLASSES
+from .outils import ErreurAPI, aujourdhui, maintenant, norm
+from .village import village_public
+
+# --------------------------------------------------------------------------
+#  Logique élève
+# --------------------------------------------------------------------------
+def nouvel_eleve(pseudo):
+    return {"id": secrets.token_hex(4), "pseudo": pseudo, "pin": "%04d" % random.randint(0, 9999),
+            "cree": aujourdhui(), "heros": None, "xp": 0, "or": 0, "potions": 0, "achats": [],
+            "zones": {}, "leitner": {}, "notions": {}, "serie_defaites": 0, "village": [], "bonus_tentatives": {},
+            "stats": {"rep": 0, "ok": 0, "sur": 0, "sur_faux": 0, "hes": 0, "hes_ok": 0}}
+
+
+ID_PROF = "prof"
+
+
+def profil_prof():
+    """Profil de jeu de l'enseignant : hors liste des élèves, toutes cartes ouvertes, sans délai ni limite de tentatives,
+    réponses non comptées dans les statistiques ni dans le raid."""
+    e = partage.ETAT.eleves.get("prof")
+    if not e:
+        e = nouvel_eleve("Professeur")
+        e.update({"id": ID_PROF, "pin": "", "prof": True})
+        partage.ETAT.eleves["prof"] = e
+        partage.ETAT.sauver_eleves()
+    return e
+
+
+def est_prof(e):
+    return bool(e and e.get("prof"))
+
+def cartes_publiques(e=None, prof=False):
+    mus = partage.ETAT.config.get("musiques_cartes") or {}
+    defauts = {c["id"]: c for c in CARTES}
+    res = []
+    for c in cartes_def():
+        d = dict(c, ouverte=partage.ETAT.carte_ouverte(c["id"], e), musique=mus.get(c["id"]), memo_voix=url_voix(c.get("memo")))
+        if prof:
+            d["defaut"] = {k: defauts[c["id"]].get(k, "") for k in TEXTES_CARTE}
+        res.append(d)
+    return res
+
+
+def eleves_du_groupe(gid):
+    """gid : None ou "*" = tous les élèves ; "" = élèves sans classe ; sinon l'identifiant d'une classe."""
+    tous = list(partage.ETAT.eleves["eleves"].values())
+    if gid in (None, "*"):
+        return tous
+    if gid == "":
+        return [e for e in tous if not partage.ETAT.groupe(e.get("groupe"))]
+    return [e for e in tous if e.get("groupe") == gid]
+
+
+def nom_groupe(nom):
+    nom = re.sub(r"\s+", " ", str(nom or "")).strip()[:30]
+    if not nom:
+        raise ErreurAPI("donnez un nom à la classe (ex. : 6e A)")
+    return nom
+
+
+def niveau(e):
+    return 1 + e["xp"] // 100
+
+
+def notion_maitrisee(hist):
+    dernieres = hist[-10:]
+    if len(dernieres) < 8:
+        return False
+    ok = [d for d, r in dernieres if r]
+    return len(ok) / len(dernieres) >= 0.8 and len(set(ok)) >= 2
+
+
+def nb_maitrise(e):
+    return sum(1 for n in CLASSES if notion_maitrisee(e["notions"].get(n, [])))
+
+
+def zone_vaincue(e, zid):
+    return e["zones"].get(zid, {}).get("victoires", 0) > 0
+
+
+def item_disponible(e, cat, item_id):
+    if est_prof(e):         # le profil professeur a tout débloqué
+        return any(it["id"] == item_id for it in CATALOGUE[cat])
+    for it in CATALOGUE[cat]:
+        if it["id"] == item_id:
+            c = it.get("cond")
+            if not c:
+                return True
+            if "or" in c or "coffre" in c:
+                return (cat + ":" + item_id) in e["achats"]
+            if "maitrise" in c:
+                return nb_maitrise(e) >= c["maitrise"]
+            if "boss" in c:
+                return zone_vaincue(e, c["boss"])
+            if "niveau" in c:
+                return niveau(e) >= c["niveau"]
+    return False
+
+
+def tentatives_max(e, z):
+    return z.get("tentatives", 2) + e["bonus_tentatives"].get(z["id"], 0)
+
+
+def statut_zone(e, z):
+    s = e["zones"].get(z["id"], {})
+    prerequis = [] if est_prof(e) else [p for p in z.get("prerequis", []) if not zone_vaincue(e, p)]
+    scellee = not partage.ETAT.carte_ouverte(carte_de(z), e)
+    info = {"victoires": s.get("victoires", 0), "defaites": s.get("defaites", 0),
+            "verrouillee": bool(prerequis) or scellee, "scellee": scellee,
+            "manque": ["la carte est scellée par ton professeur"] if scellee else
+                      [partage.ETAT.zone(p)["nom"] for p in prerequis if partage.ETAT.zone(p)]}
+    if z["type"] in ("boss", "boss_lecon"):
+        info["tentatives_restantes"] = max(0, tentatives_max(e, z) - s.get("tentatives", 0))
+        info["meilleur"] = s.get("meilleur")
+    else:
+        auj = maintenant()
+        info["rappels"] = sum(1 for q in partage.ETAT.questions.get(z["id"], [])
+                              if q["id"] in e["leitner"] and e["leitner"][q["id"]]["b"] < 5
+                              and e["leitner"][q["id"]]["due"] <= auj)
+    attente = partage.ETAT.config["punition"]["delai_apres_defaite_min"] * 60 - (maintenant() - s.get("derniere_defaite", 0))
+    info["attente_s"] = int(attente) if attente > 0 and not est_prof(e) else 0
+    return info
+
+
+def etat_public(e):
+    cfg = partage.ETAT.config
+    catalogue = {}
+    for cat, items in CATALOGUE.items():
+        catalogue[cat] = [dict(it, dispo=item_disponible(e, cat, it["id"])) for it in items]
+    return {
+        "eleve": {"id": e["id"], "pseudo": e["pseudo"], "heros": e["heros"], "xp": e["xp"],
+                  "niveau": niveau(e), "or": e["or"], "potions": e["potions"],
+                  "maitrise": {n: notion_maitrisee(e["notions"].get(n, [])) for n in CLASSES},
+                  "progression": {n: e["notions"].get(n, [])[-10:] for n in CLASSES},
+                  "nb_maitrise": nb_maitrise(e), "prof": est_prof(e)},
+        "cartes": cartes_publiques(e),
+        "zones": [{"id": z["id"], "nom": z["nom"], "type": z["type"], "region": z.get("region", ""), "carte": carte_de(z),
+                   "description": z.get("description", ""), "monstre": z.get("monstre", {}),
+                   "image": z.get("image"), "musique": z.get("musique"),
+                   "pv": z.get("pv", 100), "nb_questions": len(partage.ETAT.questions.get(z["id"], [])),
+                   "statut": statut_zone(e, z)} for z in partage.ETAT.contenu["zones"]],
+        "raid": cfg["raid"],
+        "catalogue": catalogue, "palettes": PALETTES, "classes": CLASSES_HEROS,
+        "prix_potion": PRIX_POTION, "punition": cfg["punition"], "version": VERSION_JEU,
+        "coffres": {"actifs": bool(cfg["boutique"]["coffres_actifs"]),
+                    "prix": {"petit": cfg["boutique"]["prix_petit"], "gros": cfg["boutique"]["prix_gros"]},
+                    "taux": TAUX_COFFRES, "restants": len(pool_coffres()) if est_prof(e) else len(restants_coffres(e)),
+                    "total": len(pool_coffres())},
+        "village": village_public(e),
+    }
+
+def maj_profil(e, d):
+    classe = d.get("classe")
+    if classe not in CLASSES_HEROS:
+        raise ErreurAPI("classe de héros inconnue")
+    nom = re.sub(r"\s+", " ", str(d.get("nom", ""))).strip()[:20] or e["pseudo"]
+    av_in = d.get("avatar") or {}
+    av = dict(AVATAR_DEFAUT)
+    for cle, pal in (("teint", "teint"), ("yeux", "yeux"), ("cheveux", "cheveux"),
+                     ("couleur_tenue", "tenue"), ("bas", "bas")):
+        v = av_in.get(cle, av[cle])
+        if not isinstance(v, int) or not 0 <= v < len(PALETTES[pal]):
+            raise ErreurAPI("couleur invalide : %s" % cle)
+        av[cle] = v
+    for cat in CATALOGUE:
+        v = av_in.get(cat, av[cat])
+        if not item_disponible(e, cat, v):
+            raise ErreurAPI("« %s » n'est pas encore débloqué" % v)
+        av[cat] = v
+    e["heros"] = {"nom": nom, "classe": classe, "avatar": av}
+    partage.ETAT.sauver_eleves()
+    return etat_public(e)
+
+
+
+def interagir_village(e, d):
+    """Une découverte du village : l'or n'est donné qu'une fois, et seulement après une bonne réponse s'il y a une question."""
+    it = partage.ETAT.interaction(str(d.get("id", "")))
+    if not it:
+        raise ErreurAPI("cette découverte n'existe plus", 404)
+    fait = e.setdefault("village", [])
+    res = {"ok": True, "gain": 0, "deja": it["id"] in fait}
+    q = it.get("question")
+    if q:
+        if "reponse" not in d:
+            raise ErreurAPI("réponse manquante")
+        res["ok"] = norm(d.get("reponse")) == norm(q["bonne"])
+        res["explication"] = q.get("explication", "")
+        if not res["ok"]:
+            # une mauvaise réponse coûte de l'or (jamais en dessous de zéro), à chaque erreur
+            res["perte"] = min(e["or"], it.get("perte", 0))
+            if res["perte"]:
+                e["or"] -= res["perte"]
+                partage.ETAT.sauver_eleves()
+            return dict(res, etat=etat_public(e))
+        res["bonne"] = q["bonne"]
+    if not res["deja"]:
+        fait.append(it["id"])
+        res["gain"] = it.get("or", 0)
+        e["or"] += res["gain"]
+        partage.ETAT.sauver_eleves()
+    return dict(res, etat=etat_public(e))

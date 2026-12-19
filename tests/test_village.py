@@ -24,7 +24,7 @@ next(x for x in v290 if x["id"] == "forge")["or"] = 7
 json.dump(v290, open(D + "/village.json", "w", encoding="utf-8"))
 sys.path.insert(0, tmp + "/g"); os.chdir(tmp + "/g")
 import serveur as S
-S.ETAT = S.Etat()
+S.partage.ETAT = S.Etat()
 srv = S.ThreadingHTTPServer(("127.0.0.1", 8799), S.Gestionnaire)
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 def call(p, d=None, j=None):
@@ -37,17 +37,17 @@ def OK(c, m):
     print(("OK  " if c else "ÉCHEC ") + m); nok += (not c)
 
 # ---- migration
-ids = [z["id"] for z in S.ETAT.contenu["zones"]]
+ids = [z["id"] for z in S.partage.ETAT.contenu["zones"]]
 OK(not any(i.startswith("fable") for i in ids), "migration : zones de la fable retirées")
-OK(S.ETAT.contenu["version"] == 5 and json.load(open(D + "/contenu.json"))["version"] == 5, "contenu passé en version 5 et enregistré")
-mp = S.ETAT.zone("maison-prof")
+OK(S.partage.ETAT.contenu["version"] == 5 and json.load(open(D + "/contenu.json"))["version"] == 5, "contenu passé en version 5 et enregistré")
+mp = S.partage.ETAT.zone("maison-prof")
 OK(mp and mp["prerequis"] == ["foret"], "zone de l'enseignant conservée, prérequis fable retiré")
 OK(not os.path.exists(D + "/medias/img-fable-boss.png"), "image du boss de la fable supprimée")
-OK(S.ETAT.eleves["eleves"]["ab12"]["heros"]["avatar"]["familier"] == "aucun", "héros portant l'Agneau : familier retiré")
-OK(S.item_disponible(S.ETAT.eleves["eleves"]["ab12"], "familier", "lapin") is False, "Lapin lunaire : exige le Jardinier des Mots (p09-boss)")
+OK(S.partage.ETAT.eleves["eleves"]["ab12"]["heros"]["avatar"]["familier"] == "aucun", "héros portant l'Agneau : familier retiré")
+OK(S.item_disponible(S.partage.ETAT.eleves["eleves"]["ab12"], "familier", "lapin") is False, "Lapin lunaire : exige le Jardinier des Mots (p09-boss)")
 OK(next(i for i in S.CATALOGUE["arme"] if i["id"] == "epee_feu")["cond"] == {"boss": "p12-boss"}, "Épée de feu : rattachée au Seigneur du Volcan")
 OK("Bibliothèque" not in S.CARTES[0]["memo"], "mémo du village sans Bibliothèque des Récits")
-S2 = S.Etat(); OK(len(S2.contenu["zones"]) == len(S.ETAT.contenu["zones"]), "migration non rejouée au redémarrage")
+S2 = S.Etat(); OK(len(S2.contenu["zones"]) == len(S.partage.ETAT.contenu["zones"]), "migration non rejouée au redémarrage")
 
 # ---- village : état public
 tp = call("/api/prof/connexion", {"mot_de_passe": "grimoire"})["jeton"]
@@ -59,7 +59,7 @@ g = next(i for i in v if i["id"] == "garde")
 OK("bonne" not in json.dumps(g["question"]) and sorted(g["question"]["choix"]) == sorted(["E", "M", "Échap"]), "la bonne réponse n'est pas envoyée à l'élève")
 OK(call("/api/etat", None, ja)["village"]["interactions"][1]["question"]["choix"] == g["question"]["choix"], "ordre des choix stable")
 # ---- interagir
-vi = {x["id"]: x for x in S.ETAT.village}
+vi = {x["id"]: x for x in S.partage.ETAT.village}
 OK(vi["puits"]["or"] == 0 and vi["garde"]["or"] == 10 and vi["garde"]["perte"] == 5, "mise à jour 2.9.0 : puits 0 or, garde +10 / −5")
 OK(vi["forge"]["or"] == 7 and vi["forge"]["perte"] == 0, "mise à jour 2.9.0 : or modifié par l'enseignant conservé")
 OK(all("perte" in x for x in json.load(open(D + "/village.json"))), "village.json mis à jour sur le disque")
@@ -67,15 +67,15 @@ r = call("/api/village/interagir", {"id": "puits"}, ja)
 OK(r["gain"] == 0 and r["etat"]["eleve"]["or"] == 10 and not r["deja"], "puits : découverte notée, aucun or")
 r = call("/api/village/interagir", {"id": "puits"}, ja)
 OK(r["gain"] == 0 and r["deja"], "refaire : rien")
-S.ETAT.eleves["eleves"]["ab12"]["or"] = 13
+S.partage.ETAT.eleves["eleves"]["ab12"]["or"] = 13
 OK(call("/api/village/interagir", {"id": "garde"}, ja).get("HTTP") == 400, "question sans réponse : refusé")
 r = call("/api/village/interagir", {"id": "garde", "reponse": "M"}, ja)
-OK(r["ok"] is False and r["perte"] == 5 and r["etat"]["eleve"]["or"] == 8 and "garde" not in S.ETAT.eleves["eleves"]["ab12"]["village"], "mauvaise réponse : −5 or")
+OK(r["ok"] is False and r["perte"] == 5 and r["etat"]["eleve"]["or"] == 8 and "garde" not in S.partage.ETAT.eleves["eleves"]["ab12"]["village"], "mauvaise réponse : −5 or")
 r = call("/api/village/interagir", {"id": "garde", "reponse": "Échap"}, ja)
 OK(r["perte"] == 5 and r["etat"]["eleve"]["or"] == 3, "deuxième erreur : encore −5 or")
 r = call("/api/village/interagir", {"id": "garde", "reponse": "M"}, ja)
 OK(r["perte"] == 3 and r["etat"]["eleve"]["or"] == 0, "jamais en dessous de 0 or")
-S.ETAT.eleves["eleves"]["ab12"]["or"] = 13
+S.partage.ETAT.eleves["eleves"]["ab12"]["or"] = 13
 r = call("/api/village/interagir", {"id": "garde", "reponse": " e "}, ja)
 OK(r["ok"] and r["gain"] == 10 and "Échap" in r["explication"], "bonne réponse (casse/espaces ignorés) : +10 or et explication")
 r = call("/api/village/interagir", {"id": "garde", "reponse": "M"}, ja)
@@ -83,7 +83,7 @@ OK(r["perte"] == 5 and r["etat"]["eleve"]["or"] == 18, "erreur après réussite 
 OK(next(x for x in r["etat"]["village"]["interactions"] if x["id"] == "garde")["perte"] == 5 and
    next(x for x in r["etat"]["village"]["interactions"] if x["id"] == "puits")["perte"] == 0, "perte envoyée à l'élève (affichée avant de répondre)")
 OK(call("/api/village/interagir", {"id": "nimporte"}, ja).get("HTTP") == 404, "interaction inconnue : 404")
-OK(S.ETAT.eleves["eleves"]["ab12"]["stats"]["rep"] == 0, "les questions du village ne comptent pas dans les statistiques")
+OK(S.partage.ETAT.eleves["eleves"]["ab12"]["stats"]["rep"] == 0, "les questions du village ne comptent pas dans les statistiques")
 # prof joueur
 jp = call("/api/prof/jouer", {}, tp)["jeton"]
 OK(call("/api/village/interagir", {"id": "enfant", "reponse": "dort"}, jp)["gain"] == 10, "profil professeur : peut tester le village")
@@ -106,7 +106,7 @@ refus({"son": "explosion"}, "son")
 refus({"or": 51}, "0 à 50")
 refus({"perte": 99, "question": {"enonce": "Q", "bonne": "a", "fausses": ["b"]}}, "de 0 à 50")
 r = call("/api/prof/village/enregistrer", {"interaction": {**base, "nom": "Sans question", "place": "E13", "perte": 9}}, tp)
-OK(S.ETAT.interaction(r["id"])["perte"] == 0, "sans question : perte forcée à 0")
+OK(S.partage.ETAT.interaction(r["id"])["perte"] == 0, "sans question : perte forcée à 0")
 call("/api/prof/village/supprimer", {"id": r["id"]}, tp)
 refus({"texte": "  "}, "vide")
 refus({"texte": "x" * 2001}, "trop long")
@@ -114,10 +114,10 @@ refus({"question": {"enonce": "Q", "bonne": "a", "fausses": []}}, "1 à 3")
 refus({"question": {"enonce": "Q", "bonne": "a", "fausses": ["b", "c", "d", "e"]}}, "1 à 3")
 refus({"question": {"enonce": "Q", "bonne": "Oui", "fausses": ["oui"]}}, "identiques")
 r = call("/api/prof/village/enregistrer", {"interaction": {"type": "maison", "nom": "Moulin", "place": "M4", "apparence": "pecheur", "interieur": "chaumiere", "texte": "a\n\n\n\n\nb", "son": "", "or": 0}}, tp)
-OK(r.get("id") == "moulin" and S.ETAT.interaction("moulin")["texte"] == "a\n\nb", "maison créée en M4 ; lignes vides multiples réduites")
+OK(r.get("id") == "moulin" and S.partage.ETAT.interaction("moulin")["texte"] == "a\n\nb", "maison créée en M4 ; lignes vides multiples réduites")
 # modification : garde son identifiant, libère l'emplacement
-r = call("/api/prof/village/enregistrer", {"interaction": dict(S.ETAT.interaction("marchande"), place="E16")}, tp)
-OK(S.ETAT.interaction("marchande")["place"] == "E16" and r["id"] == "marchande", "déplacement en E16")
+r = call("/api/prof/village/enregistrer", {"interaction": dict(S.partage.ETAT.interaction("marchande"), place="E16")}, tp)
+OK(S.partage.ETAT.interaction("marchande")["place"] == "E16" and r["id"] == "marchande", "déplacement en E16")
 OK("HTTP" not in call("/api/prof/village/enregistrer", {"interaction": dict(base, nom="Autre", place="E8")}, tp), "E8 libéré puis réutilisé")
 # MP3
 import base64
@@ -125,20 +125,20 @@ mp3 = base64.b64encode(b"ID3" + b"\x00" * 400).decode()
 OK(call("/api/prof/village/son", {"id": "inconnu", "donnees": mp3}, tp).get("HTTP") == 400, "MP3 pour une interaction absente : refusé")
 OK(call("/api/prof/village/son", {"id": "marchande", "donnees": base64.b64encode(b"pas un mp3").decode()}, tp).get("HTTP") == 400, "fichier non MP3 : refusé")
 r = call("/api/prof/village/son", {"id": "marchande", "donnees": mp3}, tp)
-it = S.ETAT.interaction("marchande")
+it = S.partage.ETAT.interaction("marchande")
 OK(it["son"] == "mp3" and it["son_v"] and os.path.isfile(D + "/medias/vil-marchande.mp3"), "MP3 importé")
 OK(any(f["chemin"] == "/medias/vil-marchande" for f in call("/api/medias")["fichiers"]), "MP3 dans la liste de copie locale")
 OK(urllib.request.urlopen("http://127.0.0.1:8799/medias/vil-marchande").status == 200, "MP3 servi")
 r = call("/api/prof/village/enregistrer", {"interaction": dict(it, texte="Re")}, tp)
-OK(S.ETAT.interaction("marchande").get("son_v") == it["son_v"], "réenregistrer garde le MP3")
-call("/api/prof/village/enregistrer", {"interaction": dict(S.ETAT.interaction("marchande"), son="cloche")}, tp)
+OK(S.partage.ETAT.interaction("marchande").get("son_v") == it["son_v"], "réenregistrer garde le MP3")
+call("/api/prof/village/enregistrer", {"interaction": dict(S.partage.ETAT.interaction("marchande"), son="cloche")}, tp)
 OK(not os.path.isfile(D + "/medias/vil-marchande.mp3"), "passer à un bruitage : MP3 effacé")
 # suppression, persistance, restauration
 call("/api/prof/village/supprimer", {"id": "moulin"}, tp)
-OK(S.ETAT.interaction("moulin") is None, "suppression")
+OK(S.partage.ETAT.interaction("moulin") is None, "suppression")
 S3 = S.Etat(); OK(any(x["id"] == "marchande" for x in S3.village) and not any(x["id"] == "moulin" for x in S3.village), "village enregistré dans village.json (redémarrage)")
 call("/api/prof/village/defaut", {}, tp)
-OK(len(S.ETAT.village) == 18 and S.ETAT.interaction("marchande") is None, "village d'origine restauré")
+OK(len(S.partage.ETAT.village) == 18 and S.partage.ETAT.interaction("marchande") is None, "village d'origine restauré")
 et = call("/api/etat", None, ja)
 OK(next(i for i in et["village"]["interactions"] if i["id"] == "puits")["fait"], "progrès des élèves conservé après restauration")
 OK("village" in call("/api/prof/etat", None, tp), "état enseignant : village présent")

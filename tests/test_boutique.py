@@ -5,7 +5,7 @@ tmp = tempfile.mkdtemp(); shutil.copytree(src, tmp + "/g", ignore=shutil.ignore_
 os.environ["GRIMOIRE_DONNEES"] = tmp + "/d"
 sys.path.insert(0, tmp + "/g"); os.chdir(tmp + "/g")
 import serveur as S
-S.ETAT = S.Etat()
+S.partage.ETAT = S.Etat()
 srv = S.ThreadingHTTPServer(("127.0.0.1", 8798), S.Gestionnaire)
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 def call(p, d=None, j=None):
@@ -15,7 +15,7 @@ def call(p, d=None, j=None):
 OK = lambda c, m: print(("OK  " if c else "ÉCHEC ") + m)
 tp = call("/api/prof/connexion", {"mot_de_passe":"grimoire"})["jeton"]
 call("/api/prof/eleves/ajouter", {"pseudos":["Léa"]}, tp)
-lea = list(S.ETAT.eleves["eleves"].values())[0]
+lea = list(S.partage.ETAT.eleves["eleves"].values())[0]
 ja = call("/api/connexion", {"id":lea["id"],"pin":lea["pin"]})["jeton"]
 call("/api/profil", {"classe":"guerrier","nom":"Aube","avatar":dict(S.AVATAR_DEFAUT)}, ja)
 n_items = sum(len(v) for v in S.CATALOGUE.values()); n_spe = sum(1 for v in S.CATALOGUE.values() for it in v if it.get("rarete"))
@@ -53,7 +53,7 @@ for taille in ("petit", "gros"):
 # fermeture des coffres et prix
 call("/api/prof/config", {"boutique": {"coffres_actifs": False, "prix_petit": 70, "prix_gros": 150}}, tp)
 call("/api/prof/eleves/ajouter", {"pseudos":["Tom"]}, tp)
-tom = next(e for e in S.ETAT.eleves["eleves"].values() if e["pseudo"] == "Tom"); tom["or"] = 500
+tom = next(e for e in S.partage.ETAT.eleves["eleves"].values() if e["pseudo"] == "Tom"); tom["or"] = 500
 jt = call("/api/connexion", {"id":tom["id"],"pin":tom["pin"]})["jeton"]
 OK(call("/api/acheter", {"item":"coffre:petit"}, jt).get("HTTP") == 400, "coffres fermés par le professeur : refusé")
 call("/api/prof/config", {"boutique": {"coffres_actifs": True}}, tp)
@@ -69,7 +69,7 @@ OK(all(it["dispo"] for v in ep["catalogue"].values() for it in v), "profil profe
 avp = dict(S.AVATAR_DEFAUT, couronne="x"); avp.update({"chapeau":"couronne","arme":"faux_lune","aura":"divine","familier":"dragonnet"})
 OK("HTTP" not in call("/api/profil", {"classe":"mage","nom":"Prof","avatar":avp}, jp), "professeur : équipe une couronne de maîtrise et une aura légendaire")
 r = call("/api/acheter", {"item":"coffre:gros"}, jp)
-OK(r.get("demo") and r["gain"] and S.ETAT.eleves["prof"]["achats"] == [], "professeur : coffre gratuit en démonstration, rien enregistré")
+OK(r.get("demo") and r["gain"] and S.partage.ETAT.eleves["prof"]["achats"] == [], "professeur : coffre gratuit en démonstration, rien enregistré")
 OK(call("/api/acheter", {"item":"chapeau:beret"}, jp).get("HTTP") == 400, "professeur : achat d'objet inutile, refusé")
 call("/api/prof/config", {"boutique": {"coffres_actifs": False}}, tp)
 OK("gain" in call("/api/acheter", {"item":"coffre:petit"}, jp), "professeur : coffres utilisables même fermés (démonstration)")

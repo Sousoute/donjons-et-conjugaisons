@@ -1,0 +1,257 @@
+"""Combats : file de questions (répétition espacée), réponses, dégâts, fin de combat."""
+import random
+import secrets
+from datetime import datetime
+
+from . import partage
+from .eleves import est_prof, niveau, statut_zone
+from .etat import journaliser
+from .grammaire import CLASSES, explication, solution, texte_voix_question, verifier
+from .medias import url_voix
+from .outils import ErreurAPI, aujourdhui, maintenant, norm
+
+def question_publique(q, mage_retire=None):
+    if q["type"] == "classe":
+        return {"type": "classe", "jetons": q["jetons"], "cibles": q["cibles"], "choix": q["choix"], "voix": url_voix(texte_voix_question(q))}
+    if q["type"] == "trouver":
+        return {"type": "trouver", "consigne": q["consigne"], "jetons": q["jetons"], "nb": len(q["cibles"]), "voix": url_voix(texte_voix_question(q))}
+    if q["type"] == "qcm":
+        choix = list(q["choix"])
+        random.shuffle(choix)
+        return {"type": "qcm", "enonce": q["enonce"], "choix": choix, "voix": url_voix(q["enonce"])}
+    return {"type": "saisie", "enonce": q["enonce"], "voix": url_voix(q["enonce"])}
+
+
+def maj_leitner(e, qid, ok):
+    INTERVALLES = [0, 1, 2, 4, 7, 14]
+    L = e["leitner"].get(qid, {"b": 0, "due": 0})
+    if ok:
+        L["b"] = min(5, max(1, L["b"]) + 1)
+    else:
+        L["b"] = 1
+    L["due"] = maintenant() + INTERVALLES[L["b"]] * 86400 - 3600  # marge d'une heure
+    e["leitner"][qid] = L
+
+
+def construire_file(e, z):
+    qs = list(partage.ETAT.questions.get(z["id"], []))
+    random.shuffle(qs)
+    if z["type"] in ("boss", "boss_lecon"):
+        return [q["id"] for q in qs]
+    auj = maintenant()
+    dus = [q for q in qs if q["id"] in e["leitner"] and e["leitner"][q["id"]]["b"] < 5
+           and e["leitner"][q["id"]]["due"] <= auj]
+    autres = [q for q in qs if q not in dus]
+    # les questions déjà acquises passent en dernier
+    autres.sort(key=lambda q: e["leitner"].get(q["id"], {}).get("b", 0) >= 5)
+    return [q["id"] for q in dus + autres]
+
+
+def pv_heros(e):
+    return partage.ETAT.config["punition"]["pv_eleve"]
+
+
+def combat_public(c):
+    q = partage.ETAT.q_par_id(c["file"][c["idx"]]) if c["idx"] < len(c["file"]) else None
+    pub = question_publique(q) if q else None
+    if pub is not None:
+        pub["rappel"] = c["idx"] < c["nb_rappels"]
+    return {"cid": c["cid"], "zone": c["zone"], "pv_e": c["pv_e"], "pv_e_max": c["pv_e_max"],
+            "pv_m": c["pv_m"], "pv_m_max": c["pv_m_max"], "question": pub,
+            "competence_utilisee": c["competence_utilisee"], "potion_utilisee": c["potion_utilisee"],
+            "esquive": c["esquive"], "cri": c["cri"], "n": c["n"], "ok": c["ok"],
+            "retires": c.get("retires", [])}
+
+
+def fin_combat(e, c, victoire, motif=""):
+    z = partage.ETAT.zone(c["zone"])
+    p = partage.ETAT.config["punition"]
+    s = e["zones"].setdefault(c["zone"], {"victoires": 0, "defaites": 0, "tentatives": 0})
+    res = {"victoire": victoire, "motif": motif, "n": c["n"], "ok": c["ok"],
+           "xp_avant": e["xp"], "or_avant": e["or"], "niveau_avant": niveau(e)}
+    boss = z["type"] in ("boss", "boss_lecon")
+    if boss:
+        score = round(100 * c["ok"] / c["n"]) if c["n"] else 0
+        s.setdefault("scores", []).append({"date": aujourdhui(), "score": score, "victoire": victoire,
+                                           "n": c["n"], "ok": c["ok"]})
+        if s.get("meilleur") is None or score > s["meilleur"]:
+            s["meilleur"] = score
+        res["score"] = score
+    if victoire:
+        premiere = s["victoires"] == 0
+        rc = partage.ETAT.config["recompenses"]
+        cle = {"donjon": "donjon", "gardien": "gardien"}.get(z["type"], "boss")
+        gain_xp, gain_or = rc["xp_" + cle], rc["or_" + cle]
+        if not premiere:
+            gain_xp, gain_or = gain_xp * rc["pct_rejouer"] // 100, gain_or * rc["pct_rejouer"] // 100
+        e["xp"] += gain_xp + c["xp_gagne"]
+        e["or"] += gain_or
+        s["victoires"] += 1
+        e["serie_defaites"] = 0
+        res["premiere"] = premiere
+    else:
+        perte_or = e["or"] * p["perte_or_pct"] // 100
+        e["or"] -= perte_or
+        plancher = (niveau(e) - 1) * 100
+        e["xp"] = max(plancher, e["xp"] + c["xp_gagne"] - p["perte_xp"])
+        s["defaites"] += 1
+        s["derniere_defaite"] = maintenant()
+        e["serie_defaites"] += 1
+        res["perte_or"] = perte_or
+    s["derniere"] = aujourdhui()
+    res.update({"xp": e["xp"], "or": e["or"], "niveau": niveau(e)})
+    c["fini"] = True
+    c["resultat"] = res
+    partage.ETAT.sauver_eleves()
+    return res
+
+def action_combat(e, action, d):
+    p = partage.ETAT.config["punition"]
+    if action == "debut":
+        if not e["heros"]:
+            raise ErreurAPI("crée d'abord ton héros")
+        z = partage.ETAT.zone(d.get("zone"))
+        if not z:
+            raise ErreurAPI("zone inconnue")
+        st = statut_zone(e, z)
+        if st["scellee"]:
+            raise ErreurAPI("cette carte est encore scellée : ton professeur ne l'a pas encore ouverte")
+        if st["verrouillee"]:
+            raise ErreurAPI("zone verrouillée : bats d'abord " + ", ".join(st["manque"]))
+        if st["attente_s"] > 0:
+            raise ErreurAPI("tu dois récupérer après ta défaite : encore %d s" % st["attente_s"])
+        if not partage.ETAT.questions.get(z["id"]):
+            raise ErreurAPI("cette zone ne contient pas encore de questions")
+        for cid, c in list(partage.ETAT.combats.items()):   # un seul combat à la fois
+            if c["eleve"] == e["id"] and not c["fini"]:
+                fin_combat(e, c, False, "Combat abandonné")
+        if z["type"] in ("boss", "boss_lecon") and not est_prof(e):
+            if st["tentatives_restantes"] <= 0:
+                raise ErreurAPI("plus de tentative : demande à ton professeur")
+            s = e["zones"].setdefault(z["id"], {"victoires": 0, "defaites": 0, "tentatives": 0})
+            s["tentatives"] = s.get("tentatives", 0) + 1
+            partage.ETAT.sauver_eleves()
+        file_q = construire_file(e, z)
+        nb_rappels = 0 if z["type"] in ("boss", "boss_lecon") else st.get("rappels", 0)
+        cid = secrets.token_hex(8)
+        c = {"cid": cid, "eleve": e["id"], "zone": z["id"], "file": file_q, "idx": 0,
+             "nb_rappels": nb_rappels, "pv_e": pv_heros(e), "pv_e_max": pv_heros(e),
+             "pv_m": z.get("pv", 100), "pv_m_max": z.get("pv", 100), "servi": maintenant(),
+             "competence_utilisee": False, "potion_utilisee": False, "esquive": False, "cri": False,
+             "n": 0, "ok": 0, "xp_gagne": 0, "fini": False, "debut": maintenant()}
+        partage.ETAT.combats[cid] = c
+        return combat_public(c)
+
+    c = partage.ETAT.combats.get(d.get("cid"))
+    if not c or c["eleve"] != e["id"]:
+        raise ErreurAPI("combat introuvable (le serveur a peut-être redémarré)", 404)
+    if c["fini"]:
+        return {"fini": True, "resultat": c["resultat"]}
+    z = partage.ETAT.zone(c["zone"])
+
+    if action == "abandon":
+        res = fin_combat(e, c, False, "Tu as fui le combat : c'est une défaite.")
+        return {"fini": True, "resultat": res}
+
+    if action == "potion":
+        if c["potion_utilisee"] or e["potions"] <= 0:
+            raise ErreurAPI("pas de potion disponible")
+        e["potions"] -= 1
+        c["potion_utilisee"] = True
+        c["pv_e"] = min(c["pv_e_max"], c["pv_e"] + 30)
+        partage.ETAT.sauver_eleves()
+        return combat_public(c)
+
+    if action == "competence":
+        if c["competence_utilisee"]:
+            raise ErreurAPI("compétence déjà utilisée dans ce combat")
+        cl = e["heros"]["classe"]
+        q = partage.ETAT.q_par_id(c["file"][c["idx"]])
+        if cl == "mage":
+            if q["type"] not in ("classe", "qcm"):
+                raise ErreurAPI("la Clairvoyance ne marche que sur une question à choix")
+            fausses = [x for x in q["choix"] if norm(x) != norm(q["reponse"])]
+            random.shuffle(fausses)
+            c["retires"] = fausses[:max(1, len(fausses) // 2)]
+        elif cl == "voleur":
+            c["esquive"] = True
+        elif cl == "guerrier":
+            c["cri"] = True
+        elif cl == "druide":
+            c["pv_e"] = min(c["pv_e_max"], c["pv_e"] + 25)
+        c["competence_utilisee"] = True
+        return combat_public(c)
+
+    if action == "repondre":
+        if not est_prof(e) and maintenant() - c["servi"] < p["delai_min_reponse_s"] - 0.3:
+            raise ErreurAPI("Prends le temps de lire la question !", 429)
+        q = partage.ETAT.q_par_id(c["file"][c["idx"]])
+        certitude = "sur" if d.get("certitude") == "sur" else "hesitant"
+        ok = verifier(q, d.get("reponse"))
+        deja_acquise = e["leitner"].get(q["id"], {}).get("b", 0) >= 5
+        maj_leitner(e, q["id"], ok)
+        if q.get("notion") in CLASSES:
+            h = e["notions"].setdefault(q["notion"], [])
+            h.append([aujourdhui(), 1 if ok else 0])
+            del h[:-20]
+        st = e["stats"]
+        st["rep"] += 1
+        st["ok"] += ok
+        if certitude == "sur":
+            st["sur"] += 1
+            st["sur_faux"] += (not ok)
+        else:
+            st["hes"] += 1
+            st["hes_ok"] += ok
+        c["n"] += 1
+        degats_m = degats_e = 0
+        esquive = False
+        if ok:
+            c["ok"] += 1
+            degats_m = p["degats_bonne_sur"] if certitude == "sur" else p["degats_bonne_hesitant"]
+            if c["cri"]:
+                degats_m *= 2
+                c["cri"] = False
+            c["pv_m"] = max(0, c["pv_m"] - degats_m)
+            c["xp_gagne"] += 1 if deja_acquise else partage.ETAT.config["recompenses"]["xp_bonne_reponse"]
+            if partage.ETAT.config["raid"].get("actif") and not est_prof(e):
+                partage.ETAT.config["raid"]["degats"] = min(partage.ETAT.config["raid"]["pv_max"],
+                                                   partage.ETAT.config["raid"]["degats"] + 1)
+                partage.ETAT.sauver_config()
+        else:
+            degats_e = p["degats_erreur_sur"] if certitude == "sur" else p["degats_erreur"]
+            if c["esquive"]:
+                esquive, degats_e, c["esquive"] = True, 0, False
+            c["pv_e"] = max(0, c["pv_e"] - degats_e)
+        if not est_prof(e):
+            journaliser({"t": datetime.now().isoformat(timespec="seconds"), "e": e["id"], "z": c["zone"],
+                         "q": q["id"], "ok": ok, "c": certitude,
+                         "r": d.get("reponse") if q["type"] != "trouver"
+                         else " ".join(q["jetons"][int(i)]["t"] for i in (d.get("reponse") or [])
+                                       if str(i).isdigit() and int(i) < len(q["jetons"]))})
+        retour = {"correct": ok, "solution": solution(q), "explication": explication(q),
+                  "degats_m": degats_m, "degats_e": degats_e, "esquive": esquive,
+                  "cibles": q.get("cibles") if q["type"] == "trouver" else None}
+        c["idx"] += 1
+        c["retires"] = []
+        res = None
+        if c["pv_m"] <= 0:
+            res = fin_combat(e, c, True)
+        elif c["pv_e"] <= 0:
+            res = fin_combat(e, c, False, "Tes points de vie sont tombés à zéro.")
+        elif c["idx"] >= len(c["file"]):
+            if z["type"] in ("boss", "boss_lecon"):
+                res = fin_combat(e, c, False, "Le boss s'est enfui : plus aucune question disponible.")
+            else:
+                c["file"] = construire_file(e, z)
+                c["idx"], c["nb_rappels"] = 0, 0
+        if res is None:
+            partage.ETAT.sauver_eleves()
+            c["servi"] = maintenant()
+            retour["etat"] = combat_public(c)
+        else:
+            retour["fini"] = True
+            retour["resultat"] = res
+            retour["etat"] = combat_public(c)
+        return retour
+    raise ErreurAPI("action inconnue", 404)

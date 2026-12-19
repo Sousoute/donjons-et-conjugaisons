@@ -4,8 +4,8 @@ FIX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures")
 tmp = tempfile.mkdtemp(); shutil.copytree(src, tmp + "/g", ignore=shutil.ignore_patterns("node_modules","dist","distribution",".git","tests","*.zip","eleves.json","config.json","journal.jsonl"))
 sys.path.insert(0, tmp + "/g"); os.chdir(tmp + "/g")
 import serveur as S
-S.ETAT = S.Etat()
-S.ETAT.config["punition"]["delai_min_reponse_s"] = 0
+S.partage.ETAT = S.Etat()
+S.partage.ETAT.config["punition"]["delai_min_reponse_s"] = 0
 srv = S.ThreadingHTTPServer(("127.0.0.1", 8799), S.Gestionnaire)
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 def call(p, d=None, j=None):
@@ -14,7 +14,7 @@ def call(p, d=None, j=None):
     except urllib.error.HTTPError as e: return {"HTTP": e.code, **json.loads(e.read())}
 tp = call("/api/prof/connexion", {"mot_de_passe":"grimoire"})["jeton"]
 call("/api/prof/eleves/ajouter", {"pseudos":["A","B"]}, tp)
-el = list(S.ETAT.eleves["eleves"].values()); a = el[0]
+el = list(S.partage.ETAT.eleves["eleves"].values()); a = el[0]
 print("pin faux:", call("/api/connexion", {"id":a["id"],"pin":"xxxx"}))
 ja = call("/api/connexion", {"id":a["id"],"pin":a["pin"]})["jeton"]
 print("combat sans héros:", call("/api/combat/debut", {"zone":"foret"}, ja))
@@ -23,7 +23,7 @@ print("item verrouillé:", call("/api/profil", {"classe":"guerrier","nom":"X","a
 call("/api/profil", {"classe":"guerrier","nom":"Xéna","avatar":av}, ja)
 print("boss verrouillé:", call("/api/combat/debut", {"zone":"citadelle"}, ja).get("erreur"))
 def bonne(c):
-    q = S.ETAT.q_par_id(S.ETAT.combats[c["cid"]]["file"][S.ETAT.combats[c["cid"]]["idx"]])
+    q = S.partage.ETAT.q_par_id(S.partage.ETAT.combats[c["cid"]]["file"][S.partage.ETAT.combats[c["cid"]]["idx"]])
     return q["cibles"] if q["type"]=="trouver" else (q["reponses"][0] if q["type"]=="saisie" else q["reponse"])
 def gagner(zone, jeton, erreurs=0, competence=False):
     c = call("/api/combat/debut", {"zone":zone}, jeton)
@@ -40,7 +40,7 @@ for z in ["foret","grotte","marais","tour","labyrinthe"]:
 r = gagner("foret", ja, erreurs=10); print("défaite forêt:", r["victoire"], r["motif"], "or", r["or_avant"], "->", r["or"], "xp", r["xp_avant"], "->", r["xp"])
 print("relance immédiate:", call("/api/combat/debut", {"zone":"foret"}, ja).get("erreur"))
 etat = call("/api/etat", None, ja); print("rappels forêt:", [z["statut"].get("rappels") for z in etat["zones"] if z["id"]=="foret"])
-S.ETAT.config["punition"]["delai_apres_defaite_min"] = 0
+S.partage.ETAT.config["punition"]["delai_apres_defaite_min"] = 0
 # boss : 2 tentatives
 c = call("/api/combat/debut", {"zone":"citadelle"}, ja); call("/api/combat/abandon", {"cid":c["cid"]}, ja)
 r = gagner("citadelle", ja, erreurs=10); print("boss défaite score:", r.get("score"))
@@ -50,7 +50,7 @@ r = gagner("citadelle", ja); print("boss après +1:", r["victoire"], r["score"],
 etat = call("/api/etat", None, ja)
 print("dragonnet dispo:", [i["dispo"] for i in etat["catalogue"]["familier"] if i["id"]=="dragonnet"], "maîtrise:", etat["eleve"]["nb_maitrise"])
 # maîtrise sur 2 jours : simuler un jour précédent
-e = S.ETAT.eleves["eleves"][a["id"]]
+e = S.partage.ETAT.eleves["eleves"][a["id"]]
 for n in S.CLASSES:
     h = e["notions"].get(n, [])
     for x in h[:len(h)//2]: x[0] = "2026-12-01"
@@ -64,11 +64,11 @@ c = call("/api/combat/debut", {"zone":"foret"}, jb)
 while c["question"]["type"] != "classe":
     r = call("/api/combat/repondre", {"cid":c["cid"],"reponse":bonne(c),"certitude":"hesitant"}, jb); c = r["etat"]
 print("mage retire:", call("/api/combat/competence", {"cid":c["cid"]}, jb)["retires"], "choix:", c["question"]["choix"])
-S.ETAT.config["punition"]["delai_min_reponse_s"] = 5
+S.partage.ETAT.config["punition"]["delai_min_reponse_s"] = 5
 print("trop rapide:", call("/api/combat/repondre", {"cid":c["cid"],"reponse":"nom","certitude":"sur"}, jb))
 print("export CSV:", urllib.request.urlopen("http://127.0.0.1:8799/api/prof/export.csv?jeton="+tp).read().decode("utf-8-sig").splitlines()[1][:160])
 er = call("/api/prof/erreurs", None, tp); print("erreurs notions:", er["notions"])
-print("raid:", S.ETAT.config["raid"]["degats"])
+print("raid:", S.partage.ETAT.config["raid"]["degats"])
 # éditeur contenu : ligne invalide
 r = call("/api/prof/zone", {"zone":{"id":"test","nom":"T","type":"donjon","texte":"classe | Le [chat] dort. | nom\nclasse | Le chat dort. | nom\nqcm | ok ?"}}, tp)
 print("éditeur:", r)

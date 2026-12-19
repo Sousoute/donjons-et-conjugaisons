@@ -1,0 +1,156 @@
+"""Chargement des données (contenu, élèves, réglages, village, voix) et migrations entre versions."""
+import copy
+import json
+import os
+
+from .cartes import IDS_CARTES, VERSION_CONTENU, ZONES_RETIREES, carte_par_region
+from .config import (CONFIG_DEFAUT, CONTENU_DEFAUT, DONNEES, F_CONFIG, F_CONTENU, F_ELEVES, F_JOURNAL,
+    F_VILLAGE, F_VOIX)
+from .grammaire import parser_zone
+from .medias import supprimer_medias
+from .outils import ecrire_json, empreinte_texte, lire_json
+from .village import VILLAGE_DEFAUT, migrer_village
+
+# --------------------------------------------------------------------------
+#  État global
+# --------------------------------------------------------------------------
+class Etat:
+    def __init__(self):
+        os.makedirs(DONNEES, exist_ok=True)
+        self.config = lire_json(F_CONFIG, None)
+        if self.config is None:
+            self.config = json.loads(json.dumps(CONFIG_DEFAUT))
+            ecrire_json(F_CONFIG, self.config)
+        for k, v in CONFIG_DEFAUT["punition"].items():
+            self.config["punition"].setdefault(k, v)
+        self.config.setdefault("recompenses", {})
+        for k, v in CONFIG_DEFAUT["recompenses"].items():
+            self.config["recompenses"].setdefault(k, v)
+        self.config.setdefault("boutique", {})
+        for k, v in CONFIG_DEFAUT["boutique"].items():
+            self.config["boutique"].setdefault(k, v)
+        if not os.path.exists(F_CONTENU) and os.path.exists(CONTENU_DEFAUT):
+            with open(CONTENU_DEFAUT, encoding="utf-8") as f:
+                ecrire_json(F_CONTENU, json.load(f))
+        self.config.setdefault("cartes_ouvertes", list(CONFIG_DEFAUT["cartes_ouvertes"]))
+        # classes de l'enseignant (6e A, 6e B…) : chacune a ses cartes ouvertes ; un élève sans classe suit « cartes_ouvertes »
+        self.config.setdefault("groupes", [])
+        self.contenu = lire_json(F_CONTENU, {"zones": []})
+        self.migrer_contenu()
+        self.eleves = lire_json(F_ELEVES, {"eleves": {}})
+        for e in list(self.eleves["eleves"].values()) + [self.eleves.get("prof") or {}]:
+            av = (e.get("heros") or {}).get("avatar") or {}
+            if av.get("familier") == "agneau":      # 2.9 : l'agneau de la fable n'existe plus
+                av["familier"] = "aucun"
+        self.village = lire_json(F_VILLAGE, None)
+        if not isinstance(self.village, list):
+            self.village = copy.deepcopy(VILLAGE_DEFAUT)
+        elif migrer_village(self.village):
+            ecrire_json(F_VILLAGE, self.village)
+        self.voix = lire_json(F_VOIX, {})
+        self.questions = {}   # zone_id -> [questions]
+        self.erreurs_contenu = {}
+        self.reindexer()
+        self.jetons_eleves = {}
+        self.jetons_prof = set()
+        self.combats = {}
+
+    def migrer_contenu(self):
+        """Installations antérieures : ajoute les nouvelles zones par défaut et range chaque zone sur une carte,
+        sans toucher aux zones modifiées ou créées par l'enseignant."""
+        c = self.contenu
+        if c.get("version", 1) >= VERSION_CONTENU:
+            return
+        defaut = lire_json(CONTENU_DEFAUT, {"zones": []}) if os.path.exists(CONTENU_DEFAUT) else {"zones": []}
+        par_id = {z["id"]: z for z in defaut.get("zones", [])}
+        # 2.3 : les zones fournies que l'enseignant n'a pas modifiées reçoivent les nouvelles questions
+        for z in c["zones"]:
+            d = par_id.get(z["id"])
+            if d and empreinte_texte(z.get("texte")) in d.get("empreintes", []):
+                z["texte"] = d.get("texte", "")
+        for z in [z for z in c["zones"] if z["id"] in ZONES_RETIREES]:
+            supprimer_medias(z)
+            c["zones"].remove(z)
+        for z in c["zones"]:
+            z["prerequis"] = [p for p in z.get("prerequis", []) if p not in ZONES_RETIREES]
+        presents = {z["id"] for z in c["zones"]}
+        for z in c["zones"]:
+            if not z.get("carte") and z["id"] in par_id:
+                z["carte"] = par_id[z["id"]].get("carte", "village")
+        for z in defaut.get("zones", []):
+            if z["id"] not in presents and z["id"] not in ZONES_RETIREES:
+                c["zones"].append(z)
+        for z in c["zones"]:
+            if z.get("carte") not in IDS_CARTES:
+                z["carte"] = carte_par_region(z.get("region", ""))
+        c["version"] = VERSION_CONTENU
+        ecrire_json(F_CONTENU, c)
+
+    def groupe(self, gid):
+        for g in self.config.get("groupes", []):
+            if g["id"] == gid:
+                return g
+        return None
+
+    def carte_ouverte(self, cid, e=None):
+        """Une carte est ouverte pour la classe de l'élève (ou, sans classe, selon la liste générale)."""
+        if cid == "village" or (e and e.get("prof")):
+            return True
+        g = self.groupe(e.get("groupe")) if e else None
+        return cid in (g["cartes_ouvertes"] if g else self.config.get("cartes_ouvertes", []))
+
+    def reindexer(self):
+        self.questions, self.erreurs_contenu = {}, {}
+        for z in self.contenu["zones"]:
+            qs, errs = parser_zone(z)
+            self.questions[z["id"]] = qs
+            if errs:
+                self.erreurs_contenu[z["id"]] = errs
+
+    def zone(self, zid):
+        for z in self.contenu["zones"]:
+            if z["id"] == zid:
+                return z
+        return None
+
+    def q_par_id(self, qid):
+        zid = qid.split(":")[0]
+        for q in self.questions.get(zid, []):
+            if q["id"] == qid:
+                return q
+        return None
+
+    def sauver_eleves(self):
+        ecrire_json(F_ELEVES, self.eleves)
+
+    def sauver_village(self):
+        ecrire_json(F_VILLAGE, self.village)
+
+    def interaction(self, iid):
+        for it in self.village:
+            if it["id"] == iid:
+                return it
+        return None
+
+    def sauver_contenu(self):
+        ecrire_json(F_CONTENU, self.contenu)
+
+    def sauver_config(self):
+        ecrire_json(F_CONFIG, self.config)
+
+
+def journaliser(entree):
+    with open(F_JOURNAL, "a", encoding="utf-8") as f:
+        f.write(json.dumps(entree, ensure_ascii=False) + "\n")
+
+
+def lire_journal():
+    res = []
+    if os.path.exists(F_JOURNAL):
+        with open(F_JOURNAL, encoding="utf-8") as f:
+            for ligne in f:
+                try:
+                    res.append(json.loads(ligne))
+                except ValueError:
+                    pass
+    return res

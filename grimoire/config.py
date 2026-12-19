@@ -1,0 +1,54 @@
+"""Chemins des fichiers, constantes et réglages par défaut."""
+import os
+import threading
+
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # dossier qui contient web/ et grimoire/
+WEB = os.path.join(BASE, "web")
+# Dans l'AppImage (lecture seule), les données vont dans ~/.local/share/… (variable GRIMOIRE_DONNEES)
+DONNEES = os.environ.get("GRIMOIRE_DONNEES") or os.path.join(BASE, "donnees")
+CONTENU_DEFAUT = os.environ.get("GRIMOIRE_CONTENU_DEFAUT") or os.path.join(BASE, "contenu_defaut.json")
+PORT_DECOUVERTE = 47800
+SONS = os.path.join(DONNEES, "sons")
+NOMS_SONS = ("menu", "clic", "victoire", "defaite", "monde", "combat", "boss", "boutique", "coffre")
+TAILLE_MAX_SON = 20 * 1024 * 1024
+MEDIAS = os.path.join(DONNEES, "medias")          # images et musiques propres à une zone
+TAILLE_MAX_IMAGE = 5 * 1024 * 1024
+VERSION_JEU = os.environ.get("GRIMOIRE_VERSION") or "2.10.0"
+
+F_CONTENU = os.path.join(DONNEES, "contenu.json")
+F_ELEVES = os.path.join(DONNEES, "eleves.json")
+F_CONFIG = os.path.join(DONNEES, "config.json")
+F_JOURNAL = os.path.join(DONNEES, "journal.jsonl")
+
+VERROU = threading.RLock()
+
+F_VILLAGE = os.path.join(DONNEES, "village.json")
+
+F_VOIX = os.path.join(DONNEES, "voix.json")
+TAILLE_MAX_VOIX = 5 * 1024 * 1024
+
+CONFIG_DEFAUT = {
+    "mot_de_passe_prof": "grimoire",
+    "port": 8000,
+    "punition": {
+        "pv_eleve": 100,
+        "degats_erreur": 20,
+        "degats_erreur_sur": 30,
+        "degats_bonne_sur": 20,
+        "degats_bonne_hesitant": 12,
+        "perte_or_pct": 50,
+        "perte_xp": 40,
+        "delai_apres_defaite_min": 2,
+        "delai_min_reponse_s": 3,
+    },
+    "raid": {"nom": "Le Dragon de l'Ignorance", "pv_max": 1500, "degats": 0, "actif": True},
+    "cartes_ouvertes": ["p01"],
+    "recompenses": {
+        "xp_donjon": 30, "or_donjon": 20,
+        "xp_gardien": 50, "or_gardien": 30,
+        "xp_boss": 150, "or_boss": 100,
+        "xp_bonne_reponse": 5,
+        "pct_rejouer": 33,          # gain d'une zone déjà vaincue, en % du gain de la première victoire
+    },
+    "boutique": {"coffres_actifs": True, "prix_petit": 50, "prix_gros": 100},
+}
