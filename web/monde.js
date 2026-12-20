@@ -583,7 +583,9 @@ const Monde = (function () {
   function passer(p) {
     if (!p.vers.ouverte) return;
     const arrivee = { N: [CX + 1, H - 1.7], S: [CX + 1, 1.7], O: [W - 1.7, CY + 1.05], E: [1.7, CY + 1.05] }[p.dir];
-    teleport(p.vers.id, arrivee[0], arrivee[1]);
+    // à pied, on passe simplement d'une carte à l'autre (fondu) : la téléportation est réservée à la Table des cartes
+    if (tele) return;
+    entrer(p.vers.id, arrivee[0], arrivee[1]);
   }
 
   /* Téléportation : le héros tourne sur lui-même dans une colonne de lumière, éclair blanc, puis se matérialise
