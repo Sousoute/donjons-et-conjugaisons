@@ -126,6 +126,11 @@ h3 { color: var(--or); }
 .annonce-raid b { color: #ffb070; font-size: 1.25em; }
 .annonce-raid p { margin: 4px 0 8px; }
 @keyframes annonce { from { opacity: 0; transform: translate(-50%, -20px); } }
+/* paroles choisies */
+.menu-paroles { position: absolute; top: 74px; right: 14px; z-index: 7; display: flex; flex-direction: column; gap: 4px; max-height: 70vh; overflow: auto;
+  min-width: 260px; padding: 10px; background: rgba(12, 8, 16, .94); border: 1px solid #7a5a2a; border-radius: 6px; box-shadow: 0 6px 24px #000a; }
+.menu-paroles .btn { text-align: left; }
+.menu-paroles .titre-paroles { color: #f0c776; font-weight: bold; margin-bottom: 4px; }
 /* fil des coups pendant une charge */
 .fil-raid { position: absolute; top: 64px; right: 12px; z-index: 2; min-width: 210px; padding: 8px 12px; background: rgba(0, 0, 0, .7);
   border: 1px solid #7a2a14; border-radius: 4px; font-size: .9em; line-height: 1.5; pointer-events: none; }

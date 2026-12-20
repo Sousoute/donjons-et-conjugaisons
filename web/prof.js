@@ -1305,7 +1305,19 @@ function vueReglages(v) {
     el("label", {}, cofActifs, " Coffres ouverts aux élèves"),
     el("div", { class: "reglage" }, prixPetit, el("span", {}, "Prix du petit coffre (or)")),
     el("div", { class: "reglage" }, prixGros, el("span", {}, "Prix du gros coffre (or)")));
-  v.append(box, boxRec, boxPv, boxBoutique,
+  const pres = D.config.presence || { actif: true, paroles_actives: true };
+  const presActif = el("input", { type: "checkbox", checked: pres.actif });
+  const parActives = el("input", { type: "checkbox", checked: pres.paroles_actives });
+  const parListe = el("textarea", { rows: 8, style: "width:100%", spellcheck: "true" }, (D.config.paroles || []).join("\n"));
+  const boxPresence = el("div", { class: "panneau", style: "margin-top:12px" }, el("h3", {}, "Présence des camarades et paroles"),
+    el("p", { class: "aide" }, "Les élèves voient, en transparence, les camarades de leur classe présents sur la même carte (le profil professeur voit tout le monde et apparaît en bleu). " +
+      "Les fantômes ne bloquent pas le passage. Les élèves peuvent « parler » uniquement en choisissant une phrase de cette liste (bouton 💬 ou touche T) : aucune écriture libre. " +
+      "Rien n'est enregistré : positions et bulles restent en mémoire quelques secondes."),
+    el("label", { style: "display:block;margin:6px 0" }, presActif, " Voir les camarades sur la carte"),
+    el("label", { style: "display:block;margin:6px 0" }, parActives, " Paroles (phrases au choix, une toutes les 3 secondes au plus)"),
+    el("p", { class: "aide" }, "Une phrase par ligne, 60 caractères au plus, 20 phrases au plus. Les 9 premières ont un raccourci (touches 1 à 9)."),
+    parListe);
+  v.append(box, boxRec, boxPv, boxBoutique, boxPresence,
     blocRaid(r, { raidNom, raidPv, raidActif, raidSeuil, raidOr, raidXp, raidNbq }),
     blocSons(),
     el("div", { class: "panneau", style: "margin-top:12px" }, el("h3", {}, "Mot de passe enseignant"), mdp),
@@ -1314,7 +1326,8 @@ function vueReglages(v) {
       try {
         const recompenses = {}; for (const k in inputsRec) recompenses[k] = +inputsRec[k].value;
         await api("/api/prof/config", { punition, recompenses, raid: { nom: raidNom.value, pv_max: +raidPv.value, actif: raidActif.checked, seuil_pct: +raidSeuil.value, bonus_or: +raidOr.value, bonus_xp: +raidXp.value, nb_questions: +raidNbq.value },
-          boutique: { coffres_actifs: cofActifs.checked, prix_petit: +prixPetit.value, prix_gros: +prixGros.value }, mot_de_passe: mdp.value || undefined });
+          boutique: { coffres_actifs: cofActifs.checked, prix_petit: +prixPetit.value, prix_gros: +prixGros.value },
+          presence: { actif: presActif.checked, paroles_actives: parActives.checked }, paroles: parListe.value.split("\n").map(t => t.trim()).filter(Boolean), mot_de_passe: mdp.value || undefined });
         Dialogue.alerte("Réglages enregistrés."); recharger();
       } catch (e) { Dialogue.alerte(e.message); }
     } }, "Enregistrer les réglages")));

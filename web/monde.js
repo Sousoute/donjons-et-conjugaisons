@@ -26,6 +26,8 @@ const Monde = (function () {
   let spriteHeros = null, touches = new Set(), chemin = null, cibleAuto = null, proche = null, inter = {};
   let rafId = null, dernier = 0, actif = false, cb = {}, signature = "", idEleve = "", decouvertes = new Set();
   let reduit = false;   // effets visuels réduits (menu Pause)
+  let autres = new Map(), palettesM = null, bulleMoi = null;   // camarades présents sur la carte ; ma dernière parole
+  const cacheAvatars = {};
   let tele = null;      // téléportation en cours : { phase: "depart" | "arrivee", t0, ... }
   const DUREE_TELE = { depart: 0.9, arrivee: 0.8 };
   let banniere = null, fondu = 0, meteo = null, camPrec = null, empreintes = [], poussieres = [];
@@ -511,7 +513,49 @@ const Monde = (function () {
     return cv;
   }
   /* Toutes les poses du héros : 3 vues × (4 pas de marche + 1 respiration). */
+  function posesAvatar(avatar) {
+    const cle = JSON.stringify(avatar);
+    if (!cacheAvatars[cle]) {
+      const p = {};
+      ["face", "dos", "profil"].forEach(vue => {
+        p[vue] = [0, 1, 2, 3, 4].map(pas => { const cv = document.createElement("canvas"); Sprites.dessinerAvatar(avatar, palettesM, { vue, pas }).peindre(cv, 1); return cv; });
+      });
+      cacheAvatars[cle] = p;
+    }
+    return cacheAvatars[cle];
+  }
+  /* Camarades : ils glissent vers leur dernière position connue ; ils ne bloquent jamais le passage. */
+  function majAutres(liste) {
+    const vus = new Set();
+    for (const l of liste || []) {
+      vus.add(l.id);
+      let a = autres.get(l.id);
+      if (!a) { a = { x: l.x, y: l.y, dist: 0, pas: 0, alpha: 0 }; autres.set(l.id, a); }
+      Object.assign(a, { pseudo: l.pseudo, prof: l.prof, avatar: l.avatar, tx: l.x, ty: l.y, vue: l.vue, dir: l.dir, bouge: l.bouge, combat: l.combat, bulle: l.bulle });
+    }
+    for (const id of Array.from(autres.keys())) if (!vus.has(id)) autres.delete(id);
+  }
+  function bougerAutres(dt) {
+    for (const a of autres.values()) {
+      const dx = a.tx - a.x, dy = a.ty - a.y, d = Math.hypot(dx, dy);
+      if (d > 6) { a.x = a.tx; a.y = a.ty; }                       // trop loin (téléportation) : il apparaît directement
+      else if (d > 0.01) { const k = Math.min(1, dt * 7); a.x += dx * k; a.y += dy * k; a.dist += d * k; }
+      a.pas = d > 0.03 || a.bouge ? Math.floor(a.dist / 0.42) % 4 : 4;
+      a.alpha = Math.min(1, a.alpha + dt * 2);
+    }
+  }
+  function dessinerBulle(x, y, texte) {
+    ctx.font = "bold 13px 'DejaVu Sans', sans-serif";
+    const l = Math.min(360, ctx.measureText(texte).width + 16), h = 24, bx = Math.round(x - l / 2), by = Math.round(y - h - 8);
+    ctx.fillStyle = "rgba(250,244,228,.95)"; ctx.strokeStyle = "#3a2a1a"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(bx + 4, by); ctx.lineTo(bx + l - 4, by); ctx.quadraticCurveTo(bx + l, by, bx + l, by + 4); ctx.lineTo(bx + l, by + h - 4);
+    ctx.quadraticCurveTo(bx + l, by + h, bx + l - 4, by + h); ctx.lineTo(x + 6, by + h); ctx.lineTo(x, by + h + 7); ctx.lineTo(x - 4, by + h);
+    ctx.lineTo(bx + 4, by + h); ctx.quadraticCurveTo(bx, by + h, bx, by + h - 4); ctx.lineTo(bx, by + 4); ctx.quadraticCurveTo(bx, by, bx + 4, by); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#2a1a10"; ctx.textAlign = "center"; ctx.fillText(texte, x, by + 17, l - 10); ctx.textAlign = "left";
+  }
   function majSpriteHeros(avatar, palettes) {
+    palettesM = palettes;
     const cle = JSON.stringify(avatar);
     if (spriteHeros && spriteHeros.cle === cle) return;
     spriteHeros = { cle };
@@ -528,7 +572,7 @@ const Monde = (function () {
     const change = M !== m;
     M = m; heros.x = x; heros.y = y; chemin = null; cibleAuto = null; proche = null;
     cb.onProche && cb.onProche(null);
-    if (change || !meteo) { meteo = Decor.creerMeteo(m.u.meteo, 1); empreintes = []; poussieres = []; }
+    if (change || !meteo) { meteo = Decor.creerMeteo(m.u.meteo, 1); empreintes = []; poussieres = []; autres.clear(); }
     fondu = performance.now() / 1000; camPrec = null;
     const d = m.def;
     banniere = { t0: performance.now() / 1000, titre: d.nom, sous: d.point ? "Point " + d.point + " — " + d.lecon : "Point de départ" };
@@ -651,6 +695,7 @@ const Monde = (function () {
   }
 
   function maj(dt) {
+    bougerAutres(dt);
     if (tele) { majTele(); if (tele) return; }
     let vx = 0, vy = 0;
     if (touches.has("haut")) vy -= 1; if (touches.has("bas")) vy += 1;
@@ -852,6 +897,20 @@ const Monde = (function () {
       ctx.fillStyle = "#2b1d12"; ctx.fillRect(sx - ECH, sy - 10 * ECH, 2 * ECH, 10 * ECH);
       Decor.flamme(ctx, sx, sy - 9 * ECH, t, ECH * 0.7, d.x * 3);
     } }));
+    // camarades : translucides, avec leur pseudo (⚔ s'ils sont en combat) et leur parole
+    if (palettesM) for (const a of autres.values()) ents.push({ y: a.y - 0.001, f: () => {
+      const poses = posesAvatar(a.avatar), s = ECH * 0.5, w = 32 * s, h = 40 * s, [sx, sy] = ecran(a.x, a.y);
+      ctx.globalAlpha = 0.3 * a.alpha; ctx.fillStyle = "#000"; ctx.beginPath(); ctx.ellipse(sx, sy + 2, w * 0.26, h * 0.065, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.save(); ctx.translate(sx, sy); if (a.vue === "profil" && a.dir < 0) ctx.scale(-1, 1);
+      ctx.globalAlpha = (a.combat ? 0.4 : 0.62) * a.alpha; if (a.combat) ctx.filter = "grayscale(.7)";
+      ctx.drawImage(poses[a.vue || "face"][a.combat ? 4 : a.pas], -w / 2, -h * 0.96, w, h); ctx.restore();
+      ctx.globalAlpha = a.alpha; ctx.font = "bold 12px 'DejaVu Sans', sans-serif"; ctx.textAlign = "center";
+      const txt = (a.combat ? "⚔ " : "") + a.pseudo, l = ctx.measureText(txt).width + 10;
+      ctx.fillStyle = "rgba(0,0,0,.6)"; ctx.fillRect(sx - l / 2, sy - h - 16, l, 16);
+      ctx.fillStyle = a.prof ? "#8ad0ff" : a.combat ? "#ffb070" : "#e8dcc0"; ctx.fillText(txt, sx, sy - h - 4); ctx.textAlign = "left";
+      if (a.bulle) dessinerBulle(sx, sy - h - 16, a.bulle);
+      ctx.globalAlpha = 1;
+    } });
     ents.push({ y: heros.y, f: () => {
       if (!spriteHeros) return;
       const s = ECH * 0.5, w = 32 * s, h = 40 * s;
@@ -870,6 +929,7 @@ const Monde = (function () {
         ctx.drawImage(spriteHeros[heros.vue][k], -w / 2, -h * 0.96, w, h);
       }
       ctx.restore();
+      if (bulleMoi && performance.now() / 1000 - bulleMoi.t0 < 5 && !tele) dessinerBulle(sx, sy - h - 4, bulleMoi.texte);
     } });
     ents.sort((a, b) => a.y - b.y).forEach(e => e.f());
 
@@ -1095,6 +1155,11 @@ const Monde = (function () {
     },
     retourVillage() { return teleport("village", SPAWN.x, SPAWN.y); },
     enTeleportation() { return !!tele; },
+    // présence des camarades
+    position() { return M && actif ? { carte: M.def.id, x: heros.x, y: heros.y, vue: heros.vue, dir: heros.dir, bouge: !!heros.bouge } : null; },
+    majAutres,
+    nbAutres() { return autres.size; },
+    bulle(texte) { bulleMoi = { texte, t0: performance.now() / 1000 }; },
     // contrôle (tests) : depuis la place, chaque porte de lieu et chaque passage ouvert est-il accessible à pied ?
     diagnostic() {
       return Object.values(mondes).map(m => {

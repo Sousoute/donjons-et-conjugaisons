@@ -237,9 +237,56 @@ function appliquerEtat(etat) {
   document.body.classList.toggle("aere", localStorage.getItem("grimoire-aere-" + ETAT.eleve.id) === "1");
   Arene.effetsReduits(effetsReduits()); Monde.effetsReduits(effetsReduits() || Arene.estReduit());
   majBourses();
+  const parler = !!(ETAT.presence && ETAT.presence.paroles && ETAT.presence.paroles.length);
+  $("#btn-parler").classList.toggle("cache", !parler);
+  if (!parler) $("#menu-paroles").classList.add("cache");
+  if (ETAT.presence && !ETAT.presence.actif) Monde.majAutres([]);
 }
 
+/* ============================================================ PRÉSENCE DES CAMARADES ET PAROLES
+   Toutes les 0,8 s, la position du héros part au serveur, qui renvoie les camarades de la même classe sur la même carte.
+   Les paroles sont choisies dans la liste de l'enseignant : pas d'écriture libre. */
+let suiviPresence = null, envoiPresence = false;
+function demarrerPresence() {
+  if (suiviPresence) return;
+  suiviPresence = setInterval(async () => {
+    if (!JETON || !ETAT || !ETAT.presence || !ETAT.presence.actif || envoiPresence) return;
+    if (!$("#ecran-monde").classList.contains("actif")) return;
+    const pos = Monde.position(); if (!pos) return;
+    envoiPresence = true;
+    try { const r = await api("/api/presence", pos); Monde.majAutres(r.autres); }
+    catch (e) { /* réseau faible : on réessaiera */ }
+    finally { envoiPresence = false; }
+  }, 800);
+}
+function ouvrirParoles() {
+  const m = $("#menu-paroles");
+  if (!m.classList.contains("cache")) { m.classList.add("cache"); return; }
+  const paroles = (ETAT.presence && ETAT.presence.paroles) || [];
+  if (!paroles.length) return;
+  m.innerHTML = "";
+  m.append(el("div", { class: "titre-paroles" }, "💬 Dire à tes camarades (touches 1 à 9)"));
+  paroles.forEach((t, i) => m.append(el("button", { class: "btn petit", onclick: () => dire(i) }, (i < 9 ? (i + 1) + ". " : "") + t)));
+  m.classList.remove("cache");
+}
+async function dire(i) {
+  const m = $("#menu-paroles");
+  try { const r = await api("/api/parole", { i }); Monde.bulle(r.texte); m.classList.add("cache"); }
+  catch (e) {
+    const x = el("div", { class: "erreur" }, e.message); m.append(x);
+    setTimeout(() => { x.remove(); }, 1800);
+  }
+}
+window.addEventListener("keydown", ev => {   // phase de capture : passe avant le clavier du monde
+  if (!$("#ecran-monde").classList.contains("actif") || ["INPUT", "TEXTAREA"].includes(ev.target.tagName) || !$("#modale").classList.contains("cache")) return;
+  const ouvert = !$("#menu-paroles").classList.contains("cache");
+  if (ev.key === "t" || ev.key === "T") { ev.preventDefault(); ouvrirParoles(); }
+  else if (ouvert && /^[1-9]$/.test(ev.key) && +ev.key <= ((ETAT.presence && ETAT.presence.paroles) || []).length) { ev.preventDefault(); dire(+ev.key - 1); }
+  else if (ouvert && ev.key === "Escape") { ev.preventDefault(); ev.stopImmediatePropagation(); $("#menu-paroles").classList.add("cache"); }
+}, true);
+
 function demarrer() {
+  demarrerPresence();
   if (!ETAT.eleve.heros) ouvrirVestiaire(true);
   else rendreCarte();
 }

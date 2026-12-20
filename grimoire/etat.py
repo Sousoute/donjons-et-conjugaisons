@@ -3,6 +3,7 @@ import copy
 import json
 import os
 
+from .presence import PAROLES_DEFAUT
 from .cartes import IDS_CARTES, VERSION_CONTENU, ZONES_RETIREES, carte_par_region
 from .config import (CONFIG_DEFAUT, ELEVE_VIDE, CONTENU_DEFAUT, DONNEES, F_CONFIG, F_CONTENU, F_ELEVES, F_JOURNAL,
     F_VILLAGE, F_VOIX)
@@ -38,6 +39,8 @@ class Etat:
         self.config.setdefault("raid", {})
         for k, v in CONFIG_DEFAUT["raid"].items():
             self.config["raid"].setdefault(k, copy.deepcopy(v))
+        self.config.setdefault("presence", {"actif": True, "paroles_actives": True})
+        self.config.setdefault("paroles", list(PAROLES_DEFAUT))
         self.config.setdefault("boutique", {})
         for k, v in CONFIG_DEFAUT["boutique"].items():
             self.config["boutique"].setdefault(k, v)

@@ -9,7 +9,7 @@ from http.server import BaseHTTPRequestHandler
 from urllib.parse import parse_qs
 from urllib.parse import urlparse
 
-from . import partage, prof
+from . import partage, prof, presence
 from .combat import action_combat
 from .boutique import acheter
 from .cartes import IDS_CARTES
@@ -252,6 +252,10 @@ class Gestionnaire(BaseHTTPRequestHandler):
         if p == "/api/village/interagir":
             e = self.eleve()
             return self.envoyer(200, interagir_village(e, d))
+        if p == "/api/presence":
+            return self.envoyer(200, presence.maj_presence(self.eleve(), d))
+        if p == "/api/parole":
+            return self.envoyer(200, presence.parler(self.eleve(), d))
         if p.startswith("/api/combat/"):
             e = self.eleve()
             return self.envoyer(200, action_combat(e, p.rsplit("/", 1)[1], d))

@@ -1,9 +1,17 @@
-# Donjons et Conjugaisons — guide de l'enseignant (version 2.15.0)
+# Donjons et Conjugaisons — guide de l'enseignant (version 2.16.0)
 
 > Ancien nom : « La Quête du Grimoire ». Le dossier de données garde son nom d'origine (`quete-du-grimoire`) : la progression des élèves est conservée.
 
 RPG de classe pour réviser la grammaire (niveau 6e).
 Le jeu se présente comme une **application unique (AppImage)**, la même sur les 6 PC. Aucune connexion Internet n'est nécessaire.
+
+### Nouveautés de la version 2.16 : les camarades sur la carte
+
+- **Présence** : sur chaque carte, l'élève voit en transparence les camarades **de sa classe** présents au même endroit, avec leur pseudo. Ils ne bloquent pas le passage. Un camarade en combat apparaît grisé, marqué ⚔. Le profil professeur voit tout le monde et apparaît en bleu.
+- **Paroles choisies** : bouton « 💬 Parler » ou touche **T**, puis un clic ou les touches 1 à 9. La phrase s'affiche 5 secondes dans une bulle au-dessus du héros. **Aucune écriture libre** : seulement les phrases de votre liste. Un élève ne peut parler qu'une fois toutes les 3 secondes.
+- **Réglages → Présence des camarades et paroles** : cocher ou décocher « Voir les camarades » et « Paroles », et modifier la liste (une phrase par ligne, 60 caractères et 20 phrases au plus). Sans présence, les paroles sont coupées aussi.
+- **RGPD** : rien n'est enregistré. Positions et bulles restent quelques secondes en mémoire du serveur, puis disparaissent.
+- Limite : un élève n'apparaît que lorsqu'il est sur l'écran du monde (ou en combat). Chaque poste envoie sa position un peu plus d'une fois par seconde : c'est très léger, même sur un wifi faible.
 
 ### Nouveautés de la version 2.15 : le raid refait
 - **Trois temps.** ① *Le siège* : chaque bonne réponse d'un élève, dans n'importe quel combat, retire 1 PV au boss collectif, jusqu'au **seuil d'apparition** (20 % de PV restants par défaut). ② *L'assaut* : le boss sort de son antre ; un bouton **⚔ Charger !** apparaît en haut de l'écran et dans la table des cartes. ③ *La victoire* : toute la classe reçoit un bonus (50 or et 50 XP par défaut) et voit un écran de victoire collective.
@@ -116,7 +124,7 @@ Version de fiabilité : presque rien ne change à l'écran, mais des défauts r�
 
 ## 1. Installation sur chacun des 6 PC (2 minutes par poste)
 
-Un seul fichier est nécessaire : `Donjons-et-Conjugaisons-2.15.0.AppImage` (page « Releases » du dépôt GitHub, ou clé USB).
+Un seul fichier est nécessaire : `Donjons-et-Conjugaisons-2.16.0.AppImage` (page « Releases » du dépôt GitHub, ou clé USB).
 
 Sur chaque PC :
 1. Copiez le fichier dans un dossier, par exemple `~/Téléchargements`.

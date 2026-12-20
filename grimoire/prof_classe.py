@@ -3,7 +3,7 @@ import copy
 import re
 import secrets
 
-from . import partage, raid
+from . import partage, presence, raid
 from .catalogue import AVATAR_DEFAUT, CATALOGUE
 from .config import CONFIG_DEFAUT
 from .eleves import ID_PROF, eleves_du_groupe, item_disponible, nom_groupe, nouvel_eleve, profil_prof
@@ -169,6 +169,7 @@ def reglages(d):
     cfg["raid"]["degats"] = min(cfg["raid"].get("degats", 0), cfg["raid"]["pv_max"])
     if r.get("declencher_assaut") and raid.phase(cfg["raid"]) == "siege":
         cfg["raid"]["degats"] = raid.limite_siege(cfg["raid"])
+    presence.regler(cfg, d)
     if d.get("mot_de_passe"):
         mdp = str(d["mot_de_passe"])
         if len(mdp) < 6:
