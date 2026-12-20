@@ -1,6 +1,8 @@
 /* Donjons et Conjugaisons — client élève */
 "use strict";
 
+if (typeof Icones !== "undefined") Icones.observer(document.body);   // émojis → icônes pixel (même rendu sur tous les postes)
+document.fonts && document.fonts.load("16px 'Pixelify Sans'").catch(() => {});
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const el = (tag, attrs = {}, ...enfants) => {
@@ -224,7 +226,7 @@ function deconnexion() {
   revoquerSessions();
   JETON = null; ETAT = null; Monde.arreter();
   document.body.classList.remove("mode-prof"); $("#bandeau-prof").classList.add("cache");
-  document.body.classList.remove("aere");
+  document.body.classList.remove("aere", "police-classique");
   initConnexion();
 }
 
@@ -235,6 +237,7 @@ function appliquerEtat(etat) {
   document.body.classList.toggle("mode-prof", prof);
   $("#bandeau-prof").classList.toggle("cache", !prof);
   document.body.classList.toggle("aere", localStorage.getItem("grimoire-aere-" + ETAT.eleve.id) === "1");
+  document.body.classList.toggle("police-classique", localStorage.getItem("grimoire-police-" + ETAT.eleve.id) === "classique");
   Arene.effetsReduits(effetsReduits()); Monde.effetsReduits(effetsReduits() || Arene.estReduit());
   majBourses();
   const parler = !!(ETAT.presence && ETAT.presence.paroles && ETAT.presence.paroles.length);
@@ -317,7 +320,7 @@ Monde.init($("#canvas-monde"), {
     }
     inv.innerHTML = txt; inv.classList.remove("cache");
   },
-  onZone(z) { confirmerCombat(z); },
+  onZone(z) { entrerCombat(z); },
   onVillage(it) { ouvrirInteraction(it); },
   onScelle(c) {
     afficherMessage("🔒 Passage scellé", (c.point ? "Point " + c.point + " — " + c.lecon + ". " : "") +
@@ -540,7 +543,7 @@ function rendreListeZones() {
     Sprites.peindreMonstreZone(cv, zoneRaid(), 3);
     raid.append(cv, el("div", { class: "info" },
       el("b", {}, "Raid de classe : " + r.nom), jaugeRaid(r, "jauge"), el("small", {}, texteRaid(r))),
-      r.phase === "assaut" ? el("button", { class: "btn principal", onclick: confirmerRaid }, "⚔ Charger !") : null);
+      ...(r.phase === "assaut" ? [el("button", { class: "btn principal", onclick: confirmerRaid }, "⚔ Charger !")] : []));
   }
   const regions = $("#regions"); regions.innerHTML = "";
   const ici = Monde.carteCourante();
@@ -598,7 +601,7 @@ function noeudZone(z) {
   return el("button", { class: classes, onclick: () => {
     if (!connu) return;
     if (surCarte) { rendreCarte(false); Monde.teleporter(z.id); }
-    else if (!s.verrouillee) confirmerCombat(z);
+    else entrerCombat(z);
   } }, cv, el("div", { class: "nom" }, connu ? z.nom : "???"), el("div", { class: "desc" }, connu ? z.description : ""), etat,
     connu && surCarte ? el("div", { class: "etat" }, "➜ S'y rendre") : null);
 }
@@ -614,6 +617,12 @@ function ouvrirPause() {
         document.body.classList.toggle("aere", on);
         localStorage.setItem("grimoire-aere-" + ETAT.eleve.id, on ? "1" : "0");
       } }, "Aa  Texte plus grand et aéré (activer / désactiver)"),
+      el("button", { class: "btn", onclick: e => {
+        const cl = !document.body.classList.contains("police-classique");
+        document.body.classList.toggle("police-classique", cl);
+        localStorage.setItem("grimoire-police-" + ETAT.eleve.id, cl ? "classique" : "pixel");
+        e.currentTarget.textContent = libellePolice(cl);
+      } }, libellePolice(document.body.classList.contains("police-classique"))),
       el("button", { class: "btn", onclick: e => { const on = Son.basculer(); e.currentTarget.textContent = libelleSon(on); } }, libelleSon(Son.estActif())),
       el("button", { class: "btn", onclick: e => {
         const on = !lectureAuto(); localStorage.setItem("grimoire-voix-" + ETAT.eleve.id, on ? "1" : "0");
@@ -634,6 +643,7 @@ function ouvrirPause() {
   ouvrirModale();
 }
 $("#btn-pause").addEventListener("click", ouvrirPause);
+function libellePolice(cl) { return cl ? "Aa  Police classique (cliquer pour la police pixel)" : "Aa  Police pixel des titres (cliquer pour la police classique)"; }
 function libelleEffets(red) { return red ? "✨ Effets visuels réduits (cliquer pour tout afficher)" : "✨ Effets visuels complets (cliquer pour réduire)"; }
 function libelleVoix(on) { return on ? "🗣 Lecture à voix haute automatique : activée (cliquer pour arrêter)" : "🗣 Lecture à voix haute automatique : désactivée (le bouton 🔊 ou la touche L restent disponibles)"; }
 function libelleSon(on) { return on ? "🔊 Sons activés (cliquer pour couper)" : "🔇 Sons coupés (cliquer pour activer)"; }
@@ -646,25 +656,44 @@ document.addEventListener("click", e => {
   Son.jouer("clic");
 }, true);
 
-function confirmerCombat(z) {
-  const p = ETAT.punition, s = z.statut, estBoss = z.type === "boss" || z.type === "boss_lecon";
-  const contenu = $("#modale-contenu"); contenu.className = "panneau modale-contenu"; contenu.innerHTML = "";
-  const cv = el("canvas"); Sprites.peindreMonstreZone(cv, z, 4);
-  contenu.append(cv, el("h2", {}, z.monstre.nom), el("p", {}, z.nom + " — " + z.description));
-  const regles = el("div", { class: "aide", style: "text-align:left" },
-    el("div", {}, "• Bonne réponse : " + p.degats_bonne_sur + " dégâts si tu es sûr(e), " + p.degats_bonne_hesitant + " si tu hésites."),
-    el("div", {}, "• Erreur : tu perds " + p.degats_erreur_sur + " PV si tu étais sûr(e), " + p.degats_erreur + " si tu hésitais."),
-    el("div", {}, "• Défaite : tu perds " + p.perte_or_pct + " % de ton or et " + p.perte_xp + " XP."),
-    estBoss ? el("div", { style: "color:#ffb3a7;font-weight:bold" }, "• ÉVALUATION : il te reste " + s.tentatives_restantes +
-      " tentative(s). Commencer le combat en consomme une, même si tu fuis.") : null);
-  contenu.append(regles);
-  if (s.attente_s > 0) contenu.append(el("p", { class: "erreur" }, "Tu récupères de ta dernière défaite : encore " + s.attente_s + " secondes."));
-  if (estBoss && s.tentatives_restantes <= 0) contenu.append(el("p", { class: "erreur" }, "Plus de tentative : demande à ton professeur."));
-  const ok = el("button", { class: "btn principal", onclick: () => { fermerModale(); lancerCombat(z); } }, "⚔ Combattre");
-  if (s.attente_s > 0 || (estBoss && s.tentatives_restantes <= 0)) ok.disabled = true;
-  if (s.verrouillee) { ok.disabled = true; contenu.append(el("p", { class: "erreur" }, "🔒 Ce lieu est scellé. Bats d'abord : " + s.manque.join(", "))); }
-  contenu.append(el("div", { class: "actions-bas" }, el("button", { class: "btn secondaire", onclick: fermerModale }, "Pas maintenant"), ok));
-  ouvrirModale();
+/* Entrée en combat : pas de fenêtre de confirmation. Fondu au noir ; la musique du combat monte pendant le fondu ;
+   le nom du monstre (et, pour un boss, l'avertissement d'évaluation) s'affiche sur le noir. Les règles restent visibles
+   pendant le combat (ligne des enjeux). */
+function refusCombat(z) {
+  const s = z.statut || {}, estBoss = z.type === "boss" || z.type === "boss_lecon";
+  if (s.scellee) return "🔒 Cette carte est scellée par ton professeur.";
+  if (s.verrouillee) return "🔒 Ce lieu est scellé. Bats d'abord : " + s.manque.join(", ") + ".";
+  if (s.attente_s > 0) return "Tu récupères de ta dernière défaite : encore " + s.attente_s + " secondes.";
+  if (estBoss && s.tentatives_restantes <= 0) return "Plus de tentative pour ce boss : demande à ton professeur.";
+  return null;
+}
+const attendre = ms => new Promise(r => setTimeout(r, ms));
+let entreeEnCours = false;
+async function entrerCombat(z) {
+  if (entreeEnCours) return;
+  const refus = refusCombat(z);
+  if (refus) { Dialogue.alerte(refus); return; }
+  entreeEnCours = true;
+  const s = z.statut || {}, estBoss = z.type === "boss" || z.type === "boss_lecon";
+  const voile = $("#fondu-noir");
+  voile.innerHTML = "";
+  voile.append(el("div", { class: "fondu-nom" }, z.monstre.nom), el("div", { class: "fondu-lieu" }, z.nom));
+  if (estBoss) voile.append(el("div", { class: "fondu-eval" }, "ÉVALUATION — " + s.tentatives_restantes + " tentative" + (s.tentatives_restantes > 1 ? "s" : "") +
+    " (commencer en consomme une, même si tu fuis)"));
+  voile.classList.toggle("boss", estBoss);
+  Monde.arreter();
+  voile.classList.remove("cache"); void voile.offsetWidth; voile.classList.add("noir");
+  Son.musiqueCombat(z, true);
+  const [r] = await Promise.all([api("/api/combat/debut", { zone: z.id }).then(x => ({ x }), e => ({ e })), attendre(estBoss ? 1500 : 700)]);
+  if (r.e) {
+    Son.arreterMusique(); rendreCarte(false);
+    voile.classList.remove("noir"); setTimeout(() => voile.classList.add("cache"), 500);
+    entreeEnCours = false; Dialogue.alerte(r.e.message); return;
+  }
+  installerCombat(z, r.x);
+  await attendre(80);
+  voile.classList.remove("noir"); setTimeout(() => { if (!voile.classList.contains("noir")) voile.classList.add("cache"); }, 600);
+  entreeEnCours = false;
 }
 function ouvrirModale() { Monde.arreter(); $("#modale").classList.remove("cache"); }
 function fermerModale() {
@@ -1039,9 +1068,14 @@ let minuteur = null;
 let enAttente = false;
 
 async function lancerCombat(z) {
-  try { C = await api("/api/combat/debut", { zone: z.id }); }
+  let c;
+  try { c = await api("/api/combat/debut", { zone: z.id }); }
   catch (e) { Dialogue.alerte(e.message); return; }
-  zoneC = z;
+  Son.musiqueCombat(z);
+  installerCombat(z, c);
+}
+function installerCombat(z, c) {
+  C = c; zoneC = z;
   const h = ETAT.eleve.heros;
   peindre($("#c-heros"), Sprites.dessinerAvatar(h.avatar, ETAT.palettes), 5);
   Sprites.peindreMonstreZone($("#c-monstre"), z, 6);
@@ -1056,7 +1090,6 @@ async function lancerCombat(z) {
   Arene.demarrer(z, z.type === "raid" ? "volcan" : carte ? carte.biome : "village", h.avatar, ETAT.palettes);
   if (z.type === "raid") demarrerSuiviRaid();
   $("#btn-fuir").textContent = z.type === "raid" ? "Se replier (sans pénalité)" : "Fuir (= défaite)";
-  Son.musiqueCombat(z);
   majCombat();
   rendreQuestion();
 }

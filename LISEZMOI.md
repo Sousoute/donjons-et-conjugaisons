@@ -1,9 +1,17 @@
-# Donjons et Conjugaisons — guide de l'enseignant (version 2.16.1)
+# Donjons et Conjugaisons — guide de l'enseignant (version 2.17.0)
 
 > Ancien nom : « La Quête du Grimoire ». Le dossier de données garde son nom d'origine (`quete-du-grimoire`) : la progression des élèves est conservée.
 
 RPG de classe pour réviser la grammaire (niveau 6e).
 Le jeu se présente comme une **application unique (AppImage)**, la même sur les 6 PC. Aucune connexion Internet n'est nécessaire.
+
+### Nouveautés de la version 2.17 : interface unifiée, combat direct
+
+- **Combat direct** : plus de fenêtre « Combattre ». En interagissant avec un donjon, un gardien ou un boss (ou en cliquant dessus dans la table des cartes), l'écran passe au noir. La musique du combat monte pendant le fondu, et le nom du monstre s'affiche sur le noir. Pour un boss, l'avertissement **ÉVALUATION** (tentatives restantes, et le fait que commencer en consomme une) reste affiché sur le noir. Les règles (dégâts « sûr » et « j'hésite ») restent visibles pendant le combat, sous les réponses. Si le combat est impossible (lieu scellé, récupération après défaite, plus de tentative), un message l'explique et rien ne se lance. Le raid garde sa fenêtre « Charger ! ».
+- **Interface unifiée** : même langage visuel que le monde. Cadres en pixel art à coins crantés, angles droits, police pixel (Pixelify Sans, licence libre OFL) pour les titres, boutons et repères.
+- **Les textes à lire restent dans une police lisse** : questions, leçons, dialogues. Les chiffres (or, PV, scores) s'affichent toujours en police lisse, car ceux de la police pixel se confondent (5 et S, 2 et 8).
+- **Icônes pixel à la place des émojis** : même rendu sur tous les postes, quelles que soient les polices installées.
+- **Menu Pause → « Police classique »** : tout repasse en police lisse, sur ce poste et pour cet élève. Le mode « Texte plus grand et aéré » impose aussi la police lisse.
 
 ### Nouveautés de la version 2.16 : les camarades sur la carte
 
@@ -124,7 +132,7 @@ Version de fiabilité : presque rien ne change à l'écran, mais des défauts r�
 
 ## 1. Installation sur chacun des 6 PC (2 minutes par poste)
 
-Un seul fichier est nécessaire : `Donjons-et-Conjugaisons-2.16.1.AppImage` (page « Releases » du dépôt GitHub, ou clé USB).
+Un seul fichier est nécessaire : `Donjons-et-Conjugaisons-2.17.0.AppImage` (page « Releases » du dépôt GitHub, ou clé USB).
 
 Sur chaque PC :
 1. Copiez le fichier dans un dossier, par exemple `~/Téléchargements`.

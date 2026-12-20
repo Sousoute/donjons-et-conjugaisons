@@ -25,7 +25,7 @@ from .prof_suivi import erreurs_frequentes, etat_prof, export_csv
 # --------------------------------------------------------------------------
 TYPES = {".html": "text/html; charset=utf-8", ".js": "application/javascript; charset=utf-8",
          ".css": "text/css; charset=utf-8", ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml",
-         ".ico": "image/x-icon", ".json": "application/json; charset=utf-8"}
+         ".ico": "image/x-icon", ".json": "application/json; charset=utf-8", ".ttf": "font/ttf", ".txt": "text/plain; charset=utf-8"}
 
 
 # 5 erreurs de code secret (par élève) ou de mot de passe (par poste) → une minute d'attente
@@ -47,7 +47,8 @@ class Gestionnaire(BaseHTTPRequestHandler):
         self.send_response(code)
         self.send_header("Content-Type", type_)
         self.send_header("Content-Length", str(len(corps)))
-        self.send_header("Cache-Control", "no-store")
+        if not (extra and "Cache-Control" in extra):
+            self.send_header("Cache-Control", "no-store")
         for k, v in (extra or {}).items():
             self.send_header(k, v)
         self.end_headers()
@@ -186,7 +187,9 @@ class Gestionnaire(BaseHTTPRequestHandler):
             self.envoyer(404, "Introuvable", "text/plain; charset=utf-8")
             return
         with open(f, "rb") as fh:
-            self.envoyer(200, fh.read(), TYPES.get(os.path.splitext(f)[1], "application/octet-stream"))
+            ext = os.path.splitext(f)[1]
+            # la police ne change pas d'une version à l'autre : chaque poste la garde (wifi faible)
+            self.envoyer(200, fh.read(), TYPES.get(ext, "application/octet-stream"), {"Cache-Control": "max-age=2592000"} if ext == ".ttf" else None)
 
     def route_get(self, u):
         p = u.path

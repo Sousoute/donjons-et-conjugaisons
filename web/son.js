@@ -142,7 +142,7 @@ const Son = (() => {
     const a = pisteMonde;
     fondre(a, 0, 400, () => a.pause());
   }
-  async function musiqueCombat(z) {
+  async function musiqueCombat(z, monter) {
     await pret;
     arreterMusique();
     pauseMonde();
@@ -153,8 +153,9 @@ const Son = (() => {
     else if (boss && dispo.boss) url = "/sons/boss.mp3?v=" + dispo.boss.v;
     else if (dispo.combat) url = "/sons/combat.mp3?v=" + dispo.combat.v;
     if (!url) return;
-    const a = new Audio(url); a.loop = true; a.volume = volumeMusique; piste = a;
+    const a = new Audio(url); a.loop = true; a.volume = monter ? 0 : volumeMusique; piste = a;
     lancer(a);
+    if (monter) fondre(a, volumeMusique, 900);
   }
   /* Musique de la boutique (« boutique » dans Réglages → Sons) : elle remplace celle de la carte le temps de la visite. */
   let enBoutique = false;

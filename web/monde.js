@@ -564,6 +564,11 @@ const Monde = (function () {
     });
   }
 
+  // police des titres dessinés : pixel, sauf option « police classique » ou texte aéré
+  function policePixel() {
+    const cl = document.body.classList;
+    return cl.contains("police-classique") || cl.contains("aere") ? "'DejaVu Serif', serif" : "'Pixelify Sans', 'DejaVu Sans', sans-serif";
+  }
   /* ----------------------------------------------------------- changement de carte */
   function musique() { if (typeof Son !== "undefined" && M) Son.musiqueMonde(parId[M.def.id] || M.def); }
   function entrer(cid, x, y) {
@@ -907,9 +912,10 @@ const Monde = (function () {
       ctx.globalAlpha = (a.combat ? 0.4 : 0.62) * a.alpha; if (a.combat) ctx.filter = "grayscale(.7)";
       ctx.drawImage(poses[a.vue || "face"][a.combat ? 4 : a.pas], -w / 2, -h * 0.96, w, h); ctx.restore();
       ctx.globalAlpha = a.alpha; ctx.font = "bold 12px 'DejaVu Sans', sans-serif"; ctx.textAlign = "center";
-      const txt = (a.combat ? "⚔ " : "") + a.pseudo, l = ctx.measureText(txt).width + 10;
+      const ico = a.combat && typeof Icones !== "undefined" ? 14 : 0, l = ctx.measureText(a.pseudo).width + 10 + ico;
       ctx.fillStyle = "rgba(0,0,0,.6)"; ctx.fillRect(sx - l / 2, sy - h - 16, l, 16);
-      ctx.fillStyle = a.prof ? "#8ad0ff" : a.combat ? "#ffb070" : "#e8dcc0"; ctx.fillText(txt, sx, sy - h - 4); ctx.textAlign = "left";
+      if (ico) ctx.drawImage(Icones.image("epees"), sx - l / 2 + 4, sy - h - 13, 10, 10);
+      ctx.fillStyle = a.prof ? "#8ad0ff" : a.combat ? "#ffb070" : "#e8dcc0"; ctx.fillText(a.pseudo, sx + ico / 2, sy - h - 4); ctx.textAlign = "left";
       if (a.bulle) dessinerBulle(sx, sy - h - 16, a.bulle);
       ctx.globalAlpha = 1;
     } });
@@ -991,7 +997,7 @@ const Monde = (function () {
     // nom des lieux proches
     if (proche) {
       const [sx, sy] = ecran(proche.x, proche.y - (proche.genre === "zone" ? (proche.obj.haut || 3.4) : proche.genre === "porte" ? 1.2 : proche.genre === "village" ? 2.6 : 2.2));
-      ctx.font = "bold 16px 'DejaVu Sans', sans-serif"; ctx.textAlign = "center";
+      ctx.font = "bold 17px " + policePixel(); ctx.textAlign = "center";
       const w = ctx.measureText(proche.nom).width + 20, x = Math.max(w / 2 + 6, Math.min(cw - w / 2 - 6, sx)), y = Math.max(30, sy);
       ctx.fillStyle = "rgba(10,6,14,.85)"; ctx.fillRect(x - w / 2, y - 20, w, 28);
       ctx.strokeStyle = "#7a5a2a"; ctx.strokeRect(x - w / 2 + 0.5, y - 19.5, w - 1, 27);
@@ -1006,10 +1012,14 @@ const Monde = (function () {
       else {
         const a = Math.max(0, Math.min(1, age * 3, (3.5 - age) * 2));
         ctx.globalAlpha = a; ctx.textAlign = "center";
-        ctx.fillStyle = "rgba(8,5,12,.8)"; ctx.fillRect(cw / 2 - 300, 70, 600, 74);
-        ctx.strokeStyle = "#7a5a2a"; ctx.strokeRect(cw / 2 - 299.5, 70.5, 599, 73);
-        ctx.fillStyle = "#f0c776"; ctx.font = "bold 26px 'DejaVu Serif', serif"; ctx.fillText(banniere.titre, cw / 2, 104);
-        ctx.fillStyle = "#c9bfae"; ctx.font = "15px 'DejaVu Sans', sans-serif"; ctx.fillText(banniere.sous, cw / 2, 130);
+        // sous le bandeau du haut ; cadre pixel (noir, bronze clair en haut à gauche, sombre en bas à droite)
+        const bx = Math.round(cw / 2 - 300), by = 116, bw = 600, bh = 74;
+        ctx.fillStyle = "#050307"; ctx.fillRect(bx + 1, by, bw - 2, bh); ctx.fillRect(bx, by + 1, bw, bh - 2);
+        ctx.fillStyle = "#4a3420"; ctx.fillRect(bx + 1, by + 1, bw - 2, bh - 2);
+        ctx.fillStyle = "#b08a52"; ctx.fillRect(bx + 1, by + 1, bw - 3, 2); ctx.fillRect(bx + 1, by + 1, 2, bh - 3);
+        ctx.fillStyle = "rgba(10,7,14,.96)"; ctx.fillRect(bx + 3, by + 3, bw - 6, bh - 6);
+        ctx.fillStyle = "#f0c776"; ctx.font = "bold 28px " + policePixel(); ctx.fillText(banniere.titre, cw / 2, by + 36);
+        ctx.fillStyle = "#c9bfae"; ctx.font = "15px 'DejaVu Sans', sans-serif"; ctx.fillText(banniere.sous, cw / 2, by + 60);
         ctx.textAlign = "left"; ctx.globalAlpha = 1;
       }
     }
@@ -1036,7 +1046,7 @@ const Monde = (function () {
       ctx.fillStyle = c.id === M.def.id ? "#f0c776" : c.ouverte ? "#5a4a7a" : "#2a2630";
       ctx.fillRect(gx0 + c.gx * gs + 1, gy0 + c.gy * gs + 1, gs - 2, gs - 2);
     });
-    ctx.fillStyle = "#e8dcc0"; ctx.font = "bold 13px 'DejaVu Sans', sans-serif"; ctx.textAlign = "right";
+    ctx.fillStyle = "#e8dcc0"; ctx.font = "bold 14px " + policePixel(); ctx.textAlign = "right";
     ctx.fillText(M.def.nom, gx0 - 10, gy0 + 2 * gs); if (M.def.point) { ctx.fillStyle = "#c9bfae"; ctx.font = "12px 'DejaVu Sans', sans-serif"; ctx.fillText("Point " + M.def.point + " — " + M.def.lecon, gx0 - 10, gy0 + 2 * gs + 16); }
     ctx.textAlign = "left";
     // fondu au noir quand on change de carte
