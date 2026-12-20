@@ -103,7 +103,7 @@ def liste_medias():
         f = fichier_son_village(it["id"])
         if it.get("son") == "mp3" and it.get("son_v") and os.path.isfile(f):
             res.append({"chemin": "/medias/vil-" + it["id"], "v": it["son_v"], "taille": os.path.getsize(f)})
-    for z in partage.ETAT.contenu["zones"]:
+    for z in partage.ETAT.contenu["zones"] + [dict(partage.ETAT.config["raid"], id="raid")]:
         for sorte, prefixe in (("image", "img"), ("musique", "mus")):
             info = z.get(sorte)
             f = info and fichier_media(z["id"], sorte, info.get("ext"))

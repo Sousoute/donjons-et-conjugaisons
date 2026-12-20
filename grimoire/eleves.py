@@ -133,6 +133,11 @@ def statut_zone(e, z):
     return info
 
 
+def raid_public():
+    from .raid import raid_public as rp      # import différé : raid.py dépend de ce module par combat.py
+    return rp()
+
+
 def etat_public(e):
     cfg = partage.ETAT.config
     catalogue = {}
@@ -150,7 +155,7 @@ def etat_public(e):
                    "image": z.get("image"), "musique": z.get("musique"),
                    "pv": z.get("pv", 100), "nb_questions": len(partage.ETAT.questions.get(z["id"], [])),
                    "statut": statut_zone(e, z)} for z in partage.ETAT.contenu["zones"]],
-        "raid": cfg["raid"],
+        "raid": raid_public(),
         "catalogue": catalogue, "palettes": PALETTES, "classes": CLASSES_HEROS,
         "prix_potion": PRIX_POTION, "punition": cfg["punition"], "version": VERSION_JEU,
         "coffres": {"actifs": bool(cfg["boutique"]["coffres_actifs"]),

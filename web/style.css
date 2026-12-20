@@ -111,6 +111,32 @@ h3 { color: var(--or); }
 .raid .jauge { height: 14px; }
 .raid .jauge > div { background: linear-gradient(90deg, #7a1414, #d9822b); }
 .raid .info { flex: 1; }
+.raid.en-assaut { border-color: #d9822b; box-shadow: 0 0 18px #d9822b55; }
+.jauge-raid { position: relative; }
+.jauge-raid .seuil { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #ffe066; box-shadow: 0 0 4px #000; }
+.raid-mini { display: flex; flex-direction: column; gap: 3px; }
+.raid-mini .assaut { animation: pulsation 1.2s ease-in-out infinite; }
+@keyframes pulsation { 50% { box-shadow: 0 0 14px #ff7a2a; transform: scale(1.04); } }
+/* annonce d'un palier du raid, en haut de l'écran du monde */
+.annonce-raid { position: absolute; top: 118px; left: 50%; transform: translateX(-50%); z-index: 6; display: flex; align-items: center; gap: 16px;
+  max-width: 620px; padding: 14px 20px; background: rgba(12, 6, 10, .92); border: 2px solid #7a2a14; border-radius: 6px; cursor: pointer;
+  box-shadow: 0 6px 30px #000a; animation: annonce .5s ease-out; }
+.annonce-raid.assaut { border-color: #ff7a2a; box-shadow: 0 0 30px #ff5a1a88; }
+.annonce-raid canvas { width: 72px; height: 72px; image-rendering: pixelated; flex: none; }
+.annonce-raid b { color: #ffb070; font-size: 1.25em; }
+.annonce-raid p { margin: 4px 0 8px; }
+@keyframes annonce { from { opacity: 0; transform: translate(-50%, -20px); } }
+/* fil des coups pendant une charge */
+.fil-raid { position: absolute; top: 64px; right: 12px; z-index: 2; min-width: 210px; padding: 8px 12px; background: rgba(0, 0, 0, .7);
+  border: 1px solid #7a2a14; border-radius: 4px; font-size: .9em; line-height: 1.5; pointer-events: none; }
+.fil-raid .titre-fil { color: #ffb070; font-weight: bold; }
+.fil-raid .moi { color: #f0c776; }
+.fil-raid .vide { color: #a89c8c; font-style: italic; }
+.victoire-raid { position: relative; overflow: hidden; }
+.victoire-raid .confettis { position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(#f0c776 2px, transparent 3px), radial-gradient(#ff7a2a 2px, transparent 3px), radial-gradient(#8ad0ff 2px, transparent 3px);
+  background-size: 60px 60px, 80px 80px, 100px 100px; animation: confettis 3s linear infinite; opacity: .55; }
+@keyframes confettis { to { background-position: 0 240px, 40px 320px, -30px 400px; } }
 .region { margin-bottom: 18px; }
 .region h3 { margin: 4px 0 10px; }
 .chemin { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; }

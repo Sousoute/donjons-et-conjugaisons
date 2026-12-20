@@ -3,12 +3,16 @@ import random
 import secrets
 from datetime import datetime
 
-from . import partage
+from . import partage, raid
 from .eleves import est_prof, niveau, statut_zone
 from .etat import journaliser
 from .grammaire import CLASSES, explication, solution, texte_voix_question, verifier
 from .medias import url_voix
 from .outils import ErreurAPI, aujourdhui, maintenant, norm
+
+def zone_de(zid):
+    return raid.zone_raid() if zid == "raid" else partage.ETAT.zone(zid)
+
 
 def question_publique(q, mage_retire=None):
     if q["type"] == "classe":
@@ -55,8 +59,8 @@ def question_courante(e, c):
     """La question en cours. Si l'enseignant a modifié le lieu pendant le combat (questions réécrites ou supprimées),
     les questions disparues sont sautées et, pour un donjon, la file est reconstruite.
     None : le lieu n'existe plus, n'a plus de question, ou (boss) n'a plus de question à poser."""
-    z = partage.ETAT.zone(c["zone"])
-    if not z or not partage.ETAT.questions.get(z["id"]):
+    z = zone_de(c["zone"])
+    if not z or (z["type"] != "raid" and not partage.ETAT.questions.get(z["id"])):
         return None
     for _ in range(2):
         while c["idx"] < len(c["file"]):
@@ -66,7 +70,7 @@ def question_courante(e, c):
             del c["file"][c["idx"]]                      # question réécrite ou supprimée par l'enseignant
             if c["idx"] < c["nb_rappels"]:
                 c["nb_rappels"] -= 1
-        if z["type"] in ("boss", "boss_lecon"):
+        if z["type"] in ("boss", "boss_lecon", "raid"):
             return None
         c["file"], c["idx"], c["nb_rappels"] = construire_file(e, z), 0, 0
     return None
@@ -75,7 +79,7 @@ def question_courante(e, c):
 def interrompre(e, c):
     """Fin sans pénalité ni récompense : le lieu a été modifié par l'enseignant au point de ne plus pouvoir continuer.
     Une tentative de boss consommée est rendue."""
-    z = partage.ETAT.zone(c["zone"])
+    z = zone_de(c["zone"])
     s = e["zones"].get(c["zone"])
     if z and z["type"] in ("boss", "boss_lecon") and s and s.get("tentatives") and not est_prof(e):
         s["tentatives"] -= 1
@@ -97,10 +101,26 @@ def combat_public(c):
             "pv_m": c["pv_m"], "pv_m_max": c["pv_m_max"], "question": pub,
             "competence_utilisee": c["competence_utilisee"], "potion_utilisee": c["potion_utilisee"],
             "esquive": c["esquive"], "cri": c["cri"], "n": c["n"], "ok": c["ok"],
-            "retires": c.get("retires", [])}
+            "retires": c.get("retires", []),
+            "raid": c.get("raid_bloc")}
+
+
+def fin_charge(e, c, issue, motif):
+    """Fin d'une charge de raid : l'XP des bonnes réponses est gagnée, rien n'est perdu (l'effort est collectif)."""
+    res = {"victoire": issue == "vaincu", "raid": True, "issue": issue, "motif": motif, "n": c["n"], "ok": c["ok"],
+           "degats_raid": c.get("degats_raid", 0), "xp_avant": e["xp"], "or_avant": e["or"], "niveau_avant": niveau(e)}
+    if not est_prof(e):
+        e["xp"] += c["xp_gagne"]
+    res.update({"xp": e["xp"], "or": e["or"], "niveau": niveau(e)})
+    raid.depart(e)
+    c["fini"], c["resultat"] = True, res
+    partage.ETAT.sauver_eleves()
+    return res
 
 
 def fin_combat(e, c, victoire, motif=""):
+    if c["zone"] == "raid":
+        return fin_charge(e, c, "vaincu" if victoire else "repli", motif)
     z = partage.ETAT.zone(c["zone"]) or {"type": "donjon"}     # lieu supprimé entre-temps
     p = partage.ETAT.config["punition"]
     s = e["zones"].setdefault(c["zone"], {"victoires": 0, "defaites": 0, "tentatives": 0})
@@ -143,11 +163,66 @@ def fin_combat(e, c, victoire, motif=""):
     return res
 
 
+def nouveau_combat(e, zid, file_q, nb_rappels, pv_m, pv_m_max):
+    cid = secrets.token_hex(8)
+    c = {"cid": cid, "eleve": e["id"], "zone": zid, "file": file_q, "idx": 0,
+         "nb_rappels": nb_rappels, "pv_e": pv_heros(e), "pv_e_max": pv_heros(e),
+         "pv_m": pv_m, "pv_m_max": pv_m_max, "servi": maintenant(),
+         "competence_utilisee": False, "potion_utilisee": False, "esquive": False, "cri": False,
+         "n": 0, "ok": 0, "xp_gagne": 0, "fini": False, "debut": maintenant()}
+    partage.ETAT.combats[cid] = c
+    return c
+
+
+def liberer(e):
+    """Un seul combat à la fois : celui en cours est abandonné ; les combats finis depuis longtemps sont oubliés."""
+    for cid, c in list(partage.ETAT.combats.items()):
+        if c["eleve"] == e["id"] and not c["fini"]:
+            fin_combat(e, c, False, "Combat abandonné")
+        if c["fini"] and maintenant() - c["debut"] > 3600:
+            del partage.ETAT.combats[cid]
+
+
+def debut_charge(e):
+    r = raid.cfg()
+    if not r.get("actif"):
+        raise ErreurAPI("le raid n'est pas actif")
+    ph = raid.phase()
+    if ph == "siege":
+        raise ErreurAPI("le boss n'est pas encore sorti de son antre : continuez le siège en répondant juste !")
+    if ph == "vaincu":
+        raise ErreurAPI("le boss est déjà vaincu : bravo à toute la classe !")
+    file_q = raid.file_raid(e)
+    if not file_q:
+        raise ErreurAPI("aucune question disponible : ton professeur doit d'abord ouvrir une carte")
+    liberer(e)
+    pv, pv_max = raid.pv_assaut()
+    c = nouveau_combat(e, "raid", file_q, 0, pv, pv_max)
+    c["degats_raid"] = 0
+    raid.signe_de_vie(e)
+    c["raid_bloc"] = raid.bloc_combat(e)
+    return combat_public(c)
+
+
+def etat_charge(e, d):
+    """Interrogé régulièrement pendant une charge : PV communs, escouade et derniers coups."""
+    c = partage.ETAT.combats.get(d.get("cid"))
+    if not c or c["eleve"] != e["id"] or c["zone"] != "raid":
+        raise ErreurAPI("charge introuvable", 404)
+    if not c["fini"]:
+        raid.signe_de_vie(e)
+    bloc = raid.bloc_combat(e)
+    c["pv_m"] = bloc["pv"]
+    return {"pv_m": c["pv_m"], "pv_m_max": c["pv_m_max"], "raid": bloc, "fini": c["fini"]}
+
+
 def action_combat(e, action, d):
     p = partage.ETAT.config["punition"]
     if action == "debut":
         if not e["heros"]:
             raise ErreurAPI("crée d'abord ton héros")
+        if d.get("zone") == "raid":
+            return debut_charge(e)
         z = partage.ETAT.zone(d.get("zone"))
         if not z:
             raise ErreurAPI("zone inconnue")
@@ -160,11 +235,7 @@ def action_combat(e, action, d):
             raise ErreurAPI("tu dois récupérer après ta défaite : encore %d s" % st["attente_s"])
         if not partage.ETAT.questions.get(z["id"]):
             raise ErreurAPI("cette zone ne contient pas encore de questions")
-        for cid, c in list(partage.ETAT.combats.items()):   # un seul combat à la fois
-            if c["eleve"] == e["id"] and not c["fini"]:
-                fin_combat(e, c, False, "Combat abandonné")
-            if c["fini"] and maintenant() - c["debut"] > 3600:   # combats terminés depuis longtemps : oubliés
-                del partage.ETAT.combats[cid]
+        liberer(e)
         if z["type"] in ("boss", "boss_lecon") and not est_prof(e):
             if st["tentatives_restantes"] <= 0:
                 raise ErreurAPI("plus de tentative : demande à ton professeur")
@@ -173,27 +244,27 @@ def action_combat(e, action, d):
             partage.ETAT.sauver_eleves()
         file_q = construire_file(e, z)
         nb_rappels = 0 if z["type"] in ("boss", "boss_lecon") else st.get("rappels", 0)
-        cid = secrets.token_hex(8)
-        c = {"cid": cid, "eleve": e["id"], "zone": z["id"], "file": file_q, "idx": 0,
-             "nb_rappels": nb_rappels, "pv_e": pv_heros(e), "pv_e_max": pv_heros(e),
-             "pv_m": z.get("pv", 100), "pv_m_max": z.get("pv", 100), "servi": maintenant(),
-             "competence_utilisee": False, "potion_utilisee": False, "esquive": False, "cri": False,
-             "n": 0, "ok": 0, "xp_gagne": 0, "fini": False, "debut": maintenant()}
-        partage.ETAT.combats[cid] = c
+        c = nouveau_combat(e, z["id"], file_q, nb_rappels, z.get("pv", 100), z.get("pv", 100))
         return combat_public(c)
 
     c = partage.ETAT.combats.get(d.get("cid"))
     if not c or c["eleve"] != e["id"]:
         raise ErreurAPI("combat introuvable (le serveur a peut-être redémarré)", 404)
+    if action == "raid":
+        return etat_charge(e, d)
     if c["fini"]:
         return {"fini": True, "resultat": c["resultat"]}
-    z = partage.ETAT.zone(c["zone"])
+    z = zone_de(c["zone"])
+    if z and z["type"] == "raid":
+        raid.signe_de_vie(e)
     q = question_courante(e, c)
     if q is None:
         res = interrompre(e, c)
         return {"fini": True, "resultat": res, "etat": combat_public(c)}
 
     if action == "abandon":
+        if z["type"] == "raid":
+            return {"fini": True, "resultat": fin_charge(e, c, "repli", "Tu t'es replié(e). Reviens à la charge quand tu veux !")}
         res = fin_combat(e, c, False, "Tu as fui le combat : c'est une défaite.")
         return {"fini": True, "resultat": res}
 
@@ -246,20 +317,24 @@ def action_combat(e, action, d):
             st["hes"] += 1
             st["hes_ok"] += ok
         c["n"] += 1
-        degats_m = degats_e = 0
+        degats_m = degats_e = raid_fait = 0
         esquive = False
         if ok:
             c["ok"] += 1
             degats_m = p["degats_bonne_sur"] if certitude == "sur" else p["degats_bonne_hesitant"]
+            cri = c["cri"]
             if c["cri"]:
                 degats_m *= 2
                 c["cri"] = False
-            c["pv_m"] = max(0, c["pv_m"] - degats_m)
             c["xp_gagne"] += 1 if deja_acquise else partage.ETAT.config["recompenses"]["xp_bonne_reponse"]
-            if partage.ETAT.config["raid"].get("actif") and not est_prof(e):
-                partage.ETAT.config["raid"]["degats"] = min(partage.ETAT.config["raid"]["pv_max"],
-                                                   partage.ETAT.config["raid"]["degats"] + 1)
-                partage.ETAT.sauver_config()
+            if z["type"] == "raid":
+                degats_m = raid.DEGATS_ASSAUT[certitude] * (2 if cri else 1)
+                raid_fait = raid.coup_assaut(e, degats_m)
+                c["degats_raid"] += raid_fait
+                c["pv_m"] = raid.pv_assaut()[0] if not est_prof(e) else max(0, c["pv_m"] - degats_m)
+            else:
+                c["pv_m"] = max(0, c["pv_m"] - degats_m)
+                raid_fait = raid.coup_siege(e)
         else:
             degats_e = p["degats_erreur_sur"] if certitude == "sur" else p["degats_erreur"]
             if c["esquive"]:
@@ -272,12 +347,20 @@ def action_combat(e, action, d):
                          else " ".join(q["jetons"][int(i)]["t"] for i in (d.get("reponse") or [])
                                        if str(i).isdigit() and int(i) < len(q["jetons"]))})
         retour = {"correct": ok, "solution": solution(q), "explication": explication(q),
-                  "degats_m": degats_m, "degats_e": degats_e, "esquive": esquive,
+                  "degats_m": degats_m, "degats_e": degats_e, "esquive": esquive, "raid": raid_fait if ok else 0,
                   "cibles": q.get("cibles") if q["type"] == "trouver" else None}
         c["idx"] += 1
         c["retires"] = []
         res = None
-        if c["pv_m"] <= 0:
+        if z["type"] == "raid":
+            c["raid_bloc"] = raid.bloc_combat(e)
+            if raid.phase() == "vaincu" or c["pv_m"] <= 0:
+                res = fin_charge(e, c, "vaincu", "Le boss s'effondre : toute la classe a triomphé ensemble !")
+            elif c["pv_e"] <= 0:
+                res = fin_charge(e, c, "repousse", "Le boss t'a repoussé(e)… Reprends ton souffle et repars à la charge !")
+            elif c["idx"] >= len(c["file"]):
+                res = fin_charge(e, c, "charge", "Charge terminée : tu as porté tes coups. Tes camarades prennent le relais !")
+        elif c["pv_m"] <= 0:
             res = fin_combat(e, c, True)
         elif c["pv_e"] <= 0:
             res = fin_combat(e, c, False, "Tes points de vie sont tombés à zéro.")

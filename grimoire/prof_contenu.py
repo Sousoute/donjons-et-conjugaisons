@@ -43,6 +43,8 @@ def zone(d):
     zid = re.sub(r"[^a-z0-9\-]", "", str(zin.get("id", "")).lower())
     if not zid:
         raise ErreurAPI("identifiant de zone manquant (lettres, chiffres, tirets)")
+    if zid == "raid":
+        raise ErreurAPI("« raid » est réservé au boss du raid : choisissez un autre identifiant")
     if zin.get("type") not in ("donjon", "gardien", "boss", "boss_lecon"):
         raise ErreurAPI("type de zone invalide")
     ancien = partage.ETAT.zone(zid)
@@ -116,7 +118,9 @@ def carte_textes(d):
 
 
 def media(d):
-    z = partage.ETAT.zone(d.get("zone"))
+    # le boss du raid garde son image et sa musique dans les réglages (identifiant réservé « raid »)
+    raid_ = d.get("zone") == "raid"
+    z = dict(partage.ETAT.config["raid"], id="raid") if raid_ else partage.ETAT.zone(d.get("zone"))
     sorte = d.get("sorte")
     if z is None:
         raise ErreurAPI("enregistrez d'abord la zone")
@@ -158,7 +162,16 @@ def media(d):
             fh.write(b)
         os.replace(f + ".tmp", f)
         z[sorte] = {"ext": ext, "v": int(maintenant())}
-    partage.ETAT.sauver_contenu()
+    if raid_:
+        r = partage.ETAT.config["raid"]
+        for k in ("image", "musique"):
+            if z.get(k):
+                r[k] = z[k]
+            else:
+                r.pop(k, None)
+        partage.ETAT.sauver_config()
+    else:
+        partage.ETAT.sauver_contenu()
     return {"ok": True, "image": z.get("image"), "musique": z.get("musique")}
 
 

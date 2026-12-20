@@ -1290,6 +1290,10 @@ function vueReglages(v) {
   const raidNom = el("input", { value: r.nom, style: "width:100%" });
   const raidPv = el("input", { type: "number", min: 1, value: r.pv_max });
   const raidActif = el("input", { type: "checkbox", checked: r.actif });
+  const raidSeuil = el("input", { type: "number", min: 0, max: 90, value: r.seuil_pct ?? 20 });
+  const raidOr = el("input", { type: "number", min: 0, max: 10000, value: r.bonus_or ?? 50 });
+  const raidXp = el("input", { type: "number", min: 0, max: 10000, value: r.bonus_xp ?? 50 });
+  const raidNbq = el("input", { type: "number", min: 3, max: 30, value: r.nb_questions ?? 10 });
   const mdp = el("input", { type: "password", placeholder: "laisser vide pour ne pas changer" });
   const bq = D.config.boutique || { coffres_actifs: true, prix_petit: 50, prix_gros: 100 };
   const cofActifs = el("input", { type: "checkbox", checked: bq.coffres_actifs });
@@ -1302,22 +1306,70 @@ function vueReglages(v) {
     el("div", { class: "reglage" }, prixPetit, el("span", {}, "Prix du petit coffre (or)")),
     el("div", { class: "reglage" }, prixGros, el("span", {}, "Prix du gros coffre (or)")));
   v.append(box, boxRec, boxPv, boxBoutique,
-    el("div", { class: "panneau", style: "margin-top:12px" }, el("h3", {}, "Raid de classe"),
-      el("p", {}, "Dégâts actuels : " + r.degats + " / " + r.pv_max + ". Chaque bonne réponse de n'importe quel élève retire 1 PV."),
-      el("label", {}, "Nom du boss collectif ", raidNom), el("div", { class: "reglage" }, raidPv, el("span", {}, "PV du boss collectif")),
-      el("label", {}, raidActif, " Raid actif"), " ",
-      el("button", { class: "btn petit danger", onclick: async () => { if ((await Dialogue.confirmer("Remettre le raid à zéro ?"))) { await api("/api/prof/config", { raid: { remettre_a_zero: true } }); recharger(); } } }, "Remettre à zéro")),
+    blocRaid(r, { raidNom, raidPv, raidActif, raidSeuil, raidOr, raidXp, raidNbq }),
     blocSons(),
     el("div", { class: "panneau", style: "margin-top:12px" }, el("h3", {}, "Mot de passe enseignant"), mdp),
     el("p", {}, el("button", { class: "btn principal", onclick: async () => {
       const punition = {}; for (const k in inputs) punition[k] = +inputs[k].value;
       try {
         const recompenses = {}; for (const k in inputsRec) recompenses[k] = +inputsRec[k].value;
-        await api("/api/prof/config", { punition, recompenses, raid: { nom: raidNom.value, pv_max: +raidPv.value, actif: raidActif.checked },
+        await api("/api/prof/config", { punition, recompenses, raid: { nom: raidNom.value, pv_max: +raidPv.value, actif: raidActif.checked, seuil_pct: +raidSeuil.value, bonus_or: +raidOr.value, bonus_xp: +raidXp.value, nb_questions: +raidNbq.value },
           boutique: { coffres_actifs: cofActifs.checked, prix_petit: +prixPetit.value, prix_gros: +prixGros.value }, mot_de_passe: mdp.value || undefined });
         Dialogue.alerte("Réglages enregistrés."); recharger();
       } catch (e) { Dialogue.alerte(e.message); }
     } }, "Enregistrer les réglages")));
+}
+
+/* ---- Raid de classe : siège, assaut, victoire collective ; image et musique du boss */
+function blocRaid(r, ch) {
+  const limite = r.seuil_pct ? r.pv_max - Math.ceil(r.pv_max * r.seuil_pct / 100) : r.pv_max;
+  const phase = r.degats >= r.pv_max ? "vaincu" : r.degats >= limite ? "assaut" : "siege";
+  const etat = { siege: "Siège en cours : " + r.degats + " / " + limite + " PV retirés avant l'apparition du boss.",
+    assaut: "ASSAUT en cours : il reste " + (r.pv_max - r.degats) + " PV au boss. Les élèves voient le bouton « ⚔ Charger ! ».",
+    vaincu: "Boss vaincu" + (r.vaincu_le ? " le " + r.vaincu_le : "") + (r.vainqueur ? " (coup final : " + r.vainqueur + ")" : "") + ". Remettez le raid à zéro pour en lancer un nouveau." }[phase];
+  const msg = el("div", { style: "color:#e07a5f" });
+  const media = async (sorte, fichier, supprimer) => {
+    msg.textContent = supprimer ? "" : "Envoi…";
+    try {
+      const x = await api("/api/prof/media", supprimer ? { zone: "raid", sorte, supprimer: true } : { zone: "raid", sorte, donnees: await lireBase64(fichier) });
+      D.config.raid.image = x.image; D.config.raid.musique = x.musique; msg.textContent = ""; rendre();
+    } catch (e) { msg.textContent = e.message; }
+  };
+  const fImg = el("input", { type: "file", accept: "image/png,image/jpeg,image/gif,image/webp", style: "display:none" });
+  fImg.onchange = () => { const f = fImg.files[0]; if (f) { if (f.size > 5 * 1024 * 1024) msg.textContent = "Image trop grosse (5 Mo maximum)."; else media("image", f); } };
+  const fMus = el("input", { type: "file", accept: ".mp3,audio/mpeg", style: "display:none" });
+  fMus.onchange = () => { const f = fMus.files[0]; if (f) { if (f.size > 20 * 1024 * 1024) msg.textContent = "Fichier trop gros (20 Mo maximum)."; else media("musique", f); } };
+  const apercu = el("canvas", { style: "width:96px;height:96px;image-rendering:pixelated;background:#1a0c0c;border:1px solid #5a2a1a" });
+  Sprites.peindreMonstreZone(apercu, { id: "raid", type: "raid", image: r.image, monstre: { type: "dragon", couleur: "#6e1010" } }, 3, null, () => {});
+  const action = async (corps, question) => {
+    if (!(await Dialogue.confirmer(question))) return;
+    try { await api("/api/prof/config", { raid: corps }); recharger(); } catch (e) { Dialogue.alerte(e.message); }
+  };
+  return el("div", { class: "panneau", style: "margin-top:12px" }, el("h3", {}, "Raid de classe"),
+    el("p", { class: "aide" }, "1. Le siège : chaque bonne réponse d'un élève, dans n'importe quel combat, retire 1 PV au boss collectif, jusqu'au seuil d'apparition. " +
+      "2. L'assaut : le boss sort de son antre ; les élèves le chargent (questions mêlées des cartes ouvertes, 5 dégâts si sûr, 3 si hésitant, sans perte d'or ni d'XP) " +
+      "et voient leurs camarades qui chargent en même temps. 3. La victoire : toute la classe reçoit le bonus. Les élèves sont prévenus à 75 %, 50 % et 25 % de PV, puis à l'apparition."),
+    el("p", {}, el("b", {}, etat)),
+    el("label", {}, "Nom du boss collectif ", ch.raidNom),
+    el("div", { class: "reglage" }, ch.raidPv, el("span", {}, "PV du boss collectif")),
+    el("div", { class: "reglage" }, ch.raidSeuil, el("span", {}, "Seuil d'apparition (% de PV restants ; 0 = pas d'assaut, le siège l'achève)")),
+    el("div", { class: "reglage" }, ch.raidNbq, el("span", {}, "Questions par charge")),
+    el("div", { class: "reglage" }, ch.raidOr, el("span", {}, "Bonus d'or pour chaque élève à la victoire")),
+    el("div", { class: "reglage" }, ch.raidXp, el("span", {}, "Bonus d'XP pour chaque élève à la victoire")),
+    el("label", {}, ch.raidActif, " Raid actif"),
+    el("h4", {}, "Image et musique du combat de raid"),
+    el("div", { style: "display:flex;gap:14px;align-items:center;flex-wrap:wrap" }, apercu,
+      el("div", {},
+        el("p", {}, el("b", {}, "Image : "), r.image ? "image importée." : "dragon dessiné par le jeu. Pour la grande vue du raid, une image d'au moins 512 px, fond transparent, rend bien mieux.",
+          " ", el("button", { class: "btn petit", onclick: () => fImg.click() }, r.image ? "Changer…" : "Importer une image…"),
+          r.image ? el("button", { class: "btn petit danger", onclick: () => media("image", null, true) }, "Retirer") : null),
+        el("p", {}, el("b", {}, "Musique : "), r.musique ? "MP3 importé." : "musique des boss (Sons), à défaut musique de combat.",
+          " ", el("button", { class: "btn petit", onclick: () => fMus.click() }, r.musique ? "Changer…" : "Importer un MP3…"),
+          r.musique ? el("button", { class: "btn petit danger", onclick: () => media("musique", null, true) }, "Retirer") : null),
+        msg, fImg, fMus)),
+    el("p", {},
+      phase === "siege" ? el("button", { class: "btn petit", onclick: () => action({ declencher_assaut: true }, "Faire sortir le boss maintenant ? Le siège s'arrête et l'assaut commence.") }, "⚔ Déclencher l'assaut maintenant") : null, " ",
+      el("button", { class: "btn petit danger", onclick: () => action({ remettre_a_zero: true }, "Remettre le raid à zéro ? Un nouveau raid commence (PV pleins).") }, "Remettre à zéro")));
 }
 
 /* ---- Sons : dépôt des MP3 */

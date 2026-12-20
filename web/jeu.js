@@ -400,14 +400,15 @@ async function rendreCarte(recharger = true) {
   $("#txt-xp").textContent = (e.xp % 100) + " / 100 XP";
   const r = ETAT.raid, rm = $("#raid-mini");
   rm.classList.toggle("cache", !r.actif);
+  rm.innerHTML = "";
   if (r.actif) {
-    const restant = Math.max(0, r.pv_max - r.degats);
-    rm.innerHTML = "";
-    rm.append(el("small", {}, "Raid : " + r.nom), el("div", { class: "jauge raid-j" }, el("div", { style: "width:" + (100 * restant / r.pv_max) + "%" })));
-    rm.title = restant + " PV restants. Chaque bonne réponse de la classe lui retire 1 PV.";
+    rm.append(el("small", {}, (r.phase === "assaut" ? "⚔ Assaut : " : r.phase === "vaincu" ? "👑 Vaincu : " : "Raid : ") + r.nom), jaugeRaid(r, "jauge raid-j"));
+    if (r.phase === "assaut") rm.append(el("button", { class: "btn petit principal assaut", onclick: confirmerRaid }, "⚔ Charger !"));
+    rm.title = texteRaid(r);
   }
   Monde.charger(ETAT);
   montrer("monde");
+  verifierRaid();
 }
 
 function afficherMessage(titre, texte, voixUrl) {
@@ -485,16 +486,14 @@ function rendreListeZones() {
   montrer("carte"); majBourses();
   const r = ETAT.raid, raid = $("#raid");
   raid.classList.toggle("cache", !r.actif);
+  raid.classList.toggle("en-assaut", r.phase === "assaut");
   if (r.actif) {
     raid.innerHTML = "";
     const cv = el("canvas");
-    peindre(cv, Sprites.dessinerMonstre("dragon", "#6e1010"), 3);
-    const restant = Math.max(0, r.pv_max - r.degats);
+    Sprites.peindreMonstreZone(cv, zoneRaid(), 3);
     raid.append(cv, el("div", { class: "info" },
-      el("b", {}, "Raid de classe : " + r.nom),
-      el("div", { class: "jauge" }, el("div", { style: "width:" + (100 * restant / r.pv_max) + "%" })),
-      el("small", {}, restant > 0 ? "Chaque bonne réponse de la classe lui retire 1 PV. Il lui reste " + restant + " PV."
-        : "VAINCU ! Toute la classe a triomphé ensemble.")));
+      el("b", {}, "Raid de classe : " + r.nom), jaugeRaid(r, "jauge"), el("small", {}, texteRaid(r))),
+      r.phase === "assaut" ? el("button", { class: "btn principal", onclick: confirmerRaid }, "⚔ Charger !") : null);
   }
   const regions = $("#regions"); regions.innerHTML = "";
   const ici = Monde.carteCourante();
@@ -887,6 +886,107 @@ async function rendreGrimoire() {
 /* ============================================================ COMBAT */
 let C = null;             // état du combat
 let zoneC = null;
+/* ============================================================ RAID DE CLASSE
+   Siège (la jauge baisse à chaque bonne réponse) → assaut (charges en vue « escouade ») → victoire collective. */
+function zoneRaid() {
+  const r = ETAT.raid;
+  return { id: "raid", type: "raid", nom: "Antre du dragon", carte: null, description: "Le boss collectif de la classe.",
+    monstre: { type: "dragon", couleur: "#6e1010", nom: r.nom }, image: r.image, musique: r.musique };
+}
+function jaugeRaid(r, classe) {
+  const restant = Math.max(0, r.pv_max - r.degats), seuil = 100 * (r.pv_max - r.limite_siege) / r.pv_max;
+  return el("div", { class: classe + " jauge-raid" }, el("div", { style: "width:" + (100 * restant / r.pv_max) + "%" }),
+    r.seuil_pct > 0 && r.phase === "siege" ? el("i", { class: "seuil", style: "left:" + seuil + "%", title: "Ici, il sort de son antre : l'assaut commence" }) : null);
+}
+function texteRaid(r) {
+  const restant = Math.max(0, r.pv_max - r.degats);
+  if (r.phase === "vaincu") return "VAINCU" + (r.vainqueur ? " (coup final : " + r.vainqueur + ")" : "") + " ! Toute la classe a triomphé ensemble.";
+  if (r.phase === "assaut") return "Il est sorti de son antre ! Lance une charge pour l'achever avec tes camarades : il lui reste " + restant + " PV.";
+  return "Le siège : chaque bonne réponse de la classe lui retire 1 PV. Encore " + Math.max(0, r.limite_siege - r.degats) +
+    " PV avant qu'il ne sorte de son antre" + (r.seuil_pct > 0 ? "." : " (il lui reste " + restant + " PV).");
+}
+// Annonces : une seule fois par élève et par raid, pour le palier le plus haut atteint depuis la dernière visite
+const PALIERS_RAID = [null,
+  ["Le dragon vacille !", "La classe lui a déjà retiré un quart de ses PV. Chaque bonne réponse compte."],
+  ["Le dragon est à moitié vaincu !", "La moitié du chemin est faite. Continuez, ensemble !"],
+  ["Le dragon chancelle !", "Il ne lui reste qu'un quart de ses PV."],
+  ["Le dragon sort de son antre !", "L'ASSAUT est lancé : clique sur « ⚔ Charger ! » en haut de l'écran pour l'affronter avec tes camarades."]];
+function niveauRaid(r) {
+  const pct = 100 * (r.pv_max - r.degats) / r.pv_max;
+  return r.phase === "vaincu" ? 5 : r.phase === "assaut" ? 4 : pct <= 25 ? 3 : pct <= 50 ? 2 : pct <= 75 ? 1 : 0;
+}
+function verifierRaid() {
+  const r = ETAT.raid;
+  if (!r.actif || !ETAT.eleve.heros) return;
+  const cle = "grimoire-raid-" + ETAT.eleve.id, vu = JSON.parse(localStorage.getItem(cle) || "null"), n = niveauRaid(r);
+  localStorage.setItem(cle, JSON.stringify({ id: r.id, n }));
+  if (!vu || vu.id !== r.id) { if (n === 5 && !vu) victoireRaid(r); return; }     // nouveau raid ou nouveau poste : pas d'annonce en retard
+  if (n <= vu.n) return;
+  if (n === 5) victoireRaid(r); else annonceRaid(PALIERS_RAID[n][0], PALIERS_RAID[n][1], n === 4);
+}
+let minuteurAnnonce = null;
+function annonceRaid(titre, texte, assaut) {
+  const box = $("#annonce-raid"), cv = el("canvas");
+  Sprites.peindreMonstreZone(cv, zoneRaid(), 3);
+  box.innerHTML = ""; box.className = "annonce-raid" + (assaut ? " assaut" : "");
+  box.append(cv, el("div", {}, el("b", {}, titre), el("p", {}, texte),
+    assaut ? el("button", { class: "btn principal", onclick: () => { box.classList.add("cache"); confirmerRaid(); } }, "⚔ Charger !") : null));
+  box.onclick = ev => { if (ev.target.tagName !== "BUTTON") box.classList.add("cache"); };
+  Son.jouer(assaut ? "boss" : "clic");
+  clearTimeout(minuteurAnnonce); minuteurAnnonce = setTimeout(() => box.classList.add("cache"), assaut ? 12000 : 7000);
+}
+function victoireRaid(r) {
+  const c = $("#modale-contenu"); c.innerHTML = ""; c.className = "panneau modale-contenu victoire victoire-raid";
+  const cv = el("canvas"); Sprites.peindreMonstreZone(cv, zoneRaid(), 4, "#3a3040");
+  c.append(el("div", { class: "confettis" }), cv, el("h2", {}, "Victoire collective !"),
+    el("p", { class: "gros" }, r.nom + " est vaincu."),
+    el("p", {}, (r.nb_participants ? r.nb_participants + " élève" + (r.nb_participants > 1 ? "s ont" : " a") + " participé à l'assaut final" : "La classe l'a vaincu") +
+      (r.vainqueur ? " ; coup final : " + r.vainqueur + "." : ".") + " Mais c'est toute la classe, par ses bonnes réponses, qui l'a fait tomber."),
+    r.bonus_or || r.bonus_xp ? el("p", { class: "gros" }, "🎁 Récompense pour chaque élève : " + [r.bonus_or ? "+" + r.bonus_or + " or" : "", r.bonus_xp ? "+" + r.bonus_xp + " XP" : ""].filter(Boolean).join(", ")) : null,
+    el("button", { class: "btn principal", onclick: () => { fermerModale(); majBourses(); } }, "Hourra !"));
+  Son.jouer("victoire");
+  ouvrirModale();
+}
+function confirmerRaid() {
+  const r = ETAT.raid, z = zoneRaid(), p = ETAT.punition;
+  const contenu = $("#modale-contenu"); contenu.className = "panneau modale-contenu"; contenu.innerHTML = "";
+  const cv = el("canvas"); Sprites.peindreMonstreZone(cv, z, 4);
+  contenu.append(cv, el("h2", {}, r.nom), el("p", {}, "Assaut final : il lui reste " + Math.max(0, r.pv_max - r.degats) + " PV."),
+    el("div", { class: "aide", style: "text-align:left" },
+      el("div", {}, "• Une charge = " + r.nb_questions + " questions mêlées, tirées des cartes déjà ouvertes."),
+      el("div", {}, "• Bonne réponse : 5 dégâts si tu es sûr(e), 3 si tu hésites."),
+      el("div", {}, "• Erreur : tu perds " + p.degats_erreur_sur + " PV si tu étais sûr(e), " + p.degats_erreur + " si tu hésitais. Si tu tombes, tu es repoussé(e), sans perdre d'or ni d'XP."),
+      el("div", {}, "• Les camarades qui chargent en même temps que toi combattent à tes côtés.")));
+  contenu.append(el("div", { class: "actions-bas" }, el("button", { class: "btn secondaire", onclick: fermerModale }, "Pas maintenant"),
+    el("button", { class: "btn principal", onclick: () => { fermerModale(); lancerCombat(z); } }, "⚔ Charger !")));
+  ouvrirModale();
+}
+// pendant une charge : PV communs, camarades présents et coups de la classe (toutes les 3 s)
+let suiviRaid = null, filVu = new Set();
+function demarrerSuiviRaid() {
+  arreterSuiviRaid();
+  filVu = new Set(((C.raid && C.raid.fil) || []).map(f => f.n));
+  majFilRaid(C.raid, false);
+  suiviRaid = setInterval(async () => {
+    if (!C || !zoneC || zoneC.type !== "raid" || !$("#ecran-combat").classList.contains("actif")) { arreterSuiviRaid(); return; }
+    try {
+      const s = await api("/api/combat/raid", { cid: C.cid });
+      if (s.fini) { arreterSuiviRaid(); return; }
+      C.pv_m = s.pv_m; majFilRaid(s.raid, true); majCombat();
+    } catch (e) { /* réseau faible : on réessaiera */ }
+  }, 3000);
+}
+function arreterSuiviRaid() { clearInterval(suiviRaid); suiviRaid = null; }
+function majFilRaid(b, animer) {
+  if (!b) return;
+  Arene.escouade(b.escouade);
+  for (const f of b.fil) if (!filVu.has(f.n)) { filVu.add(f.n); if (animer && !f.moi) Arene.coupAllie(f.pseudo, f.degats); }
+  const box = $("#fil-raid"); box.classList.remove("cache"); box.innerHTML = "";
+  box.append(el("div", { class: "titre-fil" }, "⚔ La classe à l'assaut" + (b.escouade.length ? " · " + (b.escouade.length + 1) + " en charge" : "")));
+  if (!b.fil.length) box.append(el("div", { class: "vide" }, "Sois le premier à frapper !"));
+  b.fil.slice().reverse().forEach(f => box.append(el("div", { class: f.moi ? "moi" : "" }, (f.moi ? "Toi" : f.pseudo) + " : −" + f.degats + " PV")));
+}
+
 let selection = null;     // string | Set
 let minuteur = null;
 let enAttente = false;
@@ -902,10 +1002,13 @@ async function lancerCombat(z) {
   $("#c-nom-monstre").textContent = z.monstre.nom;
   $("#c-zone").textContent = z.nom;
   const arene = $("#arene");
-  arene.className = "arene " + (z.type === "boss" || z.type === "boss_lecon" ? "boss-fond vue-boss" : z.type === "gardien" ? "" : "donjon-sombre");
+  arene.className = "arene " + (z.type === "raid" ? "boss-fond vue-boss vue-raid" : z.type === "boss" || z.type === "boss_lecon" ? "boss-fond vue-boss" : z.type === "gardien" ? "" : "donjon-sombre");
+  $("#fil-raid").classList.add("cache");
   montrer("combat");
   const carte = ETAT.cartes.find(c => c.id === (z.carte || "village"));
-  Arene.demarrer(z, carte ? carte.biome : "village", h.avatar, ETAT.palettes);
+  Arene.demarrer(z, z.type === "raid" ? "volcan" : carte ? carte.biome : "village", h.avatar, ETAT.palettes);
+  if (z.type === "raid") demarrerSuiviRaid();
+  $("#btn-fuir").textContent = z.type === "raid" ? "Se replier (sans pénalité)" : "Fuir (= défaite)";
   Son.musiqueCombat(z);
   majCombat();
   rendreQuestion();
@@ -977,8 +1080,9 @@ function rendreQuestion() {
 
 function majEnjeux() {
   const p = ETAT.punition;
-  let t = "Sûr(e) : " + p.degats_bonne_sur + " dégâts si juste, −" + p.degats_erreur_sur + " PV si faux · " +
-    "J'hésite : " + p.degats_bonne_hesitant + " dégâts si juste, −" + p.degats_erreur + " PV si faux.";
+  const raid_ = zoneC && zoneC.type === "raid";
+  let t = "Sûr(e) : " + (raid_ ? 5 : p.degats_bonne_sur) + " dégâts si juste, −" + p.degats_erreur_sur + " PV si faux · " +
+    "J'hésite : " + (raid_ ? 3 : p.degats_bonne_hesitant) + " dégâts si juste, −" + p.degats_erreur + " PV si faux.";
   if (C.cri) t += " CRI DE GUERRE actif : dégâts doublés !";
   if (C.esquive) t += " ESQUIVE prête : ta prochaine erreur ne te coûtera rien.";
   $("#enjeux").textContent = t;
@@ -1067,12 +1171,14 @@ function afficherRetour(r) {
   const box = $("#retour");
   box.classList.remove("cache", "bien", "mal");
   box.classList.add(r.correct ? "bien" : "mal");
-  $("#retour-titre").textContent = r.correct ? "✔ Bonne réponse ! (" + r.degats_m + " dégâts)" :
+  if (r.raid && zoneC.type !== "raid") setTimeout(() => Arene.texte("🐉 −1 au raid", "#ff9a5a", "d", 0.75), 700);
+  $("#retour-titre").textContent = r.correct ? "✔ Bonne réponse ! (" + r.degats_m + " dégâts" + (zoneC.type === "raid" ? " au boss" : r.raid ? " · −1 PV au raid" : "") + ")" :
     (r.esquive ? "✘ Erreur… mais tu l'as esquivée." : "✘ Erreur : tu perds " + r.degats_e + " PV.");
   $("#retour-solution").textContent = r.correct ? "" : "Réponse attendue : " + r.solution;
   $("#retour-expl").textContent = r.explication || "";
   $("#retour-expl").classList.toggle("cache", !r.explication);
   if (r.etat) { C = Object.assign(C, r.etat); C.question = r.etat.question; }
+  if (zoneC.type === "raid" && r.etat && r.etat.raid) majFilRaid(r.etat.raid, true);
   if (!C.cri && !C.esquive) setTimeout(() => Arene.aura(null), 500);
   setTimeout(majCombat, 250);
   const bc = $("#btn-continuer");
@@ -1118,14 +1224,39 @@ $("#btn-potion").addEventListener("click", async () => {
 });
 
 $("#btn-fuir").addEventListener("click", async () => {
-  if (!(await Dialogue.confirmer("Fuir compte comme une DÉFAITE (perte d'or et d'XP" + (zoneC.type.startsWith("boss") ? ", tentative perdue" : "") + "). Fuir quand même ?"))) return;
+  if (zoneC.type === "raid") {
+    if (!(await Dialogue.confirmer("Te replier ? Ta charge s'arrête là, sans aucune pénalité."))) return;
+  } else if (!(await Dialogue.confirmer("Fuir compte comme une DÉFAITE (perte d'or et d'XP" + (zoneC.type.startsWith("boss") ? ", tentative perdue" : "") + "). Fuir quand même ?"))) return;
   try { const r = await api("/api/combat/abandon", { cid: C.cid }); finCombat(r.resultat); }
   catch (e) { Dialogue.alerte(e.message); }
 });
 
+function finCharge(res) {
+  const c = $("#modale-contenu"); c.innerHTML = "";
+  const vaincu = res.issue === "vaincu";
+  c.className = "panneau modale-contenu " + (vaincu ? "victoire" : res.issue === "repousse" ? "defaite" : "");
+  const cv = el("canvas");
+  if (vaincu || res.issue === "charge") peindre(cv, Sprites.dessinerAvatar(ETAT.eleve.heros.avatar, ETAT.palettes), 4);
+  else Sprites.peindreMonstreZone(cv, zoneC, 4);
+  c.append(cv, el("h2", {}, { vaincu: "Le boss est vaincu !", charge: "Charge terminée", repousse: "Repoussé(e) !", repli: "Repli" }[res.issue] || "Fin de la charge"));
+  if (res.motif) c.append(el("p", {}, res.motif));
+  const ligne = (a, b) => el("div", { class: "ligne-bilan" }, el("span", {}, a), el("b", {}, b));
+  c.append(ligne("Bonnes réponses", res.ok + " / " + res.n), ligne("Dégâts portés au boss", "−" + res.degats_raid + " PV"),
+    ligne("Expérience", "+" + (res.xp - res.xp_avant) + " XP"));
+  if (res.niveau > res.niveau_avant) c.append(el("p", { class: "gros" }, "⭐ Niveau " + res.niveau + " atteint !"));
+  c.append(el("button", { class: "btn principal", onclick: () => { fermerModale(); rendreCarte(); } }, "Retour au monde"));
+  ouvrirModale();
+}
+
 function finCombat(res) {
   Arene.arreter();
   Son.arreterMusique();
+  arreterSuiviRaid(); $("#fil-raid").classList.add("cache");
+  if (res.raid) {
+    clearInterval(minuteur);
+    if (res.issue === "vaincu") Son.jouer("victoire"); else if (res.issue === "repousse") Son.jouer("defaite");
+    finCharge(res); return;
+  }
   if (!res.interrompu) Son.jouer(res.victoire ? "victoire" : "defaite");
   clearInterval(minuteur);
   const c = $("#modale-contenu"); c.innerHTML = "";

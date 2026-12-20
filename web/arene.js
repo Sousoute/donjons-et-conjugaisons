@@ -2,14 +2,17 @@
    Décor selon la carte, entrée en scène, attaque avec élan, impact (gel, flash blanc, recul,
    écrasement, étincelles, débris), mort du monstre en éclats de pixels, chute du héros, soins.
    Les animations restent courtes (moins d'une seconde) : elles ne retardent jamais la correction.
-   Combat de boss : vue « par-dessus l'épaule » ; le héros, de dos, en bas à gauche ; le boss, plus grand, en face. */
+   Combat de boss : vue « par-dessus l'épaule » ; le héros, de dos, en bas à gauche ; le boss, plus grand, en face.
+   Raid : vue « escouade » ; le héros au centre, de dos, entouré des camarades qui chargent en même temps que lui,
+   face au boss collectif, plus grand encore. */
 "use strict";
 
 const Arene = (function () {
   let cv = null, ctx = null, actif = false, raf = 0, dernier = 0, tA = 0, gel = 0, vitesse = 1, ralentiJusqua = 0;
   let fond = null, infoFond = null, meteo = null, zone = null, boss = false, vueBoss = false, typeMonstre = "slime";
-  let reduit = false;
+  let reduit = false, vueRaid = false, palettesA = null;
   let H = null, Mo = null;            // héros et monstre
+  let allies = [];                    // raid : camarades en train de charger { pseudo, img, x, y, ech, dy, ph }
   let tweens = [], parts = [], textes = [], effets = [];
   let secousse = 0, flashEcran = null, voileRouge = 0, banniere = null;
   const REDUIT_SYS = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -45,7 +48,14 @@ const Arene = (function () {
     if (cv.width !== w || cv.height !== h || !fond) {
       cv.width = w; cv.height = h;
       fond = document.createElement("canvas"); fond.width = w; fond.height = h;
-      infoFond = Decor.peindreArene(fond, (zone && zone.biome) || "village", boss, { fuite: vueBoss ? 0.57 : 0.5 });
+      infoFond = Decor.peindreArene(fond, (zone && zone.biome) || "village", boss, { fuite: vueRaid ? 0.5 : vueBoss ? 0.57 : 0.5 });
+    }
+    if (vueRaid) {
+      if (H) { H.ech = Math.max(3, Math.floor(h * 0.46 / 40)); H.bx = Math.round(w * 0.5); H.by = Math.round(h + H.ech * 40 * 0.1); }
+      if (Mo) { Mo.bx = Math.round(w * 0.5); Mo.by = Math.round(infoFond.sol + (h - infoFond.sol) * 0.42);
+        Mo.taille = Math.max(96, Math.floor(Math.min(h * 0.84, w * 0.5, Mo.by - 6) / 32) * 32); }
+      placerAllies();
+      return;
     }
     if (vueBoss) {
       if (H) { H.ech = Math.max(3, Math.floor(h * 0.72 / 40)); H.bx = Math.round(w * 0.22); H.by = Math.round(h + H.ech * 40 * 0.14); }
@@ -55,6 +65,57 @@ const Arene = (function () {
     if (H) { const p = posDe("c-heros"); H.bx = p.x; H.by = p.y; H.ech = Math.max(2, Math.floor(Math.min(p.w / 32, p.h / 40))); }
     if (Mo) { const p = posDe("c-monstre"); Mo.bx = p.x; Mo.by = p.y; Mo.taille = Math.max(64, Math.floor(Math.min(p.w, p.h) / 32) * 32); }
   }
+  // raid : places des camarades, de part et d'autre du héros, un peu en retrait (donc un peu plus petits)
+  const PLACES = [[-0.2, 0.05], [0.2, 0.05], [-0.36, 0.1], [0.36, 0.1]];
+  function placerAllies() {
+    if (!H || !cv) return;
+    allies.forEach((a, i) => {
+      const [fx, fy] = PLACES[i % 4];
+      a.ech = Math.max(2, Math.floor(H.ech * 0.82)); a.x = Math.round(cv.width * (0.5 + fx)); a.y = Math.round(H.by - cv.height * fy);
+    });
+  }
+  function escouade(liste) {
+    if (!vueRaid || !palettesA) return;
+    const garde = [];
+    (liste || []).slice(0, 4).forEach(p => {
+      let a = allies.find(x => x.pseudo === p.pseudo);
+      if (!a) {
+        const c = document.createElement("canvas"); Sprites.dessinerAvatar(p.avatar, palettesA, { vue: "dos" }).peindre(c, 1);
+        a = { pseudo: p.pseudo, img: c, dy: 40, alpha: 0, ph: r() * 6 };
+        tween(a, { dy: 0, alpha: 1 }, 0.5, "sortie");
+      }
+      garde.push(a);
+    });
+    allies = garde; placerAllies();
+  }
+  // un coup porté par un camarade : il bondit, le boss encaisse, le chiffre s'affiche
+  function coupAllie(pseudo, degats) {
+    if (!vueRaid || !Mo || Mo.mort) return;
+    const a = allies.find(x => x.pseudo === pseudo);
+    if (a) { tween(a, { dy: -a.ech * 40 * 0.18 }, 0.12, "sortie"); tween(a, { dy: 0 }, 0.3, "sortie", 0.14); }
+    apres(0.12, () => {
+      const cx = Mo.bx + (a ? (a.x - Mo.bx) * 0.25 : 0), cy = Mo.by - Mo.taille * (0.35 + r() * 0.25);
+      Mo.flash = 0.6; tween(Mo, { flash: 0 }, 0.25, "entree");
+      effets.push({ type: "entaille", x: cx, y: cy, age: 0, vie: 0.28 });
+      etincelles(cx, cy, 8, "#ffd27a"); secouer(3);
+      textes.push({ txt: "−" + degats + (pseudo ? " " + pseudo : ""), coul: "#ffd27a", x: cx, y: cy - 20, age: 0, vie: 1.3, gros: 0.8 });
+    });
+  }
+  function dessinerAllies(t) {
+    for (const a of allies) {
+      const e = a.ech, w = 32 * e, h = 40 * e, resp = Math.sin(t * 2.2 + a.ph) * 0.012;
+      ctx.save(); ctx.globalAlpha = a.alpha; ctx.translate(a.x, a.y + a.dy); ctx.scale(1 - resp, 1 + resp);
+      ctx.filter = "brightness(.8) contrast(1.05)"; ctx.drawImage(a.img, -w / 2, -h, w, h); ctx.restore();
+      ctx.globalAlpha = a.alpha; etiquette(a.pseudo, a.x, a.y + a.dy - h - 8, false); ctx.globalAlpha = 1;
+    }
+  }
+  function etiquette(txt, x, y, moi) {
+    ctx.font = "bold 14px 'DejaVu Sans', sans-serif"; ctx.textAlign = "center";
+    const l = ctx.measureText(txt).width + 14;
+    ctx.fillStyle = "rgba(0,0,0,.7)"; ctx.fillRect(x - l / 2, y - 16, l, 21);
+    ctx.fillStyle = moi ? "#f0c776" : "#e8dcc0"; ctx.fillText(txt, x, y); ctx.textAlign = "left";
+  }
+
   // haut du corps du héros (point d'ancrage des soins, auras, chiffres)
   function torse() {
     const hh = (H.ech || 5) * 40;
@@ -63,7 +124,8 @@ const Arene = (function () {
 
   function demarrer(z, biome, avatar, palettes) {
     cv = document.getElementById("arene-cv"); ctx = cv.getContext("2d");
-    zone = Object.assign({}, z, { biome }); boss = z.type === "boss" || z.type === "boss_lecon"; vueBoss = boss;
+    zone = Object.assign({}, z, { biome }); vueRaid = z.type === "raid"; boss = vueRaid || z.type === "boss" || z.type === "boss_lecon"; vueBoss = boss;
+    palettesA = palettes; allies = [];
     typeMonstre = z.image ? "image" : z.monstre.type;
     tweens = []; parts = []; textes = []; effets = []; secousse = 0; flashEcran = null; voileRouge = 0; gel = 0; vitesse = 1; tA = 0;
     fond = null;
@@ -72,7 +134,7 @@ const Arene = (function () {
     H = { poses, rouges: [], dx: vueBoss ? 0 : -260, dy: 0, sx: 1, sy: 1, rot: 0, alpha: 1, flash: 0, rouge: 0, gris: 0, marche: true, aura: null, fantomes: [] };
     const spr = document.createElement("canvas");
     const majSilhouettes = () => { Mo.blanc = silhouette(spr, "#ffffff"); Mo.rougeC = silhouette(spr, "#ff2a1a"); };
-    Sprites.peindreMonstreZone(spr, z, 6, null, () => { if (Mo && Mo.spr === spr) majSilhouettes(); });
+    Sprites.peindreMonstreZone(spr, z, vueRaid && z.image ? 16 : 6, null, () => { if (Mo && Mo.spr === spr) majSilhouettes(); });
     Mo = { spr, dx: 0, dy: 0, sx: 1, sy: 1, rot: 0, alpha: 0, flash: 0, rouge: 0, mort: false, pvRatio: 1, couleur: z.monstre.couleur };
     majSilhouettes();
     dimensionner();
@@ -85,7 +147,7 @@ const Arene = (function () {
       tween(Mo, { dy: 0 }, 0.42, "entree", 0.25, () => {
         secouer(14); poussiere(Mo.bx, Mo.by, 22, infoFond.poussiere);
         Mo.sx = 1.25; Mo.sy = 0.75; tween(Mo, { sx: 1, sy: 1 }, 0.5, "elastique");
-        flashEcran = { c: "200,20,10", a: reduit ? 0.15 : 0.45 }; banniere = { t0: tA, txt: "BOSS", sous: z.monstre.nom };
+        flashEcran = { c: "200,20,10", a: reduit ? 0.15 : 0.45 }; banniere = { t0: tA, txt: vueRaid ? "RAID" : "BOSS", sous: z.monstre.nom };
       });
     } else {
       Mo.dx = 60; Mo.sx = 0.4; Mo.sy = 1.6;
@@ -403,7 +465,9 @@ const Arene = (function () {
     if (meteo) { meteo.maj(dt, 0, 0, w, h, t); }
     if (H && Mo) {
       // le plus en avant est dessiné en dernier
-      dessinerMonstre(t); dessinerHeros(t);
+      dessinerMonstre(t);
+      if (vueRaid) { dessinerAllies(t); dessinerHeros(t); if (H.alpha > 0.5) etiquette("Toi", H.bx + H.dx, H.by + H.dy - H.ech * 40 * 0.98, true); }
+      else dessinerHeros(t);
     }
     dessinerEffets(); dessinerParticules();
     if (meteo) meteo.dessiner(ctx, t, 3);
@@ -429,7 +493,7 @@ const Arene = (function () {
   }
 
   return {
-    demarrer, arreter, attaqueHeros, attaqueMonstre, soin, magie, aura, pv, texte, fin,
+    demarrer, arreter, attaqueHeros, attaqueMonstre, soin, magie, aura, pv, texte, fin, escouade, coupAllie,
     effetsReduits(on) { reduit = !!on || REDUIT_SYS; },
     estReduit() { return reduit; },
   };

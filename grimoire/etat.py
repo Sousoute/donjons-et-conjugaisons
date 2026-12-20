@@ -35,6 +35,9 @@ class Etat:
         self.config.setdefault("recompenses", {})
         for k, v in CONFIG_DEFAUT["recompenses"].items():
             self.config["recompenses"].setdefault(k, v)
+        self.config.setdefault("raid", {})
+        for k, v in CONFIG_DEFAUT["raid"].items():
+            self.config["raid"].setdefault(k, copy.deepcopy(v))
         self.config.setdefault("boutique", {})
         for k, v in CONFIG_DEFAUT["boutique"].items():
             self.config["boutique"].setdefault(k, v)

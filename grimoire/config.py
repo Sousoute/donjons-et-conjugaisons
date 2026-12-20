@@ -13,7 +13,7 @@ NOMS_SONS = ("menu", "clic", "victoire", "defaite", "monde", "combat", "boss", "
 TAILLE_MAX_SON = 20 * 1024 * 1024
 MEDIAS = os.path.join(DONNEES, "medias")          # images et musiques propres à une zone
 TAILLE_MAX_IMAGE = 5 * 1024 * 1024
-VERSION_JEU = os.environ.get("GRIMOIRE_VERSION") or "2.14.0"
+VERSION_JEU = os.environ.get("GRIMOIRE_VERSION") or "2.15.0"
 
 F_CONTENU = os.path.join(DONNEES, "contenu.json")
 F_ELEVES = os.path.join(DONNEES, "eleves.json")
@@ -41,7 +41,10 @@ CONFIG_DEFAUT = {
         "delai_apres_defaite_min": 2,
         "delai_min_reponse_s": 3,
     },
-    "raid": {"nom": "Le Dragon de l'Ignorance", "pv_max": 1500, "degats": 0, "actif": True},
+    # raid de classe (voir raid.py) : siège jusqu'au seuil (% de PV restants), puis assaut ; bonus pour tous à la victoire
+    "raid": {"nom": "Le Dragon de l'Ignorance", "pv_max": 1500, "degats": 0, "actif": True,
+             "seuil_pct": 20, "bonus_or": 50, "bonus_xp": 50, "nb_questions": 10, "id": 1,
+             "vaincu_le": None, "vainqueur": None, "participants": []},
     "cartes_ouvertes": ["p01"],
     "recompenses": {
         "xp_donjon": 30, "or_donjon": 20,

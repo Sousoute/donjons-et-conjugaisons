@@ -173,7 +173,7 @@ class Gestionnaire(BaseHTTPRequestHandler):
                 return self.envoyer(200, fh.read(), "audio/mpeg")
         m = re.fullmatch(r"/medias/(img|mus)-([a-z0-9\-]+)", chemin)
         if m:
-            z = partage.ETAT.zone(m.group(2))
+            z = dict(partage.ETAT.config["raid"], id="raid") if m.group(2) == "raid" else partage.ETAT.zone(m.group(2))
             sorte = "image" if m.group(1) == "img" else "musique"
             info = z and z.get(sorte)
             f = info and fichier_media(z["id"], sorte, info.get("ext"))

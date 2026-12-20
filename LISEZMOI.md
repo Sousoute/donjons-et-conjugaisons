@@ -1,9 +1,17 @@
-# Donjons et Conjugaisons — guide de l'enseignant (version 2.14.0)
+# Donjons et Conjugaisons — guide de l'enseignant (version 2.15.0)
 
 > Ancien nom : « La Quête du Grimoire ». Le dossier de données garde son nom d'origine (`quete-du-grimoire`) : la progression des élèves est conservée.
 
 RPG de classe pour réviser la grammaire (niveau 6e).
 Le jeu se présente comme une **application unique (AppImage)**, la même sur les 6 PC. Aucune connexion Internet n'est nécessaire.
+
+### Nouveautés de la version 2.15 : le raid refait
+- **Trois temps.** ① *Le siège* : chaque bonne réponse d'un élève, dans n'importe quel combat, retire 1 PV au boss collectif, jusqu'au **seuil d'apparition** (20 % de PV restants par défaut). ② *L'assaut* : le boss sort de son antre ; un bouton **⚔ Charger !** apparaît en haut de l'écran et dans la table des cartes. ③ *La victoire* : toute la classe reçoit un bonus (50 or et 50 XP par défaut) et voit un écran de victoire collective.
+- **La charge** : 10 questions mêlées, tirées des cartes ouvertes (d'abord celles que l'élève n'a pas encore acquises). Bonne réponse : 5 dégâts si sûr(e), 3 si hésitant(e). Un élève qui tombe est repoussé, **sans perte d'or ni d'XP** : il peut repartir aussitôt.
+- **Vue « escouade »** : le héros, de dos, au centre ; les camarades qui chargent au même moment à ses côtés, avec leur pseudo ; le fil des coups de la classe (« Tom : −5 PV ») s'affiche et chaque coup d'un camarade frappe le boss à l'écran.
+- **Annonces** : chaque élève est prévenu une fois, à son retour sur la carte, quand le boss passe sous 75 %, 50 % et 25 % de PV, puis quand il sort de son antre.
+- **Image et musique du boss de raid** : Réglages → Raid de classe. Pour la grande vue, une image d'au moins 512 px à fond transparent rend bien mieux que le petit dragon dessiné.
+- Bouton **« Déclencher l'assaut maintenant »** (Réglages) pour lancer l'assaut final pendant une séance, quel que soit l'avancement du siège.
 
 ### Nouveautés de la version 2.14
 - **Des hameaux au lieu de portes alignées.** Sur chacune des 15 cartes, les 5 donjons et le boss sont de vrais bâtiments, chacun sur sa parcelle (cour, clôture ou haie, portail, panneau, fleurs, lanternes), dans le style de l'univers : cabane en rondins en forêt, chalet enneigé, crypte au cimetière, maison sur pilotis dans le marais, forge au volcan, tour crénelée à la citadelle… Le boss occupe une bâtisse plus grande, à part, gardée par son monstre.
@@ -108,7 +116,7 @@ Version de fiabilité : presque rien ne change à l'écran, mais des défauts r�
 
 ## 1. Installation sur chacun des 6 PC (2 minutes par poste)
 
-Un seul fichier est nécessaire : `Donjons-et-Conjugaisons-2.14.0.AppImage` (page « Releases » du dépôt GitHub, ou clé USB).
+Un seul fichier est nécessaire : `Donjons-et-Conjugaisons-2.15.0.AppImage` (page « Releases » du dépôt GitHub, ou clé USB).
 
 Sur chaque PC :
 1. Copiez le fichier dans un dossier, par exemple `~/Téléchargements`.
@@ -326,7 +334,7 @@ Depuis un poste élève, c'est **refusé** : la réinitialisation ne fonctionne 
 - **Défaite** (réglages par défaut) : −50 % d'or, −40 XP (jamais de perte de niveau), 2 minutes de récupération. Fuir compte comme une défaite.
 - **Maîtrise d'une notion** : 8 réussites sur les 10 dernières réponses, **sur au moins deux jours différents**. Les objets « récompenses » (🏆) de l'avatar s'obtiennent par la maîtrise et les boss.
 - **Effets visuels** : Menu (Échap) → « Effets visuels complets / réduits ». En mode réduit : plus de tremblements d'écran, d'arrêts sur image ni de ralentis, pas de météo (neige, pluie, braises…), flashs très atténués, trois fois moins de particules. Les informations utiles (dégâts, PV, correction) restent identiques. Le mode réduit s'active aussi tout seul si le système demande de limiter les animations (réglage d'accessibilité). Le réglage est mémorisé pour chaque élève, sur le poste. À proposer à un élève que les flashs gênent ou fatiguent, ou si un PC ralentit.
-- **Raid de classe** : un boss collectif qui perd 1 PV à chaque bonne réponse de n'importe quel élève.
+- **Raid de classe** (Réglages → Raid de classe) : un boss collectif commun aux deux classes. Siège (1 PV par bonne réponse de n'importe quel élève) jusqu'au seuil d'apparition, puis assaut (charges de questions mêlées, en vue « escouade »), puis victoire collective et bonus pour tous. Les réponses du profil professeur ne comptent pas. Conseil : réglez les PV pour que le siège dure une à deux semaines, et déclenchez l'assaut en début de séance pour que la classe charge ensemble.
 
 ### Boutique et coffres
 

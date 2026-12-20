@@ -147,7 +147,7 @@ const Son = (() => {
     arreterMusique();
     pauseMonde();
     if (!actif || volumeMusique <= 0) return;
-    const boss = z.type === "boss" || z.type === "boss_lecon";
+    const boss = z.type === "boss" || z.type === "boss_lecon" || z.type === "raid";
     let url = null;
     if (z.musique) url = "/medias/mus-" + z.id + "?v=" + z.musique.v;
     else if (boss && dispo.boss) url = "/sons/boss.mp3?v=" + dispo.boss.v;
