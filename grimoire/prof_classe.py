@@ -4,6 +4,7 @@ import re
 import secrets
 
 from . import partage, presence, raid
+from .cartes import IDS_CARTES
 from .catalogue import AVATAR_DEFAUT, CATALOGUE
 from .config import CONFIG_DEFAUT
 from .eleves import ID_PROF, changer_classe, eleves_du_groupe, item_disponible, nom_groupe, nouvel_eleve, profil_prof
@@ -133,6 +134,17 @@ def eleve_modifier(d, action):
         e["heros"] = None
     elif action == "eleves/classe_heros":
         changer_classe(e, d.get("classe"))
+    elif action == "eleves/debloquer_carte":
+        # soupape de la progression linéaire : l'élève accède à cette carte sans avoir vaincu le boss précédent
+        cid = d.get("carte")
+        if cid not in IDS_CARTES or cid == "village":
+            raise ErreurAPI("carte inconnue")
+        lst = e.setdefault("cartes_debloquees", [])
+        if d.get("annuler"):
+            if cid in lst:
+                lst.remove(cid)
+        elif cid not in lst:
+            lst.append(cid)
     partage.ETAT.sauver_eleves()
     return {"ok": True}
 
@@ -172,6 +184,8 @@ def reglages(d):
     if r.get("declencher_assaut") and raid.phase(cfg["raid"]) == "siege":
         cfg["raid"]["degats"] = raid.limite_siege(cfg["raid"])
     presence.regler(cfg, d)
+    if "progression_lineaire" in d:
+        cfg["progression_lineaire"] = bool(d["progression_lineaire"])
     if d.get("mot_de_passe"):
         mdp = str(d["mot_de_passe"])
         if len(mdp) < 6:

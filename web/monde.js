@@ -698,7 +698,7 @@ const Monde = (function () {
     return M.entrees.map(e => ({ genre: "zone", obj: e, x: e.x, y: e.y, nom: e.zone.nom })).concat(vil)
       .concat(M.pnjs.map(p => ({ genre: "pnj", obj: p, x: p.x + 0.5, y: p.y + 0.6, nom: p.nom })))
       .concat(M.portes.map(p => ({ genre: "porte", obj: p, x: p.x, y: p.y,
-        nom: (p.vers.ouverte ? "➜ " : "🔒 Scellé — ") + (p.vers.point ? "Point " + p.vers.point + " : " : "") + p.vers.nom })));
+        nom: (p.vers.ouverte ? "➜ " : p.vers.verrou ? "🔒 Verrouillé — " : "🔒 Scellé — ") + (p.vers.point ? "Point " + p.vers.point + " : " : "") + p.vers.nom })));
   }
 
   function maj(dt) {
@@ -1159,6 +1159,7 @@ const Monde = (function () {
     teleporter(id) {
       for (const m of Object.values(mondes)) {
         const e = m.entrees.find(e => e.zone.id === id); if (!e) continue;
+        if (m.def.id !== "village" && parId[m.def.id] && !parId[m.def.id].ouverte) return false;   // carte scellée ou verrouillée
         return teleport(m.def.id, SPAWN.x, SPAWN.y, () => {
           for (const [dx, dy] of [[0, 1.6], [0.5, 1.8], [-0.5, 1.8], [0, 2.5], [1.5, 1.6]]) if (libre(e.x + dx, e.y + dy - 1)) { heros.x = e.x + dx; heros.y = e.y + dy - 1; break; }
         });

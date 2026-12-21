@@ -326,6 +326,8 @@ Monde.init($("#canvas-monde"), {
   onZone(z) { entrerCombat(z); },
   onVillage(it) { ouvrirInteraction(it); },
   onScelle(c) {
+    if (c.verrou) { afficherMessage("🔒 Passage verrouillé", (c.point ? "Point " + c.point + " — " + c.lecon + ". " : "") + c.verrou +
+      " Chaque point s'appuie sur le précédent : maîtrise-le d'abord."); return; }
     afficherMessage("🔒 Passage scellé", (c.point ? "Point " + c.point + " — " + c.lecon + ". " : "") +
       "Cette carte est encore scellée : ton professeur l'ouvrira quand la classe aura étudié cette leçon. En attendant, entraîne-toi sur les cartes ouvertes.");
   },
@@ -569,7 +571,7 @@ function rendreListeZones() {
       style: "grid-column:" + (c.gx + 1) + ";grid-row:" + (c.gy + 1),
       onclick: () => { carteChoisie = c.id; rendreListeZones(); },
     }, el("div", { class: "num" }, c.point ? c.point : "⌂"), el("div", { class: "titre" }, c.point ? c.lecon : c.nom),
-      el("div", { class: "etat" }, !ouverte ? "🔒 scellée" : c.point ? (bossOk ? "👑 boss vaincu" : faits + "/" + donjons.length + " donjons") : "village"),
+      el("div", { class: "etat" }, c.verrou ? "🔒 boss du point " + (c.point - 1) + " à vaincre" : !ouverte ? "🔒 scellée" : c.point ? (bossOk ? "👑 boss vaincu" : faits + "/" + donjons.length + " donjons") : "village"),
       ici && ici.id === c.id ? el("div", { class: "vous" }, "● tu es ici") : null));
   });
   // détail de la carte choisie
@@ -579,7 +581,7 @@ function rendreListeZones() {
   const detail = el("div", { class: "region panneau" },
     el("h3", {}, (c.point ? "Point " + c.point + " — " + c.lecon + " · " : "") + c.nom),
     ouverte ? el("button", { class: "btn principal", onclick: () => { rendreCarte(false); Monde.allerCarte(c.id); } }, "➜ Voyager jusqu'ici")
-      : el("p", { class: "aide" }, "🔒 Carte scellée : ton professeur l'ouvrira quand la classe aura étudié cette leçon."),
+      : el("p", { class: "aide" }, c.verrou ? "🔒 " + c.verrou : "🔒 Carte scellée : ton professeur l'ouvrira quand la classe aura étudié cette leçon."),
     c.point ? el("button", { class: "btn secondaire", onclick: () => ouvrirLecon(c) }, "📖 Lire la leçon") : null,
     c.point ? el("details", {}, el("summary", {}, "📜 Mémo de la leçon"), el("p", { class: "memo" }, boutonVoix(c.memo_voix), c.memo)) : null,
     chemin);
@@ -594,6 +596,7 @@ function noeudZone(z) {
   Sprites.peindreMonstreZone(cv, z, 3, connu ? null : "#2a2633");
   const etat = el("div", { class: "etat" });
   if (s.scellee) etat.append("🔒 Carte scellée");
+  else if (s.verrou) etat.append("🔒 " + s.verrou);
   else if (!connu) etat.append("❔ Lieu pas encore découvert : explore le monde !");
   else if (s.verrouillee) etat.append("🔒 Bats d'abord : " + s.manque.join(", "));
   else if (estBoss) {
@@ -608,6 +611,7 @@ function noeudZone(z) {
   const classes = ["noeud", z.type === "gardien" ? "gardien" : "", estBoss ? "boss" : "", (s.verrouillee || !connu) ? "verrou" : "", s.victoires ? "vaincu" : ""].join(" ");
   return el("button", { class: classes, onclick: () => {
     if (!connu) return;
+    if (s.scellee || s.verrou) { Dialogue.alerte(refusCombat(z)); return; }   // carte fermée : ni combat ni téléportation
     if (surCarte) { rendreCarte(false); Monde.teleporter(z.id); }
     else entrerCombat(z);
   } }, cv, el("div", { class: "nom" }, connu ? z.nom : "???", connu && z.niveau ? el("span", { class: "niv-monstre" + (z.niveau > ETAT.eleve.niveau + 5 ? " fort" : "") }, " N." + z.niveau) : null),
@@ -671,6 +675,7 @@ document.addEventListener("click", e => {
 function refusCombat(z) {
   const s = z.statut || {}, estBoss = z.type === "boss" || z.type === "boss_lecon";
   if (s.scellee) return "🔒 Cette carte est scellée par ton professeur.";
+  if (s.verrou) return "🔒 " + s.verrou;
   if (s.verrouillee) return "🔒 Ce lieu est scellé. Bats d'abord : " + s.manque.join(", ") + ".";
   if (s.attente_s > 0) return "Tu récupères de ta dernière défaite : encore " + s.attente_s + " secondes.";
   if (estBoss && s.tentatives_restantes <= 0) return "Plus de tentative pour ce boss : demande à ton professeur.";
@@ -1402,6 +1407,9 @@ function finCombat(res) {
   c.append(ligne("Or", (res.or - res.or_avant >= 0 ? "+" : "") + (res.or - res.or_avant)));
   if (res.niveau > res.niveau_avant) c.append(el("p", { class: "gros" }, "⭐ Niveau " + res.niveau + " atteint !"));
   blocRecompenses(c, res);
+  if (res.carte_debloquee) { const cd = res.carte_debloquee;
+    c.append(el("p", { class: "gros carte-debloquee" }, "🗝 Point " + cd.point + " déverrouillé : " + cd.nom +
+      (cd.ouverte ? " ! Le passage est ouvert." : ". Il s'ouvrira dès que ton professeur l'aura ouvert à la classe."))); }
   if (!res.victoire && !res.interrompu) c.append(el("p", { class: "aide", style: "text-align:left" },
     "Les questions ratées reviendront sous forme de monstres de rappel. Relis les explications : c'est en comprenant tes erreurs que tu progresses."));
   else if (res.premiere) c.append(el("p", { class: "gros" }, "Première victoire dans cette zone : récompense complète !"));

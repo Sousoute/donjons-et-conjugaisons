@@ -44,6 +44,22 @@ def migrer_familiers(e):
     return rendu
 
 
+
+def migrer_verrou(e, contenu):
+    """2.19 : la progression linéaire ne reprend rien à personne. Une carte où l'élève a déjà gagné un combat
+    reste ouverte pour lui (déblocage individuel), même s'il n'a pas vaincu le boss précédent."""
+    if "verrou_219" in e.get("migrations", []):
+        return None
+    zones = {z["id"]: z for z in contenu.get("zones", [])}
+    deb = e.setdefault("cartes_debloquees", [])
+    for zid, s in (e.get("zones") or {}).items():
+        cid = (zones.get(zid) or {}).get("carte")
+        if s.get("victoires") and cid and cid != "village" and cid not in deb:
+            deb.append(cid)
+    e.setdefault("migrations", []).append("verrou_219")
+    return len(deb)
+
+
 class Etat:
     def __init__(self):
         os.makedirs(DONNEES, exist_ok=True)
@@ -80,6 +96,7 @@ class Etat:
         self.config.setdefault("cartes_ouvertes", list(CONFIG_DEFAUT["cartes_ouvertes"]))
         # classes de l'enseignant (6e A, 6e B…) : chacune a ses cartes ouvertes ; un élève sans classe suit « cartes_ouvertes »
         self.config.setdefault("groupes", [])
+        self.config.setdefault("progression_lineaire", True)
         self.contenu = lire_json(F_CONTENU, {"zones": []})
         self.migrer_contenu()
         self.eleves = lire_json(F_ELEVES, {"eleves": {}})
@@ -87,7 +104,8 @@ class Etat:
             av = (e.get("heros") or {}).get("avatar") or {}
             if av.get("familier") == "agneau":      # 2.9 : l'agneau de la fable n'existe plus
                 av["familier"] = "aucun"
-        migres = [migrer_familiers(e) for e in list(self.eleves["eleves"].values()) + [self.eleves.get("prof") or {}] if e]
+        migres = [migrer_verrou(e, self.contenu) for e in self.eleves["eleves"].values()]
+        migres += [migrer_familiers(e) for e in list(self.eleves["eleves"].values()) + [self.eleves.get("prof") or {}] if e]
         for e in self.eleves["eleves"].values():   # fiches anciennes : champs apparus depuis leur création
             completer(e, ELEVE_VIDE)
         if self.eleves.get("prof"):

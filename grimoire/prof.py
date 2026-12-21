@@ -17,6 +17,7 @@ ACTIONS = {
     "eleves/tentative": lambda d: prof_classe.eleve_modifier(d, "eleves/tentative"),
     "eleves/reinit_heros": lambda d: prof_classe.eleve_modifier(d, "eleves/reinit_heros"),
     "eleves/classe_heros": lambda d: prof_classe.eleve_modifier(d, "eleves/classe_heros"),
+    "eleves/debloquer_carte": lambda d: prof_classe.eleve_modifier(d, "eleves/debloquer_carte"),
     "config": prof_classe.reglages,
     "voix/liste": voix.voix_liste,
     "voix/enregistrer": voix.voix_enregistrer,

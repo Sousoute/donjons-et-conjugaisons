@@ -6,7 +6,8 @@ from . import partage
 from .config import VERSION_JEU
 from .catalogue import CLASSES_HEROS
 from .progression import niveau_zone
-from .eleves import cartes_publiques, eleves_du_groupe, niveau, notion_maitrisee
+from .eleves import verrou_progression, cartes_publiques, eleves_du_groupe, niveau, notion_maitrisee
+from .cartes import cartes_def
 from .etat import lire_journal
 from .grammaire import CLASSES, solution
 
@@ -26,6 +27,10 @@ def etat_prof():
             "zones": {zid: {k: v for k, v in s.items() if k != "derniere_defaite"}
                       for zid, s in e["zones"].items()},
             "bonus_tentatives": e["bonus_tentatives"],
+            "cartes_debloquees": e.get("cartes_debloquees", []),
+            # première carte ouverte par l'enseignant mais fermée à cet élève par la progression linéaire
+            "carte_bloquee": next(({"id": c["id"], "point": c["point"], "verrou": v} for c in cartes_def()
+                                   if partage.ETAT.carte_ouverte(c["id"], e) and (v := verrou_progression(e, c["id"]))), None),
             "stats": st,
             "taux": round(100 * st["ok"] / st["rep"]) if st["rep"] else None,
             "fausses_certitudes": round(100 * st["sur_faux"] / st["sur"]) if st["sur"] else None,

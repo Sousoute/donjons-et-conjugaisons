@@ -13,7 +13,7 @@ NOMS_SONS = ("menu", "clic", "victoire", "defaite", "monde", "combat", "boss", "
 TAILLE_MAX_SON = 20 * 1024 * 1024
 MEDIAS = os.path.join(DONNEES, "medias")          # images et musiques propres à une zone
 TAILLE_MAX_IMAGE = 5 * 1024 * 1024
-VERSION_JEU = os.environ.get("GRIMOIRE_VERSION") or "2.18.0"
+VERSION_JEU = os.environ.get("GRIMOIRE_VERSION") or "2.19.0"
 
 F_CONTENU = os.path.join(DONNEES, "contenu.json")
 F_ELEVES = os.path.join(DONNEES, "eleves.json")
@@ -46,6 +46,8 @@ CONFIG_DEFAUT = {
              "seuil_pct": 20, "bonus_or": 50, "bonus_xp": 500, "nb_questions": 10, "id": 1,
              "vaincu_le": None, "vainqueur": None, "participants": []},
     "cartes_ouvertes": ["p01"],
+    # progression linéaire : la carte du point N+1 n'est accessible qu'après le boss du point N (en plus de l'ouverture par l'enseignant)
+    "progression_lineaire": True,
     "recompenses": {
         # XP « de base » des monstres (voir progression.py) : le gain réel dépend aussi du niveau du monstre
         # et de l'écart avec le niveau du héros. Chaque bonne réponse rapporte un dixième du gain d'une victoire.
@@ -60,5 +62,5 @@ CONFIG_DEFAUT = {
 # Fiche d'un élève neuf (sans identifiant ni pseudo). Sert aussi à compléter les fiches créées par
 # une version plus ancienne du jeu, à qui il manquerait un champ apparu depuis.
 ELEVE_VIDE = {"heros": None, "xp": 0, "or": 0, "potions": 0, "achats": [], "zones": {}, "leitner": {}, "notions": {},
-              "serie_defaites": 0, "village": [], "bonus_tentatives": {}, "migrations": ["familiers_218"],
+              "serie_defaites": 0, "village": [], "bonus_tentatives": {}, "migrations": ["familiers_218", "verrou_219"], "cartes_debloquees": [],
               "stats": {"rep": 0, "ok": 0, "sur": 0, "sur_faux": 0, "hes": 0, "hes_ok": 0}}

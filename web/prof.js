@@ -514,6 +514,10 @@ function vueClasse(v) {
       el("td", {}, e.stats.rep), el("td", {}, pct(e.taux)), el("td", { title: "Part des réponses « Je suis sûr(e) » qui étaient fausses" }, pct(e.fausses_certitudes, true)),
       el("td", { class: e.serie_defaites >= 3 ? "alerte" : "" }, e.serie_defaites),
       el("td", {},
+        e.carte_bloquee ? el("button", { class: "btn petit secondaire", title: e.carte_bloquee.verrou, onclick: async () => {
+          if (!(await Dialogue.confirmer("Débloquer le point " + e.carte_bloquee.point + " pour " + e.pseudo + " sans qu'il ait vaincu le boss précédent ?\n(" + e.carte_bloquee.verrou + ")"))) return;
+          try { await api("/api/prof/eleves/debloquer_carte", { id: e.id, carte: e.carte_bloquee.id }); recharger(); } catch (err) { Dialogue.alerte(err.message); } } },
+          "🗝 Débloquer le point " + e.carte_bloquee.point) : null, e.carte_bloquee ? " " : null,
         el("button", { class: "btn petit", onclick: async () => { if ((await Dialogue.confirmer("Générer un nouveau code pour " + e.pseudo + " ?"))) { await api("/api/prof/eleves/pin", { id: e.id }); recharger(); } } }, "Nouveau code"), " ",
         el("button", { class: "btn petit", onclick: async () => { if ((await Dialogue.confirmer("Effacer le héros de " + e.pseudo + " (sa progression est conservée) ?"))) { await api("/api/prof/eleves/reinit_heros", { id: e.id }); recharger(); } } }, "Refaire le héros"), " ",
         el("button", { class: "btn petit", title: "XP, or, potions, objets, résultats, révisions : tout repart de zéro. Le pseudo, le code, la classe et l'apparence du héros sont gardés.", onclick: async () => { if ((await Dialogue.confirmer("Remettre à zéro toute la progression de " + e.pseudo + " ?\n(XP, or, objets, victoires, scores de boss, révisions. Le pseudo, le code, la classe et l'apparence du héros sont gardés.)\nC'est définitif."))) { await api("/api/prof/eleves/remise_a_zero", { id: e.id }); recharger(); } } }, "Remise à zéro"), " ",
@@ -1334,7 +1338,12 @@ function vueReglages(v) {
     el("label", { style: "display:block;margin:6px 0" }, parActives, " Paroles (phrases au choix, une toutes les 3 secondes au plus)"),
     el("p", { class: "aide" }, "Une phrase par ligne, 60 caractères au plus, 20 phrases au plus. Les 9 premières ont un raccourci (touches 1 à 9)."),
     parListe);
-  v.append(box, boxRec, boxPv, boxBoutique, boxPresence,
+  const progLin = el("input", { type: "checkbox", checked: D.config.progression_lineaire !== false });
+  const boxProg = el("div", { class: "panneau", style: "margin-top:12px" }, el("h3", {}, "Progression entre les cartes"),
+    el("label", { style: "display:block;margin:6px 0" }, progLin, " Progression linéaire : le point N+1 reste verrouillé tant que l'élève n'a pas vaincu le boss du point N"),
+    el("p", { class: "aide" }, "S'ajoute à l'ouverture des cartes par classe : une carte doit être ouverte par vous ET déverrouillée par le boss précédent. " +
+      "Pour un élève bloqué sur un boss alors que la classe avance, utilisez « Débloquer le point N » dans Suivi. Décoché : seules vos ouvertures comptent."));
+  v.append(box, boxRec, boxPv, boxBoutique, boxPresence, boxProg,
     blocRaid(r, { raidNom, raidPv, raidActif, raidSeuil, raidOr, raidXp, raidNbq }),
     blocSons(),
     el("div", { class: "panneau", style: "margin-top:12px" }, el("h3", {}, "Mot de passe enseignant"), mdp),
@@ -1344,7 +1353,7 @@ function vueReglages(v) {
         const recompenses = {}; for (const k in inputsRec) recompenses[k] = +inputsRec[k].value;
         await api("/api/prof/config", { punition, recompenses, raid: { nom: raidNom.value, pv_max: +raidPv.value, actif: raidActif.checked, seuil_pct: +raidSeuil.value, bonus_or: +raidOr.value, bonus_xp: +raidXp.value, nb_questions: +raidNbq.value },
           boutique: { coffres_actifs: cofActifs.checked, prix_petit: +prixPetit.value, prix_gros: +prixGros.value },
-          presence: { actif: presActif.checked, paroles_actives: parActives.checked }, paroles: parListe.value.split("\n").map(t => t.trim()).filter(Boolean), mot_de_passe: mdp.value || undefined });
+          presence: { actif: presActif.checked, paroles_actives: parActives.checked }, progression_lineaire: progLin.checked, paroles: parListe.value.split("\n").map(t => t.trim()).filter(Boolean), mot_de_passe: mdp.value || undefined });
         Dialogue.alerte("Réglages enregistrés."); recharger();
       } catch (e) { Dialogue.alerte(e.message); }
     } }, "Enregistrer les réglages")));

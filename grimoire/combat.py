@@ -5,7 +5,8 @@ from datetime import datetime
 
 from . import partage, raid
 from .catalogue import recompenses_entre
-from .eleves import classe_heros, est_prof, niveau, statut_zone
+from .cartes import carte_de, cartes_def
+from .eleves import classe_heros, est_prof, niveau, statut_zone, verrou_progression
 from .progression import (ajouter_xp, base_zone, gain, gain_reponse, niveau_xp, niveau_zone, xp_total)
 from .etat import journaliser
 from .grammaire import CLASSES, explication, solution, texte_voix_question, verifier
@@ -151,6 +152,13 @@ def fin_combat(e, c, victoire, motif=""):
         s["victoires"] += 1
         e["serie_defaites"] = 0
         res["premiere"] = premiere
+        if premiere and boss and partage.ETAT.config.get("progression_lineaire", True) and not est_prof(e):
+            # le boss vaincu ouvre le point suivant (s'il n'était plus bloqué que par lui)
+            pt = next((c["point"] for c in cartes_def() if c["id"] == carte_de(z)), 0)
+            suiv = next((c for c in cartes_def() if pt and c["point"] == pt + 1), None)
+            if suiv and verrou_progression(e, suiv["id"]) is None:
+                res["carte_debloquee"] = {"id": suiv["id"], "point": suiv["point"], "nom": suiv["nom"],
+                                          "ouverte": partage.ETAT.carte_ouverte(suiv["id"], e)}
     else:
         perte_or = e["or"] * p["perte_or_pct"] // 100
         e["or"] -= perte_or
@@ -237,6 +245,8 @@ def action_combat(e, action, d):
         st = statut_zone(e, z)
         if st["scellee"]:
             raise ErreurAPI("cette carte est encore scellée : ton professeur ne l'a pas encore ouverte")
+        if st.get("verrou"):
+            raise ErreurAPI(st["verrou"])
         if st["verrouillee"]:
             raise ErreurAPI("zone verrouillée : bats d'abord " + ", ".join(st["manque"]))
         if st["attente_s"] > 0:

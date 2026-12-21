@@ -41,12 +41,41 @@ def profil_prof():
 def est_prof(e):
     return bool(e and e.get("prof"))
 
+def verrou_progression(e, cid):
+    """Progression linéaire : la carte du point N est fermée tant que le boss du point N−1 n'est pas vaincu.
+    Renvoie None si la carte est accessible, sinon la phrase à montrer à l'élève.
+    Exceptions : profil professeur, réglage désactivé, carte débloquée par l'enseignant pour cet élève."""
+    if not e or est_prof(e) or not partage.ETAT.config.get("progression_lineaire", True):
+        return None
+    if cid in (e.get("cartes_debloquees") or []):
+        return None
+    defs = {c["id"]: c for c in cartes_def()}
+    point = (defs.get(cid) or {}).get("point", 0)
+    if point <= 1:
+        return None
+    prec = next((c for c in defs.values() if c.get("point") == point - 1), None)
+    if not prec:
+        return None
+    boss = [z for z in partage.ETAT.contenu["zones"] if z["type"] in ("boss", "boss_lecon") and carte_de(z) == prec["id"]]
+    manquants = [z for z in boss if not zone_vaincue(e, z["id"])]
+    if not manquants:
+        return None
+    return "Bats d'abord le boss du point %d : « %s »." % (point - 1, manquants[0]["nom"])
+
+
+def carte_accessible(e, cid):
+    return partage.ETAT.carte_ouverte(cid, e) and verrou_progression(e, cid) is None
+
+
 def cartes_publiques(e=None, prof=False):
     mus = partage.ETAT.config.get("musiques_cartes") or {}
     defauts = {c["id"]: c for c in CARTES}
     res = []
     for c in cartes_def():
-        d = dict(c, ouverte=partage.ETAT.carte_ouverte(c["id"], e), musique=mus.get(c["id"]), memo_voix=url_voix(c.get("memo")))
+        ouv = partage.ETAT.carte_ouverte(c["id"], e)
+        verrou = verrou_progression(e, c["id"]) if ouv and e else None
+        # « ouverte » = accessible pour cet élève ; « verrou » explique un blocage dû à la progression (et non au professeur)
+        d = dict(c, ouverte=ouv and not verrou, verrou=verrou, musique=mus.get(c["id"]), memo_voix=url_voix(c.get("memo")))
         if prof:
             d["defaut"] = {k: defauts[c["id"]].get(k, "") for k in TEXTES_CARTE}
         res.append(d)
@@ -123,9 +152,10 @@ def statut_zone(e, z):
     s = e["zones"].get(z["id"], {})
     prerequis = [] if est_prof(e) else [p for p in z.get("prerequis", []) if not zone_vaincue(e, p)]
     scellee = not partage.ETAT.carte_ouverte(carte_de(z), e)
+    verrou = None if scellee else verrou_progression(e, carte_de(z))
     info = {"victoires": s.get("victoires", 0), "defaites": s.get("defaites", 0),
-            "verrouillee": bool(prerequis) or scellee, "scellee": scellee,
-            "manque": ["la carte est scellée par ton professeur"] if scellee else
+            "verrouillee": bool(prerequis) or scellee or bool(verrou), "scellee": scellee, "verrou": verrou,
+            "manque": ["la carte est scellée par ton professeur"] if scellee else [verrou] if verrou else
                       [partage.ETAT.zone(p)["nom"] for p in prerequis if partage.ETAT.zone(p)]}
     if z["type"] in ("boss", "boss_lecon"):
         info["tentatives_restantes"] = max(0, tentatives_max(e, z) - s.get("tentatives", 0))

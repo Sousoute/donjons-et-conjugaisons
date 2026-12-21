@@ -509,3 +509,4 @@ body.aere { --pixel: "Ubuntu", "DejaVu Sans", "Verdana", sans-serif; --titre: "D
 .choix-classe button:only-child { grid-column: 1 / -1; }
 .chemin-recompenses { grid-template-columns: repeat(10, 1fr); }
 .chemin-recompenses canvas { width: 48px; height: 60px; }
+.carte-debloquee { color: #7bed9f; }

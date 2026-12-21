@@ -1,9 +1,19 @@
-# Donjons et Conjugaisons — guide de l'enseignant (version 2.18.0)
+# Donjons et Conjugaisons — guide de l'enseignant (version 2.19.0)
 
 > Ancien nom : « La Quête du Grimoire ». Le dossier de données garde son nom d'origine (`quete-du-grimoire`) : la progression des élèves est conservée.
 
 RPG de classe pour réviser la grammaire (niveau 6e).
 Le jeu se présente comme une **application unique (AppImage)**, la même sur les 6 PC. Aucune connexion Internet n'est nécessaire.
+
+### Nouveautés de la version 2.19 : progression linéaire entre les cartes
+
+- **Le point N+1 reste verrouillé tant que l'élève n'a pas vaincu le boss du point N.** Ce verrou s'ajoute à vos ouvertures de cartes : une carte doit être ouverte par vous pour la classe **et** déverrouillée par le boss précédent. Le point 1 n'a pas de verrou.
+- L'élève voit la raison partout : sur le passage vers la carte (« Verrouillé »), dans la table des cartes (« boss du point 1 à vaincre ») et en cliquant sur un lieu (« Bats d'abord le boss du point 1 : « La Citadelle des Classes » »). Ni combat ni téléportation possibles.
+- Quand il bat le boss pour la première fois, le bilan annonce « Point 2 déverrouillé ». Si vous n'avez pas encore ouvert cette carte à la classe, le bilan précise qu'elle s'ouvrira avec vous.
+- **Soupape : Suivi → « 🗝 Débloquer le point N »** sur la ligne de l'élève. Le bouton n'apparaît que pour un élève bloqué par la progression sur une carte que vous avez ouverte. Il débloque une seule carte : la suivante exigera toujours son boss. À utiliser pour un élève qui a épuisé ses tentatives au boss alors que la classe passe au point suivant.
+- **Réglages → Progression entre les cartes** : décochez « Progression linéaire » pour revenir au fonctionnement d'avant (seules vos ouvertures comptent).
+- **Mise à jour** : personne ne perd l'accès à une carte où il a déjà gagné un combat. Elle reste ouverte pour lui. Les autres cartes suivent la nouvelle règle.
+- Correction : un élève ne peut plus se téléporter, depuis la table des cartes, vers un lieu déjà découvert d'une carte que vous avez refermée.
 
 ### Nouveautés de la version 2.18 : niveaux 1 à 100, récompenses de classe
 
@@ -162,7 +172,7 @@ Version de fiabilité : presque rien ne change à l'écran, mais des défauts r�
 
 ## 1. Installation sur chacun des 6 PC (2 minutes par poste)
 
-Un seul fichier est nécessaire : `Donjons-et-Conjugaisons-2.18.0.AppImage` (page « Releases » du dépôt GitHub, ou clé USB).
+Un seul fichier est nécessaire : `Donjons-et-Conjugaisons-2.19.0.AppImage` (page « Releases » du dépôt GitHub, ou clé USB).
 
 Sur chaque PC :
 1. Copiez le fichier dans un dossier, par exemple `~/Téléchargements`.
