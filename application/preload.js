@@ -19,6 +19,10 @@ contextBridge.exposeInMainWorld("grimoireApp", {
   etatMedias: () => ipcRenderer.invoke("medias-etat"),
   synchroniserMedias: base => ipcRenderer.invoke("medias-synchroniser", base),
   surMedias: cb => { ipcRenderer.removeAllListeners("medias-progression"); ipcRenderer.on("medias-progression", (e, d) => cb(d)); },
+  etatMaj: () => ipcRenderer.invoke("maj-etat"),
+  verifierMaj: base => ipcRenderer.invoke("maj-verifier", base),
+  redemarrerMaj: () => ipcRenderer.invoke("maj-redemarrer"),
+  surMaj: cb => { ipcRenderer.removeAllListeners("maj-progression"); ipcRenderer.on("maj-progression", (e, d) => cb(d)); },
   // menu et jeu
   menu: () => ipcRenderer.invoke("menu"),
   pleinEcran: () => ipcRenderer.invoke("plein-ecran"),

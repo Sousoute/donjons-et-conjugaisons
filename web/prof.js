@@ -1343,7 +1343,16 @@ function vueReglages(v) {
     el("label", { style: "display:block;margin:6px 0" }, progLin, " Progression linéaire : le point N+1 reste verrouillé tant que l'élève n'a pas vaincu le boss du point N"),
     el("p", { class: "aide" }, "S'ajoute à l'ouverture des cartes par classe : une carte doit être ouverte par vous ET déverrouillée par le boss précédent. " +
       "Pour un élève bloqué sur un boss alors que la classe avance, utilisez « Débloquer le point N » dans Suivi. Décoché : seules vos ouvertures comptent."));
-  v.append(box, boxRec, boxPv, boxBoutique, boxPresence, boxProg,
+  const majPostes = el("input", { type: "checkbox", checked: D.config.maj_postes !== false });
+  const boxMaj = el("div", { class: "panneau", style: "margin-top:12px" }, el("h3", {}, "Mise à jour des postes élèves"),
+    el("label", { style: "display:block;margin:6px 0" }, majPostes, " Les postes élèves récupèrent automatiquement la version de ce poste (" + D.version + ")"),
+    el("p", { class: "aide" }, "Quand un PC élève se connecte avec une version plus ancienne, il télécharge l'application depuis votre poste pendant que l'élève joue " +
+      "(deux PC à la fois au plus, reprise si le Wi-Fi coupe, fichier vérifié), puis la nouvelle version démarre au lancement suivant. " +
+      "Pour mettre la salle à jour : lancez la nouvelle version sur votre poste seulement, hébergez la partie, et laissez les élèves se connecter."),
+    D.app && !D.app.disponible && D.app.raison === "sans-appimage" ? el("p", { class: "aide", style: "color:#e07a5f" },
+      "Ce serveur n'a pas été lancé depuis l'AppImage (mode développement) : il ne peut pas distribuer l'application.") : null,
+    tableauPostes(D.postes || [], D.version));
+  v.append(box, boxRec, boxPv, boxBoutique, boxPresence, boxProg, boxMaj,
     blocRaid(r, { raidNom, raidPv, raidActif, raidSeuil, raidOr, raidXp, raidNbq }),
     blocSons(),
     el("div", { class: "panneau", style: "margin-top:12px" }, el("h3", {}, "Mot de passe enseignant"), mdp),
@@ -1353,10 +1362,21 @@ function vueReglages(v) {
         const recompenses = {}; for (const k in inputsRec) recompenses[k] = +inputsRec[k].value;
         await api("/api/prof/config", { punition, recompenses, raid: { nom: raidNom.value, pv_max: +raidPv.value, actif: raidActif.checked, seuil_pct: +raidSeuil.value, bonus_or: +raidOr.value, bonus_xp: +raidXp.value, nb_questions: +raidNbq.value },
           boutique: { coffres_actifs: cofActifs.checked, prix_petit: +prixPetit.value, prix_gros: +prixGros.value },
-          presence: { actif: presActif.checked, paroles_actives: parActives.checked }, progression_lineaire: progLin.checked, paroles: parListe.value.split("\n").map(t => t.trim()).filter(Boolean), mot_de_passe: mdp.value || undefined });
+          presence: { actif: presActif.checked, paroles_actives: parActives.checked }, progression_lineaire: progLin.checked, maj_postes: majPostes.checked, paroles: parListe.value.split("\n").map(t => t.trim()).filter(Boolean), mot_de_passe: mdp.value || undefined });
         Dialogue.alerte("Réglages enregistrés."); recharger();
       } catch (e) { Dialogue.alerte(e.message); }
     } }, "Enregistrer les réglages")));
+}
+
+/* ---- Postes vus par le serveur depuis son lancement : version et état de la mise à jour */
+function tableauPostes(postes, version) {
+  if (!postes.length) return el("p", { class: "aide" }, "Aucun poste élève ne s'est encore connecté depuis le lancement du serveur.");
+  const ETATS = { verification: "vérification…", attente: "attend son tour", telechargement: "téléchargement en cours", prete: "nouvelle version prête (au prochain lancement)", "a-jour": "à jour", erreur: "échec, nouvel essai à la prochaine connexion" };
+  const depuis = s => s < 90 ? "à l'instant" : s < 3600 ? "il y a " + Math.round(s / 60) + " min" : "il y a " + Math.round(s / 3600) + " h";
+  return el("table", { class: "collection" }, el("tr", {}, el("th", {}, "Poste"), el("th", {}, "Version lancée"), el("th", {}, "Mise à jour"), el("th", {}, "Vu")),
+    ...postes.map(p => el("tr", {}, el("td", {}, p.poste + " (" + p.ip + ")"),
+      el("td", { style: p.version === version ? "" : "color:#e0a05f" }, p.version || "?"),
+      el("td", {}, p.version === version ? "à jour" : (ETATS[p.etat] || p.etat)), el("td", {}, depuis(p.il_y_a)))));
 }
 
 /* ---- Raid de classe : siège, assaut, victoire collective ; image et musique du boss */

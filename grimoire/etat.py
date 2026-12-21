@@ -97,6 +97,7 @@ class Etat:
         # classes de l'enseignant (6e A, 6e B…) : chacune a ses cartes ouvertes ; un élève sans classe suit « cartes_ouvertes »
         self.config.setdefault("groupes", [])
         self.config.setdefault("progression_lineaire", True)
+        self.config.setdefault("maj_postes", True)
         self.contenu = lire_json(F_CONTENU, {"zones": []})
         self.migrer_contenu()
         self.eleves = lire_json(F_ELEVES, {"eleves": {}})

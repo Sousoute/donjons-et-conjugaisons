@@ -5,7 +5,7 @@ import threading
 import time
 from http.server import ThreadingHTTPServer
 
-from . import partage
+from . import maj_postes, partage
 from .config import CONFIG_DEFAUT
 from .etat import Etat
 from .outils import verifier_mdp
@@ -20,6 +20,7 @@ def main():
     except OSError:
         print("ERREUR : le port %d est déjà utilisé (le serveur est peut-être déjà lancé)." % port, flush=True)
         sys.exit(2)
+    maj_postes.empreinte()      # SHA-256 de l'AppImage calculé tout de suite, en arrière-plan
     threading.Thread(target=repondeur_decouverte, args=(port,), daemon=True).start()
     parent = os.environ.get("GRIMOIRE_PARENT")
     if parent:  # lancé par l'application : s'arrêter si elle disparaît (plantage, arrêt forcé)

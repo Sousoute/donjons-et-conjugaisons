@@ -143,12 +143,23 @@ function tester(adresse) {
 }
 
 /* ------------------------------------------------------------ hébergement (poste enseignant) */
+// L'AppImage que ce poste peut distribuer aux postes élèves : celle qui tourne, sinon la copie installée de même version
+// (application extraite par installer.sh sur un PC sans libfuse2).
+function appImageADistribuer() {
+  if (!app.isPackaged) return process.env.GRIMOIRE_APPIMAGE || "";
+  if (process.env.APPIMAGE && fs.existsSync(process.env.APPIMAGE)) return process.env.APPIMAGE;
+  try {
+    if (fs.readFileSync(FICHIER_VERSION, "utf8").trim() === app.getVersion() && fs.existsSync(APPIMAGE_INSTALLEE)) return APPIMAGE_INSTALLEE;
+  } catch (e) {}
+  return "";
+}
 function heberger(port) {
   if (serveur && infoServeur) return Promise.resolve(infoServeur);
   return new Promise((resolve, reject) => {
     fs.mkdirSync(DOSSIER_DONNEES, { recursive: true });
     journal = [];
     const env = Object.assign({}, process.env, {
+      GRIMOIRE_APPIMAGE: appImageADistribuer(),
       GRIMOIRE_DONNEES: DOSSIER_DONNEES, GRIMOIRE_CONTENU_DEFAUT: contenuDefaut(), PYTHONUNBUFFERED: "1", GRIMOIRE_VERSION: app.getVersion(), PYTHONIOENCODING: "utf-8", GRIMOIRE_PARENT: String(process.pid),
     });
     let fini = false;
@@ -342,7 +353,8 @@ ipcMain.handle("aller", (ev, url) => {
   if (!/^http:\/\/[\w.\-]+:\d+\/?(prof(\?oubli)?)?$/.test(url)) throw new Error("adresse refusée");
   const base = url.match(/^http:\/\/[^/]+/)[0];
   synchroniserSons(base);
-  synchroniserMedias(base);      // en arrière-plan : l'élève joue pendant la copie
+  // en arrière-plan : l'élève joue pendant la copie des médias, puis pendant le téléchargement d'une mise à jour
+  synchroniserMedias(base).catch(() => {}).then(() => verifierMaj(base));
   fen.loadURL(url);
 });
 ipcMain.handle("heberger", (ev, port) => { depuisMenu(ev); return heberger(port); });
@@ -386,11 +398,11 @@ function dossierBureau() {
   for (const n of ["Bureau", "Desktop"]) { const d = path.join(os.homedir(), n); if (fs.existsSync(d)) return d; }
   return null;
 }
-function ecrireRaccourcis() {
+function ecrireRaccourcis(exec) {
   const icone = path.join(DOSSIER_APP, "icone.png");
   try { fs.copyFileSync(path.join(__dirname, "icone.png"), icone); fs.chmodSync(icone, 0o644); } catch (e) {}
   const entree = ["[Desktop Entry]", "Type=Application", "Name=Donjons et Conjugaisons", "Comment=RPG de classe : grammaire et lecture",
-    `Exec="${APPIMAGE_INSTALLEE}"`, `Icon=${icone}`, "Terminal=false", "Categories=Education;Game;", ""].join("\n");
+    "Exec=" + (exec || `"${APPIMAGE_INSTALLEE}"`), `Icon=${icone}`, "Terminal=false", "Categories=Education;Game;", ""].join("\n");
   const apps = path.join(os.homedir(), ".local", "share", "applications");
   fs.mkdirSync(apps, { recursive: true });
   fs.writeFileSync(path.join(apps, "donjons-et-conjugaisons.desktop"), entree);
@@ -434,8 +446,195 @@ async function installerSurCePoste() {
 }
 let installation = null;
 
+/* ------------------------------------------------------------ mise à jour depuis le poste du professeur
+   À chaque connexion, le poste élève demande au serveur de la classe sa version. Si elle est plus récente,
+   il télécharge l'AppImage du professeur en arrière-plan (l'élève joue pendant ce temps), reprend où il en
+   était si le Wi-Fi coupe, vérifie l'empreinte SHA-256, puis remplace l'application installée : la nouvelle
+   version démarre au prochain lancement (ou tout de suite avec « Redémarrer » dans le menu).
+   Jamais de retour en arrière : une version plus ancienne n'est pas téléchargée. */
+const crypto = require("crypto");
+const FICHIER_PART = APPIMAGE_INSTALLEE + ".part";
+const FICHIER_PART_INFO = APPIMAGE_INSTALLEE + ".part.json";
+let maj = { etat: "inconnue", version: null, fait: 0, total: 0, message: null };
+let majEnCours = null;
+const majPossible = () => app.isPackaged || process.env.GRIMOIRE_MAJ_TEST === "1";
+// Lancée depuis l'application extraite par installer.sh (PC sans libfuse2) plutôt que depuis l'AppImage
+const modeExtrait = () => (app.isPackaged && !process.env.APPIMAGE) || process.env.GRIMOIRE_MODE_EXTRAIT === "1";
+function lanceurInstalle() {   // ce que l'icône lance désormais
+  const v = versionInstallee();
+  const dossier = v && path.join(DOSSIER_APP, "version-" + v.replace(/[^0-9.]/g, ""), "AppRun");
+  // AppRun d'electron-builder déduit son dossier du premier argument : sans APPDIR, « --no-sandbox » le perd.
+  return modeExtrait() && dossier && fs.existsSync(dossier)
+    ? { execPath: "/usr/bin/env", args: ["APPDIR=" + path.dirname(dossier), dossier, "--no-sandbox"] }
+    : { execPath: APPIMAGE_INSTALLEE, args: process.argv.includes("--no-sandbox") ? ["--no-sandbox"] : [] };   // mêmes conditions qu'au lancement en cours
+}
+const commandeExtraite = dossier => `env APPDIR="${dossier}" "${path.join(dossier, "AppRun")}" --no-sandbox`;
+// Application extraite : on efface les dossiers des versions précédentes (celle qui tourne est gardée).
+function nettoyerExtractions() {
+  if (!modeExtrait() || !app.isPackaged) return;
+  const ici = path.resolve(process.execPath);
+  let noms = []; try { noms = fs.readdirSync(DOSSIER_APP); } catch (e) { return; }
+  const v = versionInstallee(), garder = v && "version-" + v.replace(/[^0-9.]/g, "");
+  for (const nom of noms) {
+    if (!/^(squashfs-root|version-[0-9.]+|extraction-\d+)$/.test(nom) || nom === garder) continue;
+    const d = path.join(DOSSIER_APP, nom);
+    if (ici.startsWith(d + path.sep)) continue;
+    fs.rmSync(d, { recursive: true, force: true });
+  }
+}
+function versionInstallee() {
+  try { return fs.readFileSync(FICHIER_VERSION, "utf8").trim() || null; } catch (e) { return null; }
+}
+function signalerMaj(patch) {
+  Object.assign(maj, patch);
+  if (fen && !fen.isDestroyed()) fen.webContents.send("maj-progression", maj);
+}
+function lireJson(url) {
+  return telecharger(url, 100000).then(b => JSON.parse(b.toString("utf8")));
+}
+function prevenirServeur(base, etat) {     // le professeur voit l'état de chaque poste (Réglages)
+  const q = new URLSearchParams({ poste: os.hostname(), v: app.getVersion(), etat });
+  return lireJson(base + "/api/app?" + q).catch(() => null);
+}
+const pause = ms => new Promise(r => setTimeout(r, ms));
+function sha256Fichier(f) {
+  return new Promise((ok, ko) => {
+    const h = crypto.createHash("sha256");
+    fs.createReadStream(f).on("data", d => h.update(d)).on("end", () => ok(h.digest("hex"))).on("error", ko);
+  });
+}
+// Un morceau du fichier : reprend à la taille déjà reçue (en-tête Range).
+function telechargerMorceau(url, info) {
+  return new Promise((ok, ko) => {
+    let deja = 0; try { deja = fs.statSync(FICHIER_PART).size; } catch (e) {}
+    if (deja >= info.taille) return ok();
+    const req = http.get(url, { timeout: 30000, headers: deja ? { Range: "bytes=" + deja + "-" } : {} }, rep => {
+      if (rep.statusCode === 503) { rep.resume(); const e = new Error("occupé"); e.attente = (+rep.headers["retry-after"] || 20) * 1000; return ko(e); }
+      if (rep.statusCode === 200 && deja) { deja = 0; }                       // le serveur ne reprend pas : on recommence
+      else if (rep.statusCode !== 206 && rep.statusCode !== 200) { rep.resume(); return ko(new Error("HTTP " + rep.statusCode)); }
+      if (rep.headers["x-version"] && rep.headers["x-version"] !== info.version) { rep.resume(); const e = new Error("version changée"); e.recommencer = true; return ko(e); }
+      const sortie = fs.createWriteStream(FICHIER_PART, { flags: deja ? "a" : "w" });
+      let recu = deja, dernier = 0;
+      rep.on("data", c => {
+        recu += c.length;
+        const t = Date.now(); if (t - dernier > 250) { dernier = t; signalerMaj({ fait: recu }); }
+      });
+      rep.pipe(sortie);
+      sortie.on("finish", () => ok());
+      sortie.on("error", ko);
+      rep.on("aborted", () => ko(new Error("transfert coupé")));
+      rep.on("error", ko);
+    });
+    req.on("timeout", () => req.destroy(new Error("délai dépassé")));
+    req.on("error", ko);
+  });
+}
+async function telechargerMaj(base, srv) {
+  fs.mkdirSync(DOSSIER_APP, { recursive: true });
+  const info = { version: srv.version, taille: srv.taille, sha256: srv.sha256 || null };
+  // un .part d'une autre version (ou d'un autre fichier) ne sert à rien
+  let ancien = null; try { ancien = JSON.parse(fs.readFileSync(FICHIER_PART_INFO, "utf8")); } catch (e) {}
+  if (!ancien || ancien.version !== info.version || ancien.taille !== info.taille || (ancien.sha256 && info.sha256 && ancien.sha256 !== info.sha256)) {
+    fs.rmSync(FICHIER_PART, { force: true });
+  }
+  fs.writeFileSync(FICHIER_PART_INFO, JSON.stringify(info));
+  let deja = 0; try { deja = fs.statSync(FICHIER_PART).size; } catch (e) {}
+  signalerMaj({ etat: "telechargement", version: info.version, fait: deja, total: info.taille, message: null });
+  prevenirServeur(base, "telechargement");
+  for (let erreurs = 0; ;) {
+    try {
+      await telechargerMorceau(base + srv.chemin, info);
+      if (fs.statSync(FICHIER_PART).size >= info.taille) break;
+      throw new Error("transfert coupé");                  // Wi-Fi coupé en route : on reprendra où on en était
+    }
+    catch (e) {
+      if (e.recommencer || (!e.attente && ++erreurs > 40)) throw e;   // patienter derrière d'autres postes ne compte pas comme une erreur
+      signalerMaj({ etat: e.attente ? "attente" : "telechargement", message: e.attente ? null : e.message });
+      if (e.attente) prevenirServeur(base, "attente");
+      await pause(e.attente || 15000);
+      signalerMaj({ etat: "telechargement", message: null });
+    }
+  }
+  const taille = fs.statSync(FICHIER_PART).size;
+  if (taille !== info.taille) { fs.rmSync(FICHIER_PART, { force: true }); throw new Error("fichier incomplet (" + taille + " / " + info.taille + " octets)"); }
+  // empreinte : demandée de nouveau si le serveur ne l'avait pas encore calculée
+  const sha = info.sha256 || (await lireJson(base + "/api/app").catch(() => ({}))).sha256;
+  if (sha && (await sha256Fichier(FICHIER_PART)) !== sha) { fs.rmSync(FICHIER_PART, { force: true }); throw new Error("fichier abîmé pendant le transfert : il sera retéléchargé"); }
+  fs.chmodSync(FICHIER_PART, 0o755);
+  // dernière vérification : une version plus récente a pu être installée entre-temps (clé USB)
+  const inst = versionInstallee();
+  if (inst && comparerVersions(info.version, inst) <= 0 && fs.existsSync(APPIMAGE_INSTALLEE)) {
+    fs.rmSync(FICHIER_PART, { force: true });
+  } else if (modeExtrait()) {
+    // PC sans libfuse2 : l'AppImage ne peut pas démarrer seule. On l'extrait dans un dossier propre à la version,
+    // et l'icône pointe vers ce dossier. L'ancien dossier (en cours d'utilisation) sera effacé au prochain lancement.
+    signalerMaj({ etat: "extraction" });
+    const dossier = path.join(DOSSIER_APP, "version-" + info.version.replace(/[^0-9.]/g, ""));
+    const travail = path.join(DOSSIER_APP, "extraction-" + process.pid);
+    fs.rmSync(travail, { recursive: true, force: true }); fs.mkdirSync(travail);
+    try {
+      await new Promise((ok, ko) => execFile(FICHIER_PART, ["--appimage-extract"], { cwd: travail, timeout: 300000, maxBuffer: 64 * 1024 * 1024 },
+        e => e ? ko(new Error("extraction impossible : " + e.message)) : ok()));
+      if (!fs.existsSync(path.join(travail, "squashfs-root", "AppRun"))) throw new Error("extraction incomplète");
+      fs.rmSync(dossier, { recursive: true, force: true });
+      fs.renameSync(path.join(travail, "squashfs-root"), dossier);
+    } finally { fs.rmSync(travail, { recursive: true, force: true }); }
+    fs.renameSync(FICHIER_PART, APPIMAGE_INSTALLEE);   // gardée : ce poste pourra à son tour héberger la partie
+    fs.writeFileSync(FICHIER_VERSION, info.version + "\n");
+    try { ecrireRaccourcis(commandeExtraite(dossier)); } catch (e) {}
+  } else {
+    fs.renameSync(FICHIER_PART, APPIMAGE_INSTALLEE);   // l'application en cours garde l'ancien fichier ouvert : aucun risque
+    fs.writeFileSync(FICHIER_VERSION, info.version + "\n");
+    for (const v of ["squashfs-root", "Quete-du-Grimoire.AppImage"]) fs.rmSync(path.join(DOSSIER_APP, v), { recursive: true, force: true });
+    try { ecrireRaccourcis(); } catch (e) {}
+  }
+  fs.rmSync(FICHIER_PART_INFO, { force: true });
+}
+function verifierMaj(base) {
+  if (majEnCours) return majEnCours;
+  let hote = ""; try { hote = new URL(base).hostname; } catch (e) { return Promise.resolve(maj); }
+  if (!majPossible() || estCeServeur(hote)) return Promise.resolve(maj);
+  majEnCours = (async () => {
+    try {
+      const srv = await prevenirServeur(base, maj.etat === "prete" ? "prete" : "verification");
+      if (!srv) throw new Error("serveur injoignable");
+      const inst = versionInstallee();
+      const dejaLa = inst && fs.existsSync(APPIMAGE_INSTALLEE) && comparerVersions(inst, app.getVersion()) > 0;
+      if (!srv.disponible || comparerVersions(srv.version, app.getVersion()) <= 0) {
+        signalerMaj({ etat: dejaLa ? "prete" : "a-jour", version: dejaLa ? inst : srv.version, message: srv.disponible ? null : srv.raison });
+      } else if (inst && comparerVersions(inst, srv.version) >= 0 && fs.existsSync(APPIMAGE_INSTALLEE)) {
+        signalerMaj({ etat: "prete", version: inst, message: null });   // déjà téléchargée : il reste à redémarrer
+      } else {
+        await telechargerMaj(base, srv);
+        signalerMaj({ etat: "prete", version: srv.version, fait: srv.taille, message: null });
+      }
+      prevenirServeur(base, maj.etat);
+    } catch (e) {
+      signalerMaj({ etat: "erreur", message: e.message || String(e) });
+      prevenirServeur(base, "erreur");
+    }
+    majEnCours = null;
+    return maj;
+  })();
+  return majEnCours;
+}
+function redemarrerSurMaj() {
+  const l = lanceurInstalle();
+  if (maj.etat !== "prete" || !fs.existsSync(l.args[1] || l.execPath)) throw new Error("aucune mise à jour prête");
+  arreterServeur();
+  app.relaunch(l);
+  app.exit(0);
+}
+ipcMain.handle("maj-etat", () => maj);
+ipcMain.handle("maj-verifier", (ev, base) => {
+  depuisMenu(ev);
+  if (!/^http:\/\/[\w.\-]+:\d+$/.test(String(base))) throw new Error("adresse refusée");
+  return verifierMaj(String(base));
+});
+ipcMain.handle("maj-redemarrer", ev => { depuisMenu(ev); redemarrerSurMaj(); });
+
 /* ------------------------------------------------------------ cycle de vie */
-app.whenReady().then(() => { installation = installerSurCePoste(); installerCacheMedias(); creerFenetre(); });
+app.whenReady().then(() => { installation = installerSurCePoste(); try { nettoyerExtractions(); } catch (e) {} installerCacheMedias(); creerFenetre(); });
 app.on("window-all-closed", () => app.quit());
 app.on("before-quit", arreterServeur);
 process.on("exit", arreterServeur);

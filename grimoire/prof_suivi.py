@@ -3,6 +3,7 @@ import csv
 import io
 
 from . import partage
+from . import maj_postes
 from .config import VERSION_JEU
 from .catalogue import CLASSES_HEROS
 from .progression import niveau_zone
@@ -46,6 +47,7 @@ def etat_prof():
                                                          if k != "mot_de_passe_prof"},
             "classes": CLASSES, "classes_heros": {k: v["nom"] for k, v in CLASSES_HEROS.items()},
             "cartes": cartes_publiques(prof=True), "version": VERSION_JEU,
+            "postes": maj_postes.postes(), "app": maj_postes.info(),
             "village": partage.ETAT.village,
             "profil_prof": (lambda e: {"heros": (e.get("heros") or {}).get("nom"), "niveau": niveau(e), "or": e["or"]}
                             if e else None)(partage.ETAT.eleves.get("prof")),

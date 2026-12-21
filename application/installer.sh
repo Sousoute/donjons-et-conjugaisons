@@ -12,16 +12,18 @@ BUREAU="$(xdg-user-dir DESKTOP 2>/dev/null || echo "$HOME/Bureau")"
 rm -f "$HOME/.local/share/applications/quete-du-grimoire.desktop" "$BUREAU/quete-du-grimoire.desktop" "$DEST/Quete-du-Grimoire.AppImage"
 mkdir -p "$DEST" "$HOME/.local/share/applications"
 chmod +x "$IMG"
+# copie gardée dans tous les cas : ce poste peut ainsi distribuer l'application aux autres (mise à jour depuis le serveur)
+cp -f "$IMG" "$DEST/Donjons-et-Conjugaisons.AppImage"
 if ldconfig -p 2>/dev/null | grep -q "libfuse.so.2"; then
-  cp -f "$IMG" "$DEST/Donjons-et-Conjugaisons.AppImage"
   EXEC="\"$DEST/Donjons-et-Conjugaisons.AppImage\""
   echo "AppImage installée."
 else
   # Pas de FUSE 2 (cas fréquent sur Zorin 17 / Ubuntu 22.04) : on extrait l'application une fois pour toutes.
   echo "libfuse2 absente : extraction de l'application (une minute)…"
-  rm -rf "$DEST/squashfs-root"
+  rm -rf "$DEST/squashfs-root" "$DEST"/version-*
   (cd "$DEST" && "$OLDPWD/$IMG" --appimage-extract > /dev/null)
-  EXEC="\"$DEST/squashfs-root/AppRun\" --no-sandbox"
+  # APPDIR explicite : sinon AppRun cherche son dossier à partir de « --no-sandbox » et ne le trouve pas
+  EXEC="env APPDIR=\"$DEST/squashfs-root\" \"$DEST/squashfs-root/AppRun\" --no-sandbox"
   echo "Application extraite."
 fi
 VERSION="$(basename "$IMG" .AppImage)"; echo "${VERSION#Donjons-et-Conjugaisons-}" > "$DEST/version.txt"

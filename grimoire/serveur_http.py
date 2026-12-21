@@ -9,7 +9,7 @@ from http.server import BaseHTTPRequestHandler
 from urllib.parse import parse_qs
 from urllib.parse import urlparse
 
-from . import partage, prof, presence
+from . import maj_postes, partage, prof, presence
 from .combat import action_combat
 from .boutique import acheter
 from .cartes import IDS_CARTES
@@ -143,6 +143,8 @@ class Gestionnaire(BaseHTTPRequestHandler):
             chemin = "/index.html"
         if chemin == "/prof":
             chemin = "/prof.html"
+        if chemin == maj_postes.CHEMIN_APP:
+            return maj_postes.envoyer_app(self)
         m = re.fullmatch(r"/sons/([a-z]+)\.mp3", chemin)
         if m:
             f = os.path.join(SONS, m.group(1) + ".mp3")
@@ -205,6 +207,9 @@ class Gestionnaire(BaseHTTPRequestHandler):
             return self.envoyer(200, etat_sons())
         if p == "/api/medias":
             return self.envoyer(200, {"fichiers": liste_medias()})
+        if p == "/api/app":
+            q = {k: v[0] for k, v in parse_qs(u.query).items()}
+            return self.envoyer(200, maj_postes.info(self.client_address[0], q))
         if p == "/api/version":
             return self.envoyer(200, {"version": VERSION_JEU})
         if p == "/api/prof/local":

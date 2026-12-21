@@ -1,9 +1,20 @@
-# Donjons et Conjugaisons — guide de l'enseignant (version 2.19.0)
+# Donjons et Conjugaisons — guide de l'enseignant (version 2.20.0)
 
 > Ancien nom : « La Quête du Grimoire ». Le dossier de données garde son nom d'origine (`quete-du-grimoire`) : la progression des élèves est conservée.
 
 RPG de classe pour réviser la grammaire (niveau 6e).
 Le jeu se présente comme une **application unique (AppImage)**, la même sur les 6 PC. Aucune connexion Internet n'est nécessaire.
+
+### Nouveautés de la version 2.20 : les PC élèves se mettent à jour depuis votre poste
+
+- **Vous ne mettez à jour que votre poste.** Lancez la nouvelle version chez vous, hébergez la partie : chaque PC élève qui se connecte avec une version plus ancienne télécharge l'application **depuis votre poste**, en arrière-plan, pendant que l'élève joue.
+- La nouvelle version démarre **au lancement suivant**. Dans le menu, l'élève voit « ✔ La version X est installée sur ce poste » et un bouton **« ⟳ Redémarrer sur la nouvelle version »**. Rien ne s'interrompt en plein combat.
+- **Pensé pour un Wi-Fi faible** : deux PC téléchargent à la fois au plus, les autres attendent leur tour (« ce poste attend son tour »). Si le Wi-Fi coupe, le téléchargement reprend là où il s'était arrêté. Le fichier est vérifié (empreinte SHA-256) avant d'être installé : un fichier abîmé est jeté et retéléchargé.
+- **Jamais de retour en arrière** : un PC qui a déjà une version plus récente ne la remplace pas par la vôtre.
+- Les PC sans `libfuse2` (installés avec `installer.sh`) sont pris en charge : la nouvelle version y est extraite dans son propre dossier, l'icône est mise à jour, l'ancien dossier est effacé au lancement suivant.
+- **Réglages → Mise à jour des postes élèves** : le tableau montre chaque PC vu depuis le lancement du serveur (nom du PC, version lancée, état : à jour, téléchargement en cours, attend son tour, nouvelle version prête). Décochez la case pour couper la distribution (par exemple un jour de Wi-Fi très chargé). Aucune donnée d'élève dans ce tableau : seulement le nom des PC, gardé en mémoire jusqu'à l'arrêt du serveur.
+- **Limite, une seule fois** : les PC encore en 2.19 ou avant ne savent pas se mettre à jour seuls. Il faut les passer **une dernière fois à la main** en 2.20 (clé USB, voir partie 1). Ensuite, tout passe par votre poste.
+- Conseil : préparez la salle 10 minutes avant la séance. Lancez le serveur, puis ouvrez « Jouer » sur chaque PC. Le téléchargement fait environ 120 Mo par PC.
 
 ### Nouveautés de la version 2.19 : progression linéaire entre les cartes
 
@@ -172,7 +183,7 @@ Version de fiabilité : presque rien ne change à l'écran, mais des défauts r�
 
 ## 1. Installation sur chacun des 6 PC (2 minutes par poste)
 
-Un seul fichier est nécessaire : `Donjons-et-Conjugaisons-2.19.0.AppImage` (page « Releases » du dépôt GitHub, ou clé USB).
+Un seul fichier est nécessaire : `Donjons-et-Conjugaisons-2.20.0.AppImage` (page « Releases » du dépôt GitHub, ou clé USB).
 
 Sur chaque PC :
 1. Copiez le fichier dans un dossier, par exemple `~/Téléchargements`.
@@ -180,7 +191,7 @@ Sur chaque PC :
 3. Double-cliquez sur le fichier. Le jeu s'ouvre et s'installe : le menu affiche en vert « ✔ Installé sur ce poste ». L'icône **« Donjons et Conjugaisons »** est désormais dans le menu des applications et sur le bureau (sur le bureau, un premier clic droit → « Autoriser le lancement » peut être demandé).
 4. Les fois suivantes, lancez le jeu **par son icône**. Le fichier téléchargé peut être supprimé.
 
-**Mettre à jour** : mêmes étapes 1 à 3 avec le nouveau fichier. Le menu affiche « ✔ Mise à jour installée (ancienne → nouvelle) » et l'icône lance la nouvelle version. Commencez par **votre** poste.
+**Mettre à jour** : à partir de la 2.20, mettez à jour **votre poste seulement** (mêmes étapes 1 à 3 avec le nouveau fichier). Les PC élèves récupèrent ensuite la nouvelle version chez vous, à leur connexion (voir « Nouveautés de la version 2.20 »). Pour un PC encore en 2.19 ou avant, ou si vous préférez la clé USB : mêmes étapes 1 à 3 sur ce PC. Le menu affiche « ✔ Mise à jour installée (ancienne → nouvelle) » et l'icône lance la nouvelle version.
 
 Pour vérifier la version d'un poste : elle est écrite sous le titre du menu. Si le menu affiche en **orange** « Ce fichier est une ANCIENNE version », vous avez ouvert un vieux fichier : quittez et passez par l'icône.
 

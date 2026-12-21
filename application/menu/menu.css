@@ -44,3 +44,7 @@ label.curseur input[type=range] { display: block; width: 100%; accent-color: #d9
 .medias.en-cours .jauge-medias { display: block; }
 .installation { margin: 0 auto 8px; max-width: 560px; text-align: center; font-size: .9em; color: #9fd49a; }
 .installation.alerte { color: #ffb36b; font-weight: bold; }
+.maj { max-width: 560px; margin: 0 auto 10px; text-align: center; }
+.maj.prete { border-color: #6a9a4a; }
+.maj.prete .maj-texte { color: #b9e6a0; font-weight: bold; }
+.maj.erreur .maj-texte { color: #ffb36b; }

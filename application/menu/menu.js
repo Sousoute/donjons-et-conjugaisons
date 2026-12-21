@@ -80,7 +80,7 @@ async function rechercher() {
   const base = (trouves[0].url || ("http://" + trouves[0].ip + ":" + trouves[0].port)).replace(/\/$/, "");
   A.synchroniserSons(base).then(ok => { if (ok) Audio2.init(); });
   // copie des images et musiques du jeu sur ce poste (en arrière-plan ; seuls les fichiers nouveaux ou modifiés)
-  A.synchroniserMedias(base).catch(() => {});
+  A.synchroniserMedias(base).catch(() => {}).then(() => A.verifierMaj(base)).catch(() => {});
   trouves.forEach((s, i) => {
     const url = s.url || ("http://" + s.ip + ":" + s.port);
     const b = document.createElement("button");
@@ -226,6 +226,34 @@ $("#btn-medias").addEventListener("click", async () => {
   try { afficherMedias(await A.synchroniserMedias(base)); } catch (e) { p.textContent = "Échec : " + e.message; }
 });
 
+/* ---------------------------------------------------------------- mise à jour de l'application depuis le poste du professeur */
+function texteMaj(d) {
+  switch (d.etat) {
+    case "telechargement": return "⬇ Nouvelle version " + d.version + " : téléchargement depuis le poste du professeur… " +
+      (d.total ? Math.floor(100 * d.fait / d.total) + " % (" + taille(d.fait) + " sur " + taille(d.total) + ")" : "") + (d.message ? " — reprise après : " + d.message : "");
+    case "attente": return "⏳ Nouvelle version " + d.version + " : le poste du professeur l'envoie déjà à d'autres PC, ce poste attend son tour.";
+    case "extraction": return "⚙ Nouvelle version " + d.version + " : installation sur ce poste…";
+    case "prete": return "✔ La version " + d.version + " est installée sur ce poste. Elle démarrera au prochain lancement.";
+    case "erreur": return "⚠ Mise à jour interrompue (" + d.message + ") : elle reprendra à la prochaine connexion.";
+    default: return "";
+  }
+}
+function afficherMaj(d) {
+  const b = $("#maj"), t = texteMaj(d);
+  b.classList.toggle("cache", !t);
+  b.classList.toggle("en-cours", d.etat === "telechargement" && !!d.total);
+  b.classList.toggle("prete", d.etat === "prete");
+  b.classList.toggle("erreur", d.etat === "erreur");
+  b.querySelector(".maj-texte").textContent = t;
+  b.querySelector(".jauge-medias div").style.width = (d.total ? Math.round(100 * d.fait / d.total) : 0) + "%";
+  $("#btn-maj").classList.toggle("cache", d.etat !== "prete");
+}
+A.surMaj(afficherMaj);
+$("#btn-maj").addEventListener("click", async () => {
+  if (!(await Dialogue.confirmer("Redémarrer le jeu sur la nouvelle version ? (quelques secondes)"))) return;
+  A.redemarrerMaj().catch(e => erreur(String(e.message || e)));
+});
+
 /* ---------------------------------------------------------------- démarrage */
 (async function () {
   reglages = await A.reglages();
@@ -245,6 +273,7 @@ $("#btn-medias").addEventListener("click", async () => {
   if (q.get("erreur")) erreur(q.get("erreur"));
   majHote();
   afficherMedias(await A.etatMedias());
+  afficherMaj(await A.etatMaj());
   $(".entree").focus();
   Audio2.init();
 })();

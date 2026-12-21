@@ -186,6 +186,8 @@ def reglages(d):
     presence.regler(cfg, d)
     if "progression_lineaire" in d:
         cfg["progression_lineaire"] = bool(d["progression_lineaire"])
+    if "maj_postes" in d:
+        cfg["maj_postes"] = bool(d["maj_postes"])
     if d.get("mot_de_passe"):
         mdp = str(d["mot_de_passe"])
         if len(mdp) < 6:

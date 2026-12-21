@@ -13,7 +13,7 @@ NOMS_SONS = ("menu", "clic", "victoire", "defaite", "monde", "combat", "boss", "
 TAILLE_MAX_SON = 20 * 1024 * 1024
 MEDIAS = os.path.join(DONNEES, "medias")          # images et musiques propres à une zone
 TAILLE_MAX_IMAGE = 5 * 1024 * 1024
-VERSION_JEU = os.environ.get("GRIMOIRE_VERSION") or "2.19.0"
+VERSION_JEU = os.environ.get("GRIMOIRE_VERSION") or "2.20.0"
 
 F_CONTENU = os.path.join(DONNEES, "contenu.json")
 F_ELEVES = os.path.join(DONNEES, "eleves.json")
@@ -48,6 +48,8 @@ CONFIG_DEFAUT = {
     "cartes_ouvertes": ["p01"],
     # progression linéaire : la carte du point N+1 n'est accessible qu'après le boss du point N (en plus de l'ouverture par l'enseignant)
     "progression_lineaire": True,
+    # les postes élèves récupèrent la nouvelle version de l'application sur ce poste (voir maj_postes.py)
+    "maj_postes": True,
     "recompenses": {
         # XP « de base » des monstres (voir progression.py) : le gain réel dépend aussi du niveau du monstre
         # et de l'écart avec le niveau du héros. Chaque bonne réponse rapporte un dixième du gain d'une victoire.
