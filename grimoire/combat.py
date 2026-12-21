@@ -4,7 +4,9 @@ import secrets
 from datetime import datetime
 
 from . import partage, raid
-from .eleves import est_prof, niveau, statut_zone
+from .catalogue import recompenses_entre
+from .eleves import classe_heros, est_prof, niveau, statut_zone
+from .progression import (ajouter_xp, base_zone, gain, gain_reponse, niveau_xp, niveau_zone, xp_total)
 from .etat import journaliser
 from .grammaire import CLASSES, explication, solution, texte_voix_question, verifier
 from .medias import url_voix
@@ -110,8 +112,9 @@ def fin_charge(e, c, issue, motif):
     res = {"victoire": issue == "vaincu", "raid": True, "issue": issue, "motif": motif, "n": c["n"], "ok": c["ok"],
            "degats_raid": c.get("degats_raid", 0), "xp_avant": e["xp"], "or_avant": e["or"], "niveau_avant": niveau(e)}
     if not est_prof(e):
-        e["xp"] += c["xp_gagne"]
+        ajouter_xp(e, c["xp_gagne"])
     res.update({"xp": e["xp"], "or": e["or"], "niveau": niveau(e)})
+    res["recompenses_classe"] = recompenses_entre(classe_heros(e), res["niveau_avant"], res["niveau"])
     raid.depart(e)
     c["fini"], c["resultat"] = True, res
     partage.ETAT.sauver_eleves()
@@ -125,7 +128,7 @@ def fin_combat(e, c, victoire, motif=""):
     p = partage.ETAT.config["punition"]
     s = e["zones"].setdefault(c["zone"], {"victoires": 0, "defaites": 0, "tentatives": 0})
     res = {"victoire": victoire, "motif": motif, "n": c["n"], "ok": c["ok"],
-           "xp_avant": e["xp"], "or_avant": e["or"], "niveau_avant": niveau(e)}
+           "xp_avant": e["xp"], "or_avant": e["or"], "niveau_avant": niveau(e), "niveau_monstre": niveau_zone(z)}
     boss = z["type"] in ("boss", "boss_lecon")
     if boss:
         score = round(100 * c["ok"] / c["n"]) if c["n"] else 0
@@ -138,10 +141,12 @@ def fin_combat(e, c, victoire, motif=""):
         premiere = s["victoires"] == 0
         rc = partage.ETAT.config["recompenses"]
         cle = {"donjon": "donjon", "gardien": "gardien"}.get(z["type"], "boss")
-        gain_xp, gain_or = rc["xp_" + cle], rc["or_" + cle]
+        # XP « à l'échelle » : dépend du niveau du monstre et de l'écart avec le niveau du héros
+        gain_xp, gain_or = gain(base_zone(z), niveau_zone(z), niveau(e)), rc["or_" + cle]
         if not premiere:
             gain_xp, gain_or = gain_xp * rc["pct_rejouer"] // 100, gain_or * rc["pct_rejouer"] // 100
-        e["xp"] += gain_xp + c["xp_gagne"]
+        res["xp_victoire"] = gain_xp
+        ajouter_xp(e, gain_xp + c["xp_gagne"])
         e["or"] += gain_or
         s["victoires"] += 1
         e["serie_defaites"] = 0
@@ -149,14 +154,17 @@ def fin_combat(e, c, victoire, motif=""):
     else:
         perte_or = e["or"] * p["perte_or_pct"] // 100
         e["or"] -= perte_or
-        plancher = (niveau(e) - 1) * 100
-        e["xp"] = max(plancher, e["xp"] + c["xp_gagne"] - p["perte_xp"])
+        # on perd une part de l'XP gagnée dans le niveau en cours, jamais un niveau
+        ajouter_xp(e, c["xp_gagne"])
+        plancher = xp_total(niveau_xp(e["xp"]))
+        e["xp"] -= (e["xp"] - plancher) * min(100, p["perte_xp"]) // 100
         s["defaites"] += 1
         s["derniere_defaite"] = maintenant()
         e["serie_defaites"] += 1
         res["perte_or"] = perte_or
     s["derniere"] = aujourdhui()
     res.update({"xp": e["xp"], "or": e["or"], "niveau": niveau(e)})
+    res["recompenses_classe"] = recompenses_entre(classe_heros(e), res["niveau_avant"], res["niveau"])
     c["fini"] = True
     c["resultat"] = res
     partage.ETAT.sauver_eleves()
@@ -326,7 +334,7 @@ def action_combat(e, action, d):
             if c["cri"]:
                 degats_m *= 2
                 c["cri"] = False
-            c["xp_gagne"] += 1 if deja_acquise else partage.ETAT.config["recompenses"]["xp_bonne_reponse"]
+            c["xp_gagne"] += gain_reponse(base_zone(z), niveau_zone(z), niveau(e), deja_acquise)
             if z["type"] == "raid":
                 degats_m = raid.DEGATS_ASSAUT[certitude] * (2 if cri else 1)
                 raid_fait = raid.coup_assaut(e, degats_m)

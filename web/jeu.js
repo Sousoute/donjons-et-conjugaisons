@@ -48,12 +48,15 @@ function majBourses() {
 
 function peindre(canvas, grille, echelle) { grille.peindre(canvas, echelle); }
 
+const nomClasseHeros = c => (ETAT.classes[c] || { nom: c }).nom;
+
 function texteCondition(cond) {
   if (!cond) return "";
   if (cond.or) return "à acheter : " + cond.or + " or";
   if (cond.coffre) return "dans les coffres du Magicien Berbra";
   if (cond.maitrise) return "maîtriser " + cond.maitrise + " notion" + (cond.maitrise > 1 ? "s" : "");
   if (cond.boss) { const z = ETAT.zones.find(z => z.id === cond.boss); return "vaincre « " + (z ? z.nom : cond.boss) + " »"; }
+  if (cond.niveau && cond.classe) return "récompense " + nomClasseHeros(cond.classe) + " du niveau " + cond.niveau;
   if (cond.niveau) return "atteindre le niveau " + cond.niveau;
   return "";
 }
@@ -446,8 +449,13 @@ async function rendreCarte(recharger = true) {
   peindre($("#mini-avatar"), Sprites.dessinerAvatar(h.avatar, ETAT.palettes), 2);
   $("#carte-nom").textContent = h.nom;
   $("#carte-niveau").textContent = ETAT.classes[h.classe].nom + " · niv. " + e.niveau + " · " + e.nb_maitrise + "/8 notions";
-  $("#jauge-xp").style.width = (e.xp % 100) + "%";
-  $("#txt-xp").textContent = (e.xp % 100) + " / 100 XP";
+  const ni = e.niveau_info;
+  if (ni.suivant == null) { $("#jauge-xp").style.width = "100%"; $("#txt-xp").textContent = "Niveau maximum !"; }
+  else {
+    const fait = e.xp - ni.debut, total = ni.suivant - ni.debut;
+    $("#jauge-xp").style.width = Math.floor(100 * fait / total) + "%";
+    $("#txt-xp").textContent = fait + " / " + total + " XP";
+  }
   const r = ETAT.raid, rm = $("#raid-mini");
   rm.classList.toggle("cache", !r.actif);
   rm.innerHTML = "";
@@ -602,7 +610,8 @@ function noeudZone(z) {
     if (!connu) return;
     if (surCarte) { rendreCarte(false); Monde.teleporter(z.id); }
     else entrerCombat(z);
-  } }, cv, el("div", { class: "nom" }, connu ? z.nom : "???"), el("div", { class: "desc" }, connu ? z.description : ""), etat,
+  } }, cv, el("div", { class: "nom" }, connu ? z.nom : "???", connu && z.niveau ? el("span", { class: "niv-monstre" + (z.niveau > ETAT.eleve.niveau + 5 ? " fort" : "") }, " N." + z.niveau) : null),
+    el("div", { class: "desc" }, connu ? z.description : ""), etat,
     connu && surCarte ? el("div", { class: "etat" }, "➜ S'y rendre") : null);
 }
 
@@ -720,13 +729,35 @@ function ouvrirVestiaire(creation) {
   montrer("vestiaire");
 }
 
+/* Le chemin des récompenses d'une classe : 10 paliers, du niveau 10 au niveau 100. */
+function cheminRecompenses(classe, avatar, niveauActuel) {
+  const box = el("div", { class: "chemin-recompenses" });
+  for (const r of ETAT.recompenses_classe[classe] || []) {
+    const cv = el("canvas", { class: "apercu-objet" });
+    Sprites.dessinerAvatar(Object.assign({}, avatar, { [r.cat]: r.id }), ETAT.palettes).peindre(cv, 2);
+    const ok = niveauActuel != null && niveauActuel >= r.niveau;
+    box.append(el("div", { class: "palier" + (ok ? " obtenu" : ""), title: r.nom + " (" + nomCategorie(r.cat) + ")" },
+      el("b", {}, "Niv. " + r.niveau), cv, el("small", {}, (ok ? "✔ " : "🔒 ") + r.nom)));
+  }
+  return box;
+}
+
 function rendreVestiaire() {
   const cc = $("#choix-classe"); cc.innerHTML = "";
+  const h = ETAT.eleve.heros, figee = !!h && !ETAT.eleve.prof;   // la classe est définitive une fois le héros créé
   for (const [id, c] of Object.entries(ETAT.classes)) {
-    cc.append(el("button", { class: brouillon.classe === id ? "sel" : "", title: c.desc, onclick: () => { brouillon.classe = id; rendreVestiaire(); } },
+    if (figee && id !== h.classe) continue;
+    cc.append(el("button", { class: brouillon.classe === id ? "sel" : "", title: c.desc, disabled: figee,
+      onclick: () => { brouillon.classe = id; rendreVestiaire(); } },
       el("b", {}, c.nom), c.competence + " : " + c.desc));
   }
   const opts = $("#options-avatar"); opts.innerHTML = "";
+  opts.append(el("div", { class: "opt opt-chemin" }, el("h4", {}, "Récompenses " + nomClasseHeros(brouillon.classe) + " (tous les 10 niveaux)"),
+    el("p", { class: "aide avertissement-classe" + (h ? "" : " alerte") }, figee
+      ? "Ta classe est définitive. Chaque palier atteint t'offre un objet ou un familier que seule ta classe peut porter."
+      : h ? "Profil professeur : la classe peut changer."
+        : "⚠ Choisis bien : la classe est DÉFINITIVE. Elle décide des récompenses que tu gagneras en montant de niveau."),
+    cheminRecompenses(brouillon.classe, brouillon.avatar, h ? ETAT.eleve.niveau : null)));
   for (const [cle, pal, titre] of CATS_COULEURS) {
     const past = el("div", { class: "pastilles" });
     ETAT.palettes[pal].forEach((col, i) => past.append(el("button", {
@@ -757,6 +788,8 @@ function rendreVestiaire() {
 
 $("#btn-vestiaire-ok").addEventListener("click", async () => {
   brouillon.nom = $("#nom-heros").value;
+  if (!ETAT.eleve.heros && !ETAT.eleve.prof && !(await Dialogue.confirmer("Tu choisis la classe « " + nomClasseHeros(brouillon.classe) +
+    " ». Ce choix est définitif : tu ne pourras plus en changer. On y va ?"))) return;
   try { appliquerEtat(await api("/api/profil", brouillon)); rendreCarte(false); }
   catch (e) { $("#vestiaire-msg").textContent = e.message; }
 });
@@ -935,7 +968,7 @@ function vueCollection(box) {
     tab.append(el("tr", {}, el("th", {}, titre), ...Object.keys(RARETES).map(cell), el("td", {}, n + " / " + items.length)));
   }
   box.append(el("p", {}, "Objets spéciaux possédés : ", el("b", {}, tot + " sur " + totMax)), tab,
-    el("p", { class: "aide" }, "Les objets « 🏆 » ne s'achètent pas et ne sortent pas des coffres : ils se méritent en maîtrisant les notions et en battant certains boss."));
+    el("p", { class: "aide" }, "Les objets « 🏆 » ne s'achètent pas et ne sortent pas des coffres : ils se méritent en maîtrisant les notions, en battant certains boss, et — pour les familiers — en montant de niveau avec ta classe (tous les 10 niveaux)."));
 }
 
 /* ============================================================ GRIMOIRE */
@@ -967,7 +1000,7 @@ let zoneC = null;
 function zoneRaid() {
   const r = ETAT.raid;
   return { id: "raid", type: "raid", nom: "Antre du dragon", carte: null, description: "Le boss collectif de la classe.",
-    monstre: { type: "dragon", couleur: "#6e1010", nom: r.nom }, image: r.image, musique: r.musique };
+    monstre: { type: "dragon", couleur: "#6e1010", nom: r.nom }, image: r.image, musique: r.musique, niveau: r.niveau };
 }
 function jaugeRaid(r, classe) {
   const restant = Math.max(0, r.pv_max - r.degats), seuil = 100 * (r.pv_max - r.limite_siege) / r.pv_max;
@@ -1079,8 +1112,8 @@ function installerCombat(z, c) {
   const h = ETAT.eleve.heros;
   peindre($("#c-heros"), Sprites.dessinerAvatar(h.avatar, ETAT.palettes), 5);
   Sprites.peindreMonstreZone($("#c-monstre"), z, 6);
-  $("#c-nom-heros").textContent = h.nom;
-  $("#c-nom-monstre").textContent = z.monstre.nom;
+  $("#c-nom-heros").textContent = h.nom + "  N." + ETAT.eleve.niveau;
+  $("#c-nom-monstre").textContent = z.monstre.nom + (z.niveau ? "  N." + z.niveau : "");
   $("#c-zone").textContent = z.nom;
   const arene = $("#arene");
   arene.className = "arene " + (z.type === "raid" ? "boss-fond vue-boss vue-raid" : z.type === "boss" || z.type === "boss_lecon" ? "boss-fond vue-boss" : z.type === "gardien" ? "" : "donjon-sombre");
@@ -1311,6 +1344,21 @@ $("#btn-fuir").addEventListener("click", async () => {
   catch (e) { Dialogue.alerte(e.message); }
 });
 
+/* Récompenses de classe gagnées pendant ce combat (tous les 10 niveaux) : aperçu sur le héros + « Équiper ». */
+function blocRecompenses(c, res) {
+  const l = res.recompenses_classe || [];
+  if (!l.length) return;
+  const box = el("div", { class: "recompenses-gagnees" });
+  for (const r of l) {
+    const bt = el("button", { class: "btn petit" }, "Équiper");
+    bt.onclick = async () => { try { await equiper(r.cat, r.id); bt.replaceWith(el("span", { class: "etat-objet" }, "✔ Équipé")); } catch (e) { Dialogue.alerte(e.message); } };
+    box.append(el("div", { class: "recompense" }, apercuObjet(r.cat, r.id, 3),
+      el("div", {}, el("small", {}, "Récompense " + nomClasseHeros(ETAT.eleve.heros.classe) + " · niveau " + r.niveau),
+        el("b", {}, r.nom), el("small", {}, nomCategorie(r.cat))), bt));
+  }
+  c.append(el("h3", { class: "titre-recompense" }, "🎁 Nouvelle récompense de classe !"), box);
+}
+
 function finCharge(res) {
   const c = $("#modale-contenu"); c.innerHTML = "";
   const vaincu = res.issue === "vaincu";
@@ -1324,6 +1372,7 @@ function finCharge(res) {
   c.append(ligne("Bonnes réponses", res.ok + " / " + res.n), ligne("Dégâts portés au boss", "−" + res.degats_raid + " PV"),
     ligne("Expérience", "+" + (res.xp - res.xp_avant) + " XP"));
   if (res.niveau > res.niveau_avant) c.append(el("p", { class: "gros" }, "⭐ Niveau " + res.niveau + " atteint !"));
+  blocRecompenses(c, res);
   c.append(el("button", { class: "btn principal", onclick: () => { fermerModale(); rendreCarte(); } }, "Retour au monde"));
   ouvrirModale();
 }
@@ -1352,6 +1401,7 @@ function finCombat(res) {
   c.append(ligne("Expérience", (res.xp - res.xp_avant >= 0 ? "+" : "") + (res.xp - res.xp_avant) + " XP"));
   c.append(ligne("Or", (res.or - res.or_avant >= 0 ? "+" : "") + (res.or - res.or_avant)));
   if (res.niveau > res.niveau_avant) c.append(el("p", { class: "gros" }, "⭐ Niveau " + res.niveau + " atteint !"));
+  blocRecompenses(c, res);
   if (!res.victoire && !res.interrompu) c.append(el("p", { class: "aide", style: "text-align:left" },
     "Les questions ratées reviendront sous forme de monstres de rappel. Relis les explications : c'est en comprenant tes erreurs que tu progresses."));
   else if (res.premiere) c.append(el("p", { class: "gros" }, "Première victoire dans cette zone : récompense complète !"));

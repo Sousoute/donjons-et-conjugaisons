@@ -434,6 +434,18 @@ function selecteurGroupe(surChange, libelle) {
 const optionsGroupes = (choisi, avecSans = true) => [...D.groupes.map(g => el("option", { value: g.id, selected: g.id === choisi }, g.nom)),
   avecSans ? el("option", { value: "", selected: !choisi }, "Sans classe") : null];
 
+
+/* Classe du héros : définitive pour l'élève, seul l'enseignant peut la changer (les récompenses de l'ancienne classe sont retirées). */
+function selClasseHeros(e) {
+  const s = el("select", { class: "petit-select", title: "Classe du héros (l'élève ne peut plus la changer lui-même)" },
+    Object.entries(D.classes_heros || {}).map(([id, nom]) => el("option", { value: id, selected: e.heros.classe === id }, nom)));
+  s.onchange = async () => {
+    if (!(await Dialogue.confirmer("Changer la classe du héros de " + e.pseudo + " en « " + D.classes_heros[s.value] + " » ?\nSes récompenses de classe actuelles (familier, arme…) ne seront plus portables ; il gagnera celles de la nouvelle classe selon son niveau."))) { s.value = e.heros.classe; return; }
+    try { await api("/api/prof/eleves/classe_heros", { id: e.id, classe: s.value }); recharger(); } catch (err) { Dialogue.alerte(err.message); recharger(); }
+  };
+  return s;
+}
+
 function vueClasse(v) {
   // ---- les classes
   const nomNouveau = el("input", { placeholder: "ex. : 6e A", maxlength: 30, style: "max-width:200px" });
@@ -498,7 +510,7 @@ function vueClasse(v) {
     t.append(el("tr", {},
       avecG ? el("td", {}, caseG) : null,
       el("td", {}, el("b", {}, e.pseudo)), avecG ? el("td", {}, selG) : null, el("td", {}, el("code", {}, e.pin)),
-      el("td", {}, h ? h.nom + " (" + h.classe + ")" : el("i", {}, "pas encore créé")), el("td", {}, e.niveau),
+      el("td", {}, h ? [h.nom + " ", selClasseHeros(e)] : el("i", {}, "pas encore créé")), el("td", {}, e.niveau),
       el("td", {}, e.stats.rep), el("td", {}, pct(e.taux)), el("td", { title: "Part des réponses « Je suis sûr(e) » qui étaient fausses" }, pct(e.fausses_certitudes, true)),
       el("td", { class: e.serie_defaites >= 3 ? "alerte" : "" }, e.serie_defaites),
       el("td", {},
@@ -1129,6 +1141,9 @@ function sectionRegles(box, z) {
   box.append(el("h4", {}, "Type de lieu"), types,
     el("div", { class: "ct-deux" }, champPV,
       boss() ? nombre("Tentatives autorisées", "tentatives", "Nombre d'essais par élève. Vous pouvez en accorder une de plus à un élève dans Suivi (+1).", 1) : el("div")));
+  if (z.niveau == null) z.niveau = 0;
+  box.append(el("div", { class: "ct-deux" }, nombre("Niveau du monstre (0 = automatique)", "niveau",
+    "Automatique : " + (z.niveau_auto || "selon la carte") + ". Il règle l'XP gagnée : un monstre plus fort que le héros rapporte davantage.", 0), el("div")));
   const autres = D.zones.filter(x => x.id !== z.id && ((x.carte || "village") === (z.carte || "village") || z.prerequis.includes(x.id)));
   box.append(el("h4", {}, "Lieux à vaincre avant de pouvoir entrer"),
     autres.length ? el("div", { class: "cases" }, autres.map(x => {
@@ -1247,7 +1262,7 @@ function vueReglages(v) {
     ["degats_bonne_sur", "Dégâts infligés par bonne réponse « Je suis sûr(e) »"],
     ["degats_bonne_hesitant", "Dégâts infligés par bonne réponse « J'hésite »"],
     ["perte_or_pct", "Or perdu en cas de défaite (en %)"],
-    ["perte_xp", "XP perdue en cas de défaite (sans jamais perdre de niveau)"],
+    ["perte_xp", "Part de l'XP du niveau en cours perdue en cas de défaite, en % (jamais de niveau perdu)"],
     ["delai_apres_defaite_min", "Temps de récupération après une défaite dans une zone (minutes)"],
     ["delai_min_reponse_s", "Temps de lecture minimal avant de pouvoir répondre (secondes)"],
   ];
@@ -1257,15 +1272,17 @@ function vueReglages(v) {
   champs.forEach(([k, lbl]) => { inputs[k] = el("input", { type: "number", min: 0, value: p[k] }); box.append(el("div", { class: "reglage" }, inputs[k], el("span", {}, lbl))); });
   const rc = D.config.recompenses || {};
   const champsRec = [
-    ["xp_donjon", "XP gagnée pour un donjon vaincu"], ["or_donjon", "Or gagné pour un donjon vaincu"],
-    ["xp_boss", "XP gagnée pour un boss vaincu"], ["or_boss", "Or gagné pour un boss vaincu"],
-    ["xp_gardien", "XP gagnée pour un gardien de chapitre vaincu"], ["or_gardien", "Or gagné pour un gardien de chapitre vaincu"],
-    ["xp_bonne_reponse", "XP bonus par bonne réponse (question pas encore acquise)"],
+    ["base_donjon", "XP de base d'un monstre de donjon"], ["or_donjon", "Or gagné pour un donjon vaincu"],
+    ["base_boss", "XP de base d'un boss (et du dragon de raid)"], ["or_boss", "Or gagné pour un boss vaincu"],
+    ["base_gardien", "XP de base d'un gardien de chapitre"], ["or_gardien", "Or gagné pour un gardien de chapitre vaincu"],
     ["pct_rejouer", "Gain quand on rebat une zone déjà vaincue (en % du gain de la 1re victoire)"],
   ];
   const inputsRec = {};
   const boxRec = el("div", { class: "panneau", style: "margin-top:12px" }, el("h3", {}, "Récompenses"),
-    el("p", { class: "aide" }, "100 XP = 1 niveau. L'or sert à la boutique (objets, potions)."));
+    el("p", { class: "aide" }, "Niveaux 1 à 100, de plus en plus longs à franchir (≈ 100 000 XP au niveau 100). Chaque monstre a un niveau (carte 1 : 2 à 9 ; carte 15 : 93 à 100). " +
+      "L'XP d'une victoire vaut à peu près « base × niveau du monstre ÷ 5 », augmentée si le monstre est plus fort que le héros, réduite s'il est plus faible : " +
+      "rester sur les premières cartes ne fait presque plus monter. Chaque bonne réponse rapporte un dixième de ce gain (un trentième si la question est déjà acquise). " +
+      "Tous les 10 niveaux, l'élève reçoit une récompense de sa classe de héros. L'or sert à la boutique (objets, potions)."));
   champsRec.forEach(([k, lbl]) => { inputsRec[k] = el("input", { type: "number", min: 0, value: rc[k] }); boxRec.append(el("div", { class: "reglage" }, inputsRec[k], el("span", {}, lbl))); });
   const pvDonjon = el("input", { type: "number", min: 10, value: 100 }), pvBoss = el("input", { type: "number", min: 10, value: 200 });
   const carteLong = el("select", {}, [el("option", { value: "" }, "Toutes les cartes"), ...D.cartes.filter(c => c.point).map(c => el("option", { value: c.id }, nomCarte(c)))]);

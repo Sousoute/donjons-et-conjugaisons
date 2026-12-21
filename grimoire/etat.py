@@ -10,6 +10,7 @@ from .config import (CONFIG_DEFAUT, ELEVE_VIDE, CONTENU_DEFAUT, DONNEES, F_CONFI
 from .grammaire import parser_zone
 from .medias import supprimer_medias
 from .outils import ecrire_json, empreinte_texte, hacher_mdp, lire_json
+from .catalogue import ANCIENS_FAMILIERS
 from .village import VILLAGE_DEFAUT, migrer_village
 
 # --------------------------------------------------------------------------
@@ -24,6 +25,25 @@ def completer(d, modele):
             completer(d[k], v)
 
 
+def migrer_familiers(e):
+    """2.18 : les familiers deviennent des récompenses de classe. Les anciens sont retirés, l'or dépensé est rendu.
+    Renvoie l'or remboursé (une seule fois par élève)."""
+    if "familiers_218" in e.get("migrations", []):
+        return None
+    rendu = 0
+    for f, prix in ANCIENS_FAMILIERS.items():
+        cle = "familier:" + f
+        if cle in e.get("achats", []):
+            e["achats"].remove(cle)
+            rendu += prix
+    av = (e.get("heros") or {}).get("avatar") or {}
+    if av.get("familier") in ANCIENS_FAMILIERS:
+        av["familier"] = "aucun"
+    e["or"] = e.get("or", 0) + rendu
+    e.setdefault("migrations", []).append("familiers_218")
+    return rendu
+
+
 class Etat:
     def __init__(self):
         os.makedirs(DONNEES, exist_ok=True)
@@ -34,6 +54,12 @@ class Etat:
         for k, v in CONFIG_DEFAUT["punition"].items():
             self.config["punition"].setdefault(k, v)
         self.config.setdefault("recompenses", {})
+        if "xp_donjon" in self.config["recompenses"]:
+            # avant la 2.18 : XP fixe par zone (100 XP = 1 niveau) → XP de base à l'échelle du niveau des monstres
+            for k in ("xp_donjon", "xp_gardien", "xp_boss", "xp_bonne_reponse"):
+                self.config["recompenses"].pop(k, None)
+            if self.config.get("raid", {}).get("bonus_xp") == 50:
+                self.config["raid"]["bonus_xp"] = 500
         for k, v in CONFIG_DEFAUT["recompenses"].items():
             self.config["recompenses"].setdefault(k, v)
         self.config.setdefault("raid", {})
@@ -61,10 +87,13 @@ class Etat:
             av = (e.get("heros") or {}).get("avatar") or {}
             if av.get("familier") == "agneau":      # 2.9 : l'agneau de la fable n'existe plus
                 av["familier"] = "aucun"
+        migres = [migrer_familiers(e) for e in list(self.eleves["eleves"].values()) + [self.eleves.get("prof") or {}] if e]
         for e in self.eleves["eleves"].values():   # fiches anciennes : champs apparus depuis leur création
             completer(e, ELEVE_VIDE)
         if self.eleves.get("prof"):
             completer(self.eleves["prof"], ELEVE_VIDE)
+        if any(m is not None for m in migres):
+            ecrire_json(F_ELEVES, self.eleves)
         self.village = lire_json(F_VILLAGE, None)
         if not isinstance(self.village, list):
             self.village = copy.deepcopy(VILLAGE_DEFAUT)

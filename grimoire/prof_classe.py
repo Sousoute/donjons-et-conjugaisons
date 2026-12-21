@@ -6,7 +6,7 @@ import secrets
 from . import partage, presence, raid
 from .catalogue import AVATAR_DEFAUT, CATALOGUE
 from .config import CONFIG_DEFAUT
-from .eleves import ID_PROF, eleves_du_groupe, item_disponible, nom_groupe, nouvel_eleve, profil_prof
+from .eleves import ID_PROF, changer_classe, eleves_du_groupe, item_disponible, nom_groupe, nouvel_eleve, profil_prof
 from .outils import ErreurAPI, entier, hacher_mdp
 
 def eleves_ajouter(d):
@@ -131,6 +131,8 @@ def eleve_modifier(d, action):
         e["bonus_tentatives"][zid] = e["bonus_tentatives"].get(zid, 0) + 1
     elif action == "eleves/reinit_heros":
         e["heros"] = None
+    elif action == "eleves/classe_heros":
+        changer_classe(e, d.get("classe"))
     partage.ETAT.sauver_eleves()
     return {"ok": True}
 

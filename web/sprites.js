@@ -51,7 +51,9 @@ function teinte(hex, f) { // f < 0 assombrit, f > 0 éclaircit
 
 const COULEURS_CAPE = { rouge: "#c0392b", bleue: "#2471a3", verte: "#1e8449", noire: "#2b2b2b", doree: "#f1c40f",
   violette: "#6c3483", blanche: "#dfe6e9", orange: "#e67e22", royale: "#a93226", ombre: "#2c1e3d",
-  etoilee: "#1b1f4b", flammes: "#d35400", aurore: "#8e44ad" };
+  etoilee: "#1b1f4b", flammes: "#d35400", aurore: "#8e44ad",
+  // récompenses de classe (niveau 30)
+  cape_guerre: "#8e1b1b", cape_astrale: "#2c1e6e", cape_nuit: "#1e1e2a", cape_feuilles: "#2e7d32" };
 const ARC = ["#e74c3c", "#e67e22", "#f1c40f", "#2ecc71", "#3498db", "#9b59b6"];
 /* Tenues spéciales : une forme de base (tunique, robe, veste, armure), des couleurs imposées et un motif. */
 const TENUES_SPE = {
@@ -62,6 +64,11 @@ const TENUES_SPE = {
   ecailles: { forme: "armure", T: "#145a32", METAL: "#3c8d5a", motif: "ecailles" },
   etoiles: { forme: "robe", T: "#1b1f4b", motif: "etoiles" },
   givre: { forme: "armure", T: "#2e86de", METAL: "#bfefff", motif: "givre" },
+  // récompenses de classe (niveau 50)
+  armure_champion: { forme: "armure", T: "#8e1b1b", METAL: "#f1c40f", motif: "champion" },
+  robe_archimage: { forme: "robe", T: "#2c1e6e", motif: "runes" },
+  tenue_lame: { forme: "veste", T: "#1e1e24", motif: "lame" },
+  robe_sylvestre: { forme: "robe", T: "#1e5631", motif: "sylvestre" },
 };
 const CHEVEUX_SPE = { givre: "#bfefff", arcenciel: "#e74c3c", etoilee: "#1b1f4b" };
 const formeTenue = t => (TENUES_SPE[t] && TENUES_SPE[t].forme) || t;
@@ -82,6 +89,10 @@ function motifTenue(g, K, motif) {
     case "etoiles": repeindre(g, cols, 21, 37, (x, y) => h(x, y, 7, 13, 19) ? "#ffe066" : h(x, y, 3, 11, 23) ? "#ffffff" : undefined); break;
     case "givre": repeindre(g, cols, 19, 37, (x, y) => h(x, y, 7, 5, 9) ? "#ffffff" : undefined); break;
     case "ombre": repeindre(g, cols, 27, 27, () => "#8e1b1b"); break;
+    case "champion": repeindre(g, cols, 21, 37, (x, y, c) => y === 27 ? "#2d2d36" : y === 23 && x % 2 ? "#fff3a0" : undefined); break;
+    case "runes": repeindre(g, cols, 21, 37, (x, y) => h(x, y, 7, 3, 13) ? "#ffe066" : h(x, y, 3, 5, 17) ? "#a29bfe" : undefined); break;
+    case "lame": repeindre(g, cols, 21, 37, (x, y) => (x - y + 40) % 8 === 0 ? "#8e1b1b" : y === 27 ? "#6c3483" : undefined); break;
+    case "sylvestre": repeindre(g, cols, 21, 37, (x, y) => h(x, y, 5, 3, 11) ? "#8bc34a" : h(x + 2, y, 3, 7, 23) ? "#ff8fa3" : y >= 36 ? "#cddc39" : undefined); break;
   }
 }
 function motifCape(g, cape, nom, y0, y1) {
@@ -92,6 +103,10 @@ function motifCape(g, cape, nom, y0, y1) {
     case "flammes": repeindre(g, cols, y0, y1, (x, y) => y >= y1 - 2 ? ((x + y) % 2 ? "#ffe066" : "#ffb142") : y >= y1 - 5 ? "#ff793f" : undefined); break;
     case "aurore": repeindre(g, cols, y0, y1, (x, y, c) => { const a = ARC[Math.floor(x / 2) % 6]; return c === cape ? a : teinte(a, -0.25); }); break;
     case "ombre": repeindre(g, cols, y1 - 1, y1, x => x % 2 === 0 ? null : undefined); break;
+    case "cape_guerre": repeindre(g, cols, y0, y1, (x, y) => y >= y1 - 1 ? "#f1c40f" : x % 6 === 2 ? "#5e0f0f" : undefined); break;
+    case "cape_astrale": repeindre(g, cols, y0, y1, (x, y) => (x * 7 + y * 13) % 19 === 0 ? "#ffe066" : (x * 5 + y * 3) % 13 === 0 ? "#a29bfe" : y >= y1 ? "#a29bfe" : undefined); break;
+    case "cape_nuit": repeindre(g, cols, y0, y1, (x, y) => y >= y1 - 1 && x % 2 === 0 ? null : (x + y) % 7 === 0 ? "#4b2a63" : undefined); break;
+    case "cape_feuilles": repeindre(g, cols, y0, y1, (x, y) => y >= y1 && x % 2 ? null : (x * 5 + y * 3) % 7 === 0 ? "#8bc34a" : (x * 3 + y * 7) % 11 === 0 ? "#cddc39" : undefined); break;
   }
 }
 /* Aura : quelques pixels lumineux autour de la silhouette (après le contour). pas : fait scintiller en marchant. */
@@ -99,6 +114,9 @@ const AURAS = {
   etincelles: { cols: ["#fff7c2", "#ffe066"], m: 6 }, braises: { cols: ["#ff793f", "#ffb142", "#e74c3c"], m: 4 },
   flocons: { cols: ["#ffffff", "#bfefff"], m: 5 }, ombres: { cols: ["#6c3483", "#8e44ad", "#3d1f52"], m: 3 },
   divine: { cols: ["#fff7c2", "#ffe066", "#ffffff"], m: 2 }, prisme: { cols: ARC, m: 3 },
+  // récompenses de classe (niveau 80)
+  rage: { cols: ["#e74c3c", "#ff793f", "#c0392b"], m: 2 }, arcane: { cols: ["#a29bfe", "#6c5ce7", "#74b9ff"], m: 2 },
+  fumee: { cols: ["#4b4b5a", "#636e72", "#2d2d36"], m: 2 }, lucioles: { cols: ["#d4ff6b", "#fff7c2", "#7bed9f"], m: 4 },
 };
 function dessinerAura(g, nom, pas) {
   const A = AURAS[nom]; if (!A) return;
@@ -253,7 +271,9 @@ function dessinerAvatar(av, palettes, opts) {
     if (a === "masque") { g.r(11, 12, 10, 4, "#6c3483"); g.r(11, 12, 10, 1, "#8e44ad"); g.r(12, 13, 2, 2, Y); g.r(18, 13, 2, 2, Y); g.r(21, 9, 1, 4, "#e84393"); }
     if (a === "peinture") { g.r(11, 15, 3, 1, "#c0392b"); g.r(18, 15, 3, 1, "#c0392b"); g.r(15, 11, 2, 1, "#2980b9"); g.r(11, 16, 2, 1, "#c0392b"); g.r(19, 16, 2, 1, "#c0392b"); }
     if (a === "yeux_etoiles") { g.r(12, 13, 2, 2, "#ffe066"); g.r(18, 13, 2, 2, "#ffe066"); g.p(13, 14, "#ffffff"); g.p(19, 14, "#ffffff"); g.p(11, 12, "#fff7c2"); g.p(20, 12, "#fff7c2"); }
+    if (a === "masque_nuit") { g.r(10, 15, 12, 4, "#1e1e24"); g.r(10, 15, 12, 1, "#6c3483"); g.r(11, 11, 10, 1, "#1e1e24"); g.r(9, 11, 2, 2, "#1e1e24"); }
   }
+  if (av.accessoire === "guirlande_lierre") { g.r(11, 20, 10, 1, "#2e7d32"); [11, 14, 17, 20].forEach(x => g.p(x, 21, "#55efc4")); if (!dos) { g.p(13, 21, "#ff8fa3"); g.p(18, 21, "#fff7c2"); } }
   if (av.accessoire === "collier") { g.r(12, 20, 8, 1, OR); if (!dos) { g.p(15, 21, "#e74c3c"); g.p(16, 21, "#e74c3c"); } }
   if (av.accessoire === "echarpe") { g.r(11, 19, 10, 2, "#e74c3c"); g.r(11, 19, 10, 1, "#ff6b5b"); g.r(dos ? 12 : 18, 21, 2, 5, "#c0392b"); }
   // ---- cheveux et chapeau
@@ -262,15 +282,18 @@ function dessinerAvatar(av, palettes, opts) {
   if (!(dos && av.chapeau === "capuche")) dessinerChapeau(g, av.chapeau, T, Td);
   // ---- bouclier (bras gauche du personnage) et arme (main droite) : de dos, ils changent de côté
   g.miroir = dos;
-  if (av.accessoire === "bouclier") {
+  if (av.accessoire === "bouclier" || av.accessoire === "ecu_champion") {
+    const ecu = av.accessoire === "ecu_champion", BO = ecu ? "#8e1b1b" : "#8d6e63", BM = ecu ? "#f1c40f" : METAL, BE = ecu ? "#f1c40f" : T;
     g.oy = haut + (dos ? mg : md);
-    if (dos) { g.r(22, 22, 6, 9, "#6d4c41"); g.r(22, 22, 6, 1, METAL); g.r(22, 30, 6, 1, METAL); g.r(24, 24, 2, 5, "#4e342e"); }
-    else { g.r(22, 22, 6, 9, "#8d6e63"); g.r(22, 22, 6, 1, METAL); g.r(22, 30, 6, 1, METAL);
-      g.r(22, 22, 1, 9, METAL); g.r(27, 22, 1, 9, METAL); g.r(24, 25, 2, 3, T); g.r(23, 26, 4, 1, T); }
+    if (dos) { g.r(22, 22, 6, 9, ecu ? "#5e0f0f" : "#6d4c41"); g.r(22, 22, 6, 1, BM); g.r(22, 30, 6, 1, BM); g.r(24, 24, 2, 5, "#4e342e"); }
+    else { g.r(22, 22, 6, 9, BO); g.r(22, 22, 6, 1, BM); g.r(22, 30, 6, 1, BM);
+      g.r(22, 22, 1, 9, BM); g.r(27, 22, 1, 9, BM); g.r(24, 25, 2, 3, BE); g.r(23, 26, 4, 1, BE);
+      if (ecu) { g.r(23, 31, 4, 1, BO); g.r(24, 32, 2, 1, BM); g.p(24, 24, "#fff3a0"); } }
   }
   g.oy = haut + (dos ? md : mg);
   dessinerArme(g, av.arme, T);
   g.miroir = false; g.oy = 0;
+  if (av.accessoire === "orbe_arcane") dessinerOrbe(g, 25, 6 + haut, pas);
   // ---- familier (à côté, sans rebond)
   dessinerFamilier(g, av.familier);
   g.contour(CONTOUR);
@@ -322,6 +345,7 @@ function avatarProfil(av, palettes, pas, garde) {
   g.oy = haut;
   dessineBras(brasLoin, teinte(brasCol, -0.35), Sd);
   if (av.accessoire === "bouclier") { g.r(9, 22, 4, 9, "#8d6e63"); g.r(9, 22, 1, 9, METAL); g.r(9, 22, 4, 1, METAL); g.r(9, 30, 4, 1, METAL); }
+  if (av.accessoire === "ecu_champion") { g.r(9, 22, 4, 9, "#8e1b1b"); g.r(9, 22, 1, 9, "#f1c40f"); g.r(9, 22, 4, 1, "#f1c40f"); g.r(9, 30, 4, 1, "#f1c40f"); }
   // ---- jambe proche
   g.oy = 0; jambe(P[1], B, BOTTE);
   // ---- torse
@@ -355,6 +379,8 @@ function avatarProfil(av, palettes, pas, garde) {
   if (a === "peinture") { g.r(17, 15, 3, 1, "#c0392b"); g.r(18, 16, 2, 1, "#c0392b"); }
   if (a === "yeux_etoiles") { g.r(18, 13, 2, 2, "#ffe066"); g.p(18, 14, "#ffffff"); g.p(21, 12, "#fff7c2"); }
   if (a === "collier") { g.r(13, 20, 6, 1, OR); g.p(17, 21, "#e74c3c"); }
+  if (a === "masque_nuit") { g.r(15, 15, 8, 4, "#1e1e24"); g.r(15, 15, 8, 1, "#6c3483"); }
+  if (a === "guirlande_lierre") { g.r(13, 20, 6, 1, "#2e7d32"); g.p(14, 21, "#55efc4"); g.p(17, 21, "#ff8fa3"); }
   // ---- cheveux : l'arrière du crâne, puis la coiffure sans ce qui cacherait le visage
   let coiffure = av.coiffure;
   if (coiffure === "rase") g.r(10, 8, 7, 4, Hd);
@@ -378,6 +404,7 @@ function avatarProfil(av, palettes, pas, garde) {
   // ---- familier : il suit, derrière
   g.oy = 0;
   const tf = new Grille(32, 40); dessinerFamilier(tf, av.familier); g.fusion(tf, -22, 0);
+  if (a === "orbe_arcane") dessinerOrbe(g, 4, 6 + haut, pas);
   g.contour(CONTOUR);
   dessinerAura(g, av.aura, pas);
   return g;
@@ -446,6 +473,18 @@ function dessinerChapeau(g, c, T, Td) {
       g.r(20, 6, 3, 3, "#8e1b1b"); g.r(22, 3, 2, 3, "#b33939"); g.p(23, 2, "#2d3436"); g.p(24, 2, "#2d3436"); break;
     case "couronne_givre": g.r(10, 6, 12, 3, "#bfefff"); g.r(10, 3, 1, 3, "#ffffff"); g.r(13, 1, 2, 5, "#e0f7ff"); g.r(15, 0, 2, 6, "#ffffff");
       g.r(17, 1, 2, 5, "#e0f7ff"); g.r(21, 3, 1, 3, "#ffffff"); g.p(16, 7, "#2e86de"); g.p(12, 7, "#74b9ff"); g.p(19, 7, "#74b9ff"); break;
+    case "heaume_champion": { const G = "#f1c40f", Gd = "#b7950b";
+      g.r(9, 5, 14, 6, G); g.r(16, 5, 7, 6, Gd); g.r(10, 4, 12, 1, G); g.r(15, 10, 2, 4, Gd); g.r(9, 10, 14, 1, Gd);
+      g.r(15, 0, 2, 4, "#c0392b"); g.r(17, 1, 2, 3, "#8e1b1b"); g.p(12, 7, "#fff3a0"); break; }
+    case "chapeau_archimage": { const P = "#2c1e6e", Pd = "#1b1f4b";
+      g.r(5, 9, 22, 2, Pd); g.r(10, 7, 12, 2, P); g.r(11, 5, 10, 2, P); g.r(12, 3, 8, 2, P); g.r(13, 1, 6, 2, P); g.r(16, 0, 5, 1, P); g.r(21, 0, 2, 3, Pd);
+      g.r(10, 8, 12, 1, "#ffe066"); g.p(14, 4, "#ffe066"); g.p(17, 2, "#ffffff"); g.p(13, 6, "#a29bfe"); g.p(19, 5, "#a29bfe"); g.p(22, 3, "#ffe066"); break; }
+    case "capuche_maitre": { const N = "#1e1e24";
+      g.r(9, 6, 14, 4, N); g.r(10, 5, 12, 1, N); g.r(11, 4, 8, 1, N); g.r(8, 9, 2, 12, N); g.r(22, 9, 2, 12, "#14141a");
+      g.r(10, 9, 12, 1, "#6c3483"); g.r(8, 20, 2, 1, "#6c3483"); g.r(22, 20, 2, 1, "#6c3483"); break; }
+    case "couronne_bois": { const W = "#6d4c41", L = "#2ecc71";
+      g.r(10, 7, 12, 2, W); g.r(9, 3, 1, 4, W); g.r(8, 2, 1, 2, W); g.r(10, 4, 1, 1, W); g.r(22, 3, 1, 4, W); g.r(23, 2, 1, 2, W); g.r(21, 4, 1, 1, W);
+      g.r(15, 4, 2, 3, W); g.p(11, 6, L); g.p(13, 6, "#55efc4"); g.p(18, 6, L); g.p(20, 6, "#55efc4"); g.p(15, 3, L); g.p(16, 3, "#ff8fa3"); g.p(7, 1, L); g.p(24, 1, L); break; }
     case "aureole": g.r(11, 1, 10, 1, "#ffe066"); g.r(11, 3, 10, 1, "#f1c40f"); g.p(10, 2, "#ffe066"); g.p(21, 2, "#ffe066"); g.r(12, 2, 8, 1, "#fff7c2"); break;
   }
 }
@@ -475,11 +514,112 @@ function dessinerArme(g, a, T) {
       g.r(1, 8, 5, 1, "#ffffff"); g.p(5, 7, "#ffe066"); g.p(7, 9, "#fff7c2"); break;
     case "grimoire": g.r(2, 22, 7, 8, "#6c1b1b"); g.r(3, 23, 5, 6, "#8e2b2b"); g.r(4, 24, 3, 4, "#d4a845"); g.r(8, 22, 1, 8, "#d4a845");
       g.p(5, 25, "#ffffff"); g.p(5, 26, "#1a1424"); g.p(1, 20, "#ffe066"); g.p(9, 19, "#ffe066"); g.p(0, 26, "#fff7c2"); break;
+    case "lame_champion": g.r(4, 10, 3, 19, M); g.r(6, 10, 1, 19, Md); g.p(5, 9, M); g.r(5, 12, 1, 14, "#ffffff");
+      g.r(1, 29, 9, 1, OR); g.r(1, 28, 1, 2, OR); g.r(9, 28, 1, 2, OR); g.p(5, 29, "#c0392b"); g.r(5, 30, 2, 3, "#8e1b1b"); g.r(4, 33, 3, 1, OR); break;
+    case "baton_archimage": g.r(5, 14, 1, 23, "#2c1e6e"); g.r(6, 14, 1, 23, "#1b1f4b"); g.r(4, 20, 4, 1, OR); g.r(4, 28, 4, 1, OR);
+      g.r(4, 12, 4, 2, OR); g.r(3, 7, 6, 5, "#a29bfe"); g.r(4, 6, 4, 7, "#a29bfe"); g.r(4, 8, 2, 2, "#ffffff"); g.p(7, 11, "#6c5ce7"); g.p(1, 5, "#fff7c2"); g.p(9, 6, "#74b9ff"); break;
+    case "dagues_jumelles": { const L = "#b2bec3", V = "#6c5ce7";
+      g.r(5, 22, 2, 7, L); g.p(6, 22, V); g.p(5, 21, L); g.r(3, 29, 6, 1, "#2d2d36"); g.r(5, 30, 2, 2, "#4b2a63");
+      g.r(1, 25, 2, 6, L); g.p(2, 25, V); g.p(1, 24, L); g.r(0, 31, 4, 1, "#2d2d36"); g.r(1, 32, 2, 2, "#4b2a63"); break; }
+    case "baton_seve": { const W = "#6d4c41", Wd = "#4e342e";
+      for (let y = 12; y < 37; y++) { g.p(5 + ((y >> 2) % 2), y, W); g.p(6 - ((y >> 2) % 2), y, Wd); }
+      g.r(3, 8, 5, 4, "#55efc4"); g.r(4, 7, 3, 6, "#55efc4"); g.p(4, 9, "#ffffff"); g.p(2, 12, "#2ecc71"); g.p(8, 13, "#2ecc71"); g.p(3, 18, "#2ecc71"); g.p(8, 24, "#8bc34a"); g.p(2, 6, "#d4ff6b"); break; }
     default: g.r(5, 16, 2, 13, M); g.r(6, 16, 1, 13, Md); g.p(5, 15, M); g.r(3, 29, 6, 1, OR); g.r(5, 30, 2, 2, BOISd); g.p(5, 32, OR);
   }
 }
 
+/* Orbe arcanique (accessoire du mage, niveau 90) : flotte près de la tête. */
+function dessinerOrbe(g, x, y, pas) {
+  const dy = pas === 1 || pas === 3 ? -1 : 0;
+  g.r(x, y + dy + 1, 4, 2, "#6c5ce7"); g.r(x + 1, y + dy, 2, 4, "#6c5ce7"); g.p(x + 1, y + dy + 1, "#ffffff"); g.p(x + 2, y + dy + 1, "#a29bfe");
+  g.p(x - 1, y + dy + 4, "#74b9ff"); g.p(x + 4, y + dy - 1, "#fff7c2");
+}
+
+/* Lignées de familiers de classe (niveaux 10, 40, 70, 100) : loup (guerrier), chouette (mage), félin (voleur), cerf (druide).
+   s = stade 0 à 3 ; K = couleurs du stade. Tournés vers la droite, comme les autres familiers. */
+function famLoup(g, s, K) {
+  const { C, Cd, Cl, E } = K;
+  if (s === 0) {
+    g.r(25, 34, 5, 3, C); g.r(28, 31, 4, 3, C); g.p(28, 30, C); g.p(30, 30, C); g.p(30, 32, E); g.p(31, 33, CONTOUR);
+    g.r(26, 36, 3, 1, Cl); g.r(23, 33, 2, 1, C); g.p(25, 37, Cd); g.p(28, 37, Cd); return;
+  }
+  const big = s >= 3 ? 1 : 0;
+  g.r(23 - big * 2, 32 - big, 7 + big * 2, 4 + big, C); g.r(24 - big * 2, 35, 5 + big, 1, Cl);
+  g.r(28, 29 - big, 4, 4, C); g.r(31, 31 - big, 1, 2, Cl); g.p(31, 31 - big, CONTOUR);
+  g.r(28, 27 - big, 1, 2, C); g.r(30, 27 - big, 1, 2, Cd); g.p(30, 30 - big, E);
+  g.r(20 - big * 2, 30 - big, 3, 2, C); g.p(20 - big * 2, 29 - big, Cl);
+  [23, 25, 28, 29].forEach(x => g.r(x - (x < 27 ? big * 2 : 0), 36, 1, 3, Cd));
+  if (s >= 2) { g.r(24, 32, 4, 1, K.M); g.r(28, 33 - big, 3, 1, K.M); }
+  if (s >= 3) { g.p(22, 28, E); g.p(18, 33, E); g.p(31, 25, "#ffffff"); g.p(25, 29, "#74b9ff"); }
+}
+function famChouette(g, s, K) {
+  const { C, Cd, Cl, E, F } = K;
+  if (s === 0) {
+    g.r(26, 33, 5, 5, C); g.r(30, 33, 1, 5, Cd); g.r(27, 34, 3, 2, F); g.p(27, 34, E); g.p(29, 34, E); g.p(28, 36, "#ff9f1a");
+    g.p(26, 32, C); g.p(30, 32, C); g.p(27, 38, "#ff9f1a"); g.p(29, 38, "#ff9f1a"); return;
+  }
+  const x0 = s >= 2 ? 24 : 25, w = s >= 2 ? 7 : 6, y0 = s >= 2 ? 30 : 31;
+  g.r(x0, y0, w, 38 - y0, C); g.r(x0 + w - 2, y0 + 2, 2, 36 - y0, Cd); g.r(x0 + 1, y0 + 4, w - 2, 34 - y0 - 4 + 4, Cl);
+  g.r(x0 + 1, y0 + 1, w - 2, 3, F); g.r(x0 + 1, y0 + 1, 2, 2, E); g.r(x0 + w - 3, y0 + 1, 2, 2, E);
+  g.p(x0 + 2, y0 + 2, CONTOUR); g.p(x0 + w - 2, y0 + 2, CONTOUR); g.p(x0 + (w >> 1), y0 + 3, "#ff9f1a");
+  g.p(x0, y0 - 1, C); g.p(x0 + w - 1, y0 - 1, C);
+  if (s >= 2) { g.r(x0, y0 - 2, 1, 2, Cd); g.r(x0 + w - 1, y0 - 2, 1, 2, Cd); }
+  g.r(x0 + 1, 38, 1, 1, "#ff9f1a"); g.r(x0 + w - 2, 38, 1, 1, "#ff9f1a");
+  if (K.R) { g.p(x0 + 2, y0 + 5, K.R); g.p(x0 + 4, y0 + 6, K.R); g.p(x0 + 3, y0 + 7, K.R); }
+  if (s >= 3) { g.r(x0 - 2, y0 + 1, 2, 4, Cd); g.r(x0 + w, y0 + 1, 1, 4, Cd); g.r(x0 + 1, y0 - 3, w - 2, 1, "#ffe066");
+    g.p(x0 - 3, y0 - 1, "#ffffff"); g.p(x0 + w + 1, y0 + 6, "#ffe066"); g.p(x0 - 2, y0 + 7, "#fff7c2"); }
+}
+function famFelin(g, s, K) {
+  const { C, Cd, Cl, E } = K;
+  if (s <= 1) {
+    const k = s === 0 ? 2 : 0;
+    g.r(25, 34 + k / 2, 5, 4 - k / 2, C); g.r(25, 30 + k, 5, 4, C); g.p(25, 29 + k, C); g.p(29, 29 + k, C);
+    g.p(26, 31 + k, E); g.p(28, 31 + k, E); g.p(27, 32 + k, Cl); g.r(30, 35, 2, 1, C); g.r(31, 32 + k, 1, 3, C);
+    if (s === 1) { g.p(32, 31, Cl); g.p(24, 36, Cl); g.p(23, 33, Cl); }
+    return;
+  }
+  const sp = s >= 3;
+  g.r(21, 33, 8, 4, C); g.r(22, 36, 6, 1, Cd); g.r(27, 30, 5, 4, C); g.p(27, 29, C); g.p(30, 29, C);
+  g.p(29, 31, E); g.p(31, 31, E); g.r(30, 33, 2, 1, Cd);
+  g.r(18, 31, 3, 1, C); g.r(18, 32, 1, 3, C); [21, 23, 26, 28].forEach(x => g.r(x, 37, 1, 2, Cd));
+  if (sp) { repeindre(g, new Set([C, Cd]), 29, 38, (x, y) => (x + y) % 3 === 0 ? Cl : undefined); g.p(25, 27, "#74b9ff"); g.p(19, 29, "#ffffff"); g.p(31, 27, "#74b9ff"); }
+}
+function famCerf(g, s, K) {
+  const { C, Cd, Cl, E, A } = K;
+  if (s === 0) {
+    g.r(25, 33, 5, 3, C); g.r(29, 30, 3, 3, C); g.p(28, 30, C); g.p(30, 31, E); g.p(31, 32, CONTOUR);
+    g.p(26, 33, "#ffffff"); g.p(28, 34, "#ffffff"); g.r(25, 36, 1, 3, Cd); g.r(29, 36, 1, 3, Cd); g.p(24, 33, Cl); return;
+  }
+  g.r(22, 32, 8, 4, C); g.r(23, 35, 6, 1, Cl); g.r(28, 28, 3, 5, C); g.r(30, 29, 2, 2, C); g.p(31, 30, CONTOUR); g.p(29, 29, E);
+  g.p(27, 28, Cd); [22, 24, 27, 29].forEach(x => g.r(x, 36, 1, 3, Cd)); g.p(21, 32, Cl);
+  // bois : plus grands à chaque stade
+  const h = s === 1 ? 2 : s === 2 ? 4 : 5;
+  g.r(28, 28 - h, 1, h, A); g.r(30, 28 - h, 1, h, A);
+  if (s >= 2) { g.p(27, 25, A); g.p(31, 25, A); g.p(26, 24, A); g.p(32, 24, A); }
+  if (s >= 3) { g.p(27, 22, A); g.p(31, 22, A); g.p(28, 22, "#2ecc71"); g.p(30, 23, "#2ecc71"); g.p(25, 27, "#d4ff6b"); g.p(20, 30, "#d4ff6b"); g.p(23, 31, "#55efc4"); }
+}
+const FAMILIERS_CLASSE = {
+  louveteau: [famLoup, 0, { C: "#95a5a6", Cd: "#636e72", Cl: "#dfe6e9", E: "#1a1424" }],
+  loup: [famLoup, 1, { C: "#7f8c8d", Cd: "#4b5559", Cl: "#dfe6e9", E: "#ffe066" }],
+  loup_acier: [famLoup, 2, { C: "#a4b0be", Cd: "#57606f", Cl: "#f1f2f6", E: "#00e5ff", M: "#dfe6e9" }],
+  fenrir: [famLoup, 3, { C: "#2c3e50", Cd: "#1b2631", Cl: "#5d6d7e", E: "#00e5ff", M: "#ecf0f1" }],
+  chouette: [famChouette, 0, { C: "#d7ccc8", Cd: "#a1887f", Cl: "#efebe9", E: "#1a1424", F: "#ffffff" }],
+  chouette_arcane: [famChouette, 1, { C: "#6c5ce7", Cd: "#4834d4", Cl: "#a29bfe", E: "#ffe066", F: "#d6d0ff", R: "#ffe066" }],
+  grand_duc: [famChouette, 2, { C: "#8d6e63", Cd: "#5d4037", Cl: "#bcaaa4", E: "#ff9f1a", F: "#d7ccc8", R: "#f1c40f" }],
+  chouette_celeste: [famChouette, 3, { C: "#1b1f4b", Cd: "#0f1230", Cl: "#3742fa", E: "#ffffff", F: "#74b9ff", R: "#ffe066" }],
+  chaton_ombre: [famFelin, 0, { C: "#4b4b5a", Cd: "#2d2d36", Cl: "#8e8ea0", E: "#a29bfe" }],
+  chat_ombre: [famFelin, 1, { C: "#1e1e24", Cd: "#111116", Cl: "#6c3483", E: "#a29bfe" }],
+  panthere: [famFelin, 2, { C: "#1e1e24", Cd: "#111116", Cl: "#3d3d4a", E: "#ffe066" }],
+  panthere_spectrale: [famFelin, 3, { C: "#6c3483", Cd: "#4b2a63", Cl: "#a29bfe", E: "#00e5ff" }],
+  faon: [famCerf, 0, { C: "#c68652", Cd: "#8d5a34", Cl: "#e0a878", E: "#1a1424" }],
+  cerf: [famCerf, 1, { C: "#8d5a34", Cd: "#5c3920", Cl: "#c68652", E: "#1a1424", A: "#d7ccc8" }],
+  grand_cerf: [famCerf, 2, { C: "#7a4a2a", Cd: "#4e2e14", Cl: "#b07a4e", E: "#1a1424", A: "#efebe9" }],
+  cerf_ancestral: [famCerf, 3, { C: "#f5f6fa", Cd: "#b2bec3", Cl: "#ffffff", E: "#00b894", A: "#55efc4" }],
+};
+
 function dessinerFamilier(g, f) {
+  const fc = FAMILIERS_CLASSE[f];
+  if (fc) { fc[0](g, fc[1], fc[2]); return; }
   switch (f) {
     case "slime": g.r(25, 34, 6, 4, "#55efc4"); g.r(26, 33, 4, 1, "#55efc4"); g.r(26, 34, 2, 1, "#c7fff0"); g.p(26, 35, "#1a1424"); g.p(29, 35, "#1a1424"); break;
     case "hibou": g.r(25, 31, 6, 7, "#8d6e63"); g.r(26, 34, 4, 4, "#d7ccc8"); g.r(25, 30, 1, 1, "#8d6e63"); g.r(30, 30, 1, 1, "#8d6e63");

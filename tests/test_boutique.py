@@ -67,7 +67,7 @@ r = call("/api/acheter", {"item":"chapeau:beret"}, jt); OK("chapeau:beret" in to
 jp = call("/api/prof/jouer", {"mot_de_passe":"grimoire"})["jeton"]
 ep = call("/api/etat", None, jp)
 OK(all(it["dispo"] for v in ep["catalogue"].values() for it in v), "profil professeur : tout débloqué (%d objets)" % n_items)
-avp = dict(S.AVATAR_DEFAUT, couronne="x"); avp.update({"chapeau":"couronne","arme":"faux_lune","aura":"divine","familier":"dragonnet"})
+avp = dict(S.AVATAR_DEFAUT, couronne="x"); avp.update({"chapeau":"couronne","arme":"faux_lune","aura":"divine","familier":"fenrir"})
 OK("HTTP" not in call("/api/profil", {"classe":"mage","nom":"Prof","avatar":avp}, jp), "professeur : équipe une couronne de maîtrise et une aura légendaire")
 r = call("/api/acheter", {"item":"coffre:gros"}, jp)
 OK(r.get("demo") and r["gain"] and S.partage.ETAT.eleves["prof"]["achats"] == [], "professeur : coffre gratuit en démonstration, rien enregistré")

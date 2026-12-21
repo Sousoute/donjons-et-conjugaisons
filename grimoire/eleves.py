@@ -6,11 +6,12 @@ import secrets
 from . import partage
 from .cartes import CARTES, TEXTES_CARTE, carte_de, cartes_def
 from .medias import url_voix
-from .catalogue import (AVATAR_DEFAUT, CATALOGUE, CLASSES_HEROS, PALETTES, PRIX_POTION, TAUX_COFFRES,
-    pool_coffres, restants_coffres)
+from .catalogue import (AVATAR_DEFAUT, CATALOGUE, CLASSES_HEROS, PALETTES, PRIX_POTION,
+    RECOMPENSES_CLASSE, TAUX_COFFRES, pool_coffres, restants_coffres)
 from .config import ELEVE_VIDE, VERSION_JEU
 from .grammaire import CLASSES
 from .outils import ErreurAPI, aujourdhui, maintenant, norm
+from .progression import info_niveau, niveau_xp, niveau_zone
 from .village import village_public
 
 # --------------------------------------------------------------------------
@@ -70,7 +71,11 @@ def nom_groupe(nom):
 
 
 def niveau(e):
-    return 1 + e["xp"] // 100
+    return niveau_xp(e["xp"])
+
+
+def classe_heros(e):
+    return (e.get("heros") or {}).get("classe")
 
 
 def notion_maitrisee(hist):
@@ -104,6 +109,8 @@ def item_disponible(e, cat, item_id):
             if "boss" in c:
                 return zone_vaincue(e, c["boss"])
             if "niveau" in c:
+                if c.get("classe") and c["classe"] != classe_heros(e):
+                    return False
                 return niveau(e) >= c["niveau"]
     return False
 
@@ -146,11 +153,14 @@ def raid_public():
 def etat_public(e):
     cfg = partage.ETAT.config
     catalogue = {}
+    cl = classe_heros(e)
     for cat, items in CATALOGUE.items():
-        catalogue[cat] = [dict(it, dispo=item_disponible(e, cat, it["id"])) for it in items]
+        # un élève ne voit que les récompenses de sa propre classe (le professeur les voit toutes)
+        catalogue[cat] = [dict(it, dispo=item_disponible(e, cat, it["id"])) for it in items
+                          if est_prof(e) or not (it.get("cond") or {}).get("classe") or it["cond"]["classe"] == cl]
     return {
         "eleve": {"id": e["id"], "pseudo": e["pseudo"], "heros": e["heros"], "xp": e["xp"],
-                  "niveau": niveau(e), "or": e["or"], "potions": e["potions"],
+                  "niveau": niveau(e), "niveau_info": info_niveau(e["xp"]), "or": e["or"], "potions": e["potions"],
                   "maitrise": {n: notion_maitrisee(e["notions"].get(n, [])) for n in CLASSES},
                   "progression": {n: e["notions"].get(n, [])[-10:] for n in CLASSES},
                   "nb_maitrise": nb_maitrise(e), "prof": est_prof(e)},
@@ -158,11 +168,13 @@ def etat_public(e):
         "zones": [{"id": z["id"], "nom": z["nom"], "type": z["type"], "region": z.get("region", ""), "carte": carte_de(z),
                    "description": z.get("description", ""), "monstre": z.get("monstre", {}),
                    "image": z.get("image"), "musique": z.get("musique"),
-                   "pv": z.get("pv", 100), "nb_questions": len(partage.ETAT.questions.get(z["id"], [])),
+                   "pv": z.get("pv", 100), "niveau": niveau_zone(z), "nb_questions": len(partage.ETAT.questions.get(z["id"], [])),
                    "statut": statut_zone(e, z)} for z in partage.ETAT.contenu["zones"]],
         "raid": raid_public(),
         "presence": presence_publique(),
         "catalogue": catalogue, "palettes": PALETTES, "classes": CLASSES_HEROS,
+        "recompenses_classe": {k: [{"niveau": n, "cat": c, "id": i, "nom": nom} for n, c, i, nom in v]
+                               for k, v in RECOMPENSES_CLASSE.items()},
         "prix_potion": PRIX_POTION, "punition": cfg["punition"], "version": VERSION_JEU,
         "coffres": {"actifs": bool(cfg["boutique"]["coffres_actifs"]),
                     "prix": {"petit": cfg["boutique"]["prix_petit"], "gros": cfg["boutique"]["prix_gros"]},
@@ -175,6 +187,9 @@ def maj_profil(e, d):
     classe = d.get("classe")
     if classe not in CLASSES_HEROS:
         raise ErreurAPI("classe de héros inconnue")
+    if classe_heros(e) and classe != classe_heros(e) and not est_prof(e):
+        # 2.18 : la classe est choisie une fois pour toutes (seul l'enseignant peut la changer)
+        raise ErreurAPI("ta classe de héros est définitive : seul ton professeur peut la changer")
     nom = re.sub(r"\s+", " ", str(d.get("nom", ""))).strip()[:20] or e["pseudo"]
     av_in = d.get("avatar") or {}
     av = dict(AVATAR_DEFAUT)
@@ -193,6 +208,26 @@ def maj_profil(e, d):
     partage.ETAT.sauver_eleves()
     return etat_public(e)
 
+
+
+def nettoyer_avatar(e):
+    """Retire de l'avatar les objets qui ne sont plus disponibles (classe changée, objet supprimé…)."""
+    av = (e.get("heros") or {}).get("avatar")
+    if not av:
+        return
+    for cat in CATALOGUE:
+        if not item_disponible(e, cat, av.get(cat, AVATAR_DEFAUT[cat])):
+            av[cat] = AVATAR_DEFAUT[cat]
+
+
+def changer_classe(e, classe):
+    """Changement de classe décidé par l'enseignant : les récompenses de l'ancienne classe ne sont plus portables."""
+    if classe not in CLASSES_HEROS:
+        raise ErreurAPI("classe de héros inconnue")
+    if not e.get("heros"):
+        raise ErreurAPI("cet élève n'a pas encore créé son héros")
+    e["heros"]["classe"] = classe
+    nettoyer_avatar(e)
 
 
 def interagir_village(e, d):

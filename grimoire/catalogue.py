@@ -115,17 +115,10 @@ CATALOGUE = {
         _m("cicatrice", "Cicatrice", "rare", {"niveau": 3}),
         _m("bouclier", "Bouclier", "rare", {"maitrise": 1}),
     ],
+    # Les familiers ne s'achètent plus et ne sortent plus des coffres : ce sont les compagnons de la classe du héros,
+    # gagnés aux niveaux 10, 40, 70 et 100 (voir RECOMPENSES_CLASSE).
     "familier": [
         {"id": "aucun", "nom": "Aucun"},
-        _o("grenouille", "Grenouille", "commun", 60), _o("poussin", "Poussin", "commun", 60),
-        _o("slime", "Petit slime", "rare", 80), _o("renard", "Renardeau", "rare", 120),
-        _c("corbeau", "Corbeau", "rare"),
-        _c("fantome", "Petit fantôme", "epique"), _c("golem", "Petit golem", "epique"),
-        _c("phenix", "Phénix", "legendaire"), _c("licorne", "Licorneau", "legendaire"),
-        _m("hibou", "Hibou savant", "epique", {"maitrise": 2}),
-        _m("chat", "Chat noir", "epique", {"maitrise": 4}),
-        _m("lapin", "Lapin lunaire", "legendaire", {"boss": "p09-boss"}),
-        _m("dragonnet", "Dragonnet", "legendaire", {"boss": "citadelle"}),
     ],
     "aura": [
         {"id": "aucune", "nom": "Aucune"},
@@ -134,6 +127,64 @@ CATALOGUE = {
         _c("divine", "Lumière divine", "legendaire"), _c("prisme", "Prisme", "legendaire"),
     ],
 }
+
+# --------------------------------------------------------------------------
+#  Récompenses de classe : tous les 10 niveaux, un objet propre à la classe choisie à la création du héros.
+#  Une lignée de familier par classe (stades aux niveaux 10, 40, 70, et forme légendaire au niveau 100).
+# --------------------------------------------------------------------------
+RECOMPENSES_CLASSE = {
+    "guerrier": [
+        (10, "familier", "louveteau", "Louveteau"), (20, "arme", "lame_champion", "Lame du champion"),
+        (30, "cape", "cape_guerre", "Cape de guerre"), (40, "familier", "loup", "Loup de bataille"),
+        (50, "tenue", "armure_champion", "Armure du champion"), (60, "chapeau", "heaume_champion", "Heaume du champion"),
+        (70, "familier", "loup_acier", "Loup d'acier"), (80, "aura", "rage", "Aura de rage"),
+        (90, "accessoire", "ecu_champion", "Écu du champion"), (100, "familier", "fenrir", "Fenrir, loup légendaire"),
+    ],
+    "mage": [
+        (10, "familier", "chouette", "Chouette"), (20, "arme", "baton_archimage", "Bâton de l'archimage"),
+        (30, "cape", "cape_astrale", "Cape astrale"), (40, "familier", "chouette_arcane", "Chouette arcanique"),
+        (50, "tenue", "robe_archimage", "Robe de l'archimage"), (60, "chapeau", "chapeau_archimage", "Chapeau de l'archimage"),
+        (70, "familier", "grand_duc", "Grand-duc des runes"), (80, "aura", "arcane", "Aura arcanique"),
+        (90, "accessoire", "orbe_arcane", "Orbe flottant"), (100, "familier", "chouette_celeste", "Chouette céleste"),
+    ],
+    "voleur": [
+        (10, "familier", "chaton_ombre", "Chaton d'ombre"), (20, "arme", "dagues_jumelles", "Dagues jumelles"),
+        (30, "cape", "cape_nuit", "Cape de nuit"), (40, "familier", "chat_ombre", "Chat d'ombre"),
+        (50, "tenue", "tenue_lame", "Tenue de la lame"), (60, "chapeau", "capuche_maitre", "Capuche du maître voleur"),
+        (70, "familier", "panthere", "Panthère noire"), (80, "aura", "fumee", "Aura de fumée"),
+        (90, "accessoire", "masque_nuit", "Masque de nuit"), (100, "familier", "panthere_spectrale", "Panthère spectrale"),
+    ],
+    "druide": [
+        (10, "familier", "faon", "Faon"), (20, "arme", "baton_seve", "Bâton de sève"),
+        (30, "cape", "cape_feuilles", "Cape de feuilles"), (40, "familier", "cerf", "Cerf des bois"),
+        (50, "tenue", "robe_sylvestre", "Robe sylvestre"), (60, "chapeau", "couronne_bois", "Couronne de bois"),
+        (70, "familier", "grand_cerf", "Grand cerf"), (80, "aura", "lucioles", "Aura de lucioles"),
+        (90, "accessoire", "guirlande_lierre", "Guirlande de lierre"), (100, "familier", "cerf_ancestral", "Cerf ancestral"),
+    ],
+}
+
+
+def _rarete_palier(n):
+    return "rare" if n <= 30 else "epique" if n <= 70 else "legendaire"
+
+
+for _cl, _lst in RECOMPENSES_CLASSE.items():
+    for _n, _cat, _id, _nom in _lst:
+        CATALOGUE[_cat].append({"id": _id, "nom": _nom, "rarete": _rarete_palier(_n),
+                                "cond": {"niveau": _n, "classe": _cl}})
+
+
+def recompenses_entre(classe, niv_avant, niv_apres):
+    """Récompenses de classe débloquées en passant de niv_avant à niv_apres."""
+    return [{"niveau": n, "cat": cat, "id": i, "nom": nom}
+            for n, cat, i, nom in RECOMPENSES_CLASSE.get(classe, []) if niv_avant < n <= niv_apres]
+
+
+# Familiers d'avant la 2.18 (boutique, coffres, maîtrise, boss) : retirés ; ceux payés en or sont remboursés.
+ANCIENS_FAMILIERS = {"grenouille": 60, "poussin": 60, "slime": 80, "renard": 120, "corbeau": 60,
+                     "fantome": 100, "golem": 100, "phenix": 150, "licorne": 150,
+                     "hibou": 0, "chat": 0, "lapin": 0, "dragonnet": 0, "agneau": 0}
+
 
 AVATAR_DEFAUT = {"teint": 1, "yeux": 0, "cheveux": 1, "coiffure": "court", "tenue": "tunique",
                  "couleur_tenue": 5, "bas": 0, "chapeau": "aucun", "arme": "epee", "cape": "aucune",

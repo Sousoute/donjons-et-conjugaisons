@@ -1,9 +1,39 @@
-# Donjons et Conjugaisons — guide de l'enseignant (version 2.17.0)
+# Donjons et Conjugaisons — guide de l'enseignant (version 2.18.0)
 
 > Ancien nom : « La Quête du Grimoire ». Le dossier de données garde son nom d'origine (`quete-du-grimoire`) : la progression des élèves est conservée.
 
 RPG de classe pour réviser la grammaire (niveau 6e).
 Le jeu se présente comme une **application unique (AppImage)**, la même sur les 6 PC. Aucune connexion Internet n'est nécessaire.
+
+### Nouveautés de la version 2.18 : niveaux 1 à 100, récompenses de classe
+
+- **Niveau maximum : 100.** Chaque niveau coûte plus que le précédent (315 XP cumulés pour le niveau 10, 4 929 pour le 30, 17 677 pour le 50, 99 999 pour le 100). La jauge d'XP du bandeau montre la progression dans le niveau en cours.
+- **Chaque monstre a un niveau**, affiché en combat (« N.12 ») et dans la table des cartes (en rouge s'il dépasse le héros de plus de 5 niveaux). Il dépend de la carte et de la place du donjon :
+
+  | Carte | Donjons | Boss |
+  |---|---|---|
+  | 1 | 2 à 7 | 9 |
+  | 2 | 8 à 13 | 16 |
+  | 5 | 28 à 33 | 35 |
+  | 8 | 48 à 52 | 54 |
+  | 15 | 93 à 98 | 100 |
+
+  Vous pouvez fixer le niveau d'un lieu dans Contenu (« Niveau du monstre », 0 = automatique).
+- **XP « à l'échelle »** (inspirée des RPG de monstres) : une victoire rapporte environ « base × niveau du monstre ÷ 5 ». Ce gain augmente si le monstre est plus fort que le héros et baisse s'il est plus faible. Chaque bonne réponse rapporte un dixième de ce gain, ou un trentième si la question est déjà acquise. Rejouer un lieu déjà vaincu rapporte 33 % du gain. Conséquence voulue : **rester sur la carte 1 ne fait presque plus monter**. Un élève qui fait tout le parcours finit autour du niveau 95 à 100. Un élève qui rejoue beaucoup y arrive un peu plus tôt, mais pas avant d'avoir parcouru les dernières cartes.
+- **Défaite** : l'élève perd 40 % de l'XP gagnée **dans le niveau en cours**, jamais un niveau.
+- **Classe de héros définitive.** Elle se choisit à la création du héros, après une confirmation. Le vestiaire ne permet plus d'en changer. Vous seul pouvez la changer, dans Suivi (menu déroulant à côté du nom du héros). Les récompenses de l'ancienne classe sont alors retirées de l'avatar.
+- **Une récompense tous les 10 niveaux, propre à la classe** : un familier aux niveaux 10, 40, 70 et 100 (il « évolue »), une arme au 20, une cape au 30, une tenue au 50, un couvre-chef au 60, une aura au 80, un accessoire au 90. Le vestiaire montre ce chemin de 10 paliers. L'écran de fin de combat annonce la récompense avec un bouton « Équiper ».
+
+  | Classe | Lignée de familiers (niv. 10 → 40 → 70 → 100) |
+  |---|---|
+  | Guerrier | Louveteau → Loup de bataille → Loup d'acier → Fenrir |
+  | Mage | Chouette → Chouette arcanique → Grand-duc des runes → Chouette céleste |
+  | Voleur | Chaton d'ombre → Chat d'ombre → Panthère noire → Panthère spectrale |
+  | Druide | Faon → Cerf des bois → Grand cerf → Cerf ancestral |
+
+- **Les familiers ne s'achètent plus et ne sortent plus des coffres.** Les anciens familiers disparaissent. L'or payé est **rendu automatiquement** au premier lancement de votre poste : prix d'achat pour ceux de la boutique, et 60, 100 ou 150 or (rare, épique, légendaire) pour ceux des coffres.
+- **Réglages → Récompenses** : « XP de base » d'un donjon (40), d'un gardien (80) et d'un boss (120), au lieu de l'XP fixe. Le bonus d'XP du raid passe de 50 à 500 (s'il était resté à 50).
+- **Mise à jour** : l'XP des élèves est conservée et leur niveau est recalculé. Les deux échelles se recouvrent bien en début de parcours : 2 500 XP donnaient le niveau 26 et donnent maintenant le niveau 22. Un élève très avancé « redescend » davantage (6 000 XP : niveau 61 avant, 32 maintenant). Prévenez la classe : c'est le même effort, compté sur une échelle qui va jusqu'à 100.
 
 ### Nouveautés de la version 2.17 : interface unifiée, combat direct
 
@@ -132,7 +162,7 @@ Version de fiabilité : presque rien ne change à l'écran, mais des défauts r�
 
 ## 1. Installation sur chacun des 6 PC (2 minutes par poste)
 
-Un seul fichier est nécessaire : `Donjons-et-Conjugaisons-2.17.0.AppImage` (page « Releases » du dépôt GitHub, ou clé USB).
+Un seul fichier est nécessaire : `Donjons-et-Conjugaisons-2.18.0.AppImage` (page « Releases » du dépôt GitHub, ou clé USB).
 
 Sur chaque PC :
 1. Copiez le fichier dans un dossier, par exemple `~/Téléchargements`.
@@ -347,7 +377,7 @@ Depuis un poste élève, c'est **refusé** : la réinitialisation ne fonctionne 
 - Un temps de lecture minimal de 3 s bloque les clics précipités.
 - Après une erreur, la réponse attendue et l'**explication** s'affichent obligatoirement.
 - **Monstres de rappel** : chaque question ratée revient 1, 2, 4, 7 puis 14 jours plus tard (répétition espacée).
-- **Défaite** (réglages par défaut) : −50 % d'or, −40 XP (jamais de perte de niveau), 2 minutes de récupération. Fuir compte comme une défaite.
+- **Défaite** (réglages par défaut) : −50 % d'or, −40 % de l'XP gagnée dans le niveau en cours (jamais de perte de niveau), 2 minutes de récupération. Fuir compte comme une défaite.
 - **Maîtrise d'une notion** : 8 réussites sur les 10 dernières réponses, **sur au moins deux jours différents**. Les objets « récompenses » (🏆) de l'avatar s'obtiennent par la maîtrise et les boss.
 - **Effets visuels** : Menu (Échap) → « Effets visuels complets / réduits ». En mode réduit : plus de tremblements d'écran, d'arrêts sur image ni de ralentis, pas de météo (neige, pluie, braises…), flashs très atténués, trois fois moins de particules. Les informations utiles (dégâts, PV, correction) restent identiques. Le mode réduit s'active aussi tout seul si le système demande de limiter les animations (réglage d'accessibilité). Le réglage est mémorisé pour chaque élève, sur le poste. À proposer à un élève que les flashs gênent ou fatiguent, ou si un PC ralentit.
 - **Raid de classe** (Réglages → Raid de classe) : un boss collectif commun aux deux classes. Siège (1 PV par bonne réponse de n'importe quel élève) jusqu'au seuil d'apparition, puis assaut (charges de questions mêlées, en vue « escouade »), puis victoire collective et bonus pour tous. Les réponses du profil professeur ne comptent pas. Conseil : réglez les PV pour que le siège dure une à deux semaines, et déclenchez l'assaut en début de séance pour que la classe charge ensemble.
@@ -362,7 +392,7 @@ Il y a trois façons d'obtenir un objet :
 |---|---|---|
 | 🪙 À acheter | commun, rare | Directement chez Berbra, de 20 à 120 or. Ces objets peuvent aussi sortir d'un coffre. |
 | 🎁 Coffres uniquement | rare, épique, légendaire | Seulement en ouvrant des coffres. |
-| 🏆 Récompenses | rare, épique, légendaire | Maîtrise des notions, boss, niveau. **Jamais dans les coffres, jamais à vendre.** |
+| 🏆 Récompenses | rare, épique, légendaire | Maîtrise des notions, boss, niveau ; les **familiers** et les objets de classe arrivent tous les 10 niveaux, selon la classe du héros. **Jamais dans les coffres, jamais à vendre.** |
 
 Les chances de chaque coffre sont **affichées aux élèves** :
 

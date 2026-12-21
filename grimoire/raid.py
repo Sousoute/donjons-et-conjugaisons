@@ -14,6 +14,7 @@ from collections import deque
 from . import partage
 from .cartes import carte_de
 from .outils import aujourdhui
+from .progression import ajouter_xp, niveau_raid
 
 DEGATS_ASSAUT = {"sur": 5, "hesitant": 3}
 PRESENCE = {}             # élève → dernier signe de vie dans une charge (mémoire seulement)
@@ -45,7 +46,7 @@ def raid_public():
     r = cfg()
     pub = {k: r.get(k) for k in ("nom", "pv_max", "degats", "actif", "seuil_pct", "bonus_or", "bonus_xp",
                                  "id", "image", "musique", "vaincu_le", "vainqueur")}
-    pub.update(phase=phase(r), limite_siege=limite_siege(r), nb_participants=len(r.get("participants", [])),
+    pub.update(phase=phase(r), limite_siege=limite_siege(r), niveau=niveau_raid(), nb_participants=len(r.get("participants", [])),
                nb_questions=r.get("nb_questions", 10))
     return pub
 
@@ -65,7 +66,7 @@ def victoire_collective(vainqueur):
     r["vainqueur"] = vainqueur["pseudo"] if vainqueur and not vainqueur.get("prof") else None
     for e in partage.ETAT.eleves["eleves"].values():
         e["or"] += r.get("bonus_or", 0)
-        e["xp"] += r.get("bonus_xp", 0)
+        ajouter_xp(e, r.get("bonus_xp", 0))
     partage.ETAT.sauver_eleves()
 
 

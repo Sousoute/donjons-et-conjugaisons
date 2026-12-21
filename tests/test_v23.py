@@ -30,7 +30,7 @@ print("GET image:", len(call("/medias/img-citadelle?v=1", raw=True)), "GET mus:"
 print("zone save garde image:", call("/api/prof/zone", {"zone": {**[x for x in call("/api/prof/etat",None,tp)["zones"] if x["id"]=="citadelle"][0], "nom":"Citadelle renommée"}}, tp)["nb_questions"], S.partage.ETAT.zone("citadelle").get("image") is not None, S.partage.ETAT.zone("citadelle")["nom"])
 print("retirer image:", call("/api/prof/media", {"zone":"citadelle","sorte":"image","supprimer":True}, tp))
 print("pv masse:", call("/api/prof/zones/pv", {"carte":"p02","pv_donjon":400,"pv_boss":300}, tp), S.partage.ETAT.zone("p02-cod")["pv"], S.partage.ETAT.zone("p02-boss")["pv"], S.partage.ETAT.zone("p03-futur")["pv"])
-print("récompenses:", call("/api/prof/config", {"recompenses":{"xp_donjon":99,"or_donjon":7}}, tp))
+print("récompenses:", call("/api/prof/config", {"recompenses":{"base_donjon":99,"or_donjon":7}}, tp))
 def bonne(c):
     q = S.partage.ETAT.q_par_id(S.partage.ETAT.combats[c["cid"]]["file"][S.partage.ETAT.combats[c["cid"]]["idx"]])
     return q["cibles"] if q["type"]=="trouver" else (q["reponses"][0] if q["type"]=="saisie" else q["reponse"])

@@ -151,7 +151,7 @@ OK(r["nb_questions"] == 0, "qcm : mauvaise réponse en double")
 
 # ---------------------------------------------------------------- réglages : rien à moitié enregistré
 avant = json.dumps(E().config, sort_keys=True)
-r = call("/api/prof/config", {"punition": {"pv_eleve": 77}, "recompenses": {"xp_donjon": "beaucoup"}}, tp)
+r = call("/api/prof/config", {"punition": {"pv_eleve": 77}, "recompenses": {"base_donjon": "beaucoup"}}, tp)
 OK(r.get("HTTP") == 400 and json.dumps(E().config, sort_keys=True) == avant,
    "réglage invalide : aucun autre réglage modifié (avant : PV changés, erreur affichée)")
 OK(call("/api/prof/config", {"raid": {"pv_max": "x"}}, tp).get("HTTP") == 400, "PV du raid invalides : message clair")

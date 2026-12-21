@@ -4,6 +4,8 @@ import io
 
 from . import partage
 from .config import VERSION_JEU
+from .catalogue import CLASSES_HEROS
+from .progression import niveau_zone
 from .eleves import cartes_publiques, eleves_du_groupe, niveau, notion_maitrisee
 from .etat import lire_journal
 from .grammaire import CLASSES, solution
@@ -33,10 +35,12 @@ def etat_prof():
         zz = dict(z)
         zz["nb_questions"] = len(partage.ETAT.questions.get(z["id"], []))
         zz["erreurs"] = partage.ETAT.erreurs_contenu.get(z["id"], [])
+        zz["niveau_auto"] = niveau_zone(dict(z, niveau=None))
         zones.append(zz)
     return {"eleves": eleves, "zones": zones, "config": {k: v for k, v in partage.ETAT.config.items()
                                                          if k != "mot_de_passe_prof"},
-            "classes": CLASSES, "cartes": cartes_publiques(prof=True), "version": VERSION_JEU,
+            "classes": CLASSES, "classes_heros": {k: v["nom"] for k, v in CLASSES_HEROS.items()},
+            "cartes": cartes_publiques(prof=True), "version": VERSION_JEU,
             "village": partage.ETAT.village,
             "profil_prof": (lambda e: {"heros": (e.get("heros") or {}).get("nom"), "niveau": niveau(e), "or": e["or"]}
                             if e else None)(partage.ETAT.eleves.get("prof")),

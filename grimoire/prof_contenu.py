@@ -57,6 +57,13 @@ def zone(d):
     z["carte"] = zin.get("carte") if zin.get("carte") in IDS_CARTES else z.get("carte", "village")
     z["pv"] = entier(zin.get("pv", z.get("pv", 100)), "PV du monstre", 10, 5000)
     z["tentatives"] = entier(zin.get("tentatives", z.get("tentatives", 2)), "tentatives", 1, 99)
+    # niveau du monstre : 0 ou vide = automatique (selon la carte et la place du lieu)
+    niv = zin.get("niveau", z.get("niveau"))
+    niv = entier(niv, "niveau du monstre", 0, 100) if niv not in (None, "") else 0
+    if niv:
+        z["niveau"] = niv
+    else:
+        z.pop("niveau", None)
     prerequis = zin.get("prerequis", z.get("prerequis", []))
     z["prerequis"] = [p for p in (prerequis if isinstance(prerequis, list) else [])
                       if isinstance(p, str) and partage.ETAT.zone(p) and p != zid]
