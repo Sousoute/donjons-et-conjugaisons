@@ -647,6 +647,10 @@ function ouvrirPause() {
         Arene.effetsReduits(red); Monde.effetsReduits(red || Arene.estReduit());
         e.currentTarget.textContent = libelleEffets(red);
       } }, libelleEffets(effetsReduits())),
+      el("button", { class: "btn", onclick: e => {
+        const suite = { auto: "relief", relief: "plat", plat: "auto" };
+        Monde.graphismes(suite[Monde.graphismes().choix]); e.currentTarget.textContent = libelleGraphismes();
+      } }, libelleGraphismes()),
       el("button", { class: "btn", onclick: () => { fermerModale(); Monde.retourVillage(); } }, "⌂ Retourner au village"),
       app ? el("button", { class: "btn", onclick: () => app.pleinEcran() }, "⛶ Plein écran (activer / désactiver)") : null,
       ETAT.eleve.prof ? el("button", { class: "btn", onclick: () => { location.href = "/prof"; } }, "📜 Espace enseignant") : null,
@@ -658,6 +662,11 @@ function ouvrirPause() {
 $("#btn-pause").addEventListener("click", ouvrirPause);
 function libellePolice(cl) { return cl ? "Aa  Police classique (cliquer pour la police pixel)" : "Aa  Police pixel des titres (cliquer pour la police classique)"; }
 function libelleEffets(red) { return red ? "✨ Effets visuels réduits (cliquer pour tout afficher)" : "✨ Effets visuels complets (cliquer pour réduire)"; }
+// le choix vaut pour ce poste, quel que soit l'élève : il dépend de la puissance de la machine
+function libelleGraphismes() {
+  const g = Monde.graphismes(), allege = g.niveau < 4 ? ", allégés pour ce poste" : "";
+  return { auto: "🖥 Graphismes : automatiques" + allege, relief: "🖥 Graphismes : relief, tous les effets", plat: "🖥 Graphismes : ancienne vue, à plat" }[g.choix] + " (cliquer pour changer)";
+}
 function libelleVoix(on) { return on ? "🗣 Lecture à voix haute automatique : activée (cliquer pour arrêter)" : "🗣 Lecture à voix haute automatique : désactivée (le bouton 🔊 ou la touche L restent disponibles)"; }
 function libelleSon(on) { return on ? "🔊 Sons activés (cliquer pour couper)" : "🔇 Sons coupés (cliquer pour activer)"; }
 

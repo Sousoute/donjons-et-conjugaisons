@@ -100,7 +100,7 @@ h3 { color: var(--or); }
 .invite { position: absolute; left: 50%; bottom: 46px; transform: translateX(-50%); background: #0b0810e6; border: 1px solid var(--bord-clair);
   padding: 8px 18px; color: var(--parchemin); box-shadow: 0 0 20px #000; white-space: nowrap; }
 .invite b { color: var(--braise); border: 1px solid var(--braise); padding: 0 6px; }
-.aide-touches { position: absolute; left: 14px; bottom: 12px; color: #8a8072; font-size: .8em; text-shadow: 0 1px 0 #000; pointer-events: none; }
+.aide-touches { position: absolute; left: 14px; bottom: 12px; color: #8a8072; font-size: .8em; text-shadow: 0 1px 0 #000; pointer-events: none; background: rgba(5, 3, 8, .55); padding: 3px 8px; margin-left: -8px; }
 .aide-touches b { color: var(--texte); }
 .menu-pause { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
 

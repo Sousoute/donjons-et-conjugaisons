@@ -771,48 +771,145 @@ const Monde = (function () {
     else cb.onPnj && cb.onPnj(o.obj.id);
   }
 
+  /* ----------------------------------------------------------- vue en relief (relief.js)
+     Le même code dessine les deux vues : « ecran(x, y, hauteur) » donne la place à l'écran d'un point de la carte,
+     et ECH (pixels d'écran par pixel de dessin) suit la profondeur de chaque figurine. */
+  let vueRelief = false, cam = null, foyer = null, scene = null;
+  const CLE_VUE = "grimoire-graphismes";         // réglage propre au poste : il dépend de la machine, pas de l'élève
+  let prefVue = localStorage.getItem(CLE_VUE) || "auto";                 // auto | relief | plat
+  // paliers du relief : 4 tout, 3 sans halos ni flou, 2 et 1 image réduite. 0 : ancienne vue à plat, sur demande seulement
+  // (mesuré sans carte graphique : elle coûte autant que le palier 4, et bien plus que le palier 2)
+  const TAILLE_IMAGE = { 2: 0.62, 1: 0.45 };
+  let niveauAuto = Math.max(1, Math.min(4, Number(localStorage.getItem(CLE_VUE + "-niveau")) || 4));
+  let mesure = { n: 0, s: 0 }, lentes = 0;
+  function niveauVue() { return prefVue === "relief" ? 4 : prefVue === "plat" ? 0 : niveauAuto; }
+  // poste trop lent (moins de 30 images par seconde) : on retire des effets, puis on réduit l'image. Mesure sur 2 s environ.
+  function surveiller(dt) {
+    if (prefVue !== "auto" || niveauAuto === 1 || document.hidden || tele) { mesure = { n: 0, s: 0 }; return; }
+    mesure.n++; mesure.s += dt;
+    if (mesure.n < 20 || mesure.s < 2) return;
+    // deux mesures lentes de suite : un chargement ou un à-coup isolé ne dégrade pas le poste
+    lentes = mesure.s / mesure.n > 0.033 ? lentes + 1 : 0; mesure = { n: 0, s: 0 };
+    if (lentes >= 2) { lentes = 0; niveauAuto--; localStorage.setItem(CLE_VUE + "-niveau", niveauAuto); }
+  }
+  // figurines immobiles : leurs ombres sont peintes dans le sol, et le décor des combats les reprend
+  const cacheDecor = {};
+  function figurineDecor(type) {
+    if (cacheDecor[type]) return cacheDecor[type];
+    const lampe = type === "lampe", cv = document.createElement("canvas"); cv.width = lampe ? 10 : 6; cv.height = lampe ? 30 : 12;
+    const c = cv.getContext("2d"), r = (x, y, w, h, k) => { c.fillStyle = k; c.fillRect(x, y, w, h); };
+    if (lampe) { r(4, 8, 2, 22, "#1e1c24"); r(2, 28, 6, 2, "#1e1c24"); r(1, 1, 8, 2, "#1e1c24"); r(2, 8, 6, 1, "#1e1c24"); r(2, 3, 6, 5, "#ffd27a"); r(4, 4, 2, 3, "#fff2c0"); r(2, 3, 1, 5, "#1e1c24"); r(7, 3, 1, 5, "#1e1c24"); }
+    else r(2, 2, 2, 10, "#2b1d12");
+    return (cacheDecor[type] = cv);
+  }
+  function fixes(m) {
+    const f = [], B = m.def.biome, pied = (img, x, y, o) => f.push(Object.assign({ x, y, img, ax: img.width / 2, ay: img.height }, o));
+    m.entrees.forEach(e => {
+      if (e.lot) pied(Batisses.sprite(B, estBoss(e.zone), e.zone.statut.verrouillee).cv, e.lot.bx + e.lot.bw / 2, e.lot.by + e.lot.bh, { zone: e.zone.id });
+      else pied(structure(e.zone.type === "boss_lecon" ? "boss" : e.zone.type, e.zone.statut.verrouillee, B), e.tx + 1, e.ty + 1, { zone: e.zone.id });
+    });
+    m.maisons.forEach((h, i) => pied(Batisses.facade(i), h.x + 2.5, h.y + 3));
+    m.decor.forEach(d => pied(figurineDecor(d.type), d.x, d.y, { flamme: d.type === "lampe" ? 0 : 0.6 }));
+    return f;
+  }
+  function relief(m) {
+    if (!m.fond) rendreFond(m);
+    if (!m.relief) {
+      Object.values(mondes).forEach(x => { if (x !== m && x !== M) x.relief = null; });   // une grande image par carte : on ne garde que les utiles
+      m.relief = Relief.preparer(m, W, H, fixes(m).concat(m.pnjs.map(p => { const s = spritePnj(p.type); return { x: p.x + 0.5, y: p.y + 0.6, img: s, ax: s.width / 2, ay: s.height }; })));
+    }
+    return m.relief;
+  }
+  // eau, lave, marais : animés dans l'image du sol, douze fois par seconde, puis projetés avec lui
+  function solVivant(r, t, y0, y1) {
+    if (!M.liquides.length || reduit) return r.sol;
+    if (!r.vivant) { r.vivant = Object.assign({}, r.sol, { cv: document.createElement("canvas") }); r.vivant.cv.width = r.base.width; r.vivant.cv.height = r.base.height; r.vivant.ctx = r.vivant.cv.getContext("2d"); r.vivant.ctx.drawImage(r.base, 0, 0); }
+    if (Math.abs(t - r.tVivant) < 1 / 12) return r.vivant;
+    r.tVivant = t;
+    const c = r.vivant.ctx, a = Math.max(0, Math.floor(y0)), b = Math.min(H, Math.ceil(y1) + 1), X = -r.sol.ox * T, Y = (a - r.sol.oy) * T;
+    if (b <= a) return r.vivant;
+    c.drawImage(r.base, X, Y, W * T, (b - a) * T, X, Y, W * T, (b - a) * T);
+    Decor.animerLiquides(c, M, t, (x, y) => [(x - r.sol.ox) * T, (y - r.sol.oy) * T], 1, { x0: 0, x1: W, y0: a, y1: b - 1, sansRive: true });
+    return r.vivant;
+  }
+  // le regard devance un peu le héros quand il descend : de ce côté, l'écran montre moins de chemin
+  function majFoyer(dt) {
+    const avance = heros.bouge && heros.vue === "face" ? 1.5 : heros.bouge && heros.vue === "dos" ? -0.6 : 0.3;
+    if (!foyer || foyer.m !== M) foyer = { m: M, a: 0.3 };
+    foyer.a += (avance - foyer.a) * Math.min(1, (dt || 0) * 2.2);
+    foyer.x = Math.max(11, Math.min(W - 11, heros.x)); foyer.y = Math.max(6, Math.min(H - 2.5, heros.y + foyer.a));
+  }
+  // ce qui se dresse entre l'œil et la scène s'efface au bas de l'écran
+  function effacement(by) { return vueRelief ? Math.max(0, Math.min(1, 1 - (by / cam.ch - 1.03) / 0.2)) : 1; }
+
   /* ----------------------------------------------------------- rendu */
   function dessinerObjet(ob, t, ecran) {
     const o = ob.o, cv = o.cv, w = cv.width, h = cv.height;
     const [bx, by] = ecran(ob.tx + 0.5, ob.ty + 1);
     const x = bx - Math.round(o.ax * ECH), y = by - (o.ay + 1) * ECH;
+    if (x > canvas.width || x + w * ECH < 0 || y > canvas.height) return;
     // le héros caché derrière un grand objet le voit devenir translucide
-    const cache = o.haut && heros.y < ob.ty + 1 && heros.y > ob.ty + 1 - h / T && Math.abs(heros.x - (ob.tx + 0.5)) < w / T / 2;
-    if (cache) ctx.globalAlpha = 0.5;
+    const cache = o.haut && heros.y < ob.ty + 1 && heros.y > ob.ty + 1 - h / T / (vueRelief ? Relief.PENTE : 1) && Math.abs(heros.x - (ob.tx + 0.5)) < w / T / 2;
+    ctx.globalAlpha = (cache ? 0.5 : 1) * effacement(by);
     if (o.balance) {
       const dx = Math.round(Math.sin(t * 1.15 + ob.ph) * o.balance * 1.25), coupe = Math.floor(h * 0.55);
-      ctx.drawImage(cv, 0, 0, w, coupe, x + dx * ECH, y, w * ECH, coupe * ECH);
       ctx.drawImage(cv, 0, coupe, w, h - coupe, x, y + coupe * ECH, w * ECH, (h - coupe) * ECH);
+      const j = vueRelief ? 1 : 0;   // une rangée de recouvrement : aux tailles non entières, pas de couture entre les deux moitiés
+      ctx.drawImage(cv, 0, 0, w, coupe + j, x + dx * ECH, y, w * ECH, (coupe + j) * ECH);
     } else ctx.drawImage(cv, x, y, w * ECH, h * ECH);
     ctx.globalAlpha = 1;
     if (ob.flamme) Decor.flamme(ctx, bx, y + 4 * ECH, t, ECH, ob.ph);
   }
 
   function rendre(t, dt) {
-    const cw = canvas.width, ch = canvas.height, tp = T * ECH, u = M.u;
-    let camX = heros.x * tp - cw / 2, camY = heros.y * tp - ch / 2;
-    camX = Math.max(0, Math.min(W * tp - cw, camX)); camY = Math.max(0, Math.min(H * tp - ch, camY));
-    if (W * tp < cw) camX = (W * tp - cw) / 2; if (H * tp < ch) camY = (H * tp - ch) / 2;
-    camX = Math.round(camX); camY = Math.round(camY);
+    const ecranCtx = ctx, CW = canvas.width, CH = canvas.height, niveau = niveauVue(), ECH0 = ECH, u = M.u;
+    vueRelief = niveau > 0;
+    // image réduite (paliers 2 et 1, ou très grand écran) : la scène est dessinée à part puis agrandie ; les textes restent nets
+    const res = !vueRelief ? 1 : Math.min(1, 1920 / CW, 1080 / CH) * (TAILLE_IMAGE[niveau] || 1);
+    const cw = Math.round(CW * res), ch = Math.round(CH * res);
+    if (res < 1) {
+      if (!scene) scene = document.createElement("canvas");
+      if (scene.width !== cw || scene.height !== ch) { scene.width = cw; scene.height = ch; }
+      ctx = scene.getContext("2d");
+    }
+    ECH = ECH0 * res;
+    const ECHB = ECH, tp = T * ECH;
+    let ecran, vue, camX, camY, rel = null;
     ctx.imageSmoothingEnabled = false;
     ctx.fillStyle = "#050308"; ctx.fillRect(0, 0, cw, ch);
-    ctx.drawImage(M.fond, 0, 0, W * T, H * T, -camX, -camY, W * tp, H * tp);
-    const ecran = (x, y) => [Math.round(x * tp - camX), Math.round(y * tp - camY)];
-    const vue = { x0: Math.floor(camX / tp) - 1, y0: Math.floor(camY / tp) - 1, x1: Math.ceil((camX + cw) / tp) + 1, y1: Math.ceil((camY + ch) / tp) + 1 };
-    Decor.animerLiquides(ctx, M, t, ecran, ECH, vue);
+    if (vueRelief) {
+      rel = relief(M); majFoyer(dt);
+      cam = Relief.camera(foyer.x, foyer.y, tp, cw, ch); ecran = cam.ecran;
+      camX = foyer.x * tp; camY = foyer.y * tp;
+      vue = { x0: 0, y0: Math.max(rel.y0, Math.floor(cam.sol(0, 0)[1])), x1: W, y1: Math.min(rel.y1, Math.ceil(cam.sol(0, ch)[1]) + 4) };
+      Relief.sol(ctx, cam, solVivant(rel, t, vue.y0, vue.y1));
+    } else {
+      camX = heros.x * tp - cw / 2; camY = heros.y * tp - ch / 2;
+      camX = Math.max(0, Math.min(W * tp - cw, camX)); camY = Math.max(0, Math.min(H * tp - ch, camY));
+      if (W * tp < cw) camX = (W * tp - cw) / 2; if (H * tp < ch) camY = (H * tp - ch) / 2;
+      camX = Math.round(camX); camY = Math.round(camY);
+      ctx.drawImage(M.fond, 0, 0, W * T, H * T, -camX, -camY, W * tp, H * tp);
+      ecran = (x, y, z) => [Math.round(x * tp - camX), Math.round((y - (z || 0)) * tp - camY)];
+      vue = { x0: Math.floor(camX / tp) - 1, y0: Math.floor(camY / tp) - 1, x1: Math.ceil((camX + cw) / tp) + 1, y1: Math.ceil((camY + ch) / tp) + 1 };
+      Decor.animerLiquides(ctx, M, t, ecran, ECH, vue);
+    }
+    // échelle à la profondeur y ; « sur » : textes et repères dessinés après la lumière et le flou, donc toujours lisibles
+    const echelle = y => vueRelief ? cam.echelle(y) / T : ECHB;
+    const sur = [], dessus = (y, f) => { if (vueRelief) sur.push([y, f]); else f(); };
+    let cacheHeros = false;
 
     // empreintes qui s'effacent
     empreintes = empreintes.filter(e => t - e.t0 < 9);
     ctx.fillStyle = u.nom === "neige" ? "#5a6a8a" : u.nom === "marais" ? "#141a0c" : "#6a4a26";
     for (const e of empreintes) {
       ctx.globalAlpha = 0.45 * (1 - (t - e.t0) / 9);
-      const [sx, sy] = ecran(e.x, e.y); ctx.fillRect(sx - ECH, sy - ECH, (e.pr ? 3 : 2) * ECH, (e.pr ? 1 : 2) * ECH);
+      ECH = echelle(e.y); const [sx, sy] = ecran(e.x, e.y); ctx.fillRect(sx - ECH, sy - ECH, (e.pr ? 3 : 2) * ECH, (e.pr ? 1 : 2) * ECH);
     }
     ctx.globalAlpha = 1;
     // ombres des nuages qui passent
     if (M.nuages.length) {
       for (const n of M.nuages) {
-        const x = ((n.x + t * n.v) % (W + 16)) - 8, [sx, sy] = ecran(x, n.y), r = n.rx * tp;
+        const x = ((n.x + t * n.v) % (W + 16)) - 8, [sx, sy] = ecran(x, n.y), r = n.rx * echelle(n.y) * T;
         if (sx < -r || sx > cw + r || sy < -r || sy > ch + r) continue;
         const g = ctx.createRadialGradient(sx, sy, 0, sx, sy, r);
         g.addColorStop(0, "rgba(0,0,0,.13)"); g.addColorStop(0.6, "rgba(0,0,0,.08)"); g.addColorStop(1, "rgba(0,0,0,0)");
@@ -822,39 +919,60 @@ const Monde = (function () {
     }
     // poussière soulevée par les pas
     for (const p of poussieres) {
-      const a = 1 - p.age / p.vie, [sx, sy] = ecran(p.x, p.y);
+      const a = 1 - p.age / p.vie, [sx, sy] = ecran(p.x, p.y); ECH = echelle(p.y);
       if (p.rond) { ctx.globalAlpha = 0.6 * a; ctx.strokeStyle = "#a8c0a0"; ctx.lineWidth = ECH * 0.6; ctx.beginPath(); ctx.ellipse(sx, sy, (2 + p.age * 14) * ECH, (1 + p.age * 6) * ECH, 0, 0, Math.PI * 2); ctx.stroke(); }
       else { ctx.globalAlpha = 0.55 * a; ctx.fillStyle = p.coul; const r = (1.5 + p.age * 5) * ECH; ctx.fillRect(sx - r / 2, sy - r / 2, r, r); }
     }
     ctx.globalAlpha = 1;
 
     const ents = [];
-    for (let ty = Math.max(0, vue.y0); ty <= Math.min(H - 1, vue.y1 + 3); ty++) for (const ob of M.objets[ty]) {
+    if (vueRelief) {
+      for (let ty = vue.y0; ty <= vue.y1; ty++) {
+        const demi = cw / 2 / cam.echelle(ty + 1) + 1.5;
+        for (const ob of rel.objets[ty] || []) if (Math.abs(ob.tx + 0.5 - foyer.x) < demi) ents.push({ y: ty + 0.999, f: () => dessinerObjet(ob, t, ecran) });
+        for (const bl of rel.rangs[ty] || []) ents.push({ y: ty + 0.998, f: () => {
+          const by = ecran(0, bl.y + 1)[1]; ctx.globalAlpha = effacement(by);
+          if (ctx.globalAlpha > 0) Relief.dessinerBloc(ctx, cam, rel, bl);
+          ctx.globalAlpha = 1;
+          if (heros.y < bl.y && heros.y > bl.y - bl.h / Relief.PENTE && heros.x > bl.x0 - 0.5 && heros.x < bl.x1 + 0.5) cacheHeros = true;
+        } });
+      }
+      // façades des maisons du village, sceaux dressés en travers des passages
+      M.maisons.forEach((mh, i) => ents.push({ y: mh.y + 3, f: () => {
+        const [sx, sy] = ecran(mh.x + 2.5, mh.y + 3), im = Batisses.facade(i), derriere = heros.y < mh.y + 3 && heros.y > mh.y - 0.6 && Math.abs(heros.x - mh.x - 2.5) < 2.8;
+        ctx.globalAlpha = (derriere ? 0.55 : 1) * effacement(sy); ctx.drawImage(im, sx - 40 * ECH, sy - 62 * ECH, 80 * ECH, 62 * ECH); ctx.globalAlpha = 1;
+      } }));
+      for (let ty = 0; ty < H; ty++) for (let tx = 0; tx < W; tx++) if (get(tx, ty) === SCEAU) ents.push({ y: ty + 0.9, f: () => {
+        const [sx, sy] = ecran(tx, ty + 0.9), p = 0.75 + (reduit ? 0 : 0.2 * Math.sin(t * 2.4 + tx + ty));
+        ctx.globalAlpha = p; ctx.drawImage(M.fond, tx * T, ty * T, T, T, sx, sy - 20 * ECH, T * ECH + 1, 20 * ECH); ctx.globalAlpha = 1;
+      } });
+    } else for (let ty = Math.max(0, vue.y0); ty <= Math.min(H - 1, vue.y1 + 3); ty++) for (const ob of M.objets[ty]) {
       if (ob.tx < vue.x0 - 2 || ob.tx > vue.x1 + 2) continue;
       ents.push({ y: ty + 0.999, f: () => dessinerObjet(ob, t, ecran) });
     }
     M.entrees.filter(e => e.lot).forEach(e => {
       const L = e.lot, st = e.zone.statut, verrou = st.verrouillee, boss = estBoss(e.zone), sp = Batisses.sprite(M.def.biome, boss, verrou);
       ents.push({ y: L.by + L.bh, f: () => {
-        const [sx, sy] = ecran(L.bx, L.by + L.bh - sp.hTuiles);
+        const [sx, sy] = ecran(L.bx, L.by + L.bh, sp.hTuiles);
         // le héros passé derrière le toit le voit devenir translucide
         const derriere = heros.y < L.by + L.bh && heros.y > L.by + L.bh - sp.hTuiles && heros.x > L.bx - 0.3 && heros.x < L.bx + L.bw + 0.3;
-        if (derriere) ctx.globalAlpha = 0.55;
+        ctx.globalAlpha = (derriere ? 0.55 : 1) * effacement(sy + sp.cv.height * ECH);
         ctx.drawImage(sp.cv, sx, sy, sp.cv.width * ECH, sp.cv.height * ECH);
         ctx.globalAlpha = 1;
-        if (st.victoires > 0) { const [vx, vy] = ecran(L.bx + L.bw - 0.5, L.by + L.bh - 0.2); ctx.fillStyle = "#e6c35c"; ctx.font = "bold " + (6 * ECH) + "px monospace"; ctx.textAlign = "center"; ctx.fillText("✦", vx, vy); ctx.textAlign = "left"; }
+        if (st.victoires > 0) { const [vx, vy] = ecran(L.bx + L.bw - 0.5, L.by + L.bh, 0.2); ctx.fillStyle = "#e6c35c"; ctx.font = "bold " + (6 * ECH) + "px monospace"; ctx.textAlign = "center"; ctx.fillText("✦", vx, vy); ctx.textAlign = "left"; }
       } });
       if (!verrou) ents.push({ y: e.garde.y, f: () => {
         // le gardien des lieux attend devant la porte, il respire
         const mo = monstre(e.zone), ph = t * 2.2 + L.bx, taille = (boss ? 24 : 16) * ECH, souffle = reduit ? 0 : Math.sin(ph * 1.5) * 0.05;
         const mw = taille * (1 - souffle * 0.6), mh = taille * (1 + souffle), [gx, gy] = ecran(e.garde.x, e.garde.y);
+        if (vueRelief) Relief.ombre(ctx, mo, gx, gy, mo.width / 2, mo.height, mw / mo.width, 1);
         ctx.fillStyle = "rgba(0,0,0,.4)"; ctx.beginPath(); ctx.ellipse(gx, gy, taille * 0.36, 1.6 * ECH, 0, 0, Math.PI * 2); ctx.fill();
         ctx.drawImage(mo, gx - mw / 2, gy - mh + ECH, mw, mh);
       } });
     });
     M.entrees.filter(e => !e.lot).forEach(e => ents.push({ y: e.ty + 1, f: () => {
       const st = e.zone.statut, verrou = st.verrouillee, typ = e.zone.type === "boss_lecon" ? "boss" : e.zone.type;
-      const [sx, sy] = ecran(e.tx, e.ty - 1);
+      const [sx, sy] = ecran(e.tx, e.ty + 1, 2);
       ctx.drawImage(structure(typ, verrou, M.def.biome), sx, sy, 32 * ECH, 32 * ECH);
       if (!verrou) {
         // le gardien des lieux flotte et respire au-dessus de l'entrée
@@ -866,29 +984,30 @@ const Monde = (function () {
       if (st.victoires > 0) { ctx.fillStyle = "#e6c35c"; ctx.font = "bold " + (6 * ECH) + "px monospace"; ctx.fillText("✦", sx + 26 * ECH, sy + 4 * ECH); }
     } }));
     M.pnjs.forEach(p => ents.push({ y: p.y + 0.5, f: () => {
-      const [sx, sy] = ecran(p.x, p.y - 0.9);
+      const [sx, sy] = ecran(p.x, p.y + 0.6, 1.5);
       if (p.type === "marchand") ctx.drawImage(spritePnj(p.type), sx - 4 * ECH, sy - 8 * ECH + Math.sin(t * 1.6 + p.x) * 2, 24 * ECH, 32 * ECH);
       else ctx.drawImage(spritePnj(p.type), sx, sy, 16 * ECH, 24 * ECH);
     } }));
-    const marque = (x, y, ph) => {   // « ! » doré : découverte pas encore faite
-      const [sx, sy] = ecran(x, y), b = reduit ? 0 : Math.round(Math.sin(t * 4 + ph) * 2) * ECH;
+    const marque = (x, y, z, ph) => dessus(y, () => {   // « ! » doré : découverte pas encore faite
+      const [sx, sy] = ecran(x, y, z), b = reduit ? 0 : Math.round(Math.sin(t * 4 + ph) * 2) * ECH;
       ctx.fillStyle = "rgba(10,6,14,.8)"; ctx.fillRect(sx - 3 * ECH, sy - 9 * ECH + b, 6 * ECH, 9 * ECH);
       ctx.fillStyle = "#ffd75e"; ctx.fillRect(sx - ECH, sy - 8 * ECH + b, 2 * ECH, 5 * ECH); ctx.fillRect(sx - ECH, sy - 2 * ECH + b, 2 * ECH, ECH);
-    };
+    });
     M.maisons.forEach(mh => ents.push({ y: mh.y + 2.99, f: () => {
       const it = mh.id && inter[mh.id];
-      if (it && !it.fait) marque(mh.x + 2.5, mh.y + 1.6, mh.x);
+      if (it && !it.fait) marque(mh.x + 2.5, mh.y + 3, vueRelief ? 1.9 : 1.4, mh.x);
     } }));
     M.habitants.forEach(h => { const it = inter[h.id]; if (!it) return; ents.push({ y: h.y + 0.5, f: () => {
       const objet = it.type === "objet", sp = objet ? Village.objet(it.apparence) : Village.personnage(it.apparence);
-      const [sx, sy] = ecran(h.x, h.y - 0.9), souffle = !objet && !reduit && (t + h.x * 0.37) % 1.8 < 0.9 ? ECH : 0;
+      const [sx, sy] = ecran(h.x, h.y + 0.6, 1.5), souffle = !objet && !reduit && (t + h.x * 0.37) % 1.8 < 0.9 ? ECH : 0;
       const animal = !objet && Village.PERSONNAGES[it.apparence] && Village.PERSONNAGES[it.apparence].animal;
+      if (vueRelief) Relief.ombre(ctx, sp, sx + 8 * ECH, sy + 23.5 * ECH, sp.width / 2, sp.height, 16 / sp.width * ECH, 1);
       ctx.fillStyle = "rgba(0,0,0,.35)"; ctx.beginPath(); ctx.ellipse(sx + 8 * ECH, sy + 23 * ECH, 6 * ECH, 1.5 * ECH, 0, 0, Math.PI * 2); ctx.fill();
       if (animal && Math.sin(t * 0.7 + h.x) < 0) { ctx.save(); ctx.translate(sx + 16 * ECH, 0); ctx.scale(-1, 1); ctx.drawImage(sp, 0, sy + souffle, 16 * ECH, 24 * ECH - souffle); ctx.restore(); }
       else ctx.drawImage(sp, sx, sy + souffle, 16 * ECH, 24 * ECH - souffle);
       if (it.apparence === "feu") Decor.flamme(ctx, sx + 8 * ECH, sy + 16 * ECH, t, ECH * 0.8, h.x);
       if (it.apparence === "fontaine" && !reduit) { ctx.fillStyle = "#dff9fb"; ctx.fillRect(sx + (7 + Math.round(Math.sin(t * 6) )) * ECH, sy + (3 + (t * 8 | 0) % 4) * ECH, ECH, ECH); }
-      if (!it.fait) marque(h.x + 0.5, h.y - 1.1, h.x);
+      if (!it.fait) marque(h.x + 0.5, h.y + 0.6, 1.7, h.x);
     } }); });
     M.decor.forEach(d => ents.push({ y: d.y, f: () => {
       const [sx, sy] = ecran(d.x, d.y);
@@ -907,10 +1026,13 @@ const Monde = (function () {
     // camarades : translucides, avec leur pseudo (⚔ s'ils sont en combat) et leur parole
     if (palettesM) for (const a of autres.values()) ents.push({ y: a.y - 0.001, f: () => {
       const poses = posesAvatar(a.avatar), s = ECH * 0.5, w = 32 * s, h = 40 * s, [sx, sy] = ecran(a.x, a.y);
+      if (vueRelief) Relief.ombre(ctx, poses[a.vue || "face"][4], sx, sy, 16, 38.4, s, 0.6 * a.alpha, a.vue === "profil" && a.dir < 0);
       ctx.globalAlpha = 0.3 * a.alpha; ctx.fillStyle = "#000"; ctx.beginPath(); ctx.ellipse(sx, sy + 2, w * 0.26, h * 0.065, 0, 0, Math.PI * 2); ctx.fill();
       ctx.save(); ctx.translate(sx, sy); if (a.vue === "profil" && a.dir < 0) ctx.scale(-1, 1);
       ctx.globalAlpha = (a.combat ? 0.4 : 0.62) * a.alpha; if (a.combat) ctx.filter = "grayscale(.7)";
-      ctx.drawImage(poses[a.vue || "face"][a.combat ? 4 : a.pas], -w / 2, -h * 0.96, w, h); ctx.restore();
+      ctx.drawImage(poses[a.vue || "face"][a.combat ? 4 : a.pas], -w / 2, -h * 0.96, w, h); ctx.restore(); ctx.globalAlpha = 1;
+      dessus(a.y, () => {
+      const [sx, sy] = ecran(a.x, a.y), h = 20 * ECH;
       ctx.globalAlpha = a.alpha; ctx.font = "bold 12px 'DejaVu Sans', sans-serif"; ctx.textAlign = "center";
       const ico = a.combat && typeof Icones !== "undefined" ? 14 : 0, l = ctx.measureText(a.pseudo).width + 10 + ico;
       ctx.fillStyle = "rgba(0,0,0,.6)"; ctx.fillRect(sx - l / 2, sy - h - 16, l, 16);
@@ -918,8 +1040,9 @@ const Monde = (function () {
       ctx.fillStyle = a.prof ? "#8ad0ff" : a.combat ? "#ffb070" : "#e8dcc0"; ctx.fillText(a.pseudo, sx + ico / 2, sy - h - 4); ctx.textAlign = "left";
       if (a.bulle) dessinerBulle(sx, sy - h - 16, a.bulle);
       ctx.globalAlpha = 1;
+      });
     } });
-    ents.push({ y: heros.y, f: () => {
+    const dessinerHeros = () => {
       if (!spriteHeros) return;
       const s = ECH * 0.5, w = 32 * s, h = 40 * s;
       const [sx, sy] = ecran(heros.x, heros.y);
@@ -927,6 +1050,7 @@ const Monde = (function () {
       const k = heros.bouge ? heros.pas : ((t % 1.6) < 1.0 ? 0 : 4);
       const air = heros.bouge && heros.pas % 2 === 1 ? 0.85 : 1;
       const po = tele && tele.t0 !== null ? poseTele() : null;
+      if (vueRelief) Relief.ombre(ctx, spriteHeros[(po || heros).vue][po ? 0 : k], sx, sy, 16, 38.4, s, po ? po.a : 1, (po || heros).vue === "profil" && (po || heros).dir < 0);
       ctx.fillStyle = "rgba(0,0,0," + (0.45 * (po ? po.a : 1)).toFixed(3) + ")"; ctx.beginPath(); ctx.ellipse(sx, sy + 2, w * 0.26 * air, h * 0.065 * air, 0, 0, Math.PI * 2); ctx.fill();
       ctx.save(); ctx.translate(sx, sy);
       if (po) {
@@ -937,25 +1061,35 @@ const Monde = (function () {
         ctx.drawImage(spriteHeros[heros.vue][k], -w / 2, -h * 0.96, w, h);
       }
       ctx.restore();
-      if (bulleMoi && performance.now() / 1000 - bulleMoi.t0 < 5 && !tele) dessinerBulle(sx, sy - h - 4, bulleMoi.texte);
-    } });
-    ents.sort((a, b) => a.y - b.y).forEach(e => e.f());
+      if (bulleMoi && performance.now() / 1000 - bulleMoi.t0 < 5 && !tele) dessus(heros.y, () => { const [sx, sy] = ecran(heros.x, heros.y); dessinerBulle(sx, sy - 20 * ECH - 4, bulleMoi.texte); });
+    };
+    ents.push({ y: heros.y, f: dessinerHeros });
+    ents.sort((a, b) => a.y - b.y).forEach(e => { ECH = echelle(e.y); e.f(); });
+    if (cacheHeros) { ctx.save(); ECH = echelle(heros.y); const [sx, sy] = ecran(heros.x, heros.y), s = ECH * 0.5; ctx.globalAlpha = 0.45; ctx.translate(sx, sy); if (heros.vue === "profil" && heros.dir < 0) ctx.scale(-1, 1); if (spriteHeros) ctx.drawImage(spriteHeros[heros.vue][heros.bouge ? heros.pas : 0], -16 * s, -38.4 * s, 32 * s, 40 * s); ctx.restore(); }   // derrière un mur : le héros reste visible par transparence
 
     // fumée des cheminées
     for (const f of M.fumees) for (let i = 0; i < 6; i++) {
-      const ph = (t * 0.3 + i / 6) % 1, [sx, sy] = ecran(f.x + Math.sin(ph * 4 + i) * 0.15 + ph * 0.5, f.y - ph * 2.4);
+      const ph = (t * 0.3 + i / 6) % 1, base = f.sol || f.y, [sx, sy] = ecran(f.x - (vueRelief ? 0.6 : 0) + Math.sin(ph * 4 + i) * 0.15 + ph * 0.5, base, base - f.y + (vueRelief ? 0.6 : 0) + ph * 2.4);
+      ECH = echelle(base);
       ctx.globalAlpha = 0.32 * (1 - ph); ctx.fillStyle = "#9a98a6"; ctx.beginPath(); ctx.arc(sx, sy, (1.5 + ph * 5) * ECH, 0, Math.PI * 2); ctx.fill();
     }
     ctx.globalAlpha = 1;
     // brume colorée de l'univers
     if (M.brumes.length) {
       M.brumes.forEach(bm => {
-        const x = ((bm.x + t * bm.v) % (W + 10)) - 5, [sx, sy] = ecran(x, bm.y), r = bm.r * tp;
+        const x = ((bm.x + t * bm.v) % (W + 10)) - 5, [sx, sy] = ecran(x, bm.y), r = bm.r * echelle(bm.y) * T;
+        if (sx < -r || sx > cw + r || sy < -r || sy > ch + r) return;
         const g = ctx.createRadialGradient(sx, sy, 0, sx, sy, r);
         g.addColorStop(0, "rgba(" + u.brume + "," + u.brumeA + ")"); g.addColorStop(1, "rgba(" + u.brume + ",0)");
         ctx.fillStyle = g; ctx.fillRect(sx - r, sy - r, 2 * r, 2 * r);
       });
     }
+    ECH = ECHB;
+    if (vueRelief) {
+      const [hx, hy] = ecran(heros.x, heros.y, 0.6), kh = cam.echelle(heros.y);
+      Relief.eclairer(ctx, { cam, u, biome: M.def.biome, t: reduit ? 0 : t, fin: niveau === 4, trous: [[hx, hy, 7.5 * kh, 1]],
+        lumieres: M.lumieres.map(l => ({ x: l.x, y: l.y + 0.4, z: 0.5, r: l.r * 1.1, coul: l.coul, f: 1 + (reduit ? 0 : Math.sin(t * 9 + l.x * 7) * l.scint * 0.12) })) });
+    } else {
     // teinte de l'univers (étalonnage)
     ctx.globalCompositeOperation = "soft-light"; ctx.globalAlpha = 0.45; ctx.fillStyle = u.teinte; ctx.fillRect(0, 0, cw, ch);
     ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;
@@ -984,19 +1118,37 @@ const Monde = (function () {
       ctx.fillStyle = g; ctx.fillRect(sx - r, sy - r, 2 * r, 2 * r);
     });
     ctx.globalCompositeOperation = "source-over";
+    }
     // météo : neige, pluie, sable, braises, feuilles, lucioles…
     if (meteo && !reduit) {
       const dcx = camPrec ? camX - camPrec[0] : 0, dcy = camPrec ? camY - camPrec[1] : 0; camPrec = [camX, camY];
       meteo.maj(dt || 0.016, dcx, dcy, cw, ch, t);
       meteo.dessiner(ctx, t, ECH);
     } else camPrec = null;
-    const v = ctx.createRadialGradient(cw / 2, ch / 2, Math.min(cw, ch) * 0.35, cw / 2, ch / 2, Math.max(cw, ch) * 0.75);
-    v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,0.6)");
-    ctx.fillStyle = v; ctx.fillRect(0, 0, cw, ch);
+    if (!vueRelief) {
+      const v = ctx.createRadialGradient(cw / 2, ch / 2, Math.min(cw, ch) * 0.35, cw / 2, ch / 2, Math.max(cw, ch) * 0.75);
+      v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,0.6)");
+      ctx.fillStyle = v; ctx.fillRect(0, 0, cw, ch);
+    }
+    if (tele && tele.t0 !== null) { ECH = echelle(heros.y); dessinerTele(ecran, tp); }
+    // la scène est finie ; textes et repères se dessinent à la taille réelle de l'écran
+    ctx = ecranCtx; ECH = ECH0;
+    if (res < 1) { ctx.imageSmoothingEnabled = true; ctx.drawImage(scene, 0, 0, CW, CH); ctx.imageSmoothingEnabled = false; }
+    rendreReperes(t, sur, vueRelief ? Relief.camera(foyer.x, foyer.y, T * ECH0, CW, CH) : null, ecran, CW, CH);
+  }
+
+  // textes, repères, bannière et mini-carte, par-dessus la scène
+  function rendreReperes(t, sur, camE, ecranPlat, cw, ch) {
+    const ECH0 = ECH, ecran = camE ? camE.ecran : ecranPlat;
+    if (camE) {
+      cam = camE;                                   // le clic et les repères utilisent la caméra à la taille de l'écran
+      sur.sort((a, b) => a[0] - b[0]).forEach(([y, f]) => { ECH = camE.echelle(y) / T; f(); });
+      ECH = ECH0;
+    }
 
     // nom des lieux proches
     if (proche) {
-      const [sx, sy] = ecran(proche.x, proche.y - (proche.genre === "zone" ? (proche.obj.haut || 3.4) : proche.genre === "porte" ? 1.2 : proche.genre === "village" ? 2.6 : 2.2));
+      const [sx, sy] = ecran(proche.x, proche.y, proche.genre === "zone" ? (proche.obj.haut || 3.4) : proche.genre === "porte" ? (camE ? 2 : 1.2) : proche.genre === "village" ? (camE && proche.nom.startsWith("🚪") ? 4.4 : 2.6) : 2.2);
       ctx.font = "bold 17px " + policePixel(); ctx.textAlign = "center";
       const w = ctx.measureText(proche.nom).width + 20, x = Math.max(w / 2 + 6, Math.min(cw - w / 2 - 6, sx)), y = Math.max(30, sy);
       ctx.fillStyle = "rgba(10,6,14,.85)"; ctx.fillRect(x - w / 2, y - 20, w, 28);
@@ -1004,7 +1156,6 @@ const Monde = (function () {
       ctx.fillStyle = "#e8dcc0"; ctx.fillText(proche.nom, x, y);
       ctx.textAlign = "left";
     }
-    if (tele && tele.t0 !== null) dessinerTele(ecran, tp);
     // bannière d'arrivée sur une carte
     if (banniere) {
       const age = t - banniere.t0;
@@ -1046,7 +1197,10 @@ const Monde = (function () {
       ctx.fillStyle = c.id === M.def.id ? "#f0c776" : c.ouverte ? "#5a4a7a" : "#2a2630";
       ctx.fillRect(gx0 + c.gx * gs + 1, gy0 + c.gy * gs + 1, gs - 2, gs - 2);
     });
-    ctx.fillStyle = "#e8dcc0"; ctx.font = "bold 14px " + policePixel(); ctx.textAlign = "right";
+    ctx.font = "12px 'DejaVu Sans', sans-serif"; const l2 = M.def.point ? ctx.measureText("Point " + M.def.point + " — " + M.def.lecon).width : 0;
+    ctx.font = "bold 14px " + policePixel(); const lt = Math.max(l2, ctx.measureText(M.def.nom).width);
+    ctx.fillStyle = "rgba(0,0,0,.55)"; ctx.fillRect(gx0 - 18 - lt, gy0 + 2 * gs - 16, lt + 14, M.def.point ? 40 : 24);
+    ctx.fillStyle = "#e8dcc0"; ctx.textAlign = "right";
     ctx.fillText(M.def.nom, gx0 - 10, gy0 + 2 * gs); if (M.def.point) { ctx.fillStyle = "#c9bfae"; ctx.font = "12px 'DejaVu Sans', sans-serif"; ctx.fillText("Point " + M.def.point + " — " + M.def.lecon, gx0 - 10, gy0 + 2 * gs + 16); }
     ctx.textAlign = "left";
     // fondu au noir quand on change de carte
@@ -1062,7 +1216,7 @@ const Monde = (function () {
   function boucle(ts) {
     if (!actif) return;
     const dt = Math.min(0.05, (ts - dernier) / 1000 || 0); dernier = ts;
-    maj(dt); rendre(ts / 1000, dt);
+    maj(dt); rendre(ts / 1000, dt); surveiller(dt);
     rafId = requestAnimationFrame(boucle);
   }
 
@@ -1070,7 +1224,7 @@ const Monde = (function () {
     if (!canvas) return;
     const r = canvas.getBoundingClientRect();
     canvas.width = Math.max(320, Math.floor(r.width)); canvas.height = Math.max(240, Math.floor(r.height));
-    ECH = canvas.height >= 860 ? 4 : 3;
+    ECH = canvas.height >= 1250 ? 5 : canvas.height >= 860 ? 4 : 3;
   }
 
   /* ----------------------------------------------------------- persistance de la position */
@@ -1096,14 +1250,21 @@ const Monde = (function () {
 
   function clic(ev) {
     if (!actif || tele) return;
-    const r = canvas.getBoundingClientRect(), tp = T * ECH;
-    let camX = Math.max(0, Math.min(W * tp - canvas.width, heros.x * tp - canvas.width / 2));
-    let camY = Math.max(0, Math.min(H * tp - canvas.height, heros.y * tp - canvas.height / 2));
-    if (W * tp < canvas.width) camX = (W * tp - canvas.width) / 2; if (H * tp < canvas.height) camY = (H * tp - canvas.height) / 2;
-    const wx = (ev.clientX - r.left + camX) / tp, wy = (ev.clientY - r.top + camY) / tp;
-    let cible = null;
+    const r = canvas.getBoundingClientRect(), tp = T * ECH, px = ev.clientX - r.left, py = ev.clientY - r.top;
+    let wx, wy, touche;   // point du sol visé, et test « ce lieu est-il sous la souris ? »
+    if (vueRelief && cam) {
+      [wx, wy] = cam.sol(px, py);
+      touche = (o, demi, haut) => { const k = cam.echelle(o.y), [x, y] = cam.ecran(o.x, o.y); return Math.abs(px - x) < demi * k && py > y - haut * k && py < y + 0.8 * k; };
+    } else {
+      let camX = Math.max(0, Math.min(W * tp - canvas.width, heros.x * tp - canvas.width / 2));
+      let camY = Math.max(0, Math.min(H * tp - canvas.height, heros.y * tp - canvas.height / 2));
+      if (W * tp < canvas.width) camX = (W * tp - canvas.width) / 2; if (H * tp < canvas.height) camY = (H * tp - canvas.height) / 2;
+      wx = (px + camX) / tp; wy = (py + camY) / tp;
+      touche = (o, demi, haut) => Math.abs(o.x - wx) < demi && wy > o.y - haut && wy < o.y + 0.8;
+    }
+    let cible = null, cy = -1;
     for (const o of interactifs()) { const L = o.genre === "zone" && o.obj.lot, demi = L ? L.bw / 2 + 0.3 : 1.3, haut = L ? o.obj.haut : 3;
-      if (o.genre !== "porte" && Math.abs(o.x - wx) < demi && wy > o.y - haut && wy < o.y + 0.8) cible = o; }
+      if (o.genre !== "porte" && touche(o, demi, haut) && o.y > cy) { cible = o; cy = o.y; } }   // le plus proche de l'œil l'emporte
     if (cible) {
       if (Math.hypot(cible.x - heros.x, cible.y - heros.y) < RAYON_INTERACTION) { interagir(cible); return; }
       chemin = bfs(Math.floor(cible.x), Math.floor(cible.y + 0.6)); cibleAuto = cible;
@@ -1152,6 +1313,23 @@ const Monde = (function () {
     },
     arreter() { actif = false; touches.clear(); chemin = null; if (rafId) cancelAnimationFrame(rafId); sauverPosition(); },
     decouverte(id) { return decouvertes.has(id); },
+    // réglage du poste : « auto » (relief, allégé si la machine peine), « relief » (tous les effets), « plat » (ancienne vue)
+    graphismes(v) {
+      if (v) { prefVue = v; localStorage.setItem(CLE_VUE, v); niveauAuto = 4; localStorage.removeItem(CLE_VUE + "-niveau"); mesure = { n: 0, s: 0 }; }
+      return { choix: prefVue, niveau: niveauVue() };
+    },
+    // décor du combat en relief : la vraie carte, vue depuis l'entrée du lieu (null : arène peinte)
+    sceneCombat(zid) {
+      if (prefVue === "plat") return null;
+      for (const m of Object.values(mondes)) {
+        const e = m.entrees.find(e => e.zone.id === zid); if (!e) continue;
+        relief(m);
+        const L = e.lot;
+        return { m, x: L ? L.bx + L.bw / 2 : e.tx + 1, y: L ? L.by + L.bh + (estBoss(e.zone) ? 1.3 : 1.1) : e.ty + 2.1, vide: estBoss(e.zone) ? 2.2 : 1.6,
+          fixes: fixes(m).map(f => Object.assign(f, { repaire: f.zone === zid })) };
+      }
+      return null;
+    },
     effetsReduits(on) { reduit = !!on || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); },
     estSurCarte(id) { return Object.values(mondes).some(m => m.entrees.some(e => e.zone.id === id)); },
     carteCourante() { return M ? M.def : null; },

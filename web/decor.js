@@ -406,6 +406,8 @@ const Decor = (function () {
       }
     }
     c.putImageData(img, 0, 0);
+    // terre nue : ce que la vue en relief montre sous les murs, les maisons et les falaises, qu'elle dresse elle-même
+    m.terre = document.createElement("canvas"); m.terre.width = W * T; m.terre.height = H * T; m.terre.getContext("2d").putImageData(img, 0, 0);
 
     // ---- détails peints par tuile
     const rnd = mulberry32(gs ^ 4242);
@@ -561,7 +563,7 @@ const Decor = (function () {
           for (let j = 0; j < 4; j++) for (let i = 0; i < 5; i++) { const x = X + i * 4 - (j % 2) * 2; rect(x, Y + j * 4, 3, 3, j % 2 ? "#6e2820" : "#7a2e24"); rect(x, Y + j * 4 + 3, 4, 1, "#3a120e"); }
           if (haut) { rect(X, Y, T, 2, "#8a3a2a"); rect(X, Y + 2, T, 1, "#3a120e"); }
           if (bas) { c.fillStyle = "rgba(0,0,0,.35)"; c.fillRect(X, Y + 14, T, 2); }
-          if (haut && get(tx + 1, ty) !== TOIT) { rect(X + 9, Y - 4, 5, 8, "#4a4450"); rect(X + 9, Y - 4, 5, 1, "#6a6470"); rect(X + 10, Y - 4, 3, 1, "#1a1418"); m.fumees.push({ x: tx + 0.72, y: ty - 0.2 }); }
+          if (haut && get(tx + 1, ty) !== TOIT) { rect(X + 9, Y - 4, 5, 8, "#4a4450"); rect(X + 9, Y - 4, 5, 1, "#6a6470"); rect(X + 10, Y - 4, 3, 1, "#1a1418"); m.fumees.push({ x: tx + 0.72, y: ty - 0.2, sol: ty + 3 }); }
           break;
         }
         case SCEAU:
@@ -656,7 +658,7 @@ const Decor = (function () {
             const w = 3 + (k % 2);
             if (x + w <= 16) ctx.fillRect(sx + x * ech, sy + y * ech, w * ech, ech);
           }
-          if (q.rive) { ctx.globalAlpha = 0.2 + 0.2 * Math.sin(t * 2.2 + q.h * 9); ctx.fillStyle = L.ecume; ctx.fillRect(sx + ech, sy + ech, tp - 2 * ech, tp - 2 * ech); ctx.globalAlpha = 0; }
+          if (q.rive && !vue.sansRive) { ctx.globalAlpha = 0.2 + 0.2 * Math.sin(t * 2.2 + q.h * 9); ctx.fillStyle = L.ecume; ctx.fillRect(sx + ech, sy + ech, tp - 2 * ech, tp - 2 * ech); ctx.globalAlpha = 0; }
         }
       }
       ctx.globalAlpha = 1;
@@ -774,7 +776,9 @@ const Decor = (function () {
     const b = document.createElement("canvas"); b.width = W; b.height = H;
     const c = b.getContext("2d"); c.imageSmoothingEnabled = false;
     const rnd = mulberry32(biome.length * 999 + (boss ? 7 : 0));
-    const hz = Math.round(H * 0.4), vx = Math.round(W * ((opts && opts.fuite) || 0.5));
+    // cielSeul (vue en relief) : seulement le ciel et les silhouettes lointaines, avec l'horizon demandé en pixels
+    const cielSeul = opts && opts.cielSeul !== undefined;
+    const hz = cielSeul ? Math.max(4, Math.round(opts.cielSeul / P)) : Math.round(H * 0.4), vx = Math.round(W * ((opts && opts.fuite) || 0.5));
     const ciel = CIEL[biome] || CIEL.village, sombre = boss ? 0.82 : 1;
     const R = (x, y, l, ht, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), Math.max(1, Math.round(l)), Math.max(1, Math.round(ht))); };
     // triangle plein, rangée par rangée (bords nets)
@@ -804,6 +808,12 @@ const Decor = (function () {
       c.lineTo(W, hz); c.closePath(); c.fill();
     });
     if (biome === "volcan") { R(W * 0.2, hz - H * 0.2, 2, H * 0.1, "#ff5010"); R(W * 0.2 - 1, hz - H * 0.21, 4, 2, "#ffb040"); }
+
+    if (cielSeul) {
+      c.fillStyle = teinte(u.sol[0], -0.5); c.fillRect(0, hz, W, H - hz);
+      const cc = cv.getContext("2d"); cc.imageSmoothingEnabled = false; cc.clearRect(0, 0, w, h); cc.drawImage(b, 0, 0, W * P, H * P);
+      return { sol: hz * P, meteo: u.meteo, teinte: u.teinte, poussiere: u.poussiere };
+    }
 
     // ---- sol en perspective : chemin au centre, liquide sur les côtés si la carte en a
     const S = u.sol.map(rgb), CH = (u.chemin || u.sol).map(rgb), liq = LIQ_ARENE[biome] && LIQ[LIQ_ARENE[biome]];

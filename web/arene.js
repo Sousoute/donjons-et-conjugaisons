@@ -10,7 +10,7 @@
 
 const Arene = (function () {
   let cv = null, ctx = null, actif = false, raf = 0, dernier = 0, tA = 0, gel = 0, vitesse = 1, ralentiJusqua = 0;
-  let fond = null, infoFond = null, meteo = null, zone = null, boss = false, typeMonstre = "slime";
+  let fond = null, infoFond = null, sceneRelief = null, meteo = null, zone = null, boss = false, typeMonstre = "slime";
   let reduit = false, vueRaid = false, palettesA = null;
   let H = null, Mo = null;            // héros et monstre
   let allies = [];                    // raid : camarades en train de charger { pseudo, img, x, y, ech, dy, ph }
@@ -35,7 +35,8 @@ const Arene = (function () {
   // héros à contre-jour : teinte appliquée une fois pour toutes (un filtre à chaque image coûte cher sur un vieux PC)
   function assombrir(src) {
     const c = document.createElement("canvas"); c.width = src.width; c.height = src.height;
-    const x = c.getContext("2d"); x.filter = "brightness(.88) contrast(1.05)"; x.drawImage(src, 0, 0); return c;
+    const x = c.getContext("2d"); x.filter = "brightness(.88) contrast(1.05)"; x.drawImage(src, 0, 0);
+    return Relief.lisere(c, "#ffd590", 1, 1, 0.55);   // un filet de lumière sur les bords
   }
   function silhouette(src, coul) {
     const c = document.createElement("canvas"); c.width = src.width; c.height = src.height;
@@ -43,6 +44,13 @@ const Arene = (function () {
     return c;
   }
   /* ------------------------------------------------------------------ mise en place */
+  /* Décor en relief : la vraie carte vue depuis l'entrée du lieu, tout à la même échelle
+     (héros 1,25 tuile, monstre 1,6, boss 2,8 ; une maison de donjon en fait 4, le repaire d'un boss 6). */
+  function cadrerRelief(w, h) {
+    const pxHeros = H.ech * 32, px = Mo.taille / (boss ? 2.8 : 1.6), horizon = h * (boss ? 0.42 : 0.36), oeil = (H.by - horizon) / pxHeros;
+    Mo.by = Math.round(horizon + oeil * px);
+    return { px, pxHeros, mx: Mo.bx, my: Mo.by, hy: H.by };
+  }
   function dimensionner() {
     const a = cv.parentElement.getBoundingClientRect();
     const w = Math.max(200, Math.round(a.width)), h = Math.max(150, Math.round(a.height));
@@ -50,7 +58,8 @@ const Arene = (function () {
     if (cv.width !== w || cv.height !== h || !fond) {
       cv.width = w; cv.height = h; neuf = true;
       fond = document.createElement("canvas"); fond.width = w; fond.height = h;
-      infoFond = Decor.peindreArene(fond, (zone && zone.biome) || "village", boss, { fuite: vueRaid ? 0.5 : 0.57 });
+      if (!sceneRelief) infoFond = Decor.peindreArene(fond, (zone && zone.biome) || "village", boss, { fuite: vueRaid ? 0.5 : 0.57 });
+      if (vueRaid && Monde.graphismes().choix !== "plat") Relief.ambiance(fond, zone.biome);
     }
     if (vueRaid) {
       if (H) { H.ech = Math.max(3, Math.floor(h * 0.46 / 40)); H.bx = Math.round(w * 0.5); H.by = Math.round(h + H.ech * 40 * 0.1); }
@@ -61,9 +70,10 @@ const Arene = (function () {
     }
     if (!H || !Mo) return;
     H.ech = Math.max(3, Math.floor(h * 0.72 / 40)); H.bx = Math.round(w * 0.22); H.by = Math.round(h + H.ech * 40 * 0.14);
-    const sol = infoFond.sol;
     Mo.taille = Math.max(96, Math.floor((boss ? Math.min(h * 0.68, w * 0.42) : Math.min(h * 0.46, w * 0.3)) / 32) * 32);
-    Mo.bx = Math.round(w * (boss ? 0.57 : 0.66)); Mo.by = Math.round(sol + (h - sol) * (boss ? 0.6 : 0.5));
+    Mo.bx = Math.round(w * (boss ? 0.57 : 0.66));
+    if (sceneRelief) { const g = cadrerRelief(w, h); if (neuf) infoFond = Relief.peindreCombat(fond, sceneRelief, g, boss); }
+    else { const sol = infoFond.sol; Mo.by = Math.round(sol + (h - sol) * (boss ? 0.6 : 0.5)); }
     // le cartouche du héros se place juste à droite de lui, quelle que soit la taille de l'arène
     cv.parentElement.style.setProperty("--x-cartouche", Math.round(H.bx + H.ech * 16) + "px");
     if (neuf) {   // les socles ne bougent pas : on les peint une seule fois, dans le décor
@@ -148,11 +158,17 @@ const Arene = (function () {
     palettesA = palettes; allies = [];
     typeMonstre = z.image ? "image" : z.monstre.type;
     tweens = []; parts = []; textes = []; effets = []; secousse = 0; flashEcran = null; voileRouge = 0; gel = 0; vitesse = 1; tA = 0;
-    fond = null;
+    fond = null; sceneRelief = vueRaid ? null : Monde.sceneCombat(z.id);
     const poses = [0, 1, 2, 3, 4].map(pas => { const c = document.createElement("canvas"); Sprites.dessinerAvatar(avatar, palettes, { vue: "dos", pas }).peindre(c, 1); return assombrir(c); });
     H = { poses, rouges: [], dx: 0, dy: 0, sx: 1, sy: 1, rot: 0, alpha: 1, flash: 0, rouge: 0, gris: 0, marche: true, aura: null, fantomes: [] };
     const spr = document.createElement("canvas");
-    const majSilhouettes = () => { Mo.blanc = silhouette(spr, "#ffffff"); Mo.rougeC = silhouette(spr, "#ff2a1a"); Mo.vide = videDessous(spr); };
+    // teinte et filet de lumière : appliqués une fois pour toutes, un filtre à chaque image coûte cher
+    const eclairerMonstre = () => {
+      const c = document.createElement("canvas"); c.width = spr.width; c.height = spr.height;
+      const x = c.getContext("2d"); x.filter = "brightness(.86) saturate(.85) contrast(1.12)"; x.drawImage(spr, 0, 0);
+      const p = Math.max(1, Math.round(spr.width / 40)); Mo.vu = z.image ? c : Relief.lisere(c, boss ? "#ff9a60" : "#ffe0b0", -p, p, 0.5);
+    };
+    const majSilhouettes = () => { eclairerMonstre(); Mo.blanc = silhouette(spr, "#ffffff"); Mo.rougeC = silhouette(spr, "#ff2a1a"); Mo.vide = videDessous(spr); };
     Sprites.peindreMonstreZone(spr, z, vueRaid && z.image ? 16 : 6, null, () => { if (Mo && Mo.spr === spr) majSilhouettes(); });
     Mo = { spr, dx: 0, dy: 0, sx: 1, sy: 1, rot: 0, alpha: 0, flash: 0, rouge: 0, mort: false, pvRatio: 1, couleur: z.monstre.couleur };
     majSilhouettes();
@@ -372,9 +388,7 @@ const Arene = (function () {
     ctx.save(); ctx.translate(x, y); ctx.rotate(Mo.rot + irot); ctx.scale(Mo.sx * (1 + isx) * (typeMonstre !== "image" ? -1 : 1), Mo.sy * (1 + isy));
     ctx.globalAlpha = Mo.alpha * ialpha;
     ctx.imageSmoothingEnabled = Mo.spr.width > 200;
-    ctx.filter = "brightness(.86) saturate(.85) contrast(1.12)";
-    ctx.drawImage(Mo.spr, -T / 2, -T, T, T);
-    ctx.filter = "none";
+    ctx.drawImage(Mo.vu, -T / 2, -T, T, T);
     // PV bas : il rougeoie par à-coups
     const rouge = Math.max(Mo.rouge, Mo.pvRatio < 0.35 && !Mo.mort ? 0.18 + 0.15 * Math.sin(t * 7) : 0);
     if (rouge > 0) { ctx.globalAlpha = Mo.alpha * rouge; ctx.drawImage(Mo.rougeC, -T / 2, -T, T, T); }
@@ -447,6 +461,7 @@ const Arene = (function () {
     if (secousse) ctx.translate((r() - 0.5) * secousse * 2, (r() - 0.5) * secousse * 2);
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(fond, 0, 0);
+    if (infoFond.flammes) for (const f of infoFond.flammes) Decor.flamme(ctx, f.x, f.y, reduit ? 0 : t, f.e, f.ph);
     if (meteo) { meteo.maj(dt, 0, 0, w, h, t); }
     if (H && Mo) {
       // le plus en avant est dessiné en dernier

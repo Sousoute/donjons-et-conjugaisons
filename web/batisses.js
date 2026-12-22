@@ -52,6 +52,21 @@ const Batisses = (function () {
     return (cache[cle] = { cv, bw, bh, hTuiles: H / 16 });
   }
 
+  /* Façade d'une maison du village (vue en relief) : cinq tuiles de large, porte close au milieu, cheminée à droite. */
+  const TOITS = [["#7a2e24", "#8a3a2a", "#5a1e18"], ["#3a4a62", "#4a5c78", "#28344a"], ["#6a4a2a", "#7e5a36", "#4a321a"], ["#3e5a34", "#4c6c40", "#2a4024"]];
+  function facade(n) {
+    const cle = "facade" + (n % 4);
+    if (cache[cle]) return cache[cle];
+    const S = Object.assign({}, STYLES.village, { R: TOITS[n % 4], chem: 1, fleurs: n % 2 }), W = 80, H = 62, g = new Grille(W, H);
+    const porte = { w: 12, h: 18, x: 34, y: H - 19 }, c = { g, W, H, M: S.M, R: S.R, S, k: 1, boss: false, porte, murH: 23 };
+    FORMES.maison(c);
+    [22, 50].forEach(x => fenetre(c, x, H - 17, { fleurs: S.fleurs }));
+    g.r(porte.x, porte.y, 12, 19, "#5a3a22"); for (let x = 3; x < 12; x += 4) g.r(porte.x + x, porte.y, 1, 19, "#3a2414"); g.r(porte.x + 9, porte.y + 10, 1, 2, "#e6c35c");
+    g.contour("#0c0a10");
+    const cv = document.createElement("canvas"); g.peindre(cv, 1);
+    return (cache[cle] = cv);
+  }
+
   /* ---------------------------------------------------------------- éléments communs */
   function porteSimple(c, opts = {}) {
     const { g, porte: p, boss } = c, bois = opts.bois || "#3a2414";
@@ -274,5 +289,5 @@ const Batisses = (function () {
     },
   };
 
-  return { sprite, STYLES };
+  return { sprite, facade, STYLES };
 })();
