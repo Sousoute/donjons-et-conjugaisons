@@ -1,9 +1,17 @@
-# Donjons et Conjugaisons — guide de l'enseignant (version 2.20.0)
+# Donjons et Conjugaisons — guide de l'enseignant (version 2.21.0)
 
 > Ancien nom : « La Quête du Grimoire ». Le dossier de données garde son nom d'origine (`quete-du-grimoire`) : la progression des élèves est conservée.
 
 RPG de classe pour réviser la grammaire (niveau 6e).
 Le jeu se présente comme une **application unique (AppImage)**, la même sur les 6 PC. Aucune connexion Internet n'est nécessaire.
+
+### Nouveautés de la version 2.21 : tous les combats vus de dos, barres de vie face à face
+
+- **Vue de dos dans tous les combats** (donjons, gardiens et boss). Le héros est au premier plan, en bas à gauche ; l'adversaire est en face, à droite, sur un socle à la couleur du sol de la carte. Un boss est nettement plus grand qu'un monstre de donjon.
+- **Barres de vie en cartouches** : celle de l'élève est en bas, à côté de son héros, juste au-dessus de la question ; celle de l'adversaire est en haut à droite. Les PV perdus par l'élève s'affichent au-dessus de sa propre barre.
+- Un nom de monstre trop long est coupé par « … », jamais le niveau. Le nom entier s'affiche en passant la souris dessus.
+- **Le raid ne change pas** : il garde sa vue « escouade », avec les camarades autour du héros.
+- La durée des animations ne change pas : la correction s'affiche aussi vite qu'avant.
 
 ### Nouveautés de la version 2.20 : les PC élèves se mettent à jour depuis votre poste
 
@@ -183,7 +191,7 @@ Version de fiabilité : presque rien ne change à l'écran, mais des défauts r�
 
 ## 1. Installation sur chacun des 6 PC (2 minutes par poste)
 
-Un seul fichier est nécessaire : `Donjons-et-Conjugaisons-2.20.0.AppImage` (page « Releases » du dépôt GitHub, ou clé USB).
+Un seul fichier est nécessaire : `Donjons-et-Conjugaisons-2.21.0.AppImage` (page « Releases » du dépôt GitHub, ou clé USB).
 
 Sur chaque PC :
 1. Copiez le fichier dans un dossier, par exemple `~/Téléchargements`.

@@ -183,28 +183,31 @@ h3 { color: var(--or); }
 .actions-bas { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; gap: 10px; }
 
 /* ---------- combat */
-.arene { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; height: 290px; padding: 10px 30px 14px;
+.arene { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; height: clamp(284px, calc(100vh - 440px), 520px); padding: 10px 30px 14px;
   border: 2px solid var(--bord); overflow: hidden; box-shadow: inset 0 0 80px #000;
   background: linear-gradient(#0f1322 0%, #1b2236 45%, #1a2418 46%, #0c120c 100%); }
 .arene::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 60%, transparent 40%, #000c 100%); }
 .arene.donjon-sombre { background: linear-gradient(#0b0812 0%, #1a1226 45%, #1f1814 46%, #0d0a08 100%); }
 .arene.boss-fond { background: linear-gradient(#120303 0%, #3a0b0b 45%, #241310 46%, #0d0605 100%); }
-/* boss : vue par-dessus l'épaule, arène plus haute, barres de vie en haut */
-.arene.vue-boss { height: clamp(290px, calc(100vh - 410px), 520px); align-items: start; }
-.arene.vue-boss .combattant canvas { display: none; }
 .combattant { text-align: center; position: relative; z-index: 1; }
-.combattant canvas { display: block; margin: 0 auto; filter: drop-shadow(0 6px 4px #000); }
-.heros canvas { width: 160px; height: 200px; }
-.monstre canvas { width: 200px; height: 200px; filter: brightness(.78) saturate(.75) contrast(1.15) drop-shadow(0 0 14px #b3312a55) drop-shadow(0 6px 4px #000); }
-.nom-c { font-weight: bold; text-shadow: 0 2px 0 #000; font-family: var(--titre); }
+.nom-c { display: flex; justify-content: center; gap: .6em; white-space: nowrap; font-weight: bold; text-shadow: 0 2px 0 #000; font-family: var(--titre); }
 .pv { position: relative; width: 220px; height: 16px; margin: 4px auto; background: #000; border: 1px solid #3d3346; overflow: hidden; }
 .pv-barre { position: relative; height: 100%; background: linear-gradient(#5fae6a, #2e6b38); transition: width .25s ease-out; }
 .pv-trainee { position: absolute; left: 0; top: 0; height: 100%; width: 100%; background: linear-gradient(#fff3c4, #e0b860); transition: width .6s ease-in .45s; }
 #arene-cv { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; image-rendering: pixelated; }
-.combattant canvas { visibility: hidden; }
 .pv-barre.ennemi { background: linear-gradient(#c4402f, #6e1410); }
 .pv span { position: absolute; inset: 0; z-index: 1; font-size: 11px; font-weight: bold; text-shadow: 1px 1px 0 #000; line-height: 14px; }
 .centre-arene { align-self: start; text-align: center; color: var(--texte); text-shadow: 0 2px 0 #000; z-index: 1; }
+/* combat « de dos » (tous sauf le raid) : cartouche du héros en bas, à côté de lui ; celui de l'adversaire en haut à droite */
+.nom-c span { overflow: hidden; text-overflow: ellipsis; }
+.vue-dos .combattant { position: absolute; width: min(300px, 38%); padding: 7px 14px 9px; border: 2px solid #b08a4a;
+  background: linear-gradient(#1c1524f0, #0d0a12f0); box-shadow: 0 0 0 2px #000, 0 6px 14px #000a; }
+.vue-dos .combattant .pv { width: 100%; margin: 4px 0 0; }
+.vue-dos .combattant .nom-c { justify-content: space-between; }
+.vue-dos .combattant.heros { left: var(--x-cartouche, 30%); bottom: 20px; border-radius: 14px 2px 14px 2px; }
+.vue-dos .combattant.heros::before { content: ""; position: absolute; left: -13px; bottom: 16px; border: 6px solid transparent; border-right-color: #b08a4a; border-left-width: 0; }
+.vue-dos .combattant.monstre { right: 20px; top: 14px; width: auto; min-width: min(300px, 38%); max-width: 48%; border-radius: 2px 14px 2px 14px; }
+.vue-dos .centre-arene { position: absolute; left: 22px; top: 14px; text-align: left; max-width: 45%; }
 .tag { background: #5a3a10; color: #ffd28a; border: 1px solid #a8701e; padding: 2px 10px; font-weight: bold; text-shadow: none; display: inline-block; }
 #c-zone { font-family: var(--titre); margin-top: 4px; color: var(--texte-doux); }
 .attaque-heros { animation: fente-d .45s ease-out; }
@@ -274,8 +277,10 @@ h3 { color: var(--or); }
 @media (max-width: 860px) {
   .vestiaire { grid-template-columns: 1fr; }
   .options { grid-template-columns: 1fr; }
-  .arene { padding: 8px; height: 240px; }
-  .heros canvas { width: 112px; height: 140px; } .monstre canvas { width: 140px; height: 140px; }
+  .arene { padding: 8px; }
+  .vue-dos .combattant { width: 32%; padding: 4px 8px 6px; font-size: .85rem; }
+  .vue-dos .combattant.monstre { min-width: 32%; max-width: 36%; right: 8px; top: 8px; }
+  .vue-dos .combattant.heros { bottom: 8px; }
 }
 
 /* ---- carte du monde (grille 4 × 4) */

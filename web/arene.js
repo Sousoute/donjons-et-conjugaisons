@@ -2,14 +2,15 @@
    Décor selon la carte, entrée en scène, attaque avec élan, impact (gel, flash blanc, recul,
    écrasement, étincelles, débris), mort du monstre en éclats de pixels, chute du héros, soins.
    Les animations restent courtes (moins d'une seconde) : elles ne retardent jamais la correction.
-   Combat de boss : vue « par-dessus l'épaule » ; le héros, de dos, en bas à gauche ; le boss, plus grand, en face.
+   Vue « par-dessus l'épaule » : le héros, de dos, en bas à gauche ; l'adversaire en face, à droite, sur son socle
+   (un boss est bien plus grand qu'un monstre de donjon). Les barres de vie sont des cartouches HTML (style.css, .vue-dos).
    Raid : vue « escouade » ; le héros au centre, de dos, entouré des camarades qui chargent en même temps que lui,
    face au boss collectif, plus grand encore. */
 "use strict";
 
 const Arene = (function () {
   let cv = null, ctx = null, actif = false, raf = 0, dernier = 0, tA = 0, gel = 0, vitesse = 1, ralentiJusqua = 0;
-  let fond = null, infoFond = null, meteo = null, zone = null, boss = false, vueBoss = false, typeMonstre = "slime";
+  let fond = null, infoFond = null, meteo = null, zone = null, boss = false, typeMonstre = "slime";
   let reduit = false, vueRaid = false, palettesA = null;
   let H = null, Mo = null;            // héros et monstre
   let allies = [];                    // raid : camarades en train de charger { pseudo, img, x, y, ech, dy, ph }
@@ -31,24 +32,25 @@ const Arene = (function () {
   }
   function apres(s, fn) { tweens.push({ obj: {}, de: null, vers: {}, t0: tA + s, duree: 0, ease: E.lin, fin: fn }); }
   const r = Math.random;
+  // héros à contre-jour : teinte appliquée une fois pour toutes (un filtre à chaque image coûte cher sur un vieux PC)
+  function assombrir(src) {
+    const c = document.createElement("canvas"); c.width = src.width; c.height = src.height;
+    const x = c.getContext("2d"); x.filter = "brightness(.88) contrast(1.05)"; x.drawImage(src, 0, 0); return c;
+  }
   function silhouette(src, coul) {
     const c = document.createElement("canvas"); c.width = src.width; c.height = src.height;
     const x = c.getContext("2d"); x.drawImage(src, 0, 0); x.globalCompositeOperation = "source-in"; x.fillStyle = coul; x.fillRect(0, 0, c.width, c.height);
     return c;
   }
-  function posDe(id) {
-    const a = cv.getBoundingClientRect(), b = document.getElementById(id).getBoundingClientRect();
-    return { x: b.left - a.left + b.width / 2, y: b.top - a.top + b.height, w: b.width, h: b.height };
-  }
-
   /* ------------------------------------------------------------------ mise en place */
   function dimensionner() {
     const a = cv.parentElement.getBoundingClientRect();
     const w = Math.max(200, Math.round(a.width)), h = Math.max(150, Math.round(a.height));
+    let neuf = false;
     if (cv.width !== w || cv.height !== h || !fond) {
-      cv.width = w; cv.height = h;
+      cv.width = w; cv.height = h; neuf = true;
       fond = document.createElement("canvas"); fond.width = w; fond.height = h;
-      infoFond = Decor.peindreArene(fond, (zone && zone.biome) || "village", boss, { fuite: vueRaid ? 0.5 : vueBoss ? 0.57 : 0.5 });
+      infoFond = Decor.peindreArene(fond, (zone && zone.biome) || "village", boss, { fuite: vueRaid ? 0.5 : 0.57 });
     }
     if (vueRaid) {
       if (H) { H.ech = Math.max(3, Math.floor(h * 0.46 / 40)); H.bx = Math.round(w * 0.5); H.by = Math.round(h + H.ech * 40 * 0.1); }
@@ -57,13 +59,26 @@ const Arene = (function () {
       placerAllies();
       return;
     }
-    if (vueBoss) {
-      if (H) { H.ech = Math.max(3, Math.floor(h * 0.72 / 40)); H.bx = Math.round(w * 0.22); H.by = Math.round(h + H.ech * 40 * 0.14); }
-      if (Mo) { Mo.taille = Math.max(96, Math.floor(Math.min(h * 0.68, w * 0.42) / 32) * 32); Mo.bx = Math.round(w * 0.57); Mo.by = Math.round(infoFond.sol + (h - infoFond.sol) * 0.6); }
-      return;
+    if (!H || !Mo) return;
+    H.ech = Math.max(3, Math.floor(h * 0.72 / 40)); H.bx = Math.round(w * 0.22); H.by = Math.round(h + H.ech * 40 * 0.14);
+    const sol = infoFond.sol;
+    Mo.taille = Math.max(96, Math.floor((boss ? Math.min(h * 0.68, w * 0.42) : Math.min(h * 0.46, w * 0.3)) / 32) * 32);
+    Mo.bx = Math.round(w * (boss ? 0.57 : 0.66)); Mo.by = Math.round(sol + (h - sol) * (boss ? 0.6 : 0.5));
+    // le cartouche du héros se place juste à droite de lui, quelle que soit la taille de l'arène
+    cv.parentElement.style.setProperty("--x-cartouche", Math.round(H.bx + H.ech * 16) + "px");
+    if (neuf) {   // les socles ne bougent pas : on les peint une seule fois, dans le décor
+      const c = fond.getContext("2d");
+      socle(c, Mo.bx, Mo.by - 2, Mo.taille * (boss ? 0.6 : 0.72), Mo.taille * (boss ? 0.12 : 0.15));
+      socle(c, H.bx, h - 2, H.ech * 24, H.ech * 5);
     }
-    if (H) { const p = posDe("c-heros"); H.bx = p.x; H.by = p.y; H.ech = Math.max(2, Math.floor(Math.min(p.w / 32, p.h / 40))); }
-    if (Mo) { const p = posDe("c-monstre"); Mo.bx = p.x; Mo.by = p.y; Mo.taille = Math.max(64, Math.floor(Math.min(p.w, p.h) / 32) * 32); }
+  }
+  // disque de terre, à la couleur du sol de la carte
+  function socle(c, x, y, rx, ry) {
+    const disque = (dy, k, coul) => { c.fillStyle = coul; c.beginPath(); c.ellipse(x, y + dy, rx * k, ry * k, 0, 0, Math.PI * 2); c.fill(); };
+    const terre = infoFond.poussiere || "#a09080";
+    disque(ry * 0.3, 1.03, "rgba(0,0,0,.5)");
+    c.save(); c.globalAlpha = 0.5; disque(0, 1, terre); c.restore();
+    disque(ry * 0.05, 0.93, "rgba(20,14,10,.45)");
   }
   // raid : places des camarades, de part et d'autre du héros, un peu en retrait (donc un peu plus petits)
   const PLACES = [[-0.2, 0.05], [0.2, 0.05], [-0.36, 0.1], [0.36, 0.1]];
@@ -109,6 +124,12 @@ const Arene = (function () {
       ctx.globalAlpha = a.alpha; etiquette(a.pseudo, a.x, a.y + a.dy - h - 8, false); ctx.globalAlpha = 1;
     }
   }
+  // part de vide sous les pieds d'un dessin (0 à 1) : sert à poser le monstre sur son socle
+  function videDessous(src) {
+    const w = src.width, h = src.height, d = src.getContext("2d").getImageData(0, 0, w, h).data;
+    for (let i = w * h - 1; i >= 0; i--) if (d[i * 4 + 3] > 127) return (h - 1 - Math.floor(i / w)) / h;
+    return 0;
+  }
   function etiquette(txt, x, y, moi) {
     ctx.font = "bold 14px 'DejaVu Sans', sans-serif"; ctx.textAlign = "center";
     const l = ctx.measureText(txt).width + 14;
@@ -118,30 +139,27 @@ const Arene = (function () {
 
   // haut du corps du héros (point d'ancrage des soins, auras, chiffres)
   function torse() {
-    const hh = (H.ech || 5) * 40;
-    return vueBoss ? { x: H.bx + H.dx, y: H.by + H.dy - hh * 0.6 } : { x: H.bx + H.dx, y: H.by + H.dy - 20 };
+    return { x: H.bx + H.dx, y: H.by + H.dy - H.ech * 40 * 0.6 };
   }
 
   function demarrer(z, biome, avatar, palettes) {
     cv = document.getElementById("arene-cv"); ctx = cv.getContext("2d");
-    zone = Object.assign({}, z, { biome }); vueRaid = z.type === "raid"; boss = vueRaid || z.type === "boss" || z.type === "boss_lecon"; vueBoss = boss;
+    zone = Object.assign({}, z, { biome }); vueRaid = z.type === "raid"; boss = vueRaid || z.type === "boss" || z.type === "boss_lecon";
     palettesA = palettes; allies = [];
     typeMonstre = z.image ? "image" : z.monstre.type;
     tweens = []; parts = []; textes = []; effets = []; secousse = 0; flashEcran = null; voileRouge = 0; gel = 0; vitesse = 1; tA = 0;
     fond = null;
-    const vue = vueBoss ? { vue: "dos" } : { vue: "profil", garde: true };
-    const poses = [0, 1, 2, 3, 4].map(pas => { const c = document.createElement("canvas"); Sprites.dessinerAvatar(avatar, palettes, Object.assign({ pas }, vue)).peindre(c, 1); return c; });
-    H = { poses, rouges: [], dx: vueBoss ? 0 : -260, dy: 0, sx: 1, sy: 1, rot: 0, alpha: 1, flash: 0, rouge: 0, gris: 0, marche: true, aura: null, fantomes: [] };
+    const poses = [0, 1, 2, 3, 4].map(pas => { const c = document.createElement("canvas"); Sprites.dessinerAvatar(avatar, palettes, { vue: "dos", pas }).peindre(c, 1); return assombrir(c); });
+    H = { poses, rouges: [], dx: 0, dy: 0, sx: 1, sy: 1, rot: 0, alpha: 1, flash: 0, rouge: 0, gris: 0, marche: true, aura: null, fantomes: [] };
     const spr = document.createElement("canvas");
-    const majSilhouettes = () => { Mo.blanc = silhouette(spr, "#ffffff"); Mo.rougeC = silhouette(spr, "#ff2a1a"); };
+    const majSilhouettes = () => { Mo.blanc = silhouette(spr, "#ffffff"); Mo.rougeC = silhouette(spr, "#ff2a1a"); Mo.vide = videDessous(spr); };
     Sprites.peindreMonstreZone(spr, z, vueRaid && z.image ? 16 : 6, null, () => { if (Mo && Mo.spr === spr) majSilhouettes(); });
     Mo = { spr, dx: 0, dy: 0, sx: 1, sy: 1, rot: 0, alpha: 0, flash: 0, rouge: 0, mort: false, pvRatio: 1, couleur: z.monstre.couleur };
     majSilhouettes();
     dimensionner();
     meteo = reduit ? null : Decor.creerMeteo(infoFond.meteo, 0.6);
     // entrée en scène
-    if (vueBoss) { H.dy = H.ech * 40 * 0.7; tween(H, { dy: 0 }, 0.6, "sortie", 0, () => { H.marche = false; }); }
-    else tween(H, { dx: 0 }, 0.5, "sortie", 0, () => { H.marche = false; });
+    H.dy = H.ech * 40 * 0.7; tween(H, { dy: 0 }, 0.6, "sortie", 0, () => { H.marche = false; });
     if (boss) {
       Mo.dy = -cv.height; Mo.alpha = 1;
       tween(Mo, { dy: 0 }, 0.42, "entree", 0.25, () => {
@@ -183,8 +201,10 @@ const Arene = (function () {
   function secouer(a) { if (!reduit) secousse = Math.max(secousse, a); }
   function texte(txt, coul, cote, gros) {
     if (cote === "g") {
-      const p = torse(), haut = vueBoss ? (H.ech || 5) * 40 * 0.25 : (H.ech || 5) * 40 * 0.62 - 20;
-      textes.push({ txt, coul, x: p.x + (r() - 0.5) * 30, y: p.y - haut, age: 0, vie: 1.1, gros: gros || 1 });
+      // raid : au-dessus de la tête ; sinon le chiffre part du cartouche du héros, à côté de la barre qui bouge
+      const p = torse(), c = vueRaid ? null : document.querySelector("#arene .combattant.heros");
+      const x = c ? c.offsetLeft + c.offsetWidth / 2 : p.x, y = c ? c.offsetTop - 8 : p.y - H.ech * 40 * 0.25;
+      textes.push({ txt, coul, x: x + (r() - 0.5) * 30, y, age: 0, vie: 1.1, gros: gros || 1 });
     } else textes.push({ txt, coul, x: Mo.bx + (r() - 0.5) * 30, y: Mo.by - (Mo.taille || 192) * 0.62, age: 0, vie: 1.1, gros: gros || 1 });
   }
 
@@ -204,66 +224,37 @@ const Arene = (function () {
     if (fatal) apres(0.35, mortMonstre);
   }
   function attaqueHeros(degats, fatal) {
-    if (vueBoss) {   // le héros bondit vers le fond de l'arène, devient plus petit, frappe, revient
-      const hh = H.ech * 40, vx = (Mo.bx - H.bx) * 0.5, vy = -(H.by - hh * 0.3 - Mo.by) * 0.55;
-      tween(H, { dy: hh * 0.08, sx: 1.04, sy: 0.94 }, 0.1, "sortie");
-      apres(0.1, () => { H.marche = true; tween(H, { dx: vx, dy: vy, sx: 0.62, sy: 0.62 }, 0.14, "entree"); });
-      apres(0.24, () => { effets.push({ type: "arc", x: Mo.bx - 20, y: Mo.by - Mo.taille * 0.55, age: 0, vie: 0.2 }); impactMonstre(degats, fatal); });
-      apres(0.38, () => { tween(H, { dx: 0, dy: 0, sx: 1, sy: 1 }, 0.32, "sortie", 0, () => { H.marche = false; }); });
-      return;
-    }
-    const portee = Math.max(40, (Mo.bx - H.bx) - Mo.taille * 0.45 - 40);
-    tween(H, { dx: -16, sx: 0.9, sy: 1.08 }, 0.1, "sortie");                       // élan
-    apres(0.1, () => { H.marche = true; tween(H, { dx: portee, sx: 1.05, sy: 0.95 }, 0.13, "entree"); });
-    apres(0.23, () => { effets.push({ type: "arc", x: H.bx + H.dx + 30, y: H.by - 100, age: 0, vie: 0.2 }); impactMonstre(degats, fatal); });
-    apres(0.36, () => { tween(H, { dx: 0, sx: 1, sy: 1 }, 0.3, "sortie", 0, () => { H.marche = false; }); });
+    // le héros bondit vers le fond de l'arène, devient plus petit, frappe, revient
+    // (raid : il bondit droit devant ; sinon il atterrit au pied de l'adversaire, au-dessus de son propre cartouche)
+    const hh = H.ech * 40, k = vueRaid ? 0.62 : 0.5;
+    const vx = vueRaid ? 0 : Mo.bx - Mo.taille * 0.55 - H.bx, vy = vueRaid ? -(H.by - hh * 0.3 - Mo.by) * 0.55 : Mo.by + 4 - H.by;
+    tween(H, { dy: hh * 0.08, sx: 1.04, sy: 0.94 }, 0.1, "sortie");
+    apres(0.1, () => { H.marche = true; tween(H, { dx: vx, dy: vy, sx: k, sy: k }, 0.14, "entree"); });
+    apres(0.24, () => { effets.push({ type: "arc", x: Mo.bx - 20, y: Mo.by - Mo.taille * 0.55, age: 0, vie: 0.2 }); impactMonstre(degats, fatal); });
+    apres(0.38, () => { tween(H, { dx: 0, dy: 0, sx: 1, sy: 1 }, 0.32, "sortie", 0, () => { H.marche = false; }); });
   }
   function attaqueMonstre(degats, esquive, fatal) {
-    if (vueBoss) {   // le boss se ramasse puis fond vers le joueur (il grossit à l'écran)
-      Mo.rouge = 0; tween(Mo, { dy: -12, sx: 0.9, sy: 1.1, rouge: 0.55 }, 0.2, "sortie");
-      apres(0.2, () => tween(Mo, { dy: cv.height * 0.12, sx: 1.28, sy: 1.22 }, 0.12, "entree"));
-      apres(0.32, () => {
-        const p = torse();
-        if (esquive) {
-          tween(H, { dx: -cv.width * 0.1 }, 0.14, "sortie"); tween(H, { dx: 0 }, 0.35, "sortie", 0.36);
-          H.fantomes = [0.05, 0.1, 0.15].map(d => ({ retard: d }));
-          apres(0.55, () => { H.fantomes = []; });
-          texte("Esquive !", "#9fd3ff", "g", 1.2);
-        } else {
-          effets.push({ type: "griffes", x: p.x + 40, y: p.y, age: 0, vie: 0.4, grand: 2 });
-          H.flash = 1; tween(H, { flash: 0 }, 0.35, "entree");
-          H.dy = 30; tween(H, { dy: 0 }, 0.5, "elastique");
-          H.sx = 1.08; H.sy = 0.92; tween(H, { sx: 1, sy: 1 }, 0.45, "elastique");
-          etincelles(p.x, p.y, 12, "#ff6b5b");
-          secouer(fatal ? 16 : 12); voileRouge = reduit ? 0.3 : 0.65;
-          texte("−" + degats, "#ff6b5b", "g", Math.min(1.8, 1 + degats / 30));
-          if (fatal) apres(0.3, chuteHeros);
-        }
-        tween(Mo, { dy: 0, sx: 1, sy: 1, rouge: 0 }, 0.4, "sortie", 0.05);
-      });
-      return;
-    }
-    const portee = -Math.max(40, (Mo.bx - H.bx) - 120);
-    Mo.rouge = 0; tween(Mo, { dx: 22, sx: 0.88, sy: 1.12, rouge: 0.55 }, 0.2, "sortie");   // il prend son élan
-    apres(0.2, () => tween(Mo, { dx: portee, sx: 1.1, sy: 0.92 }, 0.12, "entree"));
+    // le boss se ramasse puis fond vers le joueur (il grossit à l'écran)
+    Mo.rouge = 0; tween(Mo, { dy: -12, sx: 0.9, sy: 1.1, rouge: 0.55 }, 0.2, "sortie");
+    apres(0.2, () => tween(Mo, { dy: cv.height * 0.12, sx: 1.28, sy: 1.22 }, 0.12, "entree"));
     apres(0.32, () => {
+      const p = torse();
       if (esquive) {
-        tween(H, { dx: -70, dy: -40 }, 0.16, "sortie"); tween(H, { dy: 0 }, 0.18, "entree", 0.16); tween(H, { dx: 0 }, 0.35, "sortie", 0.36);
+        tween(H, { dx: -cv.width * 0.1 }, 0.14, "sortie"); tween(H, { dx: 0 }, 0.35, "sortie", 0.36);
         H.fantomes = [0.05, 0.1, 0.15].map(d => ({ retard: d }));
         apres(0.55, () => { H.fantomes = []; });
         texte("Esquive !", "#9fd3ff", "g", 1.2);
       } else {
-        const x = H.bx, y = H.by - 110;
-        effets.push({ type: "griffes", x, y, age: 0, vie: 0.4 });
+        effets.push({ type: "griffes", x: p.x + 40, y: p.y, age: 0, vie: 0.4, grand: 2 });
         H.flash = 1; tween(H, { flash: 0 }, 0.35, "entree");
-        H.dx = -36; tween(H, { dx: 0 }, 0.5, "elastique");
-        H.sx = 0.85; H.sy = 1.12; tween(H, { sx: 1, sy: 1 }, 0.45, "elastique");
-        etincelles(x, y, 10, "#ff6b5b");
-        secouer(fatal ? 14 : 10); voileRouge = reduit ? 0.25 : 0.55;
+        H.dy = 30; tween(H, { dy: 0 }, 0.5, "elastique");
+        H.sx = 1.08; H.sy = 0.92; tween(H, { sx: 1, sy: 1 }, 0.45, "elastique");
+        etincelles(p.x, p.y, 12, "#ff6b5b");
+        secouer(fatal ? 16 : 12); voileRouge = reduit ? 0.3 : 0.65;
         texte("−" + degats, "#ff6b5b", "g", Math.min(1.8, 1 + degats / 30));
         if (fatal) apres(0.3, chuteHeros);
       }
-      tween(Mo, { dx: 0, sx: 1, sy: 1, rouge: 0 }, 0.35, "sortie", 0.05);
+      tween(Mo, { dy: 0, sx: 1, sy: 1, rouge: 0 }, 0.4, "sortie", 0.05);
     });
   }
   function mortMonstre() {
@@ -294,10 +285,7 @@ const Arene = (function () {
     fumee(cx, cy, 12, "#8a8090");
   }
   function chuteHeros() {
-    if (vueBoss) { tween(H, { dy: H.ech * 40 * 0.45, gris: 1 }, 0.7, "entree"); tween(H, { alpha: 0.6 }, 0.8, "lin", 0.4); return; }
-    tween(H, { rot: -Math.PI / 2, dy: -10, gris: 1 }, 0.5, "rebond");
-    tween(H, { alpha: 0.55 }, 0.8, "lin", 0.4);
-    poussiere(H.bx, H.by, 10, infoFond && infoFond.poussiere);
+    tween(H, { dy: H.ech * 40 * 0.45, gris: 1 }, 0.7, "entree"); tween(H, { alpha: 0.6 }, 0.8, "lin", 0.4);
   }
   function soin(n) { const p = torse(); etoiles(p.x, p.y, 18, "#5be38d"); texte("+" + n, "#5be38d", "g", 1.1); H.sx = 1.08; H.sy = 1.08; tween(H, { sx: 1, sy: 1 }, 0.4, "elastique"); }
   function magie() { const p = torse(); etoiles(Mo.bx, Mo.by - 40, 16, "#8ab4ff"); etoiles(p.x, p.y, 10, "#8ab4ff"); }
@@ -338,8 +326,6 @@ const Arene = (function () {
     const w = img.width * e, h = img.height * e;
     const resp = H.marche ? 0 : Math.sin(H.ph * 4.5) * 0.015;
     const x = H.bx + H.dx, y = H.by + H.dy;
-    // ombre
-    if (!vueBoss) { ctx.fillStyle = "rgba(0,0,0,.45)"; ctx.beginPath(); ctx.ellipse(H.bx + H.dx, H.by - 2, w * 0.3 * Math.max(0.3, 1 + H.dy / 120), 7, 0, 0, Math.PI * 2); ctx.fill(); }
     if (H.aura) {
       const g = ctx.createRadialGradient(x, y - h * 0.45, 4, x, y - h * 0.45, h * 0.6);
       g.addColorStop(0, H.aura + "55"); g.addColorStop(1, H.aura + "00");
@@ -349,8 +335,7 @@ const Arene = (function () {
     const peindre = (dx, a) => {
       ctx.save(); ctx.translate(x + dx, y); ctx.rotate(H.rot); ctx.scale(H.sx * (1 - resp), H.sy * (1 + resp));
       ctx.globalAlpha = H.alpha * a;
-      if (H.gris > 0) ctx.filter = "grayscale(" + H.gris + ") brightness(" + (1 - H.gris * 0.3) * (vueBoss ? 0.88 : 1) + ")";
-      else if (vueBoss) ctx.filter = "brightness(.88) contrast(1.05)";
+      if (H.gris > 0) ctx.filter = "grayscale(" + H.gris + ") brightness(" + (1 - H.gris * 0.3) + ")";
       ctx.drawImage(img, -w / 2, -h, w, h);
       ctx.filter = "none";
       if (H.flash > 0) { ctx.globalAlpha = H.flash * 0.85; ctx.drawImage(H.rouges[ip] || (H.rouges[ip] = silhouette(img, "#ff3020")), -w / 2, -h, w, h); }
@@ -373,9 +358,9 @@ const Arene = (function () {
       case "dragon": isy = Math.sin(ph * 1.8) * 0.035; isx = -isy * 0.6; idy = Math.sin(ph * 1.8) * 2; break;
       default: isy = Math.sin(ph * 2.4) * 0.035 * lent; isx = -isy * 0.7;
     }
-    const T = Mo.taille, x = Mo.bx + Mo.dx + idx, y = Mo.by + Mo.dy + idy;
-    // ombre au sol (plus petite quand il flotte)
+    // ombre au sol (plus petite quand il flotte) ; ceux qui ne volent pas ont les pieds au sol
     const vol = typeMonstre === "chauvesouris" || typeMonstre === "spectre" || typeMonstre === "livre";
+    const T = Mo.taille, x = Mo.bx + Mo.dx + idx, y = Mo.by + Mo.dy + idy + (vol ? 0 : Mo.vide * T);
     ctx.fillStyle = "rgba(0,0,0,.45)"; ctx.beginPath();
     ctx.ellipse(Mo.bx + Mo.dx, Mo.by - 2, T * (vol ? 0.24 : 0.36) * Math.max(0.05, Math.min(1, 1 + Mo.dy / 400)), 9, 0, 0, Math.PI * 2); ctx.fill();
     if (boss) {   // aura menaçante
@@ -384,7 +369,7 @@ const Arene = (function () {
       ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = g; ctx.fillRect(x - T, y - T * 1.4, 2 * T, 1.6 * T); ctx.globalCompositeOperation = "source-over";
       if (!reduit && r() < 0.25) ajouter({ type: "lueur", x: x + (r() - 0.5) * T * 0.8, y: y - r() * 20, vx: 0, vy: -40 - r() * 50, vie: 0.8, coul: "#ff5a1a", add: true, taille: 3 });
     }
-    ctx.save(); ctx.translate(x, y); ctx.rotate(Mo.rot + irot); ctx.scale(Mo.sx * (1 + isx) * (vueBoss && typeMonstre !== "image" ? -1 : 1), Mo.sy * (1 + isy));
+    ctx.save(); ctx.translate(x, y); ctx.rotate(Mo.rot + irot); ctx.scale(Mo.sx * (1 + isx) * (typeMonstre !== "image" ? -1 : 1), Mo.sy * (1 + isy));
     ctx.globalAlpha = Mo.alpha * ialpha;
     ctx.imageSmoothingEnabled = Mo.spr.width > 200;
     ctx.filter = "brightness(.86) saturate(.85) contrast(1.12)";

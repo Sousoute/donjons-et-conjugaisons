@@ -953,7 +953,7 @@ function sectionNom(box, z) {
   box.append(el("div", { class: "ct-deux" },
     el("div", {},
       champ("Nom du lieu", "Écrit à l'entrée du lieu sur la carte, dans la liste des donjons et en petit pendant le combat.", () => z.nom, v => z.nom = v, 60),
-      champ(boss ? "Nom du boss" : "Nom du monstre", "Écrit en grand au-dessus du " + (boss ? "boss" : "monstre") + " pendant le combat.", () => z.monstre.nom, v => z.monstre.nom = v, 40),
+      champ(boss ? "Nom du boss" : "Nom du monstre", "Écrit au-dessus de sa barre de vie pendant le combat.", () => z.monstre.nom, v => z.monstre.nom = v, 40),
       champ("Phrase de présentation (facultative)", "Affichée sous le nom du lieu dans la liste des lieux et avant le combat.", () => z.description || "", v => z.description = v, 160)),
     el("div", { class: "ct-apercu" }, el("small", {}, "Aperçu pendant le combat"), apNom, apercuCv, apLieu)));
   majApercu();

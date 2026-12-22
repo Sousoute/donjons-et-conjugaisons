@@ -1115,13 +1115,11 @@ async function lancerCombat(z) {
 function installerCombat(z, c) {
   C = c; zoneC = z;
   const h = ETAT.eleve.heros;
-  peindre($("#c-heros"), Sprites.dessinerAvatar(h.avatar, ETAT.palettes), 5);
-  Sprites.peindreMonstreZone($("#c-monstre"), z, 6);
-  $("#c-nom-heros").textContent = h.nom + "  N." + ETAT.eleve.niveau;
-  $("#c-nom-monstre").textContent = z.monstre.nom + (z.niveau ? "  N." + z.niveau : "");
+  $("#c-nom-heros").textContent = h.nom; $("#c-niv-heros").textContent = "N." + ETAT.eleve.niveau;
+  $("#c-nom-monstre").textContent = $("#c-nom-monstre").title = z.monstre.nom; $("#c-niv-monstre").textContent = z.niveau ? "N." + z.niveau : "";
   $("#c-zone").textContent = z.nom;
   const arene = $("#arene");
-  arene.className = "arene " + (z.type === "raid" ? "boss-fond vue-boss vue-raid" : z.type === "boss" || z.type === "boss_lecon" ? "boss-fond vue-boss" : z.type === "gardien" ? "" : "donjon-sombre");
+  arene.className = "arene " + (z.type === "raid" ? "boss-fond vue-raid" : z.type === "boss" || z.type === "boss_lecon" ? "vue-dos boss-fond" : z.type === "gardien" ? "vue-dos" : "vue-dos donjon-sombre");
   $("#fil-raid").classList.add("cache");
   montrer("combat");
   const carte = ETAT.cartes.find(c => c.id === (z.carte || "village"));
