@@ -671,7 +671,7 @@ document.addEventListener("click", e => {
 
 /* Entrée en combat : pas de fenêtre de confirmation. Fondu au noir ; la musique du combat monte pendant le fondu ;
    le nom du monstre (et, pour un boss, l'avertissement d'évaluation) s'affiche sur le noir. Les règles restent visibles
-   pendant le combat (ligne des enjeux). */
+   pendant le combat (sur les boutons « sûr » et « j'hésite »). */
 function refusCombat(z) {
   const s = z.statut || {}, estBoss = z.type === "boss" || z.type === "boss_lecon";
   if (s.scellee) return "🔒 Cette carte est scellée par ton professeur.";
@@ -1154,10 +1154,12 @@ function rendreQuestion() {
   selection = q.type === "trouver" ? new Set() : null;
   enAttente = false;
   $("#retour").classList.add("cache");
-  $("#q-certitude").classList.remove("cache");
+  $("#barre-combat").classList.remove("corrige");
   $("#tag-rappel").classList.toggle("cache", !q.rappel);
   const consigne = $("#q-consigne"), phrase = $("#q-phrase"), choix = $("#q-choix"), saisie = $("#q-saisie");
-  phrase.innerHTML = ""; choix.innerHTML = ""; saisie.classList.add("cache");
+  phrase.innerHTML = ""; choix.innerHTML = ""; choix.className = "choix"; saisie.classList.add("cache");
+  // « trouver » : les mots de la phrase SONT les réponses, elle passe donc dans le cartouche
+  $(q.type === "trouver" ? "#q-reponses" : "#q-texte").append(phrase);
   if (q.type === "classe") {
     consigne.textContent = "Quelle est la classe grammaticale du mot surligné ?";
     rendrePhrase(q, false);
@@ -1184,8 +1186,8 @@ function rendreQuestion() {
   clearInterval(minuteur);
   const tic = () => {
     $("#btn-sur").dataset.attente = reste > 0 ? "1" : "";
-    $("#btn-sur").textContent = reste > 0 ? "Lis bien… " + reste : "⚔ Je suis sûr(e)";
-    $("#btn-hesite").textContent = reste > 0 ? "…" : "🛡 J'hésite";
+    $("#lib-sur").textContent = reste > 0 ? "Lis bien… " + reste : "⚔ Je suis sûr(e)";
+    $("#lib-hesite").textContent = reste > 0 ? "…" : "🛡 J'hésite";
     majBoutons();
     if (reste <= 0) clearInterval(minuteur);
     reste--;
@@ -1197,11 +1199,13 @@ function rendreQuestion() {
 function majEnjeux() {
   const p = ETAT.punition;
   const raid_ = zoneC && zoneC.type === "raid";
-  let t = "Sûr(e) : " + (raid_ ? 5 : p.degats_bonne_sur) + " dégâts si juste, −" + p.degats_erreur_sur + " PV si faux · " +
-    "J'hésite : " + (raid_ ? 3 : p.degats_bonne_hesitant) + " dégâts si juste, −" + p.degats_erreur + " PV si faux.";
-  if (C.cri) t += " CRI DE GUERRE actif : dégâts doublés !";
-  if (C.esquive) t += " ESQUIVE prête : ta prochaine erreur ne te coûtera rien.";
-  $("#enjeux").textContent = t;
+  const enjeu = (id, nom, dg, pv) => {
+    if (C.cri) dg *= 2;
+    $("#enjeu-" + id).textContent = "✔ " + dg + " dégâts  ✘ " + (C.esquive ? "esquive" : "−" + pv + " PV");
+    $("#btn-" + id).title = nom + " : " + dg + " dégâts si c'est juste, " + (C.esquive ? "aucun PV perdu (esquive prête)" : "−" + pv + " PV") + " si c'est faux";
+  };
+  enjeu("sur", "Je suis sûr(e)", raid_ ? 5 : p.degats_bonne_sur, p.degats_erreur_sur);
+  enjeu("hesite", "J'hésite", raid_ ? 3 : p.degats_bonne_hesitant, p.degats_erreur);
 }
 
 function rendrePhrase(q, cliquable) {
@@ -1225,7 +1229,9 @@ function rendrePhrase(q, cliquable) {
 }
 
 function rendreChoix(liste) {
-  const box = $("#q-choix");
+  const box = $("#q-choix"), long = Math.max(...liste.map(c => c.length));
+  // deux colonnes, comme une liste d'attaques ; une seule si une réponse est trop longue pour une demi-largeur
+  box.classList.add(long > 44 ? "une-colonne" : "deux-colonnes"); box.classList.toggle("serre", liste.length > 4 || long > 44);
   liste.forEach(c => {
     const b = el("button", { onclick: () => {
       if (enAttente) return;
@@ -1263,7 +1269,7 @@ async function repondre(certitude) {
 function afficherRetour(r) {
   const q = C.question;
   clearInterval(minuteur);
-  $("#q-certitude").classList.add("cache");
+  $("#barre-combat").classList.add("corrige");
   $("#q-input").disabled = true;
   // marquage visuel
   if (q.type === "classe" || q.type === "qcm") {

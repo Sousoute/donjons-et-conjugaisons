@@ -109,27 +109,33 @@
       </div>
       <div id="degats-flottants"></div>
     </div>
-    <div class="zone-question panneau">
-      <div id="q-consigne" class="consigne"></div>
-      <div id="q-phrase" class="phrase"></div>
-      <div id="q-choix" class="choix"></div>
-      <div id="q-saisie" class="cache"><input id="q-input" autocomplete="off" spellcheck="false" placeholder="Écris ta réponse ici"></div>
+    <!-- barre du bas : la question à gauche, le cartouche des réponses à droite, les commandes dessous -->
+    <div id="barre-combat" class="barre-combat">
+      <div id="q-texte" class="boite-texte">
+        <div id="q-consigne" class="consigne"></div>
+        <div id="q-phrase" class="phrase"></div>
+      </div>
+      <div id="q-reponses" class="zone-question">
+        <div id="q-choix" class="choix"></div>
+        <div id="q-saisie" class="cache"><input id="q-input" autocomplete="off" spellcheck="false" placeholder="Écris ta réponse ici"></div>
+      </div>
+      <div class="actions-combat">
+        <button id="btn-competence" class="btn"></button>
+        <button id="btn-potion" class="btn"></button>
+        <button id="btn-fuir" class="btn danger">Fuir (= défaite)</button>
+      </div>
       <div id="q-certitude" class="certitude">
-        <button id="btn-sur" class="btn principal" disabled>⚔ Je suis sûr(e)</button>
-        <button id="btn-hesite" class="btn secondaire" disabled>🛡 J'hésite</button>
-        <div id="enjeux" class="enjeux"></div>
+        <button id="btn-sur" class="btn principal" disabled><span id="lib-sur"></span><small id="enjeu-sur"></small></button>
+        <button id="btn-hesite" class="btn secondaire" disabled><span id="lib-hesite"></span><small id="enjeu-hesite"></small></button>
       </div>
       <div id="retour" class="retour cache">
-        <h3 id="retour-titre"></h3>
-        <p id="retour-solution"></p>
-        <p id="retour-expl" class="explication"></p>
+        <div>
+          <h3 id="retour-titre"></h3>
+          <p id="retour-solution"></p>
+          <p id="retour-expl" class="explication"></p>
+        </div>
         <button id="btn-continuer" class="btn principal">Continuer</button>
       </div>
-    </div>
-    <div class="actions-combat">
-      <button id="btn-competence" class="btn"></button>
-      <button id="btn-potion" class="btn"></button>
-      <button id="btn-fuir" class="btn danger">Fuir (= défaite)</button>
     </div>
   </section>
 
