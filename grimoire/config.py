@@ -13,7 +13,7 @@ NOMS_SONS = ("menu", "clic", "victoire", "defaite", "monde", "combat", "boss", "
 TAILLE_MAX_SON = 20 * 1024 * 1024
 MEDIAS = os.path.join(DONNEES, "medias")          # images et musiques propres à une zone
 TAILLE_MAX_IMAGE = 5 * 1024 * 1024
-VERSION_JEU = os.environ.get("GRIMOIRE_VERSION") or "2.24.1"
+VERSION_JEU = os.environ.get("GRIMOIRE_VERSION") or "2.25.0"
 
 F_CONTENU = os.path.join(DONNEES, "contenu.json")
 F_ELEVES = os.path.join(DONNEES, "eleves.json")
@@ -23,6 +23,9 @@ F_JOURNAL = os.path.join(DONNEES, "journal.jsonl")
 VERROU = threading.RLock()
 
 F_VILLAGE = os.path.join(DONNEES, "village.json")
+
+F_SIGNALEMENTS = os.path.join(DONNEES, "signalements.json")
+SAUVEGARDES = os.path.join(DONNEES, "sauvegardes")
 
 F_VOIX = os.path.join(DONNEES, "voix.json")
 TAILLE_MAX_VOIX = 5 * 1024 * 1024
@@ -50,12 +53,17 @@ CONFIG_DEFAUT = {
     "progression_lineaire": True,
     # les postes élèves récupèrent la nouvelle version de l'application sur ce poste (voir maj_postes.py)
     "maj_postes": True,
+    # révision du jour (voir revision.py) : questions à échéance de tous les points ; les donjons attendent qu'elle soit faite
+    "revision": {"actif": True, "nb": 8, "obligatoire": True},
+    # boss : « seuil » bonnes réponses sur « questions » ; « aides » = potions et compétences de classe autorisées
+    "boss": {"questions": 20, "seuil": 16, "aides": False},
     "recompenses": {
         # XP « de base » des monstres (voir progression.py) : le gain réel dépend aussi du niveau du monstre
         # et de l'écart avec le niveau du héros. Chaque bonne réponse rapporte un dixième du gain d'une victoire.
         "base_donjon": 40, "or_donjon": 20,
         "base_gardien": 80, "or_gardien": 30,
         "base_boss": 120, "or_boss": 100,
+        "or_revision": 15,          # une fois par jour, quand la révision du jour est terminée
         "pct_rejouer": 33,          # gain d'une zone déjà vaincue, en % du gain de la première victoire
     },
     "boutique": {"coffres_actifs": True, "prix_petit": 50, "prix_gros": 100},
@@ -64,5 +72,5 @@ CONFIG_DEFAUT = {
 # Fiche d'un élève neuf (sans identifiant ni pseudo). Sert aussi à compléter les fiches créées par
 # une version plus ancienne du jeu, à qui il manquerait un champ apparu depuis.
 ELEVE_VIDE = {"heros": None, "xp": 0, "or": 0, "potions": 0, "achats": [], "zones": {}, "leitner": {}, "notions": {},
-              "serie_defaites": 0, "village": [], "bonus_tentatives": {}, "migrations": ["familiers_218", "verrou_219"], "cartes_debloquees": [],
+              "serie_defaites": 0, "village": [], "bonus_tentatives": {}, "migrations": ["familiers_218", "verrou_219"], "cartes_debloquees": [], "revision": {},
               "stats": {"rep": 0, "ok": 0, "sur": 0, "sur_faux": 0, "hes": 0, "hes_ok": 0}}

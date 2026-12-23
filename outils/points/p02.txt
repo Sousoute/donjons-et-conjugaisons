@@ -86,20 +86,20 @@ qcm | Dans « Le dragon est devenu un ami », quelle est la fonction de « un am
 qcm | Dans « Hier, nous sommes allés au château », quelle est la fonction de « Hier » ? | complément circonstanciel de temps | complément circonstanciel de lieu ; sujet ; COD | « Hier » répond à « quand ? ».
 qcm | Dans « Le chat dort sous la table », quelle est la fonction de « sous la table » ? | complément circonstanciel de lieu | COI ; complément circonstanciel de manière ; COD | Il dort où ? Sous la table.
 qcm | Dans « Le chevalier combat avec courage », quelle est la fonction de « avec courage » ? | complément circonstanciel de manière | COI ; complément circonstanciel de temps ; COD | Il combat comment ? Avec courage.
-trouver | Clique sur le complément circonstanciel de lieu. | Les pirates ont caché le trésor {sur} {l'île}. | Où ? Sur l'île.
-trouver | Clique sur le complément circonstanciel de temps. | {Chaque} {soir}, la reine lit un roman. | Quand ? Chaque soir.
+trouver | Clique sur le complément circonstanciel de lieu. | Les pirates ont caché le trésor {sur} {l'île}. | Où ont-ils caché le trésor ? Sur l'île : c'est un complément de lieu.
+trouver | Clique sur le complément circonstanciel de temps. | {Chaque} {soir}, la reine lit un roman. | Quand lit-elle ? Chaque soir : c'est un complément de temps.
 qcm | Que peut-on souvent faire avec un complément circonstanciel ? | Le déplacer ou le supprimer | Rien : il est obligatoire ; Le mettre au pluriel | Le chat dort sous la table → Sous la table, le chat dort → Le chat dort. On ne peut pas faire cela avec un COD.
 qcm | Dans « Le lion rugit violemment », quelle est la fonction de « violemment » ? | complément circonstanciel de manière | COD ; attribut du sujet | Il rugit comment ? Violemment. Un adverbe peut être complément circonstanciel.
 qcm | Dans « En été, les oiseaux chantent dans les arbres », combien y a-t-il de compléments circonstanciels ? | 2 | 1 ; 3 ; 0 | « En été » (temps) et « dans les arbres » (lieu).
 trouver | Clique sur le complément circonstanciel de manière. | Le voleur entre {sans} {bruit} dans la maison. | Il entre comment ? Sans bruit. « dans la maison » est un complément de lieu.
-qcm | Dans « Pendant la nuit, le hibou chasse », quelle est la fonction de « Pendant la nuit » ? | complément circonstanciel de temps | complément circonstanciel de lieu ; sujet | Quand ? Pendant la nuit.
+qcm | Dans « Pendant la nuit, le hibou chasse », quelle est la fonction de « Pendant la nuit » ? | complément circonstanciel de temps | complément circonstanciel de lieu ; sujet | Quand chasse-t-il ? Pendant la nuit. On peut le déplacer ou le supprimer.
 qcm | Dans « Il mange à midi », quelle est la fonction de « à midi » ? | complément circonstanciel de temps | COI ; complément circonstanciel de lieu | « à midi » répond à « quand ? ». La préposition « à » ne suffit pas à faire un COI.
 qcm | Dans « Le prince a mangé une pomme dans le jardin », quelle est la fonction de « dans le jardin » ? | complément circonstanciel de lieu | COD ; COI | Où ? Dans le jardin. « une pomme » est le COD.
 qcm | Dans « Le soir, les loups hurlent », quelle est la fonction de « Le soir » ? | complément circonstanciel de temps | sujet ; COD | Quand hurlent-ils ? Le soir.
 trouver | Clique sur le complément circonstanciel de lieu. | Le dragon dort {dans} {sa} {caverne}. | Où dort-il ? Dans sa caverne.
 qcm | Dans « Il marche avec prudence », quelle est la fonction de « avec prudence » ? | complément circonstanciel de manière | COI ; COD | Comment marche-t-il ? Avec prudence.
 qcm | Quel complément peut-on déplacer ou supprimer ? | le complément circonstanciel | le sujet ; le COD | La phrase reste correcte sans lui.
-trouver | Clique sur le complément circonstanciel de temps. | {Hier}, nous avons visité le château. | Quand ? Hier.
+trouver | Clique sur le complément circonstanciel de temps. | {Hier}, nous avons visité le château. | Quand avons-nous visité le château ? Hier : c'est un complément de temps.
 qcm | Dans « Il est rentré à cause de la pluie », « à cause de la pluie » est un complément circonstanciel de… | cause | lieu ; temps | Pourquoi est-il rentré ? À cause de la pluie.
 qcm | Dans « En hiver, le lac gèle », combien y a-t-il de compléments circonstanciels ? | un | aucun ; deux | « En hiver » (temps) seulement.
 qcm | Dans « Il va à Paris », « à Paris » répond à la question… | Où ? | Quand ? ; À qui ? | Complément circonstanciel de lieu.
@@ -107,8 +107,8 @@ qcm | Dans « Il va à Paris », « à Paris » répond à la question… | Où 
 qcm | Dans « Le géant soulève un rocher », quelle est la fonction de « Le géant » ? | sujet | COD ; attribut du sujet ; COI | Qui est-ce qui soulève ? Le géant.
 qcm | Dans « Le géant soulève un rocher », quelle est la fonction de « un rocher » ? | COD | sujet ; COI ; complément circonstanciel | Il soulève quoi ? Un rocher.
 qcm | Dans « Cette potion paraît dangereuse », quelle est la fonction de « dangereuse » ? | attribut du sujet | COD ; épithète | « paraître » est un verbe d'état.
-qcm | Dans « Nous jouerons au parc samedi », quelle est la fonction de « samedi » ? | complément circonstanciel de temps | COD ; sujet ; complément circonstanciel de lieu | Quand ? Samedi.
-qcm | Dans « Nous jouerons au parc samedi », quelle est la fonction de « au parc » ? | complément circonstanciel de lieu | COI ; COD | Où ? Au parc.
+qcm | Dans « Nous jouerons au parc samedi », quelle est la fonction de « samedi » ? | complément circonstanciel de temps | COD ; sujet ; complément circonstanciel de lieu | Quand jouerons-nous ? Samedi : c'est un complément de temps.
+qcm | Dans « Nous jouerons au parc samedi », quelle est la fonction de « au parc » ? | complément circonstanciel de lieu | COI ; COD | Où jouerons-nous ? Au parc : c'est un complément de lieu.
 qcm | Dans « Elle téléphone à son amie », quelle est la fonction de « à son amie » ? | COI | COD ; complément circonstanciel de lieu | Elle téléphone à qui ? À son amie.
 trouver | Clique sur le sujet du verbe « s'envolent ». | Du haut de la tour s'envolent {des} {corbeaux}. | Qui est-ce qui s'envole ? Des corbeaux. Le sujet est inversé.
 trouver | Clique sur le COD. | Le marchand vend {des} {épices} au marché. | Il vend quoi ? Des épices.
@@ -124,7 +124,7 @@ qcm | Dans « Ce bateau appartient à un pirate », quelle est la fonction de «
 qcm | Dans « Partir est difficile », quel est le sujet ? | Partir | difficile ; est | Qu'est-ce qui est difficile ? Partir.
 qcm | Dans « Partir est difficile », quelle est la fonction de « difficile » ? | attribut du sujet | COD ; sujet | Relié au sujet par « être », l'adjectif est attribut.
 trouver | Clique sur le COI. | Le héros se méfie {du} {sorcier}. | Il se méfie de qui ? Du sorcier (« du » = de + le).
-trouver | Clique sur le complément circonstanciel de temps. | Ce château fut construit {au} {Moyen} {Âge}. | Quand ? Au Moyen Âge.
+trouver | Clique sur le complément circonstanciel de temps. | Ce château fut construit {au} {Moyen} {Âge}. | Quand fut-il construit ? Au Moyen Âge : c'est un complément de temps.
 qcm | Dans « La neige tombe depuis ce matin », quel est le sujet ? | La neige | ce matin ; tombe | Qu'est-ce qui tombe ? La neige.
 qcm | Dans « Les spectateurs semblent ravis », quel est le verbe d'état ? | semblent | spectateurs ; ravis | « sembler » est un verbe d'état ; « ravis » est attribut du sujet.
 qcm | Dans « Mon chien attend son maître devant la porte », quelle est la fonction de « devant la porte » ? | complément circonstanciel de lieu | COD ; COI | Où ? Devant la porte. « son maître » est le COD (il attend qui ?).

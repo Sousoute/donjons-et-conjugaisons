@@ -76,7 +76,14 @@ async function ouvrir() {
   $("#connexion").classList.add("cache"); $("#tableau").classList.remove("cache");
   await recharger();
 }
-async function recharger() { D = await api("/api/prof/etat"); const v = document.getElementById("version-prof"); if (v) v.textContent = "version " + D.version; rendre(); }
+async function recharger() { D = await api("/api/prof/etat"); const v = document.getElementById("version-prof"); if (v) v.textContent = "version " + D.version; majBadges(); rendre(); }
+// pastilles sur les onglets : questions signalées à traiter, copie de sauvegarde en retard
+function majBadges() {
+  const mettre = (o, txt, titre) => { const b = $("[data-onglet=" + o + "]"); let p = b.querySelector(".pastille"); if (!txt) { if (p) p.remove(); return; }
+    if (!p) { p = el("span", { class: "pastille" }); b.append(p); } p.textContent = txt; p.title = titre; };
+  mettre("erreurs", D.nb_signalements || "", "Questions signalées par les élèves");
+  mettre("sauvegardes", D.alerte_sauvegarde ? "!" : "", "Aucune copie récente hors de ce PC");
+}
 
 $$("[data-onglet]").forEach(b => b.addEventListener("click", async () => {
   if (onglet === "contenu" && b.dataset.onglet !== "contenu" && typeof quitterZone === "function" && !(await quitterZone())) return;
@@ -90,7 +97,7 @@ $$("[data-onglet]").forEach(b => b.addEventListener("click", async () => {
 function rendre() {
   const v = $("#vue"); v.innerHTML = "";
   arreterEnregistrement();
-  ({ classe: vueClasse, cartes: vueCartes, suivi: vueSuivi, erreurs: vueErreurs, contenu: vueContenu, village: vueVillage, voix: vueVoix, reglages: vueReglages })[onglet](v);
+  ({ classe: vueClasse, seance: vueSeance, sauvegardes: vueSauvegardes, cartes: vueCartes, suivi: vueSuivi, erreurs: vueErreurs, contenu: vueContenu, village: vueVillage, voix: vueVoix, reglages: vueReglages })[onglet](v);
 }
 
 const pct = (x, inverse) => {
@@ -666,6 +673,9 @@ function blocMusiquesCartes() {
 async function vueErreurs(v) {
   verifierFiltre();
   const r = await api("/api/prof/erreurs" + (D.groupes.length && groupeFiltre !== "*" ? "?groupe=" + encodeURIComponent(groupeFiltre) : ""));
+  const signal = await blocSignalements();
+  if (onglet !== "erreurs") return;
+  v.append(signal);
   const sel = selecteurGroupe(rendre);
   if (sel) v.append(sel);
   const tn = el("table", {}, el("tr", {}, ["Notion", "Réponses", "Erreurs", "Taux d'erreur"].map(h => el("th", {}, h))));
@@ -1127,25 +1137,23 @@ function sectionRegles(box, z) {
   const types = el("div", { class: "ct-types" }, Object.entries(TYPES_ZONE).map(([t, [lbl, aide]]) =>
     el("button", { class: "ct-typecarte" + (z.type === t ? " actif" : ""), onclick: () => { z.type = t; rendre(); } }, el("b", {}, lbl), el("small", {}, aide))));
   const nombre = (lbl, cle, aide, min) => {
-    const i = el("input", { type: "number", min, value: z[cle] }); i.oninput = () => { z[cle] = Math.max(min, +i.value || min); majBarre(); };
+    const i = el("input", { type: "number", min, value: z[cle] ?? min }); i.oninput = () => { z[cle] = Math.max(min, +i.value || min); majBarre(); };
     return el("label", { class: "ct-champ court" }, el("span", { class: "ct-lbl" }, lbl), i, el("small", {}, aide));
   };
-  // Traduction concrète des PV : combien de bonnes réponses « sûr » pour vaincre, et alerte si un boss est invincible.
+  // Traduction concrète des PV : combien de bonnes réponses « sûr » pour vaincre.
   const deg = ((D.config || {}).punition || {}).degats_bonne_sur || 20;
   const estimPV = el("small", { class: "ct-estim" });
   const majEstim = () => {
-    const n = Math.ceil(z.pv / deg), nbQ = verif ? verif.nb_questions : 0;
-    estimPV.textContent = "≈ " + n + " bonne" + (n > 1 ? "s" : "") + " réponse" + (n > 1 ? "s" : "") + " « Je suis sûr(e) » pour le vaincre (" + deg + " dégâts chacune, réglable dans Réglages)." +
-      (boss() && nbQ && n > nbQ ? "  ⚠ Ce boss n'a que " + nbQ + " questions : il est impossible à vaincre. Baissez ses PV ou ajoutez des questions." : "");
-    estimPV.classList.toggle("alerte", boss() && nbQ > 0 && n > nbQ);
+    const n = Math.ceil(z.pv / deg);
+    estimPV.textContent = "≈ " + n + " bonne" + (n > 1 ? "s" : "") + " réponse" + (n > 1 ? "s" : "") + " « Je suis sûr(e) » pour le vaincre (" + deg + " dégâts chacune, réglable dans Réglages).";
   };
-  const champPV = nombre("Points de vie du " + (boss() ? "boss" : "monstre"), "pv", "Plus il en a, plus le combat est long.", 10);
-  champPV.querySelector("input").addEventListener("input", majEstim);
-  champPV.append(estimPV); majEstim();
+  const rb = (D.config || {}).boss || { seuil: 16, questions: 20 };
+  const champPV = boss() ? el("div", { class: "ct-champ" }, el("span", { class: "ct-lbl" }, "Pour vaincre ce boss"), el("div", {}, rb.seuil + " bonnes réponses sur " + rb.questions),
+    el("small", {}, "Règle commune à tous les boss, à changer dans Réglages." + (verif && verif.nb_questions < rb.questions ? " Ce boss n'a que " + verif.nb_questions + " questions : le seuil est réduit en proportion." : ""))) : nombre("Points de vie du monstre", "pv", "Plus il en a, plus le combat est long.", 10);
+  if (!boss()) { champPV.querySelector("input").addEventListener("input", majEstim); champPV.append(estimPV); majEstim(); }
   box.append(el("h4", {}, "Type de lieu"), types,
     el("div", { class: "ct-deux" }, champPV,
       boss() ? nombre("Tentatives autorisées", "tentatives", "Nombre d'essais par élève. Vous pouvez en accorder une de plus à un élève dans Suivi (+1).", 1) : el("div")));
-  if (z.niveau == null) z.niveau = 0;
   box.append(el("div", { class: "ct-deux" }, nombre("Niveau du monstre (0 = automatique)", "niveau",
     "Automatique : " + (z.niveau_auto || "selon la carte") + ". Il règle l'XP gagnée : un monstre plus fort que le héros rapporte davantage.", 0), el("div")));
   const autres = D.zones.filter(x => x.id !== z.id && ((x.carte || "village") === (z.carte || "village") || z.prerequis.includes(x.id)));
@@ -1272,13 +1280,14 @@ function vueReglages(v) {
   ];
   const inputs = {};
   const box = el("div", { class: "panneau" }, el("h3", {}, "Punition"),
-    el("p", { class: "aide" }, "Avec les réglages par défaut, 4 à 5 erreurs font perdre un combat. Surveillez la colonne « Défaites d'affilée » : au-delà de 3, l'élève apprend surtout qu'il échoue."));
+    el("p", { class: "aide" }, "Ces points de vie valent pour les donjons ; les boss ont leur propre règle, ci-dessus. Avec les réglages par défaut, 4 à 5 erreurs font perdre un combat. Surveillez la colonne « Défaites d'affilée » : au-delà de 3, l'élève apprend surtout qu'il échoue."));
   champs.forEach(([k, lbl]) => { inputs[k] = el("input", { type: "number", min: 0, value: p[k] }); box.append(el("div", { class: "reglage" }, inputs[k], el("span", {}, lbl))); });
   const rc = D.config.recompenses || {};
   const champsRec = [
     ["base_donjon", "XP de base d'un monstre de donjon"], ["or_donjon", "Or gagné pour un donjon vaincu"],
     ["base_boss", "XP de base d'un boss (et du dragon de raid)"], ["or_boss", "Or gagné pour un boss vaincu"],
     ["base_gardien", "XP de base d'un gardien de chapitre"], ["or_gardien", "Or gagné pour un gardien de chapitre vaincu"],
+    ["or_revision", "Or gagné une fois par jour pour la révision du jour terminée"],
     ["pct_rejouer", "Gain quand on rebat une zone déjà vaincue (en % du gain de la 1re victoire)"],
   ];
   const inputsRec = {};
@@ -1288,24 +1297,22 @@ function vueReglages(v) {
       "rester sur les premières cartes ne fait presque plus monter. Chaque bonne réponse rapporte un dixième de ce gain (un trentième si la question est déjà acquise). " +
       "Tous les 10 niveaux, l'élève reçoit une récompense de sa classe de héros. L'or sert à la boutique (objets, potions)."));
   champsRec.forEach(([k, lbl]) => { inputsRec[k] = el("input", { type: "number", min: 0, value: rc[k] }); boxRec.append(el("div", { class: "reglage" }, inputsRec[k], el("span", {}, lbl))); });
-  const pvDonjon = el("input", { type: "number", min: 10, value: 100 }), pvBoss = el("input", { type: "number", min: 10, value: 200 });
+  const pvDonjon = el("input", { type: "number", min: 10, value: 100 });
   const carteLong = el("select", {}, [el("option", { value: "" }, "Toutes les cartes"), ...D.cartes.filter(c => c.point).map(c => el("option", { value: c.id }, nomCarte(c)))]);
   const calc = el("p", { class: "aide" });
   const majCalc = () => {
     const d = p.degats_bonne_sur || 20;
-    calc.textContent = "Avec " + d + " dégâts par bonne réponse « sûr(e) » : un donjon tombe en " + Math.ceil(pvDonjon.value / d) + " bonnes réponses, un boss en " + Math.ceil(pvBoss.value / d) +
-      ". Pour qu'un combat de donjon dure ses 20 questions, mettez " + (20 * d) + " PV. Un boss perd s'il épuise ses questions : gardez ses PV en dessous de (nombre de questions × " + d + ").";
+    calc.textContent = "Avec " + d + " dégâts par bonne réponse « sûr(e) » : un donjon tombe en " + Math.ceil(pvDonjon.value / d) + " bonnes réponses. Pour qu'un combat dure ses 20 questions, mettez " + (20 * d) + " PV.";
   };
-  pvDonjon.oninput = pvBoss.oninput = majCalc; majCalc();
-  const boxPv = el("div", { class: "panneau", style: "margin-top:12px" }, el("h3", {}, "Longueur des combats (PV des monstres)"),
+  pvDonjon.oninput = majCalc; majCalc();
+  const boxPv = el("div", { class: "panneau", style: "margin-top:12px" }, el("h3", {}, "Longueur des combats de donjon (PV des monstres)"),
     el("p", { class: "aide" }, "Chaque monstre a ses PV (modifiables zone par zone dans Contenu). Ici, vous les changez d'un coup pour toute une carte ou tout le jeu."),
     el("label", {}, "Appliquer à ", carteLong),
-    el("div", { class: "reglage" }, pvDonjon, el("span", {}, "PV des donjons")),
-    el("div", { class: "reglage" }, pvBoss, el("span", {}, "PV des boss")), calc,
+    el("div", { class: "reglage" }, pvDonjon, el("span", {}, "PV des donjons")), calc,
     el("button", { class: "btn", onclick: async () => {
       const ou = carteLong.value ? "la carte choisie" : "TOUTES les cartes";
-      if (!(await Dialogue.confirmer("Appliquer " + pvDonjon.value + " PV aux donjons et " + pvBoss.value + " PV aux boss de " + ou + " ?"))) return;
-      const r = await api("/api/prof/zones/pv", { carte: carteLong.value || null, pv_donjon: +pvDonjon.value, pv_boss: +pvBoss.value });
+      if (!(await Dialogue.confirmer("Appliquer " + pvDonjon.value + " PV aux donjons de " + ou + " ?"))) return;
+      const r = await api("/api/prof/zones/pv", { carte: carteLong.value || null, pv_donjon: +pvDonjon.value });
       Dialogue.alerte(r.n + " zone(s) modifiée(s)."); recharger();
     } }, "Appliquer les PV"));
   const raidNom = el("input", { value: r.nom, style: "width:100%" });
@@ -1343,6 +1350,22 @@ function vueReglages(v) {
     el("label", { style: "display:block;margin:6px 0" }, progLin, " Progression linéaire : le point N+1 reste verrouillé tant que l'élève n'a pas vaincu le boss du point N"),
     el("p", { class: "aide" }, "S'ajoute à l'ouverture des cartes par classe : une carte doit être ouverte par vous ET déverrouillée par le boss précédent. " +
       "Pour un élève bloqué sur un boss alors que la classe avance, utilisez « Débloquer le point N » dans Suivi. Décoché : seules vos ouvertures comptent."));
+  const rv = D.config.revision, bo = D.config.boss;
+  const rvActif = el("input", { type: "checkbox", checked: rv.actif }), rvOblig = el("input", { type: "checkbox", checked: rv.obligatoire }), rvNb = el("input", { type: "number", min: 3, max: 20, value: rv.nb });
+  const boxRev = el("div", { class: "panneau", style: "margin-top:12px" }, el("h3", {}, "Révision du jour"),
+    el("p", { class: "aide" }, "À la connexion, l'élève revoit quelques questions arrivées à échéance, prises dans tous les points déjà étudiés et mélangées. Il n'y perd rien. " +
+      "Une question réussie revient 2, 4, 7 puis 14 jours plus tard ; une question ratée, le lendemain. Réussir plusieurs fois le même jour ne compte qu'une fois : c'est l'intervalle qui fixe le souvenir."),
+    el("label", { style: "display:block;margin:6px 0" }, rvActif, " Proposer la révision du jour"),
+    el("label", { style: "display:block;margin:6px 0" }, rvOblig, " Les donjons et les boss restent fermés tant qu'elle n'est pas faite"),
+    el("div", { class: "reglage" }, rvNb, el("span", {}, "questions par jour au plus (3 à 20)")));
+  const boSeuil = el("input", { type: "number", min: 1, max: 40, value: bo.seuil }), boNb = el("input", { type: "number", min: 5, max: 40, value: bo.questions }), boAides = el("input", { type: "checkbox", checked: bo.aides });
+  const boInfo = el("p", { class: "aide" });
+  const majBo = () => { const p = Math.round(100 * boSeuil.value / boNb.value); boInfo.textContent = "Soit " + p + " % de réussite exigés. " +
+    (p > 100 ? "Impossible : le seuil dépasse le nombre de questions." : p >= 90 ? "Très exigeant : une ou deux étourderies suffisent à échouer." : p < 70 ? "Trop bas pour prouver que le point est compris : avec des QCM à trois choix, un élève qui sait la moitié des réponses en réussit environ deux sur trois." : "Assez exigeant pour écarter la chance, sans échouer pour une étourderie."); };
+  boSeuil.oninput = boNb.oninput = majBo; majBo();
+  const boxBoss = el("div", { class: "panneau", style: "margin-top:12px" }, el("h3", {}, "Seuil de réussite des boss"),
+    el("div", { class: "reglage" }, boSeuil, el("span", {}, "bonnes réponses exigées")), el("div", { class: "reglage" }, boNb, el("span", {}, "questions posées au plus")), boInfo,
+    el("label", { style: "display:block;margin:6px 0" }, boAides, " Autoriser la potion et la compétence de classe face au boss (elles effacent une erreur : la mesure est moins fiable)"));
   const majPostes = el("input", { type: "checkbox", checked: D.config.maj_postes !== false });
   const boxMaj = el("div", { class: "panneau", style: "margin-top:12px" }, el("h3", {}, "Mise à jour des postes élèves"),
     el("label", { style: "display:block;margin:6px 0" }, majPostes, " Les postes élèves récupèrent automatiquement la version de ce poste (" + D.version + ")"),
@@ -1352,7 +1375,7 @@ function vueReglages(v) {
     D.app && !D.app.disponible && D.app.raison === "sans-appimage" ? el("p", { class: "aide", style: "color:#e07a5f" },
       "Ce serveur n'a pas été lancé depuis l'AppImage (mode développement) : il ne peut pas distribuer l'application.") : null,
     tableauPostes(D.postes || [], D.version));
-  v.append(box, boxRec, boxPv, boxBoutique, boxPresence, boxProg, boxMaj,
+  v.append(boxRev, boxBoss, box, boxRec, boxPv, boxBoutique, boxPresence, boxProg, boxMaj,
     blocRaid(r, { raidNom, raidPv, raidActif, raidSeuil, raidOr, raidXp, raidNbq }),
     blocSons(),
     el("div", { class: "panneau", style: "margin-top:12px" }, el("h3", {}, "Mot de passe enseignant"), mdp),
@@ -1360,7 +1383,7 @@ function vueReglages(v) {
       const punition = {}; for (const k in inputs) punition[k] = +inputs[k].value;
       try {
         const recompenses = {}; for (const k in inputsRec) recompenses[k] = +inputsRec[k].value;
-        await api("/api/prof/config", { punition, recompenses, raid: { nom: raidNom.value, pv_max: +raidPv.value, actif: raidActif.checked, seuil_pct: +raidSeuil.value, bonus_or: +raidOr.value, bonus_xp: +raidXp.value, nb_questions: +raidNbq.value },
+        await api("/api/prof/config", { punition, recompenses, revision: { actif: rvActif.checked, obligatoire: rvOblig.checked, nb: +rvNb.value }, boss: { seuil: +boSeuil.value, questions: +boNb.value, aides: boAides.checked }, raid: { nom: raidNom.value, pv_max: +raidPv.value, actif: raidActif.checked, seuil_pct: +raidSeuil.value, bonus_or: +raidOr.value, bonus_xp: +raidXp.value, nb_questions: +raidNbq.value },
           boutique: { coffres_actifs: cofActifs.checked, prix_petit: +prixPetit.value, prix_gros: +prixGros.value },
           presence: { actif: presActif.checked, paroles_actives: parActives.checked }, progression_lineaire: progLin.checked, maj_postes: majPostes.checked, paroles: parListe.value.split("\n").map(t => t.trim()).filter(Boolean), mot_de_passe: mdp.value || undefined });
         Dialogue.alerte("Réglages enregistrés."); recharger();

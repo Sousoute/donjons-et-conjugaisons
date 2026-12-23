@@ -4,18 +4,18 @@ qcm | Quelle est la dernière étape du schéma narratif ? | la situation finale
 qcm | Quelle étape vient juste après la situation initiale ? | l'élément perturbateur | les péripéties ; la situation finale | Il vient briser l'équilibre.
 qcm | Quelle étape vient juste avant la situation finale ? | le dénouement | les péripéties ; l'élément perturbateur | Le dénouement règle le problème.
 qcm | Remets les étapes dans l'ordre : | situation initiale, élément perturbateur, péripéties, dénouement, situation finale | situation initiale, péripéties, élément perturbateur, dénouement, situation finale ; élément perturbateur, situation initiale, péripéties, situation finale, dénouement | Équilibre, rupture, aventures, résolution, nouvel équilibre.
-qcm | Combien d'étapes compte le schéma narratif ? | cinq | trois ; quatre | Les cinq étapes du récit.
+saisie | Combien d'étapes compte le schéma narratif ? | cinq ; 5 | Situation initiale, élément perturbateur, péripéties, dénouement, situation finale.
 qcm | Quelle étape contient le plus souvent le plus d'actions ? | les péripéties | la situation initiale ; la situation finale | Ce sont les aventures du héros.
 qcm | Quelle étape présente souvent un « Il était une fois » ? | la situation initiale | le dénouement ; les péripéties | C'est l'ouverture du conte.
-qcm | Quelle étape contient « Et ils vécurent heureux » ? | la situation finale | le dénouement ; l'élément perturbateur | Le nouvel équilibre.
+qcm | Quelle étape contient « Et ils vécurent heureux » ? | la situation finale | le dénouement ; l'élément perturbateur | L'histoire est finie et le bonheur dure : c'est le nouvel équilibre.
 qcm | Le schéma narratif sert à… | comprendre comment un récit est construit | conjuguer les verbes ; repérer les dialogues | C'est la structure de l'histoire.
 qcm | Quelle étape est souvent introduite par « Soudain » ou « Un jour » ? | l'élément perturbateur | la situation finale ; la situation initiale | Un événement vient tout changer.
 qcm | Situation initiale et situation finale sont deux moments… | d'équilibre | de crise ; de combat | Le récit va d'un équilibre à un autre.
-qcm | Quelle étape présente le lieu et l'époque ? | la situation initiale | les péripéties ; le dénouement | Le décor est posé au début.
-qcm | Quelle étape montre un nouvel équilibre ? | la situation finale | l'élément perturbateur ; les péripéties | Fin du récit.
-qcm | Quelle étape déclenche l'aventure ? | l'élément perturbateur | la situation finale ; le dénouement | Il rompt l'équilibre.
-qcm | Quelle étape contient les épreuves du héros ? | les péripéties | la situation initiale ; la situation finale | Le cœur de l'histoire.
-qcm | Quelle étape met fin au problème ? | le dénouement | l'élément perturbateur ; la situation initiale | La résolution.
+saisie | Comment s'appelle l'étape du récit qui présente les personnages, le lieu et l'époque ? | situation initiale ; la situation initiale | Elle ouvre le récit et décrit une situation stable.
+saisie | Comment s'appelle la dernière étape du récit ? | situation finale ; la situation finale | Elle montre le nouvel équilibre, une fois le problème réglé.
+saisie | Comment s'appelle l'étape qui rompt l'équilibre et lance l'aventure ? | élément perturbateur ; l'élément perturbateur ; élément déclencheur ; l'élément déclencheur | « perturber » veut dire troubler : il trouble la situation de départ.
+saisie | Comment s'appellent les aventures et les épreuves du héros ? | péripéties ; les péripéties | Elles se placent entre l'élément perturbateur et le dénouement.
+saisie | Comment s'appelle l'étape où le problème est résolu ? | dénouement ; le dénouement ; élément de résolution ; l'élément de résolution | « dénouer » veut dire défaire un nœud : le problème est résolu.
 qcm | Quelle est la troisième étape du schéma narratif ? | les péripéties | le dénouement ; la situation finale | 1. situation initiale, 2. élément perturbateur, 3. péripéties.
 qcm | Quelle est la quatrième étape du schéma narratif ? | le dénouement | les péripéties ; l'élément perturbateur | Avant la situation finale.
 qcm | Le schéma narratif s'applique… | aux récits : contes, romans, nouvelles | uniquement aux poèmes ; uniquement aux recettes | C'est la structure de tout récit.
@@ -23,108 +23,108 @@ qcm | Le schéma narratif s'applique… | aux récits : contes, romans, nouvelle
 qcm | « Il était une fois, dans un village paisible, une jeune bergère nommée Lise. » | situation initiale | situation finale ; péripétie | On présente le personnage et le lieu.
 qcm | « Depuis ce jour, Lise vécut heureuse au château. » | situation finale | situation initiale ; dénouement | Le nouvel équilibre, durable.
 qcm | « Autrefois, un roi sage gouvernait un royaume prospère. » | situation initiale | élément perturbateur ; situation finale | Présentation de l'équilibre.
-qcm | « Désormais, plus aucun loup ne rôdait dans la forêt. » | situation finale | élément perturbateur ; péripétie | Équilibre retrouvé.
-qcm | Que trouve-t-on dans la situation initiale ? | les personnages, le lieu, l'époque | la victoire du héros ; le combat final | Elle pose le décor.
+qcm | « Désormais, plus aucun loup ne rôdait dans la forêt. » | situation finale | élément perturbateur ; péripétie | « Désormais » annonce un nouvel état qui dure : la menace a disparu.
+qcm | Que trouve-t-on dans la situation initiale ? | les personnages, le lieu, l'époque | la victoire du héros ; le combat final | Elle répond aux questions Qui ? Où ? Quand ?, avant toute aventure.
 qcm | Quel temps domine souvent la situation initiale ? | l'imparfait | le passé simple ; le futur | Il décrit une situation qui dure.
 qcm | En quoi la situation finale diffère-t-elle souvent de la situation initiale ? | Le héros a changé ou sa situation a changé | Rien n'a changé ; Elle est toujours triste | L'aventure a transformé quelque chose.
-qcm | « Dans une forêt sombre vivait un bûcheron très pauvre. » | situation initiale | situation finale ; dénouement | Présentation.
+qcm | « Dans une forêt sombre vivait un bûcheron très pauvre. » | situation initiale | situation finale ; dénouement | On présente un personnage et un lieu, à l'imparfait. Rien ne s'est encore passé.
 qcm | « Le bûcheron, devenu riche, ne manqua plus jamais de rien. » | situation finale | situation initiale ; élément perturbateur | Nouvel équilibre : il était pauvre, il est riche.
 qcm | Une situation finale peut-elle être malheureuse ? | Oui | Non, jamais ; Seulement dans les contes | Toutes les histoires ne finissent pas bien.
 qcm | « Chaque matin, la petite sirène nageait parmi les coraux. » | situation initiale | situation finale ; péripétie | L'imparfait d'habitude décrit l'équilibre.
-qcm | « Et depuis, chaque printemps, on fête la victoire du héros. » | situation finale | dénouement ; élément perturbateur | Conséquence durable.
-qcm | « Il y a très longtemps, au bord d'un lac, vivait un pêcheur. » | situation initiale | situation finale ; péripétie | Présentation.
-qcm | « Depuis ce jour, le pêcheur ne manqua jamais de poissons. » | situation finale | situation initiale ; élément perturbateur | Nouvel équilibre.
-qcm | « Au royaume du Nord régnait une reine juste et aimée. » | situation initiale | situation finale ; dénouement | Présentation de l'équilibre.
-qcm | « La paix revint enfin sur le royaume du Nord. » | situation finale | situation initiale ; péripétie | Nouvel équilibre.
-qcm | La situation initiale répond aux questions… | Qui ? Où ? Quand ? | Pourquoi ? Comment finir ? ; Combien de combats ? | Elle pose le cadre.
-qcm | « Tous les jours, Paul allait garder ses chèvres sur la colline. » | situation initiale | élément perturbateur ; dénouement | Habitude, imparfait.
-qcm | « Désormais, Paul gardait ses chèvres sans crainte du loup. » | situation finale | situation initiale ; péripétie | « Désormais » : nouvel état.
+qcm | « Et depuis, chaque printemps, on fête la victoire du héros. » | situation finale | dénouement ; élément perturbateur | « depuis » et « chaque printemps » : c'est un état qui dure, après l'aventure.
+saisie | Mets le verbe au temps habituel d'une situation initiale : « Un pêcheur (vivre) au bord d'un lac. » Un pêcheur … | vivait | La situation initiale décrit un état qui dure : on emploie l'imparfait.
+saisie | Quelle étape ? « Depuis ce jour, le pêcheur ne manqua jamais de poissons. » La situation … | finale ; situation finale ; la situation finale | « Depuis ce jour » annonce un nouvel équilibre qui dure.
+saisie | Mets le verbe au temps habituel d'une situation initiale : « Une reine (être) aimée de tous. » Une reine … | était | La situation initiale décrit un état qui dure : on emploie l'imparfait.
+saisie | Quelle étape ? « Au royaume du Nord vivait une reine aimée de tous. » La situation … | initiale ; situation initiale ; la situation initiale | On présente un personnage et un lieu, à l'imparfait : rien n'a encore changé.
+qcm | La situation initiale répond aux questions… | Qui ? Où ? Quand ? | Pourquoi ? Comment finir ? ; Combien de combats ? | Elle présente les personnages, le lieu et l'époque.
+saisie | Quel est le temps de « gardait » dans « Tous les jours, Paul gardait ses chèvres » ? | imparfait ; l'imparfait ; imparfait de l'indicatif | L'imparfait exprime une habitude : il est fréquent dans la situation initiale.
+saisie | Écris le mot qui annonce un nouvel équilibre : « Désormais, Paul vivait sans crainte. » | désormais | « Désormais » veut dire « à partir de maintenant » : la situation a changé.
 qcm | Dans un conte, la situation finale commence souvent par… | Depuis ce jour / Désormais | Il était une fois ; Soudain | Elle installe l'état durable.
 @donjon p13-perturbateur | Le Tertre du Bouleversement | élément perturbateur | L'événement qui rompt l'équilibre et lance l'aventure. | loup | Loup de la Lande | #636e72
 qcm | « Mais un jour, un dragon enleva la princesse. » | élément perturbateur | situation initiale ; dénouement | L'événement brise l'équilibre.
-qcm | « Soudain, le ciel s'assombrit et une voix terrible retentit. » | élément perturbateur | situation finale ; situation initiale | Un événement brusque.
-qcm | Quel connecteur introduit souvent l'élément perturbateur ? | Un jour | Enfin ; Depuis ce jour | Rupture dans la routine.
+qcm | « Soudain, le ciel s'assombrit et une voix terrible retentit. » | élément perturbateur | situation finale ; situation initiale | « Soudain » et le passé simple annoncent un événement qui rompt le calme.
+qcm | Quel connecteur introduit souvent l'élément perturbateur ? | Un jour | Enfin ; Depuis ce jour | « Un jour » isole un moment précis, où tout change.
 qcm | Quel temps est souvent employé pour l'élément perturbateur ? | le passé simple | l'imparfait ; le présent de vérité générale | Action soudaine, ponctuelle.
 qcm | L'élément perturbateur… | lance l'aventure | termine l'histoire ; décrit le décor | Sans lui, pas d'histoire.
 qcm | Dans « Le Petit Chaperon rouge », quel est l'élément perturbateur ? | la rencontre avec le loup | la mère prépare une galette ; le chasseur sauve la fillette | Cette rencontre change tout.
-qcm | « Un matin, la reine découvrit que son miroir était brisé. » | élément perturbateur | situation finale ; situation initiale | Un problème apparaît.
-qcm | « Le village vivait en paix depuis cent ans. » | situation initiale | élément perturbateur ; péripétie | Équilibre, imparfait.
+qcm | « Un matin, la reine découvrit que son miroir était brisé. » | élément perturbateur | situation finale ; situation initiale | Un événement précis (« un matin ») crée un problème : l'histoire est lancée.
+qcm | « Le village vivait en paix depuis cent ans. » | situation initiale | élément perturbateur ; péripétie | « vivait en paix » : l'imparfait décrit un équilibre, rien n'a encore changé.
 qcm | « Mais cette nuit-là, un étrange voyageur frappa à la porte. » | élément perturbateur | situation finale ; dénouement | « Mais cette nuit-là » : rupture.
 qcm | Après l'élément perturbateur, le héros doit souvent… | résoudre un problème | rentrer chez lui sans rien faire ; se présenter | Les péripéties commencent.
-qcm | « Tout à coup, la terre trembla et le puits se mit à fumer. » | élément perturbateur | dénouement ; situation finale | Événement soudain.
+saisie | Écris l'expression qui annonce un événement soudain : « Tout à coup, la terre trembla. » | tout à coup | « Tout à coup » annonce une rupture, comme « soudain ».
 qcm | Un élément perturbateur peut-il être une bonne nouvelle ? | Oui | Non, jamais ; Seulement dans les fables | Gagner un trésor peut aussi lancer une aventure.
-qcm | « Un soir, un loup affamé descendit de la montagne. » | élément perturbateur | situation initiale ; situation finale | Rupture.
-qcm | « Brusquement, le pont s'effondra sous leurs pieds. » | élément perturbateur | situation finale ; situation initiale | Événement brusque.
-qcm | Dans « Cendrillon », quel est l'élément perturbateur ? | l'annonce du bal au palais | la mort de son père ; le mariage avec le prince | Le bal lance l'aventure.
+saisie | Écris les mots qui annoncent la rupture : « Mais un soir, un loup affamé descendit de la montagne. » | mais un soir ; un soir ; mais | « Mais » oppose la suite au calme du début ; « un soir » isole un moment précis.
+saisie | Mets le verbe au passé simple : « Soudain, le pont (trembler). » Soudain, le pont … | trembla | Un événement soudain se raconte au passé simple.
+qcm | Dans « Cendrillon », quel est l'élément perturbateur ? | l'annonce du bal au palais | la mort de son père ; le mariage avec le prince | Sans ce bal, Cendrillon continuerait sa vie de servante : il lance l'aventure.
 qcm | « Le roi vivait heureux. Mais un jour, sa fille tomba gravement malade. » La 2e phrase est… | l'élément perturbateur | la situation initiale ; le dénouement | « Mais un jour » marque la rupture.
-qcm | Quel mot annonce souvent une rupture ? | Mais | Depuis ; Désormais | « Mais un jour… »
-qcm | « Les habitants coulaient des jours paisibles. » | situation initiale | élément perturbateur ; péripétie | Équilibre.
-qcm | L'élément perturbateur est en général… | court : un seul événement | très long ; placé à la fin | Un événement ponctuel.
-qcm | « Ce matin-là, une lettre mystérieuse arriva au château. » | élément perturbateur | situation finale ; dénouement | Un événement inattendu.
+saisie | Mets le verbe au passé simple : « Un matin, une lettre (arriver) au château. » Une lettre … | arriva | L'élément perturbateur est un événement précis : passé simple.
+saisie | Quelle étape ? « Mais un jour, un dragon enleva la princesse. » | élément perturbateur ; l'élément perturbateur ; élément déclencheur ; l'élément déclencheur | « Mais un jour » et le passé simple : l'équilibre est rompu.
+qcm | L'élément perturbateur est en général… | court : un seul événement | très long ; placé à la fin | Un seul événement suffit à rompre l'équilibre ; les péripéties prennent la suite.
+saisie | Écris le verbe qui raconte l'événement perturbateur : « Le village dormait quand le volcan se réveilla. » | se réveilla ; réveilla | « dormait » (imparfait) décrit ; « se réveilla » (passé simple) lance l'action.
 @donjon p13-peripeties | Les Sentiers Tortueux | péripéties | Les aventures et obstacles du héros. | araignee | Ronce Vivante | #6c5ce7
-qcm | « Le héros traversa un marais, puis affronta un troll. » | péripéties | situation initiale ; situation finale | Une suite d'aventures.
-qcm | Les péripéties sont… | les actions et obstacles qui suivent l'élément perturbateur | la présentation des personnages ; la fin de l'histoire | Le cœur du récit.
-qcm | « Il fut capturé par des brigands mais réussit à s'enfuir. » | péripétie | situation initiale ; situation finale | Un obstacle surmonté.
-qcm | « Elle rencontra une vieille femme qui lui donna une clé magique. » | péripétie | situation finale ; élément perturbateur | Une étape de la quête.
-qcm | Combien de péripéties peut-il y avoir ? | une ou plusieurs | exactement une ; exactement trois | Leur nombre varie.
-qcm | Quel temps domine les péripéties ? | le passé simple | l'imparfait ; le futur | Actions de premier plan.
+qcm | « Le héros traversa un marais, puis affronta un troll. » | péripéties | situation initiale ; situation finale | Le marais, puis le troll : ce sont des épreuves qui se suivent.
+qcm | Les péripéties sont… | les actions et obstacles qui suivent l'élément perturbateur | la présentation des personnages ; la fin de l'histoire | Elles vont de l'élément perturbateur au dénouement : c'est le cœur du récit.
+qcm | « Il fut capturé par des brigands mais réussit à s'enfuir. » | péripétie | situation initiale ; situation finale | Il rencontre un obstacle et le surmonte, mais l'histoire continue.
+qcm | « Elle rencontra une vieille femme qui lui donna une clé magique. » | péripétie | situation finale ; élément perturbateur | Elle reçoit une aide pour sa quête, qui n'est pas finie.
+qcm | Combien de péripéties peut-il y avoir ? | une ou plusieurs | exactement une ; exactement trois | Un conte en a souvent trois, mais ce n'est pas une règle.
+qcm | Quel temps domine les péripéties ? | le passé simple | l'imparfait ; le futur | Le passé simple fait avancer l'action : il traversa, il affronta.
 qcm | Quels connecteurs relient souvent les péripéties ? | puis, ensuite, alors | il était une fois ; depuis ce jour | Connecteurs de succession.
-qcm | « Le chevalier gravit la montagne, franchit le pont de glace et entra dans la grotte. » | péripéties | situation initiale ; dénouement | Une série d'actions.
+qcm | « Le chevalier gravit la montagne, franchit le pont de glace et entra dans la grotte. » | péripéties | situation initiale ; dénouement | Trois actions se suivent au passé simple, et la quête n'est pas finie.
 qcm | Les péripéties rapprochent ou éloignent le héros de… | son but | son enfance ; le lecteur | Elles créent le suspense.
-qcm | « Le loup déguisé frappa à la porte de la grand-mère. » | péripétie | situation initiale ; situation finale | Une étape de l'histoire.
-qcm | « Perdu dans la tempête, le navire s'échoua sur une île. » | péripétie | situation initiale ; situation finale | Un obstacle.
-qcm | Les péripéties se situent… | entre l'élément perturbateur et le dénouement | avant la situation initiale ; après la situation finale | Au centre du récit.
-qcm | « Le héros traversa le désert, puis affronta les brigands. » | péripéties | situation finale ; situation initiale | Une suite d'aventures.
-qcm | « Elle perdit son chemin, mais un renard l'aida. » | péripétie | situation initiale ; situation finale | Un obstacle et une aide.
-qcm | « Les marins luttèrent toute la nuit contre la tempête. » | péripétie | situation initiale ; situation finale | Une épreuve.
+qcm | « Le loup déguisé frappa à la porte de la grand-mère. » | péripétie | situation initiale ; situation finale | L'histoire est déjà lancée, et rien n'est encore résolu.
+qcm | « Perdu dans la tempête, le navire s'échoua sur une île. » | péripétie | situation initiale ; situation finale | Le naufrage est un obstacle sur la route des héros.
+qcm | Les péripéties se situent… | entre l'élément perturbateur et le dénouement | avant la situation initiale ; après la situation finale | Elles suivent l'événement qui lance l'histoire et précèdent sa résolution.
+saisie | Mets le verbe au passé simple : « Le héros (affronter) les brigands. » Le héros … | affronta | Les actions des péripéties se racontent au passé simple.
+saisie | Mets le verbe au passé simple : « Elle (perdre) son chemin. » Elle … | perdit | Les actions des péripéties se racontent au passé simple.
+saisie | Écris le connecteur qui relie les deux actions : « Il traversa le marais, puis affronta un troll. » | puis | « puis » montre que les actions se suivent.
 qcm | Dans les péripéties, on trouve souvent… | des obstacles et des aides | la présentation du décor ; la morale | Le héros avance vers son but.
-qcm | « Il gravit la tour, combattit le gardien et ouvrit la porte. » | péripéties | dénouement ; situation initiale | Plusieurs actions successives.
+saisie | Quel personnage est l'opposant ? « Aidé par un renard, le prince échappa à l'ogre. » | l'ogre ; ogre | L'opposant fait obstacle au héros. Le renard, lui, l'aide : c'est l'adjuvant.
 qcm | Les personnages qui aident le héros s'appellent souvent… | des adjuvants | des opposants ; des narrateurs | Les opposants, eux, lui font obstacle.
-qcm | Les personnages qui gênent le héros s'appellent… | des opposants | des adjuvants ; des destinataires | Ils créent des obstacles.
-qcm | « Le loup arriva le premier chez la grand-mère. » (Le Petit Chaperon rouge) | péripétie | situation initiale ; situation finale | Une étape de l'histoire.
+saisie | Quelle étape ? « Le chevalier traversa le désert, combattit un géant, puis franchit un fleuve. » | péripéties ; les péripéties ; péripétie | Plusieurs épreuves se suivent, et la quête n'est pas finie.
+saisie | Quel personnage est l'adjuvant ? « Aidé par un renard, le prince échappa à l'ogre. » | le renard ; un renard ; renard | L'adjuvant aide le héros. L'ogre, lui, est l'opposant.
 @donjon p13-denouement | La Colline du Dénouement | dénouement | L'événement qui résout le problème. | spectre | Spectre de l'Épilogue | #dfe6e9
-qcm | « Enfin, le héros planta son épée dans le cœur du dragon. » | dénouement | situation initiale ; élément perturbateur | Le problème est réglé.
-qcm | Le dénouement est… | l'événement qui met fin aux péripéties | la présentation du héros ; le début des ennuis | Il résout le problème.
-qcm | « Le chasseur ouvrit le ventre du loup et délivra la fillette. » | dénouement | situation initiale ; élément perturbateur | Résolution.
-qcm | « Le baiser du prince brisa le sortilège. » | dénouement | élément perturbateur ; situation initiale | Fin du problème.
+qcm | « Enfin, le héros planta son épée dans le cœur du dragon. » | dénouement | situation initiale ; élément perturbateur | Le dragon était le problème : sa mort met fin aux péripéties.
+qcm | Le dénouement est… | l'événement qui met fin aux péripéties | la présentation du héros ; le début des ennuis | « dénouer » veut dire défaire un nœud : le problème est résolu.
+qcm | « Le chasseur ouvrit le ventre du loup et délivra la fillette. » | dénouement | situation initiale ; élément perturbateur | La fillette est sauvée : le problème est résolu.
+qcm | « Le baiser du prince brisa le sortilège. » | dénouement | élément perturbateur ; situation initiale | Le sortilège était le problème : il est brisé par une action décisive.
 qcm | Quelle différence entre dénouement et situation finale ? | Le dénouement résout ; la situation finale décrit le nouvel équilibre | Aucune ; La situation finale vient avant | Action ponctuelle puis état durable.
 qcm | Quel connecteur introduit souvent le dénouement ? | Finalement | Il était une fois ; Un jour | Il annonce la fin des aventures.
 qcm | « Le roi pardonna au voleur. Depuis, ils sont amis. » La première phrase est… | le dénouement | la situation initiale ; l'élément perturbateur | « Depuis » marque la situation finale.
-qcm | « La sorcière tomba dans le four. » | dénouement | situation initiale ; situation finale | L'ennemi est vaincu.
-qcm | Le dénouement peut-il être une défaite du héros ? | Oui | Non ; Seulement dans les poèmes | Un récit peut mal finir.
-qcm | « Grâce à la clé, elle ouvrit la prison et libéra son frère. » | dénouement | élément perturbateur ; situation initiale | Fin de la quête.
-qcm | « Le marchand rendit l'or volé. Le village retrouva la paix. » La deuxième phrase est… | la situation finale | le dénouement ; l'élément perturbateur | Nouvel équilibre.
-qcm | Quel temps est souvent employé pour le dénouement ? | le passé simple | l'imparfait ; le présent | Action ponctuelle.
-qcm | « Le héros vainquit enfin le géant. » | dénouement | élément perturbateur ; situation initiale | Fin du problème.
-qcm | « La princesse fut délivrée. » | dénouement | situation initiale ; élément perturbateur | Résolution.
-qcm | « Le prince retrouva Cendrillon grâce à la pantoufle de verre. » | dénouement | élément perturbateur ; situation initiale | Fin des épreuves.
-qcm | Le dénouement est en général… | un événement court et décisif | une longue description ; la présentation du héros | Il tranche.
-qcm | « Le dragon, vaincu, s'envola pour toujours. » | dénouement | situation initiale ; péripétie | Fin de la menace.
+qcm | « La sorcière tomba dans le four. » | dénouement | situation initiale ; situation finale | L'ennemie est vaincue : les enfants sont hors de danger.
+qcm | Le dénouement peut-il être une défaite du héros ? | Oui | Non ; Seulement dans les poèmes | Le problème peut se régler mal : le héros peut perdre ou mourir.
+qcm | « Grâce à la clé, elle ouvrit la prison et libéra son frère. » | dénouement | élément perturbateur ; situation initiale | Le frère prisonnier était le problème : il est libéré.
+qcm | « Le marchand rendit l'or volé. Le village retrouva la paix. » La deuxième phrase est… | la situation finale | le dénouement ; l'élément perturbateur | « retrouva la paix » : c'est le nouvel équilibre, après l'action qui règle tout.
+qcm | Quel temps est souvent employé pour le dénouement ? | le passé simple | l'imparfait ; le présent | C'est une action brève et décisive : elle se raconte au passé simple.
+saisie | Quelle étape ? « Enfin, le héros vainquit le géant qui menaçait le village. » | dénouement ; le dénouement ; élément de résolution ; l'élément de résolution | Le problème (le géant) est réglé par une action décisive.
+saisie | Mets le verbe au passé simple : « Enfin, elle (libérer) son frère. » Elle … | libéra | Le dénouement est une action décisive : passé simple.
+saisie | Écris le mot qui annonce la fin des aventures : « Enfin, ils trouvèrent le trésor. » | enfin | « Enfin » annonce la dernière action, celle qui règle le problème.
+qcm | Le dénouement est en général… | un événement court et décisif | une longue description ; la présentation du héros | Une action décisive suffit à régler le problème ; ensuite vient la situation finale.
+saisie | Quelle étape ? « Depuis, le village vit en paix. » La situation … | finale ; situation finale ; la situation finale | Aucune action nouvelle : c'est l'état durable qui suit le dénouement.
 qcm | « Le roi et la reine vécurent heureux et eurent beaucoup d'enfants. » | situation finale | dénouement ; péripétie | État durable après le dénouement.
-qcm | « Ils trouvèrent enfin le trésor caché. » | dénouement | élément perturbateur ; situation initiale | But atteint.
-qcm | Après le dénouement vient… | la situation finale | l'élément perturbateur ; la situation initiale | Ordre du schéma narratif.
+saisie | Écris seulement la phrase du dénouement : « Le roi pardonna au voleur. Depuis, ils sont amis. » | Le roi pardonna au voleur | Cette action règle le conflit ; « Depuis » ouvre la situation finale.
+saisie | Quelle étape vient juste après le dénouement ? | situation finale ; la situation finale | Le problème est résolu, puis on montre le nouvel équilibre.
 @boss p13-boss | Le Conteur Sans Fin | schéma narratif | Évaluation : les cinq étapes du récit. Deux tentatives seulement. | livre | Le Conteur Sans Fin | #6c5ce7
-qcm | « Il était une fois un meunier qui avait trois fils. » | situation initiale | élément perturbateur ; situation finale | Présentation.
-qcm | « Un jour, le meunier mourut et ne laissa qu'un chat au cadet. » | élément perturbateur | situation initiale ; dénouement | L'équilibre est rompu.
-qcm | « Le chat captura des lapins et les offrit au roi. » | péripétie | situation initiale ; situation finale | Une étape de la ruse.
+qcm | « Il était une fois un meunier qui avait trois fils. » | situation initiale | élément perturbateur ; situation finale | « Il était une fois » et l'imparfait présentent les personnages.
+qcm | « Un jour, le meunier mourut et ne laissa qu'un chat au cadet. » | élément perturbateur | situation initiale ; dénouement | « Un jour » : la mort du père rompt l'équilibre et lance l'histoire.
+qcm | « Le chat captura des lapins et les offrit au roi. » | péripétie | situation initiale ; situation finale | C'est une étape de la ruse du chat : l'histoire avance, rien n'est résolu.
 qcm | « Le chat dévora l'ogre transformé en souris. » | dénouement | situation initiale ; élément perturbateur | L'obstacle final est vaincu.
-qcm | « Le fils du meunier épousa la princesse et vécut heureux. » | situation finale | situation initiale ; péripétie | Nouvel équilibre.
-qcm | Quelle étape vient après les péripéties ? | le dénouement | la situation initiale ; l'élément perturbateur | Ordre du schéma.
-qcm | Quelle étape vient avant les péripéties ? | l'élément perturbateur | le dénouement ; la situation finale | Ordre du schéma.
-qcm | Quelle étape présente les personnages ? | la situation initiale | le dénouement ; les péripéties | Le décor et les personnages.
-qcm | Quelle étape rompt l'équilibre ? | l'élément perturbateur | la situation finale ; le dénouement | Il déclenche l'action.
-qcm | Quelle étape résout le problème ? | le dénouement | la situation initiale ; l'élément perturbateur | La résolution.
-qcm | « Autrefois, une fée veillait sur la source du village. » | situation initiale | situation finale ; péripétie | Équilibre, imparfait.
-qcm | « Mais un hiver, la source gela et la fée disparut. » | élément perturbateur | dénouement ; situation finale | Rupture.
-qcm | « Le jeune Tom partit à sa recherche, traversa la forêt et affronta un ours. » | péripéties | situation initiale ; dénouement | Les aventures.
-qcm | « Tom trouva la fée prisonnière de la glace et la libéra. » | dénouement | élément perturbateur ; situation initiale | Résolution.
-qcm | « Depuis, la source coule toute l'année. » | situation finale | situation initiale ; péripétie | Nouvel équilibre.
-qcm | Le temps dominant de la situation initiale est… | l'imparfait | le passé simple ; le futur | Description, état qui dure.
-qcm | Le temps dominant des péripéties est… | le passé simple | l'imparfait ; le présent | Actions de premier plan.
+qcm | « Le fils du meunier épousa la princesse et vécut heureux. » | situation finale | situation initiale ; péripétie | Le bonheur dure après l'aventure : c'est le nouvel équilibre.
+qcm | Quelle étape vient après les péripéties ? | le dénouement | la situation initiale ; l'élément perturbateur | Les aventures s'arrêtent quand le problème est résolu.
+qcm | Quelle étape vient avant les péripéties ? | l'élément perturbateur | le dénouement ; la situation finale | Il faut un événement pour lancer les aventures.
+saisie | Comment s'appelle la première étape du schéma narratif ? | situation initiale ; la situation initiale | Elle présente les personnages, le lieu et l'époque.
+saisie | Comment s'appelle l'étape qui rompt l'équilibre ? | élément perturbateur ; l'élément perturbateur ; élément déclencheur ; l'élément déclencheur | Il trouble la situation de départ et lance l'aventure.
+saisie | Comment s'appelle l'étape qui résout le problème ? | dénouement ; le dénouement ; élément de résolution ; l'élément de résolution | Une action décisive met fin aux péripéties.
+qcm | « Autrefois, une fée veillait sur la source du village. » | situation initiale | situation finale ; péripétie | « Autrefois » et l'imparfait décrivent un équilibre de départ.
+qcm | « Mais un hiver, la source gela et la fée disparut. » | élément perturbateur | dénouement ; situation finale | « Mais un hiver » et le passé simple annoncent la rupture.
+qcm | « Le jeune Tom partit à sa recherche, traversa la forêt et affronta un ours. » | péripéties | situation initiale ; dénouement | Trois actions se suivent, et la fée n'est pas encore retrouvée.
+qcm | « Tom trouva la fée prisonnière de la glace et la libéra. » | dénouement | élément perturbateur ; situation initiale | La disparition de la fée était le problème : il est résolu.
+qcm | « Depuis, la source coule toute l'année. » | situation finale | situation initiale ; péripétie | « Depuis » annonce un état qui dure : le nouvel équilibre.
+saisie | Mets le verbe au temps habituel d'une situation initiale : « Une fée (veiller) sur la source. » Une fée … | veillait | On décrit un état qui dure : imparfait.
+qcm | Le temps dominant des péripéties est… | le passé simple | l'imparfait ; le présent | Le passé simple raconte les actions qui font avancer l'histoire.
 qcm | Quel connecteur introduit souvent la situation finale ? | Depuis ce jour | Soudain ; Un jour | Il installe le nouvel équilibre.
-qcm | Quel connecteur introduit souvent l'élément perturbateur ? | Soudain | Depuis ; Il était une fois | Rupture brusque.
+saisie | Mets le verbe au passé simple : « Un hiver, la source (geler). » La source … | gela | Un événement qui rompt l'équilibre se raconte au passé simple.
 qcm | Un récit passe… | d'un équilibre à un nouvel équilibre | d'un dialogue à un autre ; d'un personnage à un autre | C'est le principe du schéma narratif.
-qcm | Les péripéties sont-elles toujours au nombre de trois ? | Non | Oui ; Oui dans les contes uniquement | Leur nombre varie.
-qcm | Quelle étape montre le héros affrontant une série d'obstacles ? | les péripéties | la situation initiale ; la situation finale | Ce sont les aventures qui mènent au dénouement.
+qcm | Les péripéties sont-elles toujours au nombre de trois ? | Non | Oui ; Oui dans les contes uniquement | Un récit peut en avoir une seule, ou dix.
+saisie | Comment s'appellent les aventures qui se suivent avant le dénouement ? | péripéties ; les péripéties | Le héros y rencontre des obstacles et des aides.
 qcm | Situation initiale et situation finale sont-elles toujours identiques ? | Non, quelque chose a changé | Oui, toujours ; Oui, sauf dans les fables | Le récit transforme la situation.
-qcm | À quoi sert le schéma narratif quand on écrit ? | À construire une histoire cohérente | À choisir les mots rares ; À corriger l'orthographe | C'est le plan du récit.
+qcm | À quoi sert le schéma narratif quand on écrit ? | À construire une histoire cohérente | À choisir les mots rares ; À corriger l'orthographe | Il sert de plan : chaque étape prépare la suivante.

@@ -22,6 +22,12 @@ def norm(s):
     return s.strip(" .!?;:,«»\"")
 
 
+def norm_phrase(s):
+    """Comparaison d'une réponse écrite : ni la ponctuation, ni les majuscules, ni les espaces ne comptent ; les accents, si."""
+    s = norm(s).replace("œ", "oe").replace("æ", "ae")
+    return re.sub(r"\s+", " ", re.sub(r"[.,;:!?…«»\"“”()]", " ", s)).strip()
+
+
 def ecrire_json(chemin, obj):
     """Écriture sûre, même si le PC est éteint brutalement : on écrit à côté, on force l'écriture sur le disque,
     puis on remplace. La version précédente est gardée (.prec) : lire_json s'en sert si le fichier est abîmé."""

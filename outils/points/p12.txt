@@ -5,25 +5,25 @@ qcm | Elle demande si le dragon est parti. | discours indirect | discours direct
 qcm | Elle demande : « Le dragon est-il parti ? » | discours direct | discours indirect | Point d'interrogation et guillemets.
 qcm | Le garde crie : « Fermez les portes ! » | discours direct | discours indirect | Paroles exactes entre guillemets.
 qcm | Le garde ordonne de fermer les portes. | discours indirect | discours direct | L'ordre est intégré au récit.
-qcm | Il affirme qu'il a vu un fantôme. | discours indirect | discours direct | « qu'il » : indirect.
+qcm | Il affirme qu'il a vu un fantôme. | discours indirect | discours direct | « qu'il » intègre les paroles au récit, sans guillemets : discours indirect.
 qcm | « Où vas-tu ? » demande la sorcière. | discours direct | discours indirect | Guillemets et question directe.
 qcm | Quel signe annonce souvent le discours direct ? | les deux-points et les guillemets | la virgule ; le point final | Ils encadrent les paroles.
-qcm | Quel mot introduit souvent le discours indirect ? | que | car ; mais | « Il dit que… »
+qcm | Quel mot introduit souvent le discours indirect ? | que | car ; mais | « Il dit que le roi est parti » : « que » relie les paroles au récit.
 qcm | Le chevalier jure qu'il protégera la reine. | discours indirect | discours direct | « qu'il protégera » : indirect.
-qcm | Le chevalier jure : « Je protégerai la reine. » | discours direct | discours indirect | « Je » + guillemets.
-qcm | La fée annonce : « Le sort est rompu. » | discours direct | discours indirect | Deux-points et guillemets.
-qcm | La fée annonce que le sort est rompu. | discours indirect | discours direct | « que » sans guillemets.
-qcm | Le capitaine demande où se trouve l'île. | discours indirect | discours direct | Question intégrée au récit.
-qcm | « Où se trouve l'île ? » demande le capitaine. | discours direct | discours indirect | Guillemets et point d'interrogation.
-qcm | Elle promet qu'elle reviendra. | discours indirect | discours direct | « qu'elle » : indirect.
-qcm | Elle promet : « Je reviendrai. » | discours direct | discours indirect | Paroles exactes.
+qcm | Le chevalier jure : « Je protégerai la reine. » | discours direct | discours indirect | On lit ses paroles exactes, avec « je » et des guillemets : discours direct.
+saisie | Le roi dit qu'il est fatigué. Écris les paroles exactes du roi. | Je suis fatigué | Le roi parle de lui : au discours direct, il dit « je ».
+saisie | La fée annonce que le sort est rompu. Écris les paroles exactes de la fée. | Le sort est rompu | On retire « que » : on retrouve la phrase prononcée.
+saisie | Le capitaine demande où est l'île. Écris ses paroles exactes, en commençant par « Où ». | Où est l'île ; Où est-elle l'île ; Où l'île est-elle | Les paroles exactes forment une vraie question, avec un point d'interrogation.
+saisie | Complète : dans « Il jure : “Je viendrai.” », le discours est … | direct ; un discours direct | On lit les paroles exactes, avec « je » et des guillemets.
+saisie | Elle promet qu'elle reviendra. Écris ses paroles exactes. | Je reviendrai | Elle parle d'elle-même : « elle reviendra » redevient « je reviendrai ».
+saisie | Complète : dans « Il jure qu'il viendra », le discours est … | indirect ; un discours indirect | « qu'il » intègre les paroles au récit, sans guillemets.
 qcm | Au discours direct, le personnage qui parle dit… | « je » | « il » ; « on » | Il parle à la première personne.
 qcm | Le roi demande à ses gardes de se taire. | discours indirect | discours direct | Ordre rapporté avec « de ».
 @donjon p12-ponctuation | La Coulée des Guillemets | ponctuation du dialogue | Deux-points, guillemets, tirets marquent les paroles. | slime | Magma Bavard | #d63031
 qcm | Quelle phrase est correctement ponctuée ? | Il dit : « Viens ici ! » | Il dit « Viens ici ! » ; Il dit, Viens ici ! | Deux-points puis guillemets.
 qcm | Dans un dialogue, que signale le tiret ? | un changement de personnage qui parle | la fin du dialogue ; une pause | Chaque réplique nouvelle commence par un tiret.
 qcm | Que signalent les guillemets ? | le début et la fin des paroles rapportées | une question ; un titre de chapitre | Ils encadrent le discours direct.
-qcm | Quel signe vient juste avant les guillemets ouvrants ? | les deux-points | le point-virgule ; le point | Le verbe de parole est suivi de deux-points.
+saisie | Quel signe place-t-on entre « Il dit » et les guillemets ouvrants ? Les … | deux-points ; deux points ; les deux-points ; les deux points | Le verbe de parole est suivi de deux-points, puis des guillemets.
 qcm | Le discours indirect a-t-il des guillemets ? | Non | Oui ; Seulement à la fin | Les paroles sont fondues dans le récit.
 qcm | Quelle phrase est correctement ponctuée ? | « Qui est là ? » demanda le garde. | « Qui est là ? demanda le garde. » ; Qui est là ? « demanda le garde. » | Les guillemets n'entourent que les paroles.
 qcm | Dans « Partons ! s'écria-t-il », pourquoi « s'écria » est-il sans majuscule ? | C'est une incise qui continue la phrase | C'est une erreur ; C'est un nom propre | L'incise n'ouvre pas de nouvelle phrase.
@@ -31,99 +31,99 @@ qcm | Quel signe marque une question au discours direct ? | le point d'interroga
 qcm | Au discours indirect, une question garde-t-elle son point d'interrogation ? | Non | Oui ; Seulement si elle est longue | « Il demande si tu viens. »
 qcm | Où place-t-on les guillemets fermants ? | à la fin des paroles | à la fin du paragraphe ; avant les paroles | Ils ferment les paroles rapportées.
 qcm | Quelle phrase est au discours direct correct ? | La reine murmura : « J'ai peur. » | La reine murmura qu'« elle a peur ». ; La reine murmura : j'ai peur. | Deux-points + guillemets.
-qcm | Dans un dialogue de roman, chaque nouvelle réplique commence… | par un tiret à la ligne | par un point-virgule ; sans rien | On va à la ligne et on met un tiret.
+saisie | Écris seulement les paroles prononcées : Fuyez, hurla-t-il, le volcan gronde ! | Fuyez le volcan gronde | « hurla-t-il » est une incise : elle appartient au récit, pas aux paroles.
 qcm | Quelle phrase est correctement ponctuée ? | La reine demanda : « Qui est là ? » | La reine demanda « Qui est là ? » ; La reine demanda : Qui est là ? | Deux-points puis guillemets.
 qcm | Après les deux-points du discours direct, la première lettre des paroles est… | une majuscule | une minuscule ; un chiffre | Les paroles commencent une phrase.
-qcm | Quel signe peut remplacer les guillemets dans un long dialogue ? | le tiret, à chaque réplique | la parenthèse ; le point-virgule | Le tiret marque le changement d'interlocuteur.
+saisie | Écris seulement les paroles prononcées : J'ai peur, murmura la reine. | J'ai peur | « murmura la reine » est l'incise : le narrateur dit qui parle.
 qcm | Quelle phrase au discours indirect est correcte ? | Il demande si tu viens. | Il demande : si tu viens ? ; Il demande « si tu viens ». | Pas de guillemets ni de point d'interrogation.
 qcm | Dans « "Je pars", annonça-t-il », où est la virgule ? | après les guillemets fermants, avant l'incise | avant les guillemets ouvrants ; il n'y en a pas | La virgule sépare les paroles de l'incise.
-qcm | Les guillemets français s'écrivent… | « … » | (…) ; […] | Les chevrons doubles.
-qcm | Une exclamation au discours direct garde-t-elle son point d'exclamation ? | Oui | Non ; Seulement au discours indirect | Les paroles exactes gardent leur ponctuation.
-qcm | Quelle phrase est correctement ponctuée ? | « Attention ! » cria le guetteur. | « Attention ! cria le guetteur. » ; Attention ! « cria le guetteur. » | Les guillemets n'entourent que les paroles.
+saisie | Comment s'appellent les signes « et » qui encadrent les paroles ? Les … | guillemets ; les guillemets | On ouvre les guillemets avant les paroles et on les ferme après.
+saisie | Comment s'appelle le signe qui montre, dans un dialogue, qu'un autre personnage parle ? Le … | tiret ; le tiret | À chaque changement de personnage, on va à la ligne et on met un tiret.
+saisie | Écris seulement les paroles prononcées : Le garde cria : Ouvrez la porte ! | Ouvrez la porte | Les paroles commencent après les deux-points.
 @donjon p12-incises | Le Cratère des Verbes de Parole | verbes de parole et incises | Les verbes de parole précisent comment on parle. | chauvesouris | Cendre Volante | #ff7675
 qcm | Quel verbe de parole indique qu'on parle très bas ? | chuchoter | hurler ; affirmer | Chuchoter = parler à voix basse.
 qcm | Quel verbe de parole indique qu'on pose une question ? | demander | répondre ; ordonner | Demander introduit une question.
-qcm | Quel verbe de parole indique la colère ? | rugir | murmurer ; souffler | Rugir = crier de colère.
+qcm | Quel verbe de parole indique la colère ? | rugir | murmurer ; souffler | « rugir » est le cri du lion : le personnage crie de colère.
 qcm | Quel verbe de parole indique la tristesse ? | sangloter | s'exclamer ; ricaner | Sangloter = parler en pleurant.
-qcm | Quel verbe de parole indique un ordre ? | ordonner | supplier ; raconter | Ordonner = donner un ordre.
+saisie | Écris un verbe de parole à l'infinitif qui veut dire « parler tout bas ». | chuchoter ; murmurer ; souffler ; susurrer | Chuchoter, murmurer, souffler : le verbe précise le ton.
 qcm | Quel verbe de parole indique qu'on se moque ? | ricaner | supplier ; chuchoter | Ricaner = rire avec mépris.
 qcm | Dans « Je pars, dit-il », « dit-il » est… | une incise | un complément ; un titre | L'incise est insérée dans ou après les paroles.
 qcm | Dans une incise, le sujet est… | inversé | supprimé ; en majuscule | « dit-il », « répondit la reine ».
 qcm | Quelle incise est correcte ? | « Allons-y », s'écria le prince. | « Allons-y », le prince s'écria. ; « Allons-y », s'écria-il le prince. | Sujet inversé après le verbe.
 qcm | Pourquoi varier les verbes de parole ? | Pour montrer le ton et les émotions | Pour faire plus court ; Pour éviter les guillemets | « dire » ne dit rien du ton.
-qcm | Quel verbe de parole indique qu'on supplie ? | implorer | affirmer ; ricaner | Implorer = supplier.
+qcm | Quel verbe de parole indique qu'on supplie ? | implorer | affirmer ; ricaner | « implorer » veut dire supplier : on demande avec insistance et angoisse.
 qcm | Quel verbe de parole est le plus neutre ? | dire | hurler ; balbutier | Dire ne donne aucune indication sur le ton.
 qcm | Quel verbe de parole indique qu'on parle en hésitant ? | bégayer | proclamer ; ordonner | Bégayer = répéter des syllabes en hésitant.
-qcm | Quel verbe de parole indique qu'on répond ? | répliquer | demander ; murmurer | Répliquer = répondre vivement.
+saisie | Écris l'incise avec « crier » au passé simple et le sujet « le roi » : « Halte ! » … | cria le roi | Dans l'incise, le verbe passe devant le sujet.
 qcm | Quel verbe de parole indique qu'on dit quelque chose de manière officielle ? | déclarer | chuchoter ; bredouiller | Déclarer = annoncer solennellement.
-qcm | Quel verbe de parole indique qu'on se plaint ? | gémir | ricaner ; affirmer | Gémir = se plaindre.
-qcm | Quelle incise est correcte ? | « Silence ! » ordonna le roi. | « Silence ! » le roi ordonna. ; « Silence ! » ordonna-il le roi. | Verbe puis sujet.
-qcm | Quelle incise est correcte ? | « J'ai froid », dit-elle. | « J'ai froid », elle dit. ; « J'ai froid », dit-t-elle. | Dit-elle : le t n'est ajouté que entre deux voyelles (dit-il, a-t-il).
-qcm | Quel verbe de parole indique qu'on encourage ? | exhorter | menacer ; se moquer | Exhorter = pousser à agir.
-qcm | Quel verbe de parole indique la menace ? | menacer | supplier ; remercier | Menacer = faire peur par ses paroles.
+saisie | Écris l'incise avec « répondre » au passé simple et le sujet « la reine » : « Oui », … | répondit la reine | Dans l'incise, le verbe passe devant le sujet.
+saisie | Écris l'incise avec « demander » au passé simple et le sujet « elle » : « Qui est là ? » … | demanda-t-elle | « demanda » finit par une voyelle : on ajoute -t- entre deux traits d'union.
+qcm | Quelle incise est correcte ? | « J'ai froid », dit-elle. | « J'ai froid », elle dit. ; « J'ai froid », dit-t-elle. | « dit » finit déjà par un t : on n'en ajoute pas. On écrit « a-t-elle », mais « dit-elle ».
+saisie | Écris l'incise avec « dire » au présent et le sujet « il » : « Je pars », … | dit-il | Le sujet passe après le verbe, avec un trait d'union.
+saisie | Écris seulement l'incise : Je reviendrai, promit le chevalier, avant l'hiver. | promit le chevalier | L'incise est la partie que le personnage ne prononce pas.
 @donjon p12-pronoms | Les Geysers des Pronoms | pronoms et changements | Du direct à l'indirect, les pronoms changent : je → il / elle. | spectre | Écho Brûlant | #fab1a0
-qcm | Il dit : « Je suis prêt. » → Il dit qu'… | il est prêt | je suis prêt ; tu es prêt | « je » devient « il ».
-qcm | Elle dit : « J'ai faim. » → Elle dit qu'… | elle a faim | j'ai faim ; il a faim | « je » devient « elle ».
-qcm | Il dit : « Mon épée est brisée. » → Il dit que… | son épée est brisée | mon épée est brisée ; ton épée est brisée | « mon » devient « son ».
+qcm | Il dit : « Je suis prêt. » → Il dit qu'… | il est prêt | je suis prêt ; tu es prêt | Le narrateur parle du personnage : « je suis » devient « il est ».
+qcm | Elle dit : « J'ai faim. » → Elle dit qu'… | elle a faim | j'ai faim ; il a faim | Le narrateur parle d'elle : « j'ai » devient « elle a ».
+qcm | Il dit : « Mon épée est brisée. » → Il dit que… | son épée est brisée | mon épée est brisée ; ton épée est brisée | L'épée appartient à « il » : « mon » devient « son ».
 qcm | Ils disent : « Nous partons. » → Ils disent qu'… | ils partent | nous partons ; vous partez | « nous » devient « ils ».
 qcm | La reine dit : « Je vous attends. » (aux gardes) → La reine dit qu'… | elle les attend | je vous attends ; elle vous attend | « je » → elle, « vous » → les.
 qcm | Il me dit : « Tu es courageux. » → Il me dit que… | je suis courageux | tu es courageux ; il est courageux | « tu » (moi) devient « je ».
 qcm | Elle dit : « Notre maison est loin. » → Elle dit que… | leur maison est loin | notre maison est loin ; votre maison est loin | « notre » devient « leur » (elle parle d'elle et d'autres).
 qcm | Il dit : « Je viendrai demain. » → Il dit qu'… | il viendra demain | je viendrai demain ; il viendrai demain | Le pronom et la terminaison changent.
-qcm | Le prince dit : « J'aime ma princesse. » → Le prince dit qu'… | il aime sa princesse | j'aime ma princesse ; il aime ma princesse | je → il ; ma → sa.
+qcm | Le prince dit : « J'aime ma princesse. » → Le prince dit qu'… | il aime sa princesse | j'aime ma princesse ; il aime ma princesse | « je » devient « il », et « ma » devient « sa » : tout ce qui renvoie à lui change.
 qcm | Pourquoi les pronoms changent-ils au discours indirect ? | Parce que c'est le narrateur qui rapporte les paroles | Pour faire joli ; Parce qu'on change de temps | Le « je » du personnage devient « il » pour le narrateur.
-qcm | Elles disent : « Nous avons peur. » → Elles disent qu'… | elles ont peur | nous avons peur ; ils ont peur | nous → elles (féminin).
+qcm | Elles disent : « Nous avons peur. » → Elles disent qu'… | elles ont peur | nous avons peur ; ils ont peur | « nous » désigne des filles : il devient « elles », et le verbe s'accorde (ont).
 qcm | Il dit : « Je te donne mon livre. » (à moi) → Il dit qu'… | il me donne son livre | je te donne mon livre ; il te donne mon livre | je → il ; te → me ; mon → son.
-qcm | Il dit : « Je suis fatigué. » → Il dit qu'… | il est fatigué | je suis fatigué ; tu es fatigué | je → il.
-qcm | Elle dit : « Mes chaussures sont neuves. » → Elle dit que… | ses chaussures sont neuves | mes chaussures sont neuves ; leurs chaussures sont neuves | mes → ses.
-qcm | Ils disent : « Notre village est loin. » → Ils disent que… | leur village est loin | notre village est loin ; son village est loin | notre → leur.
-qcm | Il me dit : « Tu es en retard. » → Il me dit que… | je suis en retard | tu es en retard ; il est en retard | tu → je (c'est moi).
-qcm | La sorcière dit : « Je vais te transformer. » (au prince) → Elle dit qu'… | elle va le transformer | je vais te transformer ; elle va te transformer | je → elle ; te → le.
-qcm | Elles disent : « Nous chanterons. » → Elles disent qu'… | elles chanteront | nous chanterons ; ils chanteront | nous → elles.
-qcm | Il dit : « Mon cheval est blessé. » → Il dit que… | son cheval est blessé | mon cheval est blessé ; leur cheval est blessé | mon → son.
+saisie | Récris en entier au discours indirect : Il dit : « Je suis blessé. » | Il dit qu'il est blessé | « je » devient « il » ; « que » s'élide en « qu' ».
+saisie | Récris en entier au discours indirect : Elle dit : « Mon chien dort. » | Elle dit que son chien dort | « mon » devient « son » : c'est le narrateur qui raconte.
+saisie | Récris en entier au discours indirect : Ils disent : « Nous avons froid. » | Ils disent qu'ils ont froid | « nous » devient « ils », et le verbe s'accorde : ils ont.
+saisie | Récris en entier au discours indirect : Il me dit : « Tu es rapide. » | Il me dit que je suis rapide | « tu », c'est moi : « tu es » devient « je suis ».
+qcm | La sorcière dit : « Je vais te transformer. » (au prince) → Elle dit qu'… | elle va le transformer | je vais te transformer ; elle va te transformer | « je » (la sorcière) devient « elle » ; « te » (le prince) devient « le ».
+saisie | Récris en entier au discours indirect : Elle dit : « Je partirai. » | Elle dit qu'elle partira | « je » devient « elle », et la terminaison du futur change : partira.
+saisie | Récris en entier au discours indirect : Il dit : « J'ai perdu ma clé. » | Il dit qu'il a perdu sa clé | « j'ai » devient « il a » ; « ma » devient « sa ».
 qcm | Au discours indirect, « je » devient le plus souvent… | il ou elle | tu ; nous | Le narrateur parle du personnage.
 @donjon p12-transformer | L'Enclume des Transformations | transformer les paroles | Passer du direct à l'indirect (avec un verbe introducteur au présent). | araignee | Tisseuse de Lave | #e84393
 qcm | Elle demande : « As-tu faim ? » → Elle demande… | si j'ai faim | que j'ai faim ; as-tu faim ; qu'as-tu faim | Une question totale devient « si… ».
 qcm | Il demande : « Où est le trésor ? » → Il demande… | où est le trésor | si où est le trésor ; que le trésor est où | Un mot interrogatif reste : où.
 qcm | Le roi ordonne : « Partez ! » → Le roi ordonne… | de partir | que partez ; si partir | Un ordre devient « de + infinitif ».
 qcm | Elle dit : « Le château est hanté. » → Elle dit… | que le château est hanté | si le château est hanté ; : le château est hanté | Une déclaration devient « que… ».
-qcm | Il demande : « Qui a volé la couronne ? » → Il demande… | qui a volé la couronne | si qui a volé la couronne ; que qui a volé | « qui » reste.
-qcm | Le capitaine crie : « Rentrez ! » → Le capitaine crie… | de rentrer | que rentrez ; si rentrez | Ordre → de + infinitif.
-qcm | Elle demande : « Quand partons-nous ? » → Elle demande… | quand ils partent | si quand partons-nous ; quand partons-nous | Mot interrogatif + ordre sujet-verbe normal.
+qcm | Il demande : « Qui a volé la couronne ? » → Il demande… | qui a volé la couronne | si qui a volé la couronne ; que qui a volé | « qui » interroge déjà : on le garde, sans ajouter « si ».
+qcm | Le capitaine crie : « Rentrez ! » → Le capitaine crie… | de rentrer | que rentrez ; si rentrez | Un ordre devient « de » + infinitif : Rentrez ! → de rentrer.
+saisie | Récris en entier au discours indirect : Il dit : « Le pont est cassé. » | Il dit que le pont est cassé | Une affirmation est introduite par « que ».
 qcm | Il demande : « Est-ce que tu viens ? » → Il demande… | si je viens | est-ce que je viens ; que je viens | « Est-ce que » devient « si ».
 qcm | Une question au discours direct sans mot interrogatif devient, au discours indirect… | « si » + proposition | « que » + proposition ; « de » + infinitif | Ex. : « Viens-tu ? » → s'il vient.
 qcm | Un ordre au discours direct devient souvent, au discours indirect… | « de » + infinitif | « si » + proposition ; « que » + nom | Ex. : « Sors ! » → de sortir.
 qcm | Elle affirme : « Je ne mens jamais. » → Elle affirme… | qu'elle ne ment jamais | qu'elle ne mens jamais ; si elle ne ment jamais | « je mens » devient « elle ment ».
 qcm | Le sage demande : « Pourquoi pleures-tu ? » → Le sage demande… | pourquoi je pleure | si pourquoi je pleure ; pourquoi pleures-tu | Le mot interrogatif reste, mais pas l'inversion.
-qcm | Il demande : « Tu as peur ? » → Il demande… | si j'ai peur | que j'ai peur ; tu as peur | Question totale → si.
-qcm | Elle demande : « Comment t'appelles-tu ? » → Elle demande… | comment je m'appelle | si comment je m'appelle ; comment t'appelles-tu | Mot interrogatif conservé, sans inversion.
-qcm | La reine ordonne : « Fermez les portes ! » → La reine ordonne… | de fermer les portes | qu'ils ferment les portes ! ; si fermer les portes | Ordre → de + infinitif.
-qcm | Il dit : « Le dragon est parti. » → Il dit… | que le dragon est parti | si le dragon est parti ; de partir | Déclaration → que.
-qcm | Elle demande : « Qui frappe ? » → Elle demande… | qui frappe | si qui frappe ; qui frappe-t-il | « qui » reste, sans inversion ni point d'interrogation.
-qcm | Le maître ordonne : « Asseyez-vous ! » → Le maître ordonne… | de s'asseoir | qu'asseyez-vous ; si s'asseoir | Ordre → de + infinitif.
+saisie | Récris en entier au discours indirect : Il demande : « Le roi dort-il ? » | Il demande si le roi dort | Question à laquelle on répond par oui ou non : « si », sans inversion.
+saisie | Récris en entier au discours indirect : Elle demande : « Où est le chat ? » | Elle demande où est le chat ; Elle demande où le chat est | Le mot interrogatif « où » reste ; les guillemets et le « ? » disparaissent.
+saisie | Récris en entier au discours indirect : La reine ordonne : « Ouvrez la porte ! » | La reine ordonne d'ouvrir la porte | Un ordre devient « de » + infinitif ; « de » s'élide devant une voyelle.
+saisie | Récris en entier au discours indirect : Le roi ordonne : « Partez ! » | Le roi ordonne de partir | Un ordre devient « de » + infinitif.
+saisie | Récris en entier au discours indirect : Elle demande : « Qui chante ? » | Elle demande qui chante | Le mot interrogatif « qui » reste ; pas de « si ».
+qcm | Le maître ordonne : « Asseyez-vous ! » → Le maître ordonne… | de s'asseoir | qu'asseyez-vous ; si s'asseoir | Un ordre devient « de » + infinitif : Asseyez-vous ! → de s'asseoir.
 qcm | Il demande : « Qu'est-ce que tu manges ? » → Il demande… | ce que je mange | qu'est-ce que je mange ; si je mange | « Qu'est-ce que » devient « ce que ».
 qcm | Elle affirme : « J'ai trouvé la clé. » → Elle affirme… | qu'elle a trouvé la clé | qu'elle avait trouvé la clé ! ; que j'ai trouvé la clé | je → elle ; le verbe introducteur au présent garde le temps.
 @boss p12-boss | Le Seigneur du Volcan | discours direct, discours indirect | Évaluation : discours direct et indirect. Deux tentatives seulement. | dragon | Le Seigneur du Volcan | #d63031
 qcm | Le mage murmure : « Le sort est jeté. » | discours direct | discours indirect | Guillemets et deux-points.
-qcm | Le mage murmure que le sort est jeté. | discours indirect | discours direct | Paroles intégrées avec « que ».
+saisie | Le mage murmure qu'il a peur. Écris ses paroles exactes. | J'ai peur | Au discours direct, le mage dit « je » : « il a » redevient « j'ai ».
 qcm | « Qui ose entrer ? » gronda le dragon. | discours direct | discours indirect | Question entre guillemets.
 qcm | Le dragon demande qui ose entrer. | discours indirect | discours direct | Pas de guillemets ni de point d'interrogation.
 qcm | Quel signe annonce les paroles au discours direct ? | les deux-points | la virgule ; le point | Deux-points puis guillemets.
-qcm | Dans « Fuyez ! hurla-t-il », « hurla-t-il » est… | une incise | un COD ; une question | Incise avec sujet inversé.
+saisie | Écris seulement l'incise : Fuyez, hurla le mage, le volcan se réveille ! | hurla le mage | L'incise dit qui parle : le personnage ne la prononce pas.
 qcm | Quel verbe de parole exprime la peur ? | balbutier | ordonner ; affirmer | Balbutier = parler en hésitant, souvent de peur.
 qcm | Quel verbe de parole exprime la joie ? | s'exclamer | grogner ; sangloter | S'exclamer : parler avec vivacité, souvent de joie ou de surprise.
-qcm | Il dit : « Je suis perdu. » → Il dit qu'… | il est perdu | je suis perdu ; tu es perdu | je → il.
-qcm | Elle dit : « Mon chat a disparu. » → Elle dit que… | son chat a disparu | mon chat a disparu ; ton chat a disparu | mon → son.
-qcm | Ils disent : « Nous avons gagné. » → Ils disent qu'… | ils ont gagné | nous avons gagné ; vous avez gagné | nous → ils.
-qcm | Elle demande : « Viens-tu ? » → Elle demande… | si je viens | que je viens ; viens-tu | Question totale → si.
+saisie | Récris en entier au discours indirect : Il dit : « Je suis perdu. » | Il dit qu'il est perdu | « que » introduit les paroles ; « je » devient « il ».
+saisie | Récris en entier au discours indirect : Elle dit : « Mon chat a faim. » | Elle dit que son chat a faim | Le chat appartient à « elle » : « mon » devient « son ».
+saisie | Récris en entier au discours indirect : Il demande : « Le dragon est-il parti ? » | Il demande si le dragon est parti | Question à laquelle on répond par oui ou non : « si », sans inversion.
+qcm | Elle demande : « Viens-tu ? » → Elle demande… | si je viens | que je viens ; viens-tu | On répond par oui ou non : la question est introduite par « si », sans inversion.
 qcm | Il demande : « Que veux-tu ? » → Il demande… | ce que je veux | si que je veux ; que veux-tu | « Que » devient « ce que ».
-qcm | La reine ordonne : « Arrêtez-le ! » → La reine ordonne… | de l'arrêter | qu'arrêtez-le ; si l'arrêter | Ordre → de + infinitif.
+saisie | Récris en entier au discours indirect : Le garde ordonne : « Reculez ! » | Le garde ordonne de reculer | Un ordre devient « de » + infinitif.
 qcm | Il demande : « Pourquoi ris-tu ? » → Il demande… | pourquoi je ris | si pourquoi je ris ; pourquoi ris-tu | Mot interrogatif conservé, sans inversion.
 qcm | Elle dit : « Nous partirons demain. » → Elle dit qu'… | ils partiront demain | nous partirons demain ; ils partirent demain | nous → ils ; le futur reste.
 qcm | Quelle phrase est correctement ponctuée ? | Le loup grogna : « Va-t'en ! » | Le loup grogna « Va-t'en ! » ; Le loup grogna, va-t'en ! | Deux-points + guillemets.
 qcm | Au discours indirect, on supprime… | les guillemets | le verbe de parole ; le sujet | Les paroles sont intégrées au récit.
 qcm | Dans un dialogue, le tiret indique… | qu'un autre personnage prend la parole | la fin du chapitre ; une pause | Changement d'interlocuteur.
-qcm | Il me dit : « Je te crois. » → Il me dit qu'… | il me croit | je te crois ; il te croit | je → il ; te → me.
+qcm | Il me dit : « Je te crois. » → Il me dit qu'… | il me croit | je te crois ; il te croit | « je » (lui) devient « il » ; « te » (moi) devient « me ».
 qcm | Quel verbe introduit souvent une question au discours indirect ? | demander | affirmer ; répondre | Demander si…, demander où…
 qcm | Le discours indirect est souvent introduit par… | que, si, de | car, donc, mais ; et, ou, ni | Que (déclaration), si (question), de (ordre).
 qcm | Il demande : « Où est la clé ? » → Il demande… | où est la clé | si où est la clé ; qu'où est la clé | Le mot interrogatif reste.

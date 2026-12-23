@@ -1237,7 +1237,7 @@ const Monde = (function () {
   /* ----------------------------------------------------------- clavier & souris */
   const DIRS = { ArrowUp: "haut", z: "haut", w: "haut", ArrowDown: "bas", s: "bas", ArrowLeft: "gauche", q: "gauche", a: "gauche", ArrowRight: "droite", d: "droite" };
   document.addEventListener("keydown", ev => {
-    if (!actif || ev.target.tagName === "INPUT") return;
+    if (!actif || ["INPUT", "TEXTAREA"].includes(ev.target.tagName)) return;
     const k = DIRS[ev.key] || DIRS[ev.key.toLowerCase()];
     if (k) { touches.add(k); ev.preventDefault(); }
     else if (["e", "E", "Enter", " "].includes(ev.key)) { ev.preventDefault(); interagir(); }

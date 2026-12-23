@@ -3,10 +3,10 @@ import random
 import secrets
 from datetime import datetime
 
-from . import partage, raid
+from . import memoire, partage, raid, revision, signalements
 from .catalogue import recompenses_entre
 from .cartes import carte_de, cartes_def
-from .eleves import classe_heros, est_prof, niveau, statut_zone, verrou_progression
+from .eleves import classe_heros, est_prof, niveau, regle_boss, statut_zone, verrou_progression
 from .progression import (ajouter_xp, base_zone, gain, gain_reponse, niveau_xp, niveau_zone, xp_total)
 from .etat import journaliser
 from .grammaire import CLASSES, explication, solution, texte_voix_question, verifier
@@ -14,7 +14,7 @@ from .medias import url_voix
 from .outils import ErreurAPI, aujourdhui, maintenant, norm
 
 def zone_de(zid):
-    return raid.zone_raid() if zid == "raid" else partage.ETAT.zone(zid)
+    return raid.zone_raid() if zid == "raid" else revision.zone() if zid == "revision" else partage.ETAT.zone(zid)
 
 
 def question_publique(q, mage_retire=None):
@@ -26,18 +26,12 @@ def question_publique(q, mage_retire=None):
         choix = list(q["choix"])
         random.shuffle(choix)
         return {"type": "qcm", "enonce": q["enonce"], "choix": choix, "voix": url_voix(q["enonce"])}
-    return {"type": "saisie", "enonce": q["enonce"], "voix": url_voix(q["enonce"])}
+    return {"type": "saisie", "enonce": q["enonce"], "voix": url_voix(q["enonce"]),
+            "phrase": max(len(r.split()) for r in q["reponses"]) >= 4}
 
 
 def maj_leitner(e, qid, ok):
-    INTERVALLES = [0, 1, 2, 4, 7, 14]
-    L = e["leitner"].get(qid, {"b": 0, "due": 0})
-    if ok:
-        L["b"] = min(5, max(1, L["b"]) + 1)
-    else:
-        L["b"] = 1
-    L["due"] = maintenant() + INTERVALLES[L["b"]] * 86400 - 3600  # marge d'une heure
-    e["leitner"][qid] = L
+    e["leitner"][qid] = memoire.noter(e["leitner"].get(qid), ok, maintenant())
 
 
 def construire_file(e, z):
@@ -49,9 +43,21 @@ def construire_file(e, z):
     dus = [q for q in qs if q["id"] in e["leitner"] and e["leitner"][q["id"]]["b"] < 5
            and e["leitner"][q["id"]]["due"] <= auj]
     autres = [q for q in qs if q not in dus]
-    # les questions déjà acquises passent en dernier
-    autres.sort(key=lambda q: e["leitner"].get(q["id"], {}).get("b", 0) >= 5)
+    # d'abord les questions jamais vues (rejouer fait découvrir le reste du donjon), puis les vues, puis les acquises
+    rang = {0: 0, memoire.ACQUISE: 2}
+    autres.sort(key=lambda q: rang.get(e["leitner"].get(q["id"], {}).get("b", 0), 1))
     return [q["id"] for q in dus + autres]
+
+
+def aides_boss(e):
+    return bool(partage.ETAT.config["boss"].get("aides"))
+
+
+def reponse_lisible(q, rep):
+    """La réponse de l'élève en toutes lettres (pour « trouver », les mots cliqués)."""
+    if q["type"] != "trouver":
+        return rep if isinstance(rep, str) else str(rep or "")
+    return " ".join(q["jetons"][int(i)]["t"] for i in (rep or []) if str(i).isdigit() and int(i) < len(q["jetons"]))
 
 
 def pv_heros(e):
@@ -63,7 +69,7 @@ def question_courante(e, c):
     les questions disparues sont sautées et, pour un donjon, la file est reconstruite.
     None : le lieu n'existe plus, n'a plus de question, ou (boss) n'a plus de question à poser."""
     z = zone_de(c["zone"])
-    if not z or (z["type"] != "raid" and not partage.ETAT.questions.get(z["id"])):
+    if not z or (z["type"] not in ("raid", "revision") and not partage.ETAT.questions.get(z["id"])):
         return None
     for _ in range(2):
         while c["idx"] < len(c["file"]):
@@ -73,7 +79,7 @@ def question_courante(e, c):
             del c["file"][c["idx"]]                      # question réécrite ou supprimée par l'enseignant
             if c["idx"] < c["nb_rappels"]:
                 c["nb_rappels"] -= 1
-        if z["type"] in ("boss", "boss_lecon", "raid"):
+        if z["type"] in ("boss", "boss_lecon", "raid", "revision"):
             return None
         c["file"], c["idx"], c["nb_rappels"] = construire_file(e, z), 0, 0
     return None
@@ -82,6 +88,8 @@ def question_courante(e, c):
 def interrompre(e, c):
     """Fin sans pénalité ni récompense : le lieu a été modifié par l'enseignant au point de ne plus pouvoir continuer.
     Une tentative de boss consommée est rendue."""
+    if c.get("revision"):
+        return fin_revision(e, c, True)
     z = zone_de(c["zone"])
     s = e["zones"].get(c["zone"])
     if z and z["type"] in ("boss", "boss_lecon") and s and s.get("tentatives") and not est_prof(e):
@@ -105,7 +113,7 @@ def combat_public(c):
             "competence_utilisee": c["competence_utilisee"], "potion_utilisee": c["potion_utilisee"],
             "esquive": c["esquive"], "cri": c["cri"], "n": c["n"], "ok": c["ok"],
             "retires": c.get("retires", []),
-            "raid": c.get("raid_bloc")}
+            "raid": c.get("raid_bloc"), "boss": c.get("boss"), "revision": c.get("revision")}
 
 
 def fin_charge(e, c, issue, motif):
@@ -122,9 +130,76 @@ def fin_charge(e, c, issue, motif):
     return res
 
 
+def fin_revision(e, c, terminee):
+    """Fin d'une révision, menée au bout ou interrompue : ce qui est fait est fait, rien n'est perdu."""
+    r = c["revision"]
+    res = {"victoire": terminee, "revision": True, "terminee": terminee, "n": r["faites"], "ok": r["ok"], "rates": len(r["rates"]),
+           "rattrapees": r["rattrapees"], "motif": "", "xp_avant": e["xp"], "or_avant": e["or"], "niveau_avant": niveau(e)}
+    ajouter_xp(e, c["xp_gagne"])
+    res["prime"] = revision.prime(e)
+    e["or"] += res["prime"]
+    res["reste"] = revision.etat(e)["total"]
+    res.update({"xp": e["xp"], "or": e["or"], "niveau": niveau(e)})
+    res["recompenses_classe"] = recompenses_entre(classe_heros(e), res["niveau_avant"], res["niveau"])
+    c["fini"], c["resultat"] = True, res
+    partage.ETAT.sauver_eleves()
+    return res
+
+
+def debut_revision(e):
+    file_q = revision.file_revision(e)
+    if not file_q:
+        raise ErreurAPI("aucune question à réviser pour le moment : reviens demain !")
+    liberer(e)
+    c = nouveau_combat(e, "revision", file_q, 0, len(file_q), len(file_q))
+    c["revision"] = {"total": len(file_q), "faites": 0, "ok": 0, "rates": [], "rattrapees": 0}
+    return combat_public(c)
+
+
+def reponse_revision(e, c, q, ok, certitude, gagne):
+    """Une réponse pendant la révision. Une question ratée revient une fois, à la fin."""
+    r = c["revision"]
+    reprise = r["redemandee"] = q["id"] in r["rates"]
+    if not reprise:
+        r["faites"] += 1
+        revision.compter(e)
+    if ok:
+        r["rattrapees" if reprise else "ok"] += 1
+        c["pv_m"] = max(0, c["pv_m"] - 1)
+        c["xp_gagne"] += gagne if certitude == "sur" else round(gagne * 0.6)
+    elif not reprise:
+        r["rates"].append(q["id"])
+        c["file"].append(q["id"])
+
+
+def reponse_boss(c, ok, certitude, gagne):
+    """Face à un boss, on compte les bonnes réponses, pas les dégâts : il faut atteindre le seuil (16 sur 20 par défaut).
+    La certitude joue sur l'XP. Les PV affichés ne font que traduire ce compte."""
+    b = c["boss"]
+    if ok:
+        b["pts"] += 2 if c["cri"] else 1
+        c["cri"] = False
+        c["xp_gagne"] += gagne if certitude == "sur" else round(gagne * 0.6)
+    elif c["esquive"]:
+        pass
+    else:
+        b["err"] += 1
+        if certitude == "sur":
+            c["xp_gagne"] = max(0, c["xp_gagne"] - gagne)
+    montrer_boss(c)
+
+
+def montrer_boss(c):
+    b = c["boss"]
+    c["pv_m"] = max(0, round(c["pv_m_max"] * (b["but"] - b["pts"]) / b["but"]))
+    c["pv_e"] = max(0, round(c["pv_e_max"] * (b["max"] + 1 - b["err"]) / (b["max"] + 1)))
+
+
 def fin_combat(e, c, victoire, motif=""):
     if c["zone"] == "raid":
         return fin_charge(e, c, "vaincu" if victoire else "repli", motif)
+    if c.get("revision"):
+        return fin_revision(e, c, victoire)
     z = partage.ETAT.zone(c["zone"]) or {"type": "donjon"}     # lieu supprimé entre-temps
     p = partage.ETAT.config["punition"]
     s = e["zones"].setdefault(c["zone"], {"victoires": 0, "defaites": 0, "tentatives": 0})
@@ -239,6 +314,8 @@ def action_combat(e, action, d):
             raise ErreurAPI("crée d'abord ton héros")
         if d.get("zone") == "raid":
             return debut_charge(e)
+        if d.get("zone") == "revision":
+            return debut_revision(e)
         z = partage.ETAT.zone(d.get("zone"))
         if not z:
             raise ErreurAPI("zone inconnue")
@@ -253,6 +330,8 @@ def action_combat(e, action, d):
             raise ErreurAPI("tu dois récupérer après ta défaite : encore %d s" % st["attente_s"])
         if not partage.ETAT.questions.get(z["id"]):
             raise ErreurAPI("cette zone ne contient pas encore de questions")
+        if revision.etat(e)["obligatoire"]:
+            raise ErreurAPI("ta révision du jour t'attend : fais-la d'abord, les donjons s'ouvriront ensuite")
         liberer(e)
         if z["type"] in ("boss", "boss_lecon") and not est_prof(e):
             if st["tentatives_restantes"] <= 0:
@@ -263,6 +342,9 @@ def action_combat(e, action, d):
         file_q = construire_file(e, z)
         nb_rappels = 0 if z["type"] in ("boss", "boss_lecon") else st.get("rappels", 0)
         c = nouveau_combat(e, z["id"], file_q, nb_rappels, z.get("pv", 100), z.get("pv", 100))
+        if z["type"] in ("boss", "boss_lecon"):
+            but, total = regle_boss(z)
+            c["boss"] = {"but": but, "total": total, "max": total - but, "pts": 0, "err": 0, "aides": aides_boss(e)}
         return combat_public(c)
 
     c = partage.ETAT.combats.get(d.get("cid"))
@@ -270,6 +352,8 @@ def action_combat(e, action, d):
         raise ErreurAPI("combat introuvable (le serveur a peut-être redémarré)", 404)
     if action == "raid":
         return etat_charge(e, d)
+    if action == "signaler":
+        return signalements.signaler(e, c, d)
     if c["fini"]:
         return {"fini": True, "resultat": c["resultat"]}
     z = zone_de(c["zone"])
@@ -283,15 +367,22 @@ def action_combat(e, action, d):
     if action == "abandon":
         if z["type"] == "raid":
             return {"fini": True, "resultat": fin_charge(e, c, "repli", "Tu t'es replié(e). Reviens à la charge quand tu veux !")}
+        if z["type"] == "revision":
+            return {"fini": True, "resultat": fin_revision(e, c, False)}
         res = fin_combat(e, c, False, "Tu as fui le combat : c'est une défaite.")
         return {"fini": True, "resultat": res}
 
+    if action in ("potion", "competence") and (c.get("revision") or (c.get("boss") and not c["boss"]["aides"])):
+        raise ErreurAPI("pas de potion ni de compétence ici : seul ton savoir compte")
     if action == "potion":
         if c["potion_utilisee"] or e["potions"] <= 0:
             raise ErreurAPI("pas de potion disponible")
         e["potions"] -= 1
         c["potion_utilisee"] = True
         c["pv_e"] = min(c["pv_e_max"], c["pv_e"] + 30)
+        if c.get("boss"):
+            c["boss"]["err"] = max(0, c["boss"]["err"] - 1)
+            montrer_boss(c)
         partage.ETAT.sauver_eleves()
         return combat_public(c)
 
@@ -311,6 +402,9 @@ def action_combat(e, action, d):
             c["cri"] = True
         elif cl == "druide":
             c["pv_e"] = min(c["pv_e_max"], c["pv_e"] + 25)
+            if c.get("boss"):
+                c["boss"]["err"] = max(0, c["boss"]["err"] - 1)
+                montrer_boss(c)
         c["competence_utilisee"] = True
         return combat_public(c)
 
@@ -335,9 +429,24 @@ def action_combat(e, action, d):
             st["hes"] += 1
             st["hes_ok"] += ok
         c["n"] += 1
+        c["derniere"] = {"q": q["id"], "r": reponse_lisible(q, d.get("reponse")), "ok": ok}
         degats_m = degats_e = raid_fait = 0
         esquive = False
-        if ok:
+        if c.get("revision") or c.get("boss"):
+            zq = partage.ETAT.zone(q["id"].split(":")[0]) or z
+            gagne = gain_reponse(base_zone(zq), niveau_zone(zq), niveau(e), deja_acquise)
+            avant = c["pv_m"], c["pv_e"]
+            if ok:
+                c["ok"] += 1
+                raid_fait = raid.coup_siege(e)
+            if c.get("boss"):
+                esquive = c["esquive"] and not ok
+                reponse_boss(c, ok, certitude, gagne)
+                c["esquive"] = c["esquive"] and ok
+            else:
+                reponse_revision(e, c, q, ok, certitude, gagne)
+            degats_m, degats_e = avant[0] - c["pv_m"], avant[1] - c["pv_e"]
+        elif ok:
             c["ok"] += 1
             degats_m = p["degats_bonne_sur"] if certitude == "sur" else p["degats_bonne_hesitant"]
             cri = c["cri"]
@@ -361,9 +470,7 @@ def action_combat(e, action, d):
         if not est_prof(e):
             journaliser({"t": datetime.now().isoformat(timespec="seconds"), "e": e["id"], "z": c["zone"],
                          "q": q["id"], "ok": ok, "c": certitude,
-                         "r": d.get("reponse") if q["type"] != "trouver"
-                         else " ".join(q["jetons"][int(i)]["t"] for i in (d.get("reponse") or [])
-                                       if str(i).isdigit() and int(i) < len(q["jetons"]))})
+                         "r": c["derniere"]["r"]})
         retour = {"correct": ok, "solution": solution(q), "explication": explication(q),
                   "degats_m": degats_m, "degats_e": degats_e, "esquive": esquive, "raid": raid_fait if ok else 0,
                   "cibles": q.get("cibles") if q["type"] == "trouver" else None}
@@ -378,16 +485,24 @@ def action_combat(e, action, d):
                 res = fin_charge(e, c, "repousse", "Le boss t'a repoussé(e)… Reprends ton souffle et repars à la charge !")
             elif c["idx"] >= len(c["file"]):
                 res = fin_charge(e, c, "charge", "Charge terminée : tu as porté tes coups. Tes camarades prennent le relais !")
+        elif c.get("revision"):
+            if c["idx"] >= len(c["file"]):
+                res = fin_revision(e, c, True)
+        elif c.get("boss"):
+            b = c["boss"]
+            if b["pts"] >= b["but"]:
+                res = fin_combat(e, c, True)
+            elif b["err"] > b["max"]:
+                res = fin_combat(e, c, False, "Il fallait %d bonnes réponses sur %d : avec %d erreur%s, ce n'est plus possible." % (b["but"], b["total"], b["err"], "s" if b["err"] > 1 else ""))
+            elif c["idx"] >= len(c["file"]):
+                res = fin_combat(e, c, False, "Le boss s'est enfui : plus aucune question disponible.")
         elif c["pv_m"] <= 0:
             res = fin_combat(e, c, True)
         elif c["pv_e"] <= 0:
             res = fin_combat(e, c, False, "Tes points de vie sont tombés à zéro.")
         elif c["idx"] >= len(c["file"]):
-            if z["type"] in ("boss", "boss_lecon"):
-                res = fin_combat(e, c, False, "Le boss s'est enfui : plus aucune question disponible.")
-            else:
-                c["file"] = construire_file(e, z)
-                c["idx"], c["nb_rappels"] = 0, 0
+            c["file"] = construire_file(e, z)
+            c["idx"], c["nb_rappels"] = 0, 0
         if res is None and question_courante(e, c) is None:
             res = interrompre(e, c)
         if res is None:

@@ -1,7 +1,7 @@
 @donjon p11-cause | L'Îlot des Causes | connecteurs de cause | Ils expriment la raison : car, parce que, puisque, comme, en effet. | slime | Gluant des Récifs | #0984e3
 qcm | « Le chevalier rentre … il est blessé. » | car | donc ; mais | « il est blessé » est la raison : cause.
 qcm | « … il pleuvait, nous sommes restés au château. » | Comme | Donc ; Pourtant | « Comme » en début de phrase introduit la cause.
-qcm | « Je ne sors pas … j'ai de la fièvre. » | parce que | alors ; cependant | La fièvre est la raison.
+qcm | « Je ne sors pas … j'ai de la fièvre. » | parce que | alors ; cependant | Pourquoi ne sors-je pas ? À cause de la fièvre : « parce que » annonce la cause.
 qcm | « Il a froid. … , il a oublié son manteau. » | En effet | Pourtant ; Ensuite | « En effet » annonce l'explication.
 qcm | « … tu es là, aide-moi ! » | Puisque | Mais ; Ensuite | Puisque : cause connue de tous.
 qcm | Quel connecteur exprime la cause ? | car | donc ; mais | Car introduit une raison.
@@ -11,14 +11,14 @@ qcm | Quelle question permet de trouver une cause ? | Pourquoi ? | Quand ? ; Com
 qcm | « Les rues sont mouillées … il a plu cette nuit. » | car | donc ; puis | La pluie explique les rues mouillées.
 qcm | Quel mot n'est pas un connecteur de cause ? | donc | car ; puisque | Donc exprime la conséquence.
 qcm | « Elle a gagné … elle s'est beaucoup entraînée. » | parce qu' | pourtant ; alors | L'entraînement explique la victoire.
-qcm | « Il porte un manteau … il fait froid. » | car | donc ; mais | Le froid est la cause.
-qcm | « … la route était glissante, il a ralenti. » | Comme | Donc ; Mais | Cause en tête de phrase.
-qcm | « La cause répond à la question… » | Pourquoi ? | Avec quel résultat ? ; Quand ? | Cause = raison.
-qcm | « Elle sourit … elle a reçu une bonne nouvelle. » | parce qu' | donc ; pourtant | La bonne nouvelle explique.
+saisie | Relie avec « car », dans le bon ordre : « Il met un manteau. Il fait froid. » | Il met un manteau car il fait froid | « car » se place devant la cause : le froid explique le manteau.
+saisie | Relie avec « car », dans le bon ordre : « Le chat a disparu. Lise est triste. » | Lise est triste car le chat a disparu | D'abord le fait, puis « car » et la cause : la disparition du chat.
+saisie | Écris seulement la cause : « Les rues sont mouillées car il a plu. » | il a plu ; car il a plu | Pourquoi sont-elles mouillées ? Il a plu : c'est la cause.
+saisie | Écris seulement la cause : « Comme la lampe était cassée, il rentra. » | la lampe était cassée ; comme la lampe était cassée | Pourquoi rentra-t-il ? La lampe était cassée. « Comme » annonce la cause.
 qcm | « La rivière a débordé … des pluies. » | à cause | grâce ; malgré | « à cause de » : cause négative.
 qcm | « Il a réussi … à son travail. » | grâce | à cause ; malgré | « grâce à » : cause positive.
-qcm | « Je reste à l'intérieur ; … , il pleut. » | en effet | pourtant ; donc | « En effet » justifie.
-qcm | Quel connecteur exprime la cause ? | parce que | ensuite ; alors | Parce que introduit la raison.
+saisie | Complète par deux mots de cause : « Il a gagné … il s'est entraîné. » (p… q…) | parce qu' ; parce que ; parce qu | « parce que » annonce la cause ; il devient « parce qu' » devant « il ».
+saisie | Écris un connecteur de cause en trois lettres. | car | « car » annonce une raison : il répond à « pourquoi ? ».
 @donjon p11-consequence | La Lagune des Conséquences | connecteurs de conséquence | Ils annoncent un résultat : donc, alors, c'est pourquoi, si bien que. | chauvesouris | Goéland Sombre | #74b9ff
 qcm | « Il a beaucoup plu, … la rivière a débordé. » | donc | car ; mais | Le débordement est le résultat.
 qcm | « Le pont était détruit, … nous avons pris le bateau. » | alors | parce que ; or | Le bateau est la conséquence.
@@ -27,104 +27,104 @@ qcm | « Il a couru si vite … il est arrivé premier. » | qu' | car ; mais | 
 qcm | Quel connecteur exprime la conséquence ? | donc | car ; puisque | Donc annonce le résultat.
 qcm | Quelle question permet de trouver une conséquence ? | Quel est le résultat ? | Pourquoi ? ; Où ? | La conséquence est ce qui en résulte.
 qcm | Dans « Il n'a pas révisé, donc il a échoué », quelle est la conséquence ? | il a échoué | il n'a pas révisé ; donc | Le résultat est après « donc ».
-qcm | « Le loup avait faim, … il attaqua la bergerie. » | alors | car ; or | Conséquence de la faim.
-qcm | « La nuit tombait, … nous avons allumé un feu. » | si bien que | parce que ; bien que | Conséquence de la nuit.
+qcm | « Le loup avait faim, … il attaqua la bergerie. » | alors | car ; or | L'attaque est le résultat de la faim : « alors » annonce la conséquence.
+qcm | « La nuit tombait, … nous avons allumé un feu. » | si bien que | parce que ; bien que | Le feu est le résultat de la nuit : « si bien que » annonce la conséquence.
 qcm | Transforme : « Il pleut car il y a des nuages » → « Il y a des nuages, … il pleut. » | donc | car ; mais | On inverse cause et conséquence : on passe de « car » à « donc ».
 qcm | Quel mot n'est pas un connecteur de conséquence ? | puisque | donc ; alors | Puisque exprime la cause.
 qcm | « La sorcière a perdu sa baguette ; … , elle ne peut plus jeter de sorts. » | par conséquent | pourtant ; en effet | « Par conséquent » annonce le résultat.
-qcm | « Il a oublié son parapluie, … il est trempé. » | donc | car ; mais | Résultat.
-qcm | « Le roi était généreux, … tout le monde l'aimait. » | si bien que | parce que ; pourtant | Conséquence.
-qcm | « Il faisait trop chaud ; … , la fête a été annulée. » | par conséquent | en effet ; cependant | Résultat.
+saisie | Relie avec « donc », dans le bon ordre : « Il est trempé. Il a plu. » | Il a plu donc il est trempé | « donc » se place devant le résultat : il est trempé.
+saisie | Relie avec « donc », dans le bon ordre : « Le pont est cassé. Nous prenons le bateau. » | Le pont est cassé donc nous prenons le bateau | La cause d'abord, puis « donc » et la conséquence.
+saisie | Récris avec « donc » à la place de « car » : « Elle dort car elle est fatiguée. » | Elle est fatiguée donc elle dort | Avec « donc », la cause passe devant et la conséquence vient après.
 qcm | « Le loup était si affamé … il dévora tout. » | qu' | car ; mais | « si… que » : conséquence.
-qcm | Dans « Il est malade, alors il reste au lit », quelle est la conséquence ? | il reste au lit | il est malade ; alors | Ce qui résulte de la maladie.
-qcm | « Elle s'est entraînée, … elle a gagné. » | c'est pourquoi | puisque ; tandis que | Conséquence.
-qcm | Quel connecteur exprime la conséquence ? | si bien que | puisque ; afin que | Résultat.
-qcm | « La porte était fermée ; … , ils sont passés par la fenêtre. » | alors | car ; or | Conséquence.
+saisie | Écris seulement la conséquence : « Il est malade, alors il reste au lit. » | il reste au lit ; alors il reste au lit | Quel est le résultat ? Il reste au lit.
+saisie | Écris seulement la conséquence : « La porte grince parce qu'elle est rouillée. » | la porte grince ; elle grince | Le résultat est ici au début : la rouille est la cause, le grincement la conséquence.
+saisie | Écris un connecteur de conséquence en quatre lettres. | donc | « donc » annonce le résultat.
+qcm | « La porte était fermée ; … , ils sont passés par la fenêtre. » | alors | car ; or | Passer par la fenêtre est le résultat de la porte fermée : « alors ».
 @donjon p11-opposition | Le Récif des Contraires | connecteurs d'opposition | Ils opposent deux idées : mais, pourtant, cependant, au contraire, alors que. | spectre | Sirène Contraire | #00cec9
-qcm | « Il est petit … très fort. » | mais | donc ; car | On oppose petit et fort.
+qcm | « Il est petit … très fort. » | mais | donc ; car | On n'attend pas qu'un petit soit très fort : « mais » oppose les deux idées.
 qcm | « Il a beaucoup travaillé ; … , il a échoué. » | pourtant | donc ; car | Résultat inattendu : opposition.
-qcm | « Mon frère aime la mer, … ma sœur préfère la montagne. » | alors que | parce que ; donc | On oppose deux goûts.
+qcm | « Mon frère aime la mer, … ma sœur préfère la montagne. » | alors que | parce que ; donc | Les deux goûts sont différents : « alors que » les oppose.
 qcm | « La forêt semblait calme. … , des loups rôdaient. » | Cependant | Ainsi ; Car | Opposition entre calme et danger.
 qcm | Quel connecteur exprime l'opposition ? | pourtant | donc ; car | Pourtant marque une contradiction.
 qcm | « Le dragon n'est pas méchant ; … , il protège le village. » | au contraire | donc ; puis | On oppose « méchant » à « protéger ».
-qcm | « Il fait beau … froid. » | mais | car ; donc | Deux idées opposées.
+qcm | « Il fait beau … froid. » | mais | car ; donc | Quand il fait beau, on s'attend à la chaleur : « mais » oppose les deux idées.
 qcm | « … il soit malade, il est venu. » | Bien qu' | Parce qu' ; Puisqu' | « Bien que » marque une opposition (concession).
 qcm | Quel mot n'est pas un connecteur d'opposition ? | ensuite | mais ; cependant | Ensuite exprime le temps.
 qcm | « Elle voulait sortir, … sa mère a refusé. » | mais | car ; donc | Opposition entre volonté et refus.
 qcm | « Il pleut ; … , nous irons nous promener. » | pourtant | donc ; alors | Normalement on resterait : c'est une opposition.
 qcm | « Le chat dort le jour … la chouette dort la nuit. » | tandis que | parce que ; donc | Tandis que oppose deux faits.
-qcm | « Il est riche ; … , il vit simplement. » | pourtant | donc ; car | Opposition.
-qcm | « Elle aime le chocolat, … son frère le déteste. » | tandis que | car ; donc | Opposition entre deux goûts.
+saisie | Relie avec « mais », sans rien changer d'autre : « Il est riche. Il vit simplement. » | Il est riche mais il vit simplement ; Il vit simplement mais il est riche | « mais » oppose deux idées : on n'attend pas la seconde après la première.
+saisie | Relie avec « mais », sans rien changer d'autre : « Il pleut. Nous sortons. » | Il pleut mais nous sortons ; Nous sortons mais il pleut | Sortir malgré la pluie est inattendu : c'est une opposition.
 qcm | « Malgré la pluie, … » : « malgré » exprime… | l'opposition | la cause ; le but | On fait quelque chose quand même.
-qcm | « Le chevalier était blessé. … , il continua le combat. » | Néanmoins | Donc ; Ensuite | Opposition.
-qcm | « Il voulait parler, … il n'osa pas. » | mais | car ; donc | Opposition.
-qcm | Quel connecteur exprime l'opposition ? | néanmoins | car ; afin de | Néanmoins = pourtant.
-qcm | « Ce n'est pas un ennemi, … c'est un allié. » | mais | car ; donc | Opposition corrective.
-qcm | « … il fasse froid, il sort en tee-shirt. » | Bien qu' | Parce qu' ; Afin qu' | Concession.
+saisie | Complète par « donc » ou « pourtant » : « Il est blessé, … il continue le combat. » | pourtant | On s'attend à ce qu'il s'arrête : la suite contredit cette attente.
+saisie | Complète par « donc » ou « pourtant » : « Il est blessé, … il arrête le combat. » | donc | Attention au sens : ici, l'arrêt est le résultat normal de la blessure.
+saisie | Écris un connecteur d'opposition en quatre lettres. | mais | « mais » oppose deux idées.
+saisie | Remplace « mais » par « pourtant » : « Elle est petite mais elle est forte. » | Elle est petite pourtant elle est forte ; Elle est petite et pourtant elle est forte | « mais » et « pourtant » expriment tous les deux l'opposition.
+qcm | « … il fasse froid, il sort en tee-shirt. » | Bien qu' | Parce qu' ; Afin qu' | Il sort en tee-shirt malgré le froid : « bien que » (+ subjonctif) oppose.
 @donjon p11-temps | La Baie du Temps | connecteurs de temps | Ils organisent la chronologie : d'abord, puis, ensuite, enfin, soudain… | araignee | Crabe Pendule | #81ecec
 qcm | Quel connecteur ouvre un récit d'étapes ? | D'abord | Enfin ; Ensuite | D'abord : la première étape.
 qcm | Quel connecteur ferme une suite d'étapes ? | Enfin | Puis ; D'abord | Enfin : la dernière étape.
-qcm | Remets dans l'ordre : | d'abord, puis, ensuite, enfin | enfin, puis, d'abord, ensuite ; puis, d'abord, enfin, ensuite | L'ordre chronologique.
+qcm | Remets dans l'ordre : | d'abord, puis, ensuite, enfin | enfin, puis, d'abord, ensuite ; puis, d'abord, enfin, ensuite | « d'abord » ouvre la série, « puis » et « ensuite » continuent, « enfin » la ferme.
 qcm | Quel connecteur marque un événement brusque ? | Soudain | Ensuite ; Enfin | Soudain : un événement imprévu.
-qcm | « … , le héros se réveilla dans une grotte. » | Un matin | Car ; Donc | Indication de temps.
-qcm | « Il ouvrit la porte, … il entra. » | puis | car ; mais | Succession d'actions.
-qcm | Quel connecteur indique que deux actions se passent en même temps ? | pendant que | après que ; enfin | Simultanéité.
-qcm | « … être arrivé, il se reposa. » | Après | Avant ; Pendant | L'arrivée vient d'abord.
+qcm | « … , le héros se réveilla dans une grotte. » | Un matin | Car ; Donc | « Un matin » indique quand ; « car » annonce une cause, « donc » une conséquence.
+qcm | « Il ouvrit la porte, … il entra. » | puis | car ; mais | Il ouvre, et après il entre : « puis » annonce l'action suivante.
+qcm | Quel connecteur indique que deux actions se passent en même temps ? | pendant que | après que ; enfin | « pendant que » montre que les deux actions ont lieu en même temps.
+qcm | « … être arrivé, il se reposa. » | Après | Avant ; Pendant | Il arrive d'abord, puis il se repose : « après être arrivé ».
 qcm | Quel connecteur indique un retour vers le passé ? | La veille | Le lendemain ; Ensuite | La veille : le jour d'avant.
 qcm | Quel connecteur indique le jour suivant ? | Le lendemain | La veille ; Autrefois | Le lendemain : le jour d'après.
 qcm | À quoi servent les connecteurs de temps dans un récit ? | À montrer l'ordre des événements | À expliquer les causes ; À opposer des idées | Ils organisent la chronologie.
-qcm | « Il était une fois » est un connecteur de temps typique… | du début d'un conte | de la fin d'un conte ; d'un dialogue | Formule d'ouverture.
-qcm | « … , le soleil se leva sur la plaine. » | Le lendemain | Car ; Pourtant | Indication de temps.
-qcm | « Il mangea, … il alla se coucher. » | puis | car ; mais | Succession.
-qcm | « … qu'il dormait, un voleur entra. » | Pendant | Après ; Car | Simultanéité.
-qcm | Quel connecteur indique ce qui vient avant ? | auparavant | ensuite ; enfin | Auparavant = avant.
-qcm | « … , ils arrivèrent au château. » (fin du voyage) | Enfin | D'abord ; Car | Dernière étape.
-qcm | « Avant de partir, il ferma la porte. » : « avant de » exprime… | le temps | la cause ; le but | Ordre chronologique.
-qcm | Quel connecteur marque la simultanéité ? | au même moment | ensuite ; la veille | Deux actions en même temps.
-qcm | « … , je mélange la farine et les œufs. » (première étape d'une recette) | D'abord | Enfin ; Ensuite | Première étape.
+qcm | « Il était une fois » est un connecteur de temps typique… | du début d'un conte | de la fin d'un conte ; d'un dialogue | Cette formule ouvre le conte et place l'histoire dans un passé lointain.
+qcm | « … , le soleil se leva sur la plaine. » | Le lendemain | Car ; Pourtant | « Le lendemain » indique quand ; « car » et « pourtant » ne parlent pas du temps.
+saisie | Relie avec « puis », dans l'ordre logique : « Il entra. Il ouvrit la porte. » | Il ouvrit la porte puis il entra ; Il ouvrit la porte puis entra ; Il ouvrit la porte et puis il entra | « puis » annonce l'action suivante : on ouvre avant d'entrer.
+saisie | Relie avec « puis », dans l'ordre logique : « Elle dormit. Elle se coucha. » | Elle se coucha puis elle dormit ; Elle se coucha puis dormit ; Elle se coucha et puis elle dormit | On se couche avant de dormir : « puis » annonce la seconde action.
+saisie | Complète : le jour d'avant, c'est « la veille » ; le jour d'après, c'est « le … ». | lendemain ; le lendemain | La veille, le jour même, le lendemain.
+saisie | Complète : le jour d'après, c'est « le lendemain » ; le jour d'avant, c'est « la … ». | veille ; la veille | La veille est le jour qui précède.
+qcm | « Avant de partir, il ferma la porte. » : « avant de » exprime… | le temps | la cause ; le but | On sait quelle action vient en premier : fermer la porte, puis partir.
+saisie | Quelle action se passe en premier ? « Après avoir mangé, il partit. » Réponds : « Il … » | il mangea ; il a mangé ; mangea ; il mange | « Après avoir mangé » : il mangea d'abord, puis il partit.
+saisie | Écris le connecteur de temps : « Le héros marchait. Soudain, un loup surgit. » | soudain | « Soudain » annonce un événement brusque.
 @donjon p11-addition | Le Port des Ajouts | addition et but | Addition : et, de plus, aussi. But : pour, afin de, pour que. | loup | Requin des Ports | #0652dd
-qcm | « Il est courageux ; … , il est généreux. » | de plus | pourtant ; donc | On ajoute une qualité.
-qcm | « Il travaille … réussir. » | pour | car ; mais | Le but : pour réussir.
-qcm | « Elle chuchote … ne pas réveiller le bébé. » | afin de | parce que ; donc | Le but de chuchoter.
-qcm | « Le chevalier est fort ; il est … rapide. » | aussi | donc ; car | Addition.
+qcm | « Il est courageux ; … , il est généreux. » | de plus | pourtant ; donc | La générosité s'ajoute au courage : « de plus » additionne deux qualités.
+qcm | « Il travaille … réussir. » | pour | car ; mais | Dans quel but travaille-t-il ? Pour réussir.
+qcm | « Elle chuchote … ne pas réveiller le bébé. » | afin de | parce que ; donc | Dans quel but chuchote-t-elle ? Afin de ne pas réveiller le bébé.
+qcm | « Le chevalier est fort ; il est … rapide. » | aussi | donc ; car | La rapidité s'ajoute à la force : « aussi » exprime l'addition.
 qcm | Quelle question permet de trouver un but ? | Dans quel but ? | Pourquoi est-ce arrivé ? ; Quand ? | Le but est une intention.
 qcm | « Je t'explique … tu comprennes. » | pour que | parce que ; alors que | Le but : que tu comprennes.
-qcm | Quel connecteur exprime le but ? | afin de | car ; puis | Afin de = pour.
-qcm | Quel connecteur exprime l'addition ? | de plus | donc ; cependant | De plus ajoute une idée.
-qcm | « Il a pris une lanterne … voir dans la grotte. » | pour | car ; mais | Intention : voir.
-qcm | Dans « Il s'entraîne pour gagner », « pour gagner » exprime… | le but | la cause ; la conséquence | C'est l'objectif visé.
+qcm | Quel connecteur exprime le but ? | afin de | car ; puis | « afin de » veut dire « pour » : il annonce un but.
+qcm | Quel connecteur exprime l'addition ? | de plus | donc ; cependant | « de plus » ajoute une idée ; « donc » annonce un résultat.
+qcm | « Il a pris une lanterne … voir dans la grotte. » | pour | car ; mais | Dans quel but a-t-il pris une lanterne ? Pour voir.
+qcm | Dans « Il s'entraîne pour gagner », « pour gagner » exprime… | le but | la cause ; la conséquence | La victoire n'est pas encore obtenue : c'est un objectif, donc un but.
 qcm | Dans « Il a gagné car il s'est entraîné », « car il s'est entraîné » exprime… | la cause | le but ; l'addition | C'est la raison de la victoire.
 qcm | « Il pleut, … il fait froid. » | et en plus | pourtant ; car | On ajoute une information.
-qcm | « Il est intelligent ; … , il est très drôle. » | en outre | pourtant ; car | Addition.
-qcm | « Elle travaille dur … obtenir son diplôme. » | pour | car ; mais | But.
-qcm | « Nous parlons bas … ne pas réveiller le dragon. » | afin de | car ; donc | But.
-qcm | « Il a acheté du pain … du fromage. » | ainsi que | car ; mais | Addition.
-qcm | « Je ferme la fenêtre … le chat ne sorte pas. » | pour que | parce que ; bien que | But.
-qcm | Quel connecteur exprime l'addition ? | en outre | afin de ; car | En outre = de plus.
-qcm | Dans « Il court pour attraper le bus », « pour attraper le bus » exprime… | le but | la cause ; l'opposition | L'intention.
-qcm | « Le château est grand ; il est … très ancien. » | également | donc ; car | Addition.
+saisie | Relie avec « pour » : « Elle travaille. Elle veut réussir. » → Elle travaille … | pour réussir ; Elle travaille pour réussir | « pour » + infinitif exprime le but.
+saisie | Relie avec « afin de » : « Il court. Il veut gagner. » → Il court … | afin de gagner ; Il court afin de gagner | « afin de » + infinitif exprime le but, comme « pour ».
+saisie | Écris seulement le but : « Il prend une lampe pour voir dans la grotte. » | pour voir dans la grotte ; voir dans la grotte | Dans quel but ? Pour voir dans la grotte.
+qcm | « Il a acheté du pain … du fromage. » | ainsi que | car ; mais | Le fromage s'ajoute au pain : « ainsi que » veut dire « et ».
+qcm | « Je ferme la fenêtre … le chat ne sorte pas. » | pour que | parce que ; bien que | Dans quel but ? Pour que le chat ne sorte pas (« pour que » + subjonctif).
+saisie | Écris le connecteur d'addition : « Il est fort ; de plus, il est rapide. » | de plus | « de plus » ajoute une qualité à la première.
+saisie | Complète par « cause » ou « but » : dans « Il court pour attraper le bus », « pour attraper le bus » exprime… | but ; le but | Le bus n'est pas encore attrapé : c'est un objectif, donc un but.
+saisie | Complète par « cause » ou « but » : dans « Il court car il est en retard », « car il est en retard » exprime… | cause ; la cause | Le retard existe déjà et explique la course : c'est la cause.
 @boss p11-boss | Le Kraken des Liens | connecteurs logiques | Évaluation : cause, conséquence, opposition, temps, but. Deux tentatives seulement. | dragon | Le Kraken des Liens | #0652dd
-qcm | « Il est fatigué … il a mal dormi. » | car | donc ; mais | Cause.
-qcm | « Il a mal dormi, … il est fatigué. » | donc | car ; mais | Conséquence.
-qcm | « Il a bien dormi ; … , il est fatigué. » | pourtant | donc ; car | Opposition.
-qcm | « … , il prit son épée. … , il partit. » | D'abord / Ensuite | Enfin / D'abord ; Car / Donc | Chronologie.
-qcm | « Elle économise … acheter un cheval. » | pour | car ; mais | But.
-qcm | « … le pont était fermé, nous avons fait un détour. » | Comme | Donc ; Pourtant | Cause.
-qcm | « Le château était en ruines ; … , personne n'y vivait. » | c'est pourquoi | pourtant ; car | Conséquence.
-qcm | « Il était riche, … il était malheureux. » | mais | donc ; car | Opposition.
-qcm | « … , un cri déchira la nuit. » | Soudain | Donc ; Car | Événement brusque.
-qcm | « Il parle fort … tout le monde l'entende. » | pour que | parce que ; bien que | But.
+saisie | Relie avec « car », dans le bon ordre : « Le village fuit. Le volcan gronde. » | Le village fuit car le volcan gronde | « car » se place devant la cause : le volcan gronde.
+saisie | Relie avec « donc », dans le bon ordre : « Il est fatigué. Il a mal dormi. » | Il a mal dormi donc il est fatigué | La cause d'abord, puis « donc » et la conséquence.
+qcm | « Il a bien dormi ; … , il est fatigué. » | pourtant | donc ; car | Après une bonne nuit, on n'attend pas la fatigue : « pourtant » oppose.
+qcm | « … , il prit son épée. … , il partit. » | D'abord / Ensuite | Enfin / D'abord ; Car / Donc | Il prend l'épée, et après il part : « d'abord », puis « ensuite ».
+saisie | Relie avec « pour » : « Elle économise. Elle veut voyager. » → Elle économise … | pour voyager ; Elle économise pour voyager | « pour » + infinitif exprime le but.
+qcm | « … le pont était fermé, nous avons fait un détour. » | Comme | Donc ; Pourtant | Pourquoi un détour ? Le pont était fermé : « comme » annonce la cause.
+qcm | « Le château était en ruines ; … , personne n'y vivait. » | c'est pourquoi | pourtant ; car | L'absence d'habitants est le résultat des ruines : conséquence.
+saisie | Relie avec « mais », sans rien changer d'autre : « Le roi est riche. Il est malheureux. » | Le roi est riche mais il est malheureux ; Il est malheureux mais le roi est riche ; Le roi est riche mais est malheureux | « mais » oppose la richesse et le malheur.
+qcm | « … , un cri déchira la nuit. » | Soudain | Donc ; Car | « Soudain » annonce un événement brusque, que personne n'attendait.
+qcm | « Il parle fort … tout le monde l'entende. » | pour que | parce que ; bien que | Dans quel but parle-t-il fort ? Pour que tout le monde l'entende.
 qcm | Quel connecteur exprime la cause ? | puisque | alors ; cependant | Puisque introduit une raison.
-qcm | Quel connecteur exprime la conséquence ? | par conséquent | parce que ; tandis que | Résultat.
-qcm | Quel connecteur exprime l'opposition ? | cependant | ainsi ; car | Contradiction.
-qcm | « Il crie … être entendu. » | pour | car ; donc | But.
-qcm | Quel connecteur exprime le temps ? | le lendemain | donc ; mais | Chronologie.
-qcm | « Le sol est mouillé car il a plu. » : « car » exprime… | la cause | la conséquence ; le but | « car » ou « parce qu' » : la pluie explique.
-qcm | Dans « Il pleut, donc je prends mon parapluie », « donc » exprime… | la conséquence | la cause ; l'opposition | Le parapluie est la conséquence de la pluie.
+qcm | Quel connecteur exprime la conséquence ? | par conséquent | parce que ; tandis que | « par conséquent » contient le mot « conséquent » : il annonce le résultat.
+qcm | Quel connecteur exprime l'opposition ? | cependant | ainsi ; car | « cependant » veut dire « pourtant » : il oppose deux idées.
+qcm | « Il crie … être entendu. » | pour | car ; donc | Dans quel but crie-t-il ? Pour être entendu.
+qcm | Quel connecteur exprime le temps ? | le lendemain | donc ; mais | « le lendemain » indique le jour d'après ; « donc » annonce une conséquence.
+qcm | « Le sol est mouillé car il a plu. » : « car » exprime… | la cause | la conséquence ; le but | Pourquoi le sol est-il mouillé ? Il a plu : « car » annonce la cause.
+saisie | Écris seulement la conséquence : « Il pleut, donc je prends mon parapluie. » | je prends mon parapluie ; donc je prends mon parapluie | Quel est le résultat de la pluie ? Je prends mon parapluie.
 qcm | Dans « Il pleut mais je sors », « mais » exprime… | l'opposition | la cause ; le but | Sortir sous la pluie est inattendu.
 qcm | Dans « Je mets un manteau pour avoir chaud », « pour » exprime… | le but | la cause ; le temps | Avoir chaud est l'objectif.
-qcm | « Il a gagné ; … , il était le meilleur. » | en effet | pourtant ; ensuite | « En effet » justifie.
+qcm | « Il a gagné ; … , il était le meilleur. » | en effet | pourtant ; ensuite | Pourquoi a-t-il gagné ? Il était le meilleur : « en effet » justifie.
 qcm | « Le chat dort … le chien veille. » | tandis que | car ; donc | Opposition / simultanéité.
-qcm | « … , ils vécurent heureux. » | Enfin | Car ; Mais | Fin d'un récit.
-qcm | Quel mot n'est pas un connecteur logique ? | château | car ; pourtant | Château est un nom commun.
+qcm | « … , ils vécurent heureux. » | Enfin | Car ; Mais | « Enfin » annonce la fin de l'histoire.
+saisie | Écris seulement la cause : « Puisque tu es là, aide-moi. » | tu es là ; puisque tu es là | « Puisque » annonce la raison de la demande.
 qcm | À quoi servent les connecteurs logiques ? | À relier les idées et montrer leur rapport | À remplacer les noms ; À accorder les verbes | Ils rendent le raisonnement clair.

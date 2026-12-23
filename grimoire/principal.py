@@ -5,7 +5,7 @@ import threading
 import time
 from http.server import ThreadingHTTPServer
 
-from . import maj_postes, partage
+from . import maj_postes, partage, sauvegardes
 from .config import CONFIG_DEFAUT
 from .etat import Etat
 from .outils import verifier_mdp
@@ -22,6 +22,7 @@ def main():
         sys.exit(2)
     maj_postes.empreinte()      # SHA-256 de l'AppImage calculé tout de suite, en arrière-plan
     threading.Thread(target=repondeur_decouverte, args=(port,), daemon=True).start()
+    threading.Thread(target=sauvegardes.surveiller, daemon=True).start()
     parent = os.environ.get("GRIMOIRE_PARENT")
     if parent:  # lancé par l'application : s'arrêter si elle disparaît (plantage, arrêt forcé)
         def surveiller(pid):

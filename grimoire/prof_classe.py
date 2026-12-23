@@ -183,6 +183,21 @@ def reglages(d):
     cfg["raid"]["degats"] = min(cfg["raid"].get("degats", 0), cfg["raid"]["pv_max"])
     if r.get("declencher_assaut") and raid.phase(cfg["raid"]) == "siege":
         cfg["raid"]["degats"] = raid.limite_siege(cfg["raid"])
+    rv = d.get("revision") or {}
+    for k in ("actif", "obligatoire"):
+        if k in rv:
+            cfg["revision"][k] = bool(rv[k])
+    if "nb" in rv:
+        cfg["revision"]["nb"] = entier(rv["nb"], "questions de révision", 3, 20)
+    bo = d.get("boss") or {}
+    if "aides" in bo:
+        cfg["boss"]["aides"] = bool(bo["aides"])
+    if "questions" in bo:
+        cfg["boss"]["questions"] = entier(bo["questions"], "questions d'un boss", 5, 40)
+    if "seuil" in bo:
+        cfg["boss"]["seuil"] = entier(bo["seuil"], "bonnes réponses exigées", 1, 40)
+    if cfg["boss"]["seuil"] > cfg["boss"]["questions"]:
+        raise ErreurAPI("boss : le seuil ne peut pas dépasser le nombre de questions")
     presence.regler(cfg, d)
     if "progression_lineaire" in d:
         cfg["progression_lineaire"] = bool(d["progression_lineaire"])

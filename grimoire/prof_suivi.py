@@ -3,14 +3,14 @@ import csv
 import io
 
 from . import partage
-from . import maj_postes
+from . import maj_postes, sauvegardes, signalements
 from .config import VERSION_JEU
 from .catalogue import CLASSES_HEROS
 from .progression import niveau_zone
 from .eleves import verrou_progression, cartes_publiques, eleves_du_groupe, niveau, notion_maitrisee
 from .cartes import cartes_def
 from .etat import lire_journal
-from .grammaire import CLASSES, solution
+from .grammaire import CLASSES, intitule, solution
 
 def etat_prof():
     eleves = []
@@ -51,6 +51,7 @@ def etat_prof():
             "village": partage.ETAT.village,
             "profil_prof": (lambda e: {"heros": (e.get("heros") or {}).get("nom"), "niveau": niveau(e), "or": e["or"]}
                             if e else None)(partage.ETAT.eleves.get("prof")),
+            "nb_signalements": signalements.compte(), "alerte_sauvegarde": sauvegardes.alerte(),
             "groupes": [dict(g, n=len(eleves_du_groupe(g["id"]))) for g in partage.ETAT.config.get("groupes", [])],
             "sans_groupe": len(eleves_du_groupe(""))}
 
@@ -78,12 +79,8 @@ def erreurs_frequentes(groupe=None):
         if not q or s["n"] < 2:
             continue
         z = partage.ETAT.zone(qid.split(":")[0])
-        intitule = q.get("enonce") or ((q.get("consigne", "") + " ") if q["type"] == "trouver" else "")
-        if q["type"] in ("classe", "trouver"):
-            intitule += " ".join(("[" + j["t"] + "]") if (q["type"] == "classe" and i in q["cibles"])
-                                 else j["t"] for i, j in enumerate(q["jetons"]))
         frequente = max(s["reponses"].items(), key=lambda kv: kv[1])[0] if s["reponses"] else ""
-        res.append({"qid": qid, "zone": z["nom"] if z else "", "question": intitule,
+        res.append({"qid": qid, "zone": z["nom"] if z else "", "question": intitule(q),
                     "solution": solution(q), "notion": q.get("notion", ""), "n": s["n"],
                     "faux": s["faux"], "taux_erreur": round(100 * s["faux"] / s["n"]),
                     "sur_faux": s["sur_faux"], "erreur_frequente": frequente})

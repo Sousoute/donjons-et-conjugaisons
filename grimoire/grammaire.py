@@ -2,7 +2,7 @@
 import hashlib
 import re
 
-from .outils import norm
+from .outils import norm, norm_phrase
 
 # --------------------------------------------------------------------------
 #  Référentiel grammatical
@@ -72,10 +72,26 @@ def notion_depuis_texte(txt, defaut):
     return defaut
 
 
+# nombre de champs qui définissent une question ; le suivant est l'explication
+CHAMPS_UTILES = {"classe": 3, "trouver": 3, "qcm": 4, "saisie": 3}
+
+
+def identifiant(ligne, zid):
+    """Identifiant d'une question. L'explication n'y entre pas : la réécrire ne fait pas oublier les révisions des élèves."""
+    champs = [c.strip() for c in ligne.split("|")]
+    utile = "|".join(norm(c) for c in champs[:CHAMPS_UTILES.get(champs[0].lower(), len(champs))])
+    return zid + ":" + hashlib.sha1(utile.encode("utf-8")).hexdigest()[:10]
+
+
+def ancien_identifiant(ligne, zid):
+    """Avant la 2.25, toute la ligne comptait, explication comprise (sert à la migration)."""
+    return zid + ":" + hashlib.sha1(norm(ligne).encode("utf-8")).hexdigest()[:10]
+
+
 def parser_ligne(ligne, zone):
     champs = [c.strip() for c in ligne.split("|")]
     typ = champs[0].lower()
-    qid = zone["id"] + ":" + hashlib.sha1(norm(ligne).encode("utf-8")).hexdigest()[:10]
+    qid = identifiant(ligne, zone["id"])
     choix_zone = zone.get("choix_classes") or CLASSES
     if typ == "classe":
         if len(champs) < 3:
@@ -145,7 +161,16 @@ def verifier(q, rep):
             return sorted(set(int(x) for x in rep)) == sorted(q["cibles"])
         except (TypeError, ValueError):
             return False
-    return norm(rep) in [norm(r) for r in q["reponses"]]
+    return norm_phrase(rep) in [norm_phrase(r) for r in q["reponses"]]
+
+
+def intitule(q):
+    """La question en une ligne, pour les écrans de l'enseignant."""
+    if q["type"] == "trouver":
+        return q["consigne"] + " " + q["texte"]
+    if q["type"] == "classe":
+        return " ".join("[" + j["t"] + "]" if i in q["cibles"] else j["t"] for i, j in enumerate(q["jetons"]))
+    return q["enonce"]
 
 
 def solution(q):

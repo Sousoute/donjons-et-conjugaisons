@@ -1,23 +1,23 @@
 @donjon p09-generique | La Serre des Génériques | générique et spécifique | Le mot générique englobe ; les mots spécifiques en sont des exemples. | slime | Gluant des Serres | #55efc4
 qcm | Quel est le mot générique de « rose, tulipe, marguerite » ? | fleurs | jardin ; plantes vertes | Les fleurs englobent la rose, la tulipe, la marguerite.
-qcm | Quel est le mot générique de « marteau, scie, tournevis » ? | outils | métaux ; bricoleurs | Ce sont des outils.
-qcm | Quel est le mot générique de « violon, piano, flûte » ? | instruments de musique | chansons ; musiciens | Ce sont des instruments.
-qcm | Quel est le mot générique de « chêne, sapin, bouleau » ? | arbres | forêts ; feuilles | Ce sont des arbres.
+qcm | Quel est le mot générique de « marteau, scie, tournevis » ? | outils | métaux ; bricoleurs | Test : un marteau est un outil, une scie est un outil. Le générique les réunit tous.
+qcm | Quel est le mot générique de « violon, piano, flûte » ? | instruments de musique | chansons ; musiciens | Test : un violon est un instrument. « musiciens » désigne ceux qui en jouent.
+qcm | Quel est le mot générique de « chêne, sapin, bouleau » ? | arbres | forêts ; feuilles | Test : un chêne est un arbre. La feuille n'en est qu'une partie.
 qcm | Quel mot est spécifique de « véhicules » ? | camion | route ; conducteur | Un camion est un véhicule.
 qcm | Quel mot est spécifique de « meubles » ? | armoire | maison ; bois | Une armoire est un meuble.
-qcm | Quel mot est spécifique de « fruits » ? | cerise | panier ; arbre | Une cerise est un fruit.
+qcm | Quel mot est spécifique de « fruits » ? | cerise | panier ; arbre | Test : une cerise est un fruit. L'arbre, lui, porte les fruits.
 qcm | Quel mot est spécifique de « oiseaux » ? | moineau | nid ; plume | Le moineau est un oiseau.
-qcm | Quel est le mot générique de « bleu, rouge, vert » ? | couleurs | peintures ; arcs-en-ciel | Ce sont des couleurs.
-qcm | Quel est le mot générique de « lundi, mardi, vendredi » ? | jours de la semaine | mois ; saisons | Ce sont des jours.
+qcm | Quel est le mot générique de « bleu, rouge, vert » ? | couleurs | peintures ; arcs-en-ciel | Test : le bleu est une couleur. Le générique les réunit toutes.
+qcm | Quel est le mot générique de « lundi, mardi, vendredi » ? | jours de la semaine | mois ; saisons | Test : lundi est un jour de la semaine. Janvier serait un mois.
 qcm | Un mot générique, c'est un mot… | qui désigne toute une catégorie | très rare ; très long | Ex. : « animal » est générique pour « chat ».
-qcm | Quel est le mot générique de « épée, lance, hache » ? | armes | chevaliers ; métaux | Ce sont des armes.
-qcm | Quel est le mot générique de « baleine, dauphin, requin » ? | animaux marins | poissons rouges ; mers | Tous vivent dans la mer.
-qcm | Quel est le mot générique de « ballon, poupée, toupie » ? | jouets | enfants ; magasins | Ce sont des jouets.
-qcm | Quel mot est spécifique de « bijoux » ? | bague | or ; bijoutier | Une bague est un bijou.
+qcm | Quel est le mot générique de « épée, lance, hache » ? | armes | chevaliers ; métaux | Test : une épée est une arme. Le métal est la matière, pas la catégorie.
+qcm | Quel est le mot générique de « baleine, dauphin, requin » ? | animaux marins | poissons rouges ; mers | Test : la baleine et le requin sont des animaux qui vivent dans la mer.
+qcm | Quel est le mot générique de « ballon, poupée, toupie » ? | jouets | enfants ; magasins | Test : une poupée est un jouet. Les enfants sont ceux qui jouent.
+qcm | Quel mot est spécifique de « bijoux » ? | bague | or ; bijoutier | Test : une bague est un bijou. L'or est une matière, le bijoutier un métier.
 qcm | Quel mot est spécifique de « légumes » ? | poireau | potager ; soupe | Le poireau est un légume.
-qcm | Quel est le mot générique de « fourchette, couteau, cuillère » ? | couverts | assiettes ; repas | Ce sont des couverts.
+qcm | Quel est le mot générique de « fourchette, couteau, cuillère » ? | couverts | assiettes ; repas | Test : une fourchette est un couvert. L'assiette fait partie de la vaisselle.
 qcm | Quel mot est spécifique de « bâtiments » ? | église | ville ; architecte | Une église est un bâtiment.
-qcm | Quel est le mot générique de « pluie, neige, grêle » ? | précipitations | nuages ; saisons | Ce qui tombe du ciel.
+qcm | Quel est le mot générique de « pluie, neige, grêle » ? | précipitations | nuages ; saisons | Les précipitations sont l'eau qui tombe du ciel, sous toutes ses formes.
 qcm | Quel mot est spécifique de « insectes » ? | fourmi | araignée ; ver de terre | L'araignée n'est pas un insecte (8 pattes).
 @donjon p09-intrus | Le Labyrinthe de Buis | l'intrus | Quel mot n'appartient pas à la même catégorie ? | araignee | Tisseuse des Haies | #00b894
 qcm | Trouve l'intrus : pomme, poire, carotte, abricot | carotte | pomme ; poire ; abricot | La carotte est un légume.
@@ -25,37 +25,37 @@ qcm | Trouve l'intrus : chien, chat, tigre, chêne | chêne | chien ; chat ; tig
 qcm | Trouve l'intrus : rouge, vert, triste, jaune | triste | rouge ; vert ; jaune | Triste n'est pas une couleur.
 qcm | Trouve l'intrus : avion, bateau, train, gare | gare | avion ; bateau ; train | La gare est un lieu, pas un moyen de transport.
 qcm | Trouve l'intrus : guitare, harpe, tambour, partition | partition | guitare ; harpe ; tambour | La partition n'est pas un instrument.
-qcm | Trouve l'intrus : printemps, été, janvier, hiver | janvier | printemps ; été ; hiver | Janvier est un mois.
+qcm | Trouve l'intrus : printemps, été, janvier, hiver | janvier | printemps ; été ; hiver | Printemps, été et hiver sont des saisons ; janvier est un mois.
 qcm | Trouve l'intrus : épée, bouclier, lance, arc | bouclier | épée ; lance ; arc | Le bouclier protège : ce n'est pas une arme d'attaque.
 qcm | Trouve l'intrus : aigle, hibou, chauve-souris, moineau | chauve-souris | aigle ; hibou ; moineau | La chauve-souris est un mammifère.
 qcm | Trouve l'intrus : chaise, table, lampe, armoire | lampe | chaise ; table ; armoire | La lampe n'est pas un meuble.
 qcm | Trouve l'intrus : roi, reine, prince, château | château | roi ; reine ; prince | Le château est un bâtiment, pas une personne.
-qcm | Trouve l'intrus : Lyon, Paris, France, Marseille | France | Lyon ; Paris ; Marseille | La France est un pays.
-qcm | Trouve l'intrus : rose, tulipe, lilas, sapin | sapin | rose ; tulipe ; lilas | Le sapin est un arbre.
+qcm | Trouve l'intrus : Lyon, Paris, France, Marseille | France | Lyon ; Paris ; Marseille | Lyon, Paris et Marseille sont des villes ; la France est un pays.
+qcm | Trouve l'intrus : rose, tulipe, lilas, sapin | sapin | rose ; tulipe ; lilas | Rose, tulipe et lilas donnent des fleurs ; le sapin est un conifère.
 qcm | Trouve l'intrus : marteau, pince, scie, clou | clou | marteau ; pince ; scie | Le clou n'est pas un outil.
 qcm | Trouve l'intrus : lion, tigre, panthère, loup | loup | lion ; tigre ; panthère | Les autres sont des félins.
 qcm | Trouve l'intrus : pull, écharpe, bonnet, valise | valise | pull ; écharpe ; bonnet | La valise n'est pas un vêtement.
 qcm | Trouve l'intrus : violon, guitare, harpe, trompette | trompette | violon ; guitare ; harpe | Les autres sont des instruments à cordes.
-qcm | Trouve l'intrus : lundi, mardi, mars, jeudi | mars | lundi ; mardi ; jeudi | Mars est un mois.
+qcm | Trouve l'intrus : lundi, mardi, mars, jeudi | mars | lundi ; mardi ; jeudi | Lundi, mardi et jeudi sont des jours ; mars est un mois.
 qcm | Trouve l'intrus : baleine, dauphin, requin, phoque | requin | baleine ; dauphin ; phoque | Le requin est un poisson ; les autres sont des mammifères.
 qcm | Trouve l'intrus : courir, sauter, nager, rapide | rapide | courir ; sauter ; nager | Rapide est un adjectif ; les autres sont des verbes.
 qcm | Trouve l'intrus : tulipe, rose, carotte, jonquille | carotte | tulipe ; rose ; jonquille | La carotte est un légume.
 @donjon p09-theme | Le Bosquet des Thèmes | thème d'un champ lexical | À quel thème renvoient ces mots ? | spectre | Esprit du Jardin | #81ecec
 qcm | « vague, sable, coquillage, marée » : quel champ lexical ? | la mer | la montagne ; la ville | Tous ces mots évoquent la mer.
-qcm | « cartable, cahier, récréation, professeur » : quel champ lexical ? | l'école | le travail ; la maison | Ils renvoient à l'école.
-qcm | « trembler, frissonner, cauchemar, terreur » : quel champ lexical ? | la peur | le froid ; la nuit | Ils expriment la peur.
+qcm | « cartable, cahier, récréation, professeur » : quel champ lexical ? | l'école | le travail ; la maison | On trouve tous ces mots quand on parle de l'école.
+qcm | « trembler, frissonner, cauchemar, terreur » : quel champ lexical ? | la peur | le froid ; la nuit | Trembler et frissonner peuvent venir du froid, mais « terreur » désigne la peur.
 qcm | « arbitre, but, ballon, match » : quel champ lexical ? | le football | la fête ; la guerre | Le vocabulaire du football.
-qcm | « château, chevalier, donjon, armure » : quel champ lexical ? | le Moyen Âge | la préhistoire ; la ville moderne | Vocabulaire médiéval.
+qcm | « château, chevalier, donjon, armure » : quel champ lexical ? | le Moyen Âge | la préhistoire ; la ville moderne | Châteaux forts, chevaliers et armures évoquent le Moyen Âge.
 qcm | « neige, glace, gel, frimas » : quel champ lexical ? | le froid | l'été ; la pluie | Tous ces mots évoquent le froid.
 qcm | « sourire, rire, joie, gaieté » : quel champ lexical ? | le bonheur | la tristesse ; la surprise | Ils expriment le bonheur.
 qcm | « ordonnance, fièvre, guérir, médecin » : quel champ lexical ? | la maladie | la cuisine ; le sport | Le vocabulaire de la santé et de la maladie.
-qcm | « étoile, planète, fusée, galaxie » : quel champ lexical ? | l'espace | la nuit ; la mer | Vocabulaire de l'espace.
-qcm | « four, farine, pâte, pétrir » : quel champ lexical ? | la boulangerie | le jardin ; la plage | Le métier de boulanger.
+qcm | « étoile, planète, fusée, galaxie » : quel champ lexical ? | l'espace | la nuit ; la mer | La fusée n'évoque pas la nuit : le thème commun est l'espace.
+qcm | « four, farine, pâte, pétrir » : quel champ lexical ? | la boulangerie | le jardin ; la plage | Four, farine, pâte, pétrir : ce sont les mots du métier de boulanger.
 qcm | Un champ lexical, c'est… | un ensemble de mots qui renvoient à un même thème | une liste de synonymes ; une famille de mots | Les mots peuvent être de classes différentes.
 qcm | « larmes, sanglot, chagrin, pleurer » : quel champ lexical ? | la tristesse | la pluie ; la colère | Tous expriment la tristesse.
 qcm | « pinceau, toile, palette, tableau » : quel champ lexical ? | la peinture | l'école ; la cuisine | Le vocabulaire du peintre.
-qcm | « tracteur, récolte, grange, moisson » : quel champ lexical ? | la ferme | la ville ; la mer | Le monde agricole.
-qcm | « rugir, crinière, savane, fauve » : quel champ lexical ? | le lion | la forêt ; le cheval | Ils évoquent le lion.
+qcm | « tracteur, récolte, grange, moisson » : quel champ lexical ? | la ferme | la ville ; la mer | Tous ces mots évoquent le travail à la ferme.
+qcm | « rugir, crinière, savane, fauve » : quel champ lexical ? | le lion | la forêt ; le cheval | La crinière et la savane, ensemble, évoquent le lion.
 qcm | « soupçon, indice, enquête, coupable » : quel champ lexical ? | l'enquête policière | le sport ; la cuisine | Le vocabulaire de l'enquête.
 qcm | « bâiller, sommeil, lit, rêver » : quel champ lexical ? | le sommeil | la fête ; le repas | Tous évoquent le sommeil.
 qcm | « applaudir, scène, rideau, acteur » : quel champ lexical ? | le théâtre | la musique ; l'école | Le vocabulaire du théâtre.
@@ -64,40 +64,40 @@ qcm | « boussole, carte, voyage, explorer » : quel champ lexical ? | l'aventur
 @donjon p09-reperer | La Roseraie des Indices | repérer un champ lexical | Clique sur les mots d'un champ lexical. | loup | Chien du Jardinier | #fab1a0
 trouver | Clique sur les mots du champ lexical de la mer. | Le {marin} regardait les {vagues} frapper la {coque} du navire. | Marin, vagues, coque : la mer.
 trouver | Clique sur les mots du champ lexical de la peur. | Il {tremblait} dans le noir, le cœur plein d'{effroi}. | Trembler, effroi : la peur.
-trouver | Clique sur les mots du champ lexical de la nuit. | La {lune} brillait parmi les {étoiles} au-dessus du village. | Lune, étoiles : la nuit.
+trouver | Clique sur les mots du champ lexical de la nuit. | La {lune} brillait parmi les {étoiles} au-dessus du village. | La lune et les étoiles évoquent la nuit ; « village » n'a pas de lien avec elle.
 trouver | Clique sur les mots du champ lexical de la forêt. | Sous les grands {chênes}, les {feuilles} couvraient le {sentier}. | Chênes, feuilles, sentier : la forêt.
 trouver | Clique sur les mots du champ lexical du froid. | Le {gel} avait recouvert le lac de {glace} et le vent était {glacial}. | Gel, glace, glacial : le froid.
-trouver | Clique sur les mots du champ lexical de la joie. | Les enfants {riaient} et {chantaient} pendant la fête. | Rire, chanter : la joie.
+trouver | Clique sur les mots du champ lexical de la joie. | Les enfants {riaient} et {chantaient} pendant la fête. | On rit et on chante quand on est joyeux.
 trouver | Clique sur les mots du champ lexical de la guerre. | Les {soldats} préparaient leurs {armes} avant la {bataille}. | Soldats, armes, bataille : la guerre.
 trouver | Clique sur les mots du champ lexical de la cuisine. | Le {cuisinier} fit {mijoter} la soupe dans une grande {marmite}. | Cuisinier, mijoter, marmite : la cuisine.
 trouver | Clique sur les mots du champ lexical de l'école. | L'{élève} ouvrit son {cahier} pendant la {leçon}. | Élève, cahier, leçon : l'école.
 trouver | Clique sur les mots du champ lexical de la colère. | Le roi {furieux} {hurla} sur ses gardes. | Furieux, hurler : la colère.
-trouver | Clique sur les mots du champ lexical du feu. | Les {flammes} dévoraient la grange et la {fumée} montait vers le ciel. | Flammes, fumée : le feu.
+trouver | Clique sur les mots du champ lexical du feu. | Les {flammes} dévoraient la grange et la {fumée} montait vers le ciel. | Les flammes et la fumée évoquent le feu ; la grange est ce qui brûle.
 trouver | Clique sur les mots du champ lexical de la musique. | Le {musicien} accorda son {violon} et joua une {mélodie}. | Musicien, violon, mélodie : la musique.
-trouver | Clique sur les mots du champ lexical de la nuit. | Dans l'{obscurité}, le {hibou} guettait sous la {lune}. | Obscurité, hibou, lune.
-trouver | Clique sur les mots du champ lexical de la peur. | {Terrifié}, il {frissonna} en entendant le cri. | Terrifié, frissonner.
-trouver | Clique sur les mots du champ lexical du sport. | L'{athlète} franchit la ligne d'{arrivée} sous les applaudissements du {stade}. | Athlète, arrivée, stade.
-trouver | Clique sur les mots du champ lexical de la mer. | Le {navire} quitta le {port} poussé par la {houle}. | Navire, port, houle.
-trouver | Clique sur les mots du champ lexical du froid. | Elle {grelottait} sous la {neige} malgré son manteau. | Grelotter, neige.
-trouver | Clique sur les mots du champ lexical de la joie. | Le visage {radieux}, elle {sourit} à ses amis. | Radieux, sourire.
+trouver | Clique sur les mots du champ lexical de la nuit. | Dans l'{obscurité}, le {hibou} guettait sous la {lune}. | L'obscurité, le hibou (oiseau nocturne) et la lune évoquent la nuit.
+trouver | Clique sur les mots du champ lexical de la peur. | {Terrifié}, il {frissonna} en entendant le cri. | « terrifié » dit la peur ; frissonner en est un signe.
+trouver | Clique sur les mots du champ lexical du sport. | L'{athlète} franchit la ligne d'{arrivée} sous les applaudissements du {stade}. | Athlète, arrivée et stade évoquent la course, donc le sport.
+trouver | Clique sur les mots du champ lexical de la mer. | Le {navire} quitta le {port} poussé par la {houle}. | Navire, port et houle (les vagues) évoquent la mer.
+trouver | Clique sur les mots du champ lexical du froid. | Elle {grelottait} sous la {neige} malgré son manteau. | On grelotte de froid, et la neige est froide ; le manteau protège.
+trouver | Clique sur les mots du champ lexical de la joie. | Le visage {radieux}, elle {sourit} à ses amis. | « radieux » veut dire brillant de joie ; sourire en est le signe.
 trouver | Clique sur les mots du champ lexical de la magie. | La {fée} {enchanta} la citrouille d'un coup de {baguette}. | Fée, enchanter, baguette.
-trouver | Clique sur les mots du champ lexical de la tempête. | Le {tonnerre} gronda et les {éclairs} déchirèrent le ciel. | Tonnerre, éclairs.
+trouver | Clique sur les mots du champ lexical de la tempête. | Le {tonnerre} gronda et les {éclairs} déchirèrent le ciel. | Le tonnerre et les éclairs évoquent la tempête.
 @donjon p09-hierarchie | La Tour des Familles d'Idées | hiérarchie des mots | Du plus général au plus particulier. | golem | Jardinier de Pierre | #ffeaa7
 qcm | Classe du plus général au plus précis : | animal → oiseau → aigle | aigle → oiseau → animal ; oiseau → animal → aigle | On va du générique au spécifique.
 qcm | Classe du plus général au plus précis : | plante → fleur → rose | rose → fleur → plante ; fleur → plante → rose | Plante contient fleur, qui contient rose.
 qcm | Classe du plus général au plus précis : | véhicule → voiture → taxi | taxi → voiture → véhicule ; voiture → véhicule → taxi | Un taxi est une voiture, qui est un véhicule.
-qcm | « Chien » est spécifique par rapport à « animal », mais générique par rapport à… | caniche | mammifère ; chat | Un caniche est un chien.
-qcm | « Fruit » est générique pour « fraise », mais spécifique par rapport à… | aliment | pomme ; cerise | Un fruit est un aliment.
+qcm | « Chien » est spécifique par rapport à « animal », mais générique par rapport à… | caniche | mammifère ; chat | Un caniche est un chien, un chien est un animal : du plus précis au plus général.
+qcm | « Fruit » est générique pour « fraise », mais spécifique par rapport à… | aliment | pomme ; cerise | Une fraise est un fruit, un fruit est un aliment : du plus précis au plus général.
 qcm | Quel mot est le plus général ? | être vivant | animal ; chat | Il englobe tous les autres.
 qcm | Quel mot est le plus précis ? | sabre | arme ; arme blanche | Un sabre est une arme blanche, qui est une arme.
 qcm | Classe du plus général au plus précis : | bâtiment → château → donjon | donjon → château → bâtiment ; château → donjon → bâtiment | Le donjon est une partie du château.
 qcm | « Siège » est générique pour… | fauteuil | table ; meuble | Un fauteuil est un siège.
 qcm | Pourquoi utiliser un mot générique dans une rédaction ? | Pour reprendre un mot sans le répéter | Pour être plus précis ; Pour allonger les phrases | « Le chêne… cet arbre… » évite la répétition.
-qcm | « Le merle chantait. Cet … s'envola. » Quel mot générique convient ? | oiseau | animal domestique ; insecte | Le merle est un oiseau.
-qcm | « Elle prit la hache. Cet … était lourd. » Quel mot générique convient ? | outil | arbre ; meuble | Une hache est un outil.
+qcm | « Le merle chantait. Cet … s'envola. » Quel mot générique convient ? | oiseau | animal domestique ; insecte | Le merle est un oiseau ; le générique évite de répéter « merle ».
+qcm | « Elle prit la hache. Cet … était lourd. » Quel mot générique convient ? | outil | arbre ; meuble | Une hache est un outil ; le générique évite de répéter « hache ».
 qcm | Du plus général au plus précis : | aliment → fruit → pomme | pomme → fruit → aliment ; fruit → aliment → pomme | Générique vers spécifique.
 qcm | Du plus général au plus précis : | vêtement → chaussure → botte | botte → chaussure → vêtement ; chaussure → botte → vêtement | La botte est une chaussure.
-qcm | « Arbre » est spécifique par rapport à… | végétal | chêne ; feuille | Un arbre est un végétal.
+qcm | « Arbre » est spécifique par rapport à… | végétal | chêne ; feuille | Un chêne est un arbre, un arbre est un végétal : du plus précis au plus général.
 qcm | « Meuble » est générique pour… | commode | maison ; bois | Une commode est un meuble.
 qcm | Quel mot est le plus précis ? | épagneul | chien ; animal | Un épagneul est une race de chien.
 qcm | « Le vautour tournoyait. Le … cherchait une proie. » Quel générique convient ? | rapace | poisson ; insecte | Le vautour est un rapace.
@@ -105,26 +105,26 @@ qcm | « Elle joua du violon. L'… résonna dans la salle. » Quel générique 
 qcm | Quel mot est le plus général ? | véhicule | voiture ; camion | Il englobe les deux autres.
 @boss p09-boss | Le Jardinier des Mots | champ lexical, générique et spécifique | Évaluation : champ lexical, générique, spécifique. Deux tentatives seulement. | dragon | Le Jardinier des Mots | #00b894
 qcm | Générique de « loup, renard, ours » ? | animaux sauvages | animaux domestiques ; forêts | Ce sont des animaux sauvages.
-qcm | Générique de « robe, pantalon, manteau » ? | vêtements | tissus ; magasins | Ce sont des vêtements.
+qcm | Générique de « robe, pantalon, manteau » ? | vêtements | tissus ; magasins | Test : une robe est un vêtement. Le tissu est la matière.
 qcm | Spécifique de « boissons » ? | jus d'orange | verre ; soif | Le jus d'orange est une boisson.
 qcm | Spécifique de « métiers » ? | forgeron | atelier ; enclume | Le forgeron exerce un métier.
 qcm | Intrus : rivière, fleuve, ruisseau, montagne | montagne | rivière ; fleuve ; ruisseau | Les autres sont des cours d'eau.
 qcm | Intrus : couteau, fourchette, cuillère, assiette | assiette | couteau ; fourchette ; cuillère | Les autres sont des couverts.
 qcm | Intrus : dragon, licorne, griffon, cheval | cheval | dragon ; licorne ; griffon | Le cheval existe réellement.
-qcm | « tonnerre, éclair, orage, foudre » : quel champ lexical ? | l'orage | le feu ; la lumière | La tempête et l'orage.
-qcm | « vaisseau, pirate, trésor, abordage » : quel champ lexical ? | la piraterie | l'école ; la montagne | Le monde des pirates.
-qcm | « magie, sortilège, baguette, enchanter » : quel champ lexical ? | la magie | la cuisine ; la musique | Vocabulaire de la magie.
-qcm | « angoisse, panique, effroi, épouvante » : quel champ lexical ? | la peur | la joie ; la fatigue | Tous expriment la peur.
+qcm | « tonnerre, éclair, orage, foudre » : quel champ lexical ? | l'orage | le feu ; la lumière | Tonnerre et foudre n'évoquent pas une simple lumière : le thème est l'orage.
+qcm | « vaisseau, pirate, trésor, abordage » : quel champ lexical ? | la piraterie | l'école ; la montagne | L'abordage est l'attaque d'un navire : le thème est la piraterie.
+qcm | « magie, sortilège, baguette, enchanter » : quel champ lexical ? | la magie | la cuisine ; la musique | Sortilège et enchanter évoquent la magie.
+qcm | « angoisse, panique, effroi, épouvante » : quel champ lexical ? | la peur | la joie ; la fatigue | Ce sont quatre façons de nommer la peur, plus ou moins forte.
 trouver | Clique sur les mots du champ lexical de la magie. | Le {sorcier} leva sa {baguette} et prononça une {formule}. | Sorcier, baguette, formule.
-trouver | Clique sur les mots du champ lexical de la tristesse. | La princesse {pleurait} ; un profond {chagrin} l'accablait. | Pleurer, chagrin.
+trouver | Clique sur les mots du champ lexical de la tristesse. | La princesse {pleurait} ; un profond {chagrin} l'accablait. | On pleure de chagrin : les deux mots disent la tristesse.
 trouver | Clique sur les mots du champ lexical du jardin. | La jardinière {arrosait} les {fleurs} près du {potager}. | Arroser, fleurs, potager.
-trouver | Clique sur les mots du champ lexical de la mer. | Les {mouettes} survolaient la {plage} à {marée} basse. | Mouettes, plage, marée.
+trouver | Clique sur les mots du champ lexical de la mer. | Les {mouettes} survolaient la {plage} à {marée} basse. | Mouettes, plage et marée évoquent la mer et ses rivages.
 qcm | Du plus général au plus précis : | arme → arme blanche → dague | dague → arme → arme blanche ; arme blanche → dague → arme | Générique vers spécifique.
 qcm | Du plus général au plus précis : | musique → instrument → violon | violon → instrument → musique ; instrument → violon → musique | Le violon est le plus précis.
-qcm | « Le loup apparut. La … montra les crocs. » Quel générique convient ? | bête | plante ; personne | Un loup est une bête.
+qcm | « Le loup apparut. La … montra les crocs. » Quel générique convient ? | bête | plante ; personne | Un loup est une bête ; le générique évite de répéter « loup ».
 qcm | « Elle ouvrit le coffre. Ce … était plein d'or. » Quel générique convient ? | meuble | arbre ; vêtement | Le coffre est un meuble de rangement.
 qcm | Un champ lexical peut contenir… | des noms, des verbes et des adjectifs | uniquement des noms ; uniquement des synonymes | Ex. peur : trembler (verbe), effrayé (adjectif), terreur (nom).
 qcm | Un mot spécifique est… | plus précis que le mot générique | plus long ; plus général | Ex. : « tulipe » est plus précis que « fleur ».
-qcm | « Rose » est spécifique par rapport à… | fleur | tulipe ; épine | Une rose est une fleur.
+qcm | « Rose » est spécifique par rapport à… | fleur | tulipe ; épine | Test : une rose est une fleur. La tulipe est une autre fleur, au même niveau.
 qcm | « Instrument » est générique pour… | trompette | musicien ; concert | Une trompette est un instrument.
 qcm | Pourquoi l'auteur multiplie-t-il les mots du champ lexical de la peur ? | Pour créer une atmosphère inquiétante | Pour éviter les verbes ; Pour faire rire | Le champ lexical crée l'atmosphère du texte.

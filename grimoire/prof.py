@@ -1,6 +1,6 @@
 """Espace enseignant : répartition des actions vers les modules."""
 
-from . import prof_classe, prof_contenu, village, voix
+from . import prof_classe, prof_contenu, sauvegardes, seance, signalements, village, voix
 from .outils import ErreurAPI
 
 # action de l'espace enseignant → fonction
@@ -37,11 +37,22 @@ ACTIONS = {
     "cartes": prof_contenu.cartes,
     "zone/supprimer": prof_contenu.zone_supprimer,
     "zone/ordre": prof_contenu.zone_ordre,
+    "signalements": signalements.liste,
+    "signalements/traiter": signalements.traiter,
+    "seance": seance.preparer,
+    "sauvegardes": sauvegardes.etat,
+    "sauvegardes/maintenant": sauvegardes.sauver_maintenant,
+    "sauvegardes/cle": sauvegardes.copier,
+    "sauvegardes/restaurer": sauvegardes.restaurer,
 }
+# actions qui effacent des données : une sauvegarde est faite juste avant
+DESTRUCTIVES = {"eleves/remise_a_zero", "eleves/supprimer", "zone/supprimer", "village/defaut"}
 
 
 def action_prof(action, d):
     f = ACTIONS.get(action)
     if not f:
         raise ErreurAPI("action inconnue", 404)
+    if action in DESTRUCTIVES:
+        sauvegardes.faire("avant-suppression")
     return f(d)

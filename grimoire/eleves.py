@@ -1,5 +1,6 @@
 """Élèves, classes et progression : ce que voit un élève de son état."""
 import copy
+import math
 import re
 import secrets
 
@@ -148,6 +149,13 @@ def tentatives_max(e, z):
     return z.get("tentatives", 2) + e["bonus_tentatives"].get(z["id"], 0)
 
 
+def regle_boss(z):
+    """(bonnes réponses exigées, nombre de questions). Si le boss a moins de questions que prévu, le seuil suit en proportion."""
+    b = partage.ETAT.config["boss"]
+    n = max(1, min(b["questions"], len(partage.ETAT.questions.get(z["id"], []))))
+    return max(1, min(n, math.ceil(b["seuil"] * n / b["questions"]))), n
+
+
 def statut_zone(e, z):
     s = e["zones"].get(z["id"], {})
     prerequis = [] if est_prof(e) else [p for p in z.get("prerequis", []) if not zone_vaincue(e, p)]
@@ -160,6 +168,7 @@ def statut_zone(e, z):
     if z["type"] in ("boss", "boss_lecon"):
         info["tentatives_restantes"] = max(0, tentatives_max(e, z) - s.get("tentatives", 0))
         info["meilleur"] = s.get("meilleur")
+        info["but"], info["sur"] = regle_boss(z)
     else:
         auj = maintenant()
         info["rappels"] = sum(1 for q in partage.ETAT.questions.get(z["id"], [])
@@ -178,6 +187,11 @@ def presence_publique():
 def raid_public():
     from .raid import raid_public as rp      # import différé : raid.py dépend de ce module par combat.py
     return rp()
+
+
+def etat_revision(e):
+    from .revision import etat               # import différé : revision.py dépend de ce module
+    return etat(e)
 
 
 def etat_public(e):
@@ -200,7 +214,8 @@ def etat_public(e):
                    "image": z.get("image"), "musique": z.get("musique"),
                    "pv": z.get("pv", 100), "niveau": niveau_zone(z), "nb_questions": len(partage.ETAT.questions.get(z["id"], [])),
                    "statut": statut_zone(e, z)} for z in partage.ETAT.contenu["zones"]],
-        "raid": raid_public(),
+        "raid": raid_public(), "revision": etat_revision(e),
+        "boss": {"aides": bool(cfg["boss"].get("aides"))},
         "presence": presence_publique(),
         "catalogue": catalogue, "palettes": PALETTES, "classes": CLASSES_HEROS,
         "recompenses_classe": {k: [{"niveau": n, "cat": c, "id": i, "nom": nom} for n, c, i, nom in v]

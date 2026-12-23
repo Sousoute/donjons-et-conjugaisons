@@ -47,7 +47,7 @@ const Arene = (function () {
   /* Tout est à la même échelle, celle du sol : héros 1,25 tuile, monstre 1,6 (une maison de donjon en fait 4),
      boss 3,4 (les monuments de son arène en font 5 à 6). */
   function cadrerRelief(w, h) {
-    const pxHeros = H.ech * 32, px = Mo.taille / (boss ? Arenes.CADRE.tuiles : 1.6), horizon = h * (boss ? Arenes.CADRE.horizon : 0.36), oeil = (H.by - horizon) / pxHeros;
+    const pxHeros = H.ech * 32, px = Mo.taille / (enArene ? Arenes.CADRE.tuiles * (boss ? 1 : 0.68) : 1.6), horizon = h * (enArene ? Arenes.CADRE.horizon : 0.36), oeil = (H.by - horizon) / pxHeros;
     Mo.by = Math.round(horizon + oeil * px);
     return { px, pxHeros, mx: Mo.bx, my: Mo.by, hy: H.by };
   }
@@ -159,8 +159,8 @@ const Arene = (function () {
     palettesA = palettes; allies = [];
     typeMonstre = z.image ? "image" : z.monstre.type;
     tweens = []; parts = []; textes = []; effets = []; secousse = 0; flashEcran = null; voileRouge = 0; gel = 0; vitesse = 1; tA = 0;
-    fond = null; enArene = boss && !vueRaid; accent = enArene ? Arenes.accent(biome) : "#dc1e0a";
-    sceneRelief = boss ? null : Monde.sceneCombat(z.id);
+    fond = null; enArene = (boss && !vueRaid) || z.type === "revision"; /* la révision se fait dans la lice du village */ accent = enArene ? Arenes.accent(biome) : "#dc1e0a";
+    sceneRelief = boss || enArene ? null : Monde.sceneCombat(z.id);
     const poses = [0, 1, 2, 3, 4].map(pas => { const c = document.createElement("canvas"); Sprites.dessinerAvatar(avatar, palettes, { vue: "dos", pas }).peindre(c, 1); return assombrir(c); });
     H = { poses, rouges: [], dx: 0, dy: 0, sx: 1, sy: 1, rot: 0, alpha: 1, flash: 0, rouge: 0, gris: 0, marche: true, aura: null, fantomes: [] };
     const spr = document.createElement("canvas");
@@ -238,7 +238,8 @@ const Arene = (function () {
     etincelles(cx - 20, cy, 16);
     debris(cx, cy, 8, Mo.couleur || "#8a7a9a");
     secouer(fatal ? 12 : 7);
-    texte("−" + degats, "#ffe066", "d", Math.min(1.8, 1 + degats / 40));
+    if (typeof degats === "string") texte(degats, "#ffe066", "d", 1.2);      // boss, révision : on compte les bonnes réponses
+    else texte("−" + degats, "#ffe066", "d", Math.min(1.8, 1 + degats / 40));
     if (fatal) apres(0.35, mortMonstre);
   }
   function attaqueHeros(degats, fatal) {
@@ -269,7 +270,8 @@ const Arene = (function () {
         H.sx = 1.08; H.sy = 0.92; tween(H, { sx: 1, sy: 1 }, 0.45, "elastique");
         etincelles(p.x, p.y, 12, "#ff6b5b");
         secouer(fatal ? 16 : 12); voileRouge = reduit ? 0.3 : 0.65;
-        texte("−" + degats, "#ff6b5b", "g", Math.min(1.8, 1 + degats / 30));
+        if (typeof degats === "string") texte(degats, "#ff6b5b", "g", 1.2);
+        else texte("−" + degats, "#ff6b5b", "g", Math.min(1.8, 1 + degats / 30));
         if (fatal) apres(0.3, chuteHeros);
       }
       tween(Mo, { dy: 0, sx: 1, sy: 1, rouge: 0 }, 0.4, "sortie", 0.05);

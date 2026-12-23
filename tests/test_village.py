@@ -39,7 +39,7 @@ def OK(c, m):
 # ---- migration
 ids = [z["id"] for z in S.partage.ETAT.contenu["zones"]]
 OK(not any(i.startswith("fable") for i in ids), "migration : zones de la fable retirées")
-OK(S.partage.ETAT.contenu["version"] == 5 and json.load(open(D + "/contenu.json"))["version"] == 5, "contenu passé en version 5 et enregistré")
+OK(S.partage.ETAT.contenu["version"] == S.VERSION_CONTENU and json.load(open(D + "/contenu.json"))["version"] == S.VERSION_CONTENU, "contenu passé à la version courante et enregistré")
 mp = S.partage.ETAT.zone("maison-prof")
 OK(mp and mp["prerequis"] == ["foret"], "zone de l'enseignant conservée, prérequis fable retiré")
 OK(not os.path.exists(D + "/medias/img-fable-boss.png"), "image du boss de la fable supprimée")

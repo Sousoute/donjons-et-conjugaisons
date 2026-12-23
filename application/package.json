@@ -1,7 +1,7 @@
 {
   "name": "quete-du-grimoire",
   "productName": "Donjons et Conjugaisons",
-  "version": "2.24.1",
+  "version": "2.25.0",
   "description": "RPG de classe : grammaire et lecture",
   "main": "main.js",
   "author": "Classe de français",

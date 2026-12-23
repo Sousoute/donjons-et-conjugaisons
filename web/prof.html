@@ -34,6 +34,10 @@
   @media print {
     body { background: #fff; color: #000; }
     #app > *:not(.cartes-pin) { display: none !important; }
+    body.imprime-seance #app > *:not(.cartes-pin):not(.cache) { display: revert !important; }
+    body.imprime-seance .cartes-pin, body.imprime-seance .onglets, body.imprime-seance .btn, body.imprime-seance .filtres, body.imprime-seance header, #toast { display: none !important; }
+    body.imprime-seance * { color: #000 !important; background: none !important; box-shadow: none !important; }
+    body.imprime-seance .sc-notion { break-inside: avoid; }
     .cartes-pin { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .cartes-pin div { border: 2px dashed #000; padding: 14px; font-size: 18px; break-inside: avoid; }
   }
@@ -78,6 +82,13 @@
 .liste-groupes { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 10px; }
 .liste-groupes .groupe { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid #4a3a2c; background: #15121b; }
 .liste-groupes .groupe b { font-size: 1.1em; color: #f0c776; }
+.pastille { display: inline-block; min-width: 18px; margin-left: 6px; padding: 0 5px; border-radius: 9px; background: #c0392b; color: #fff; font-size: .8em; font-weight: bold; text-align: center; }
+.sc-notion { margin-top: 12px; } .sc-notion h3 small { font-weight: normal; color: #b9ad9c; font-size: .72em; } .sc-notion.prioritaire { border-color: #e6a23c; }
+.sc-eleves { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; } .sc-eleve { padding: 3px 9px; background: #15121b; border: 1px solid #4a3d5a; border-radius: 3px; } .sc-sur { color: #ff8a80; }
+.sc-exemples { margin: 4px 0 8px; padding-left: 20px; } .sc-exemples li { margin: 6px 0; } .sc-exemples small { color: #9a8f86; }
+.sc-colonnes { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; margin-top: 12px; align-items: start; }
+.sg-question { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 10px 0; border-top: 1px solid #3a2f44; } .sg-question ul { margin: 4px 0 0; padding-left: 20px; } .sg-actions { display: flex; flex-direction: column; gap: 6px; }
+.sv-alerte { color: #ffb0a0; font-weight: bold; }
 .aide-mini { color: #9a8f86; font-size: .9em; }
 .petit-select { padding: 2px 4px; font-size: .9em; max-width: 140px; }
 .filtres { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
@@ -212,11 +223,13 @@
     <div class="onglets">
       <button class="btn actif" data-onglet="classe">👥 Classe</button>
       <button class="btn" data-onglet="cartes">🗺 Cartes</button>
+      <button class="btn" data-onglet="seance">🎯 Prochaine séance</button>
       <button class="btn" data-onglet="suivi">📊 Suivi</button>
       <button class="btn" data-onglet="erreurs">🔍 Erreurs fréquentes</button>
       <button class="btn" data-onglet="contenu">✏️ Contenu</button>
       <button class="btn" data-onglet="village">🏘 Village</button>
       <button class="btn" data-onglet="voix">🎙 Voix</button>
+      <button class="btn" data-onglet="sauvegardes">💾 Sauvegardes</button>
       <button class="btn" data-onglet="reglages">⚙️ Réglages</button>
     </div>
     <div id="vue"></div>
@@ -227,6 +240,7 @@
 <script src="village.js"></script>
 <script src="son.js"></script>
 <script src="dialogue.js"></script>
+<script src="prof_seance.js"></script>
 <script src="prof.js"></script>
 </body>
 </html>

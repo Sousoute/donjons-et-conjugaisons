@@ -2,12 +2,14 @@
 import copy
 import json
 import os
+from datetime import datetime
 
+from . import memoire, sauvegardes
 from .presence import PAROLES_DEFAUT
 from .cartes import IDS_CARTES, VERSION_CONTENU, ZONES_RETIREES, carte_par_region
 from .config import (CONFIG_DEFAUT, ELEVE_VIDE, CONTENU_DEFAUT, DONNEES, F_CONFIG, F_CONTENU, F_ELEVES, F_JOURNAL,
-    F_VILLAGE, F_VOIX)
-from .grammaire import parser_zone
+    F_SIGNALEMENTS, F_VILLAGE, F_VOIX)
+from .grammaire import ancien_identifiant, identifiant, parser_zone
 from .medias import supprimer_medias
 from .outils import ecrire_json, empreinte_texte, hacher_mdp, lire_json
 from .catalogue import ANCIENS_FAMILIERS
@@ -60,9 +62,43 @@ def migrer_verrou(e, contenu):
     return len(deb)
 
 
+def migrer_questions(contenu):
+    """2.25 : l'identifiant d'une question ne dépend plus de son explication, et une réussite obtenue avant l'échéance
+    ne compte plus. On renomme les questions dans les fiches et le journal, puis on recalcule les révisions d'après le
+    journal (sans lui, l'état connu est gardé). À lancer AVANT de remplacer les questions fournies."""
+    neuf = {}
+    for z in contenu["zones"]:
+        for ligne in (z.get("texte") or "").splitlines():
+            if ligne.strip() and not ligne.strip().startswith("#"):
+                neuf[ancien_identifiant(ligne, z["id"])] = identifiant(ligne, z["id"])
+    par_eleve = {}
+    if os.path.exists(F_JOURNAL):
+        lignes = lire_journal()
+        for j in lignes:
+            j["q"] = neuf.get(j.get("q"), j.get("q"))
+            try:
+                t = datetime.fromisoformat(j["t"]).timestamp()
+            except (KeyError, TypeError, ValueError):
+                continue
+            par_eleve.setdefault(j.get("e"), {}).setdefault(j["q"], []).append((t, bool(j.get("ok"))))
+        with open(F_JOURNAL + ".tmp", "w", encoding="utf-8") as f:
+            f.write("".join(json.dumps(j, ensure_ascii=False) + "\n" for j in lignes))
+        os.replace(F_JOURNAL + ".tmp", F_JOURNAL)
+    fiches = lire_json(F_ELEVES, None)
+    if fiches:
+        for e in list(fiches["eleves"].values()) + [fiches.get("prof") or {}]:
+            if e.get("leitner"):
+                e["leitner"] = {neuf.get(q, q): L for q, L in e["leitner"].items()}
+                for q, reps in par_eleve.get(e.get("id"), {}).items():
+                    if q in e["leitner"]:
+                        e["leitner"][q] = memoire.rejouer(reps)
+        ecrire_json(F_ELEVES, fiches)
+
+
 class Etat:
     def __init__(self):
         os.makedirs(DONNEES, exist_ok=True)
+        sauvegardes.quotidienne()                  # l'état d'hier est mis de côté avant toute modification
         self.config = lire_json(F_CONFIG, None)
         if self.config is None:
             self.config = json.loads(json.dumps(CONFIG_DEFAUT))
@@ -81,6 +117,10 @@ class Etat:
         self.config.setdefault("raid", {})
         for k, v in CONFIG_DEFAUT["raid"].items():
             self.config["raid"].setdefault(k, copy.deepcopy(v))
+        for cle in ("revision", "boss"):
+            self.config.setdefault(cle, {})
+            for k, v in CONFIG_DEFAUT[cle].items():
+                self.config[cle].setdefault(k, v)
         self.config.setdefault("presence", {"actif": True, "paroles_actives": True})
         self.config.setdefault("paroles", list(PAROLES_DEFAUT))
         self.config.setdefault("boutique", {})
@@ -119,6 +159,7 @@ class Etat:
         elif migrer_village(self.village):
             ecrire_json(F_VILLAGE, self.village)
         self.voix = lire_json(F_VOIX, {})
+        self.signalements = lire_json(F_SIGNALEMENTS, {})
         self.questions = {}   # zone_id -> [questions]
         self.erreurs_contenu = {}
         self.reindexer()
@@ -132,6 +173,9 @@ class Etat:
         c = self.contenu
         if c.get("version", 1) >= VERSION_CONTENU:
             return
+        if c.get("version", 1) < 6:
+            sauvegardes.faire("avant-mise-a-jour")
+            migrer_questions(c)
         defaut = lire_json(CONTENU_DEFAUT, {"zones": []}) if os.path.exists(CONTENU_DEFAUT) else {"zones": []}
         par_id = {z["id"]: z for z in defaut.get("zones", [])}
         # 2.3 : les zones fournies que l'enseignant n'a pas modifiées reçoivent les nouvelles questions
@@ -202,6 +246,9 @@ class Etat:
             if it["id"] == iid:
                 return it
         return None
+
+    def sauver_signalements(self):
+        ecrire_json(F_SIGNALEMENTS, self.signalements)
 
     def sauver_contenu(self):
         ecrire_json(F_CONTENU, self.contenu)

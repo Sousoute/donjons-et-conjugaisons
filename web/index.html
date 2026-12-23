@@ -70,6 +70,7 @@
       <div class="bourse"></div>
       <div id="raid-mini" class="raid-mini"></div>
       <nav>
+        <button class="btn petit cache" id="btn-revision">⟳ Révision</button>
         <button class="btn petit" id="btn-parler" title="Touche T" onclick="ouvrirParoles()">💬 Parler</button>
         <button class="btn petit" data-vers="liste" title="Touche M">🗺 Carte</button>
         <button class="btn petit" data-vers="grimoire">📖 Grimoire</button>
@@ -117,7 +118,7 @@
       </div>
       <div id="q-reponses" class="zone-question">
         <div id="q-choix" class="choix"></div>
-        <div id="q-saisie" class="cache"><input id="q-input" autocomplete="off" spellcheck="false" placeholder="Écris ta réponse ici"></div>
+        <div id="q-saisie" class="cache"><input id="q-input" autocomplete="off" spellcheck="false" placeholder="Écris ta réponse ici"><textarea id="q-long" class="cache" rows="3" spellcheck="false" placeholder="Écris la phrase entière ici"></textarea></div>
       </div>
       <div class="actions-combat">
         <button id="btn-competence" class="btn"></button>
@@ -131,8 +132,10 @@
       <div id="retour" class="retour cache">
         <div>
           <h3 id="retour-titre"></h3>
+          <p id="retour-ecrit"></p>
           <p id="retour-solution"></p>
           <p id="retour-expl" class="explication"></p>
+          <div id="signaler" class="signaler"></div>
         </div>
         <button id="btn-continuer" class="btn principal">Continuer</button>
       </div>

@@ -15,4 +15,6 @@ config.json
 journal*.jsonl
 village.json
 voix.json
+signalements.json
+sauvegardes/
 medias/

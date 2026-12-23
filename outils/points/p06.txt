@@ -11,14 +11,14 @@ qcm | Complète : « Elle … enfin trouvé la clé. » | a | à | « Elle avait
 qcm | Complète : « Je pars … huit heures. » | à | a | Préposition : elle introduit une heure.
 qcm | Quel est le meilleur moyen de choisir entre « a » et « à » ? | Remplacer par « avait » | Regarder si le mot suivant est un nom ; Regarder la longueur de la phrase | Si « avait » fonctionne, on écrit « a » sans accent.
 qcm | Complète : « Ce chevalier … un cheval … la crinière blanche. » | a / à | à / a ; a / a | « Il avait un cheval » puis « un cheval avait la crinière » est impossible : à.
-qcm | Complète : « Il … froid. » | a | à | « Il avait froid ».
+saisie | Récris au présent : « Il avait froid. » | Il a froid | « avait » est le verbe avoir ; au présent, il s'écrit « a », sans accent.
 qcm | Complète : « Elle pense … son grand-père. » | à | a | « pense avait » est impossible.
-qcm | Complète : « Le marchand … vendu sa charrette. » | a | à | « avait vendu ».
-qcm | Complète : « Une tasse … café. » | à | a | Préposition.
-qcm | Complète : « Qui … parlé ? » | a | à | « Qui avait parlé ? »
-qcm | Complète : « Il est … l'école. » | à | a | Préposition de lieu.
-qcm | Complète : « On … gagné ! » | a | à | « On avait gagné ».
-qcm | Complète : « J'ai un problème … résoudre. » | à | a | « avait résoudre » est impossible.
+saisie | Récris au singulier : « Elles ont une épée. » | Elle a une épée | « ont » devient « a » : c'est le verbe avoir, donc sans accent.
+saisie | Écris le mot qui manque (il se prononce « a ») : « Une tasse … café. » | à | « Une tasse avait café » est impossible : c'est la préposition « à », avec accent.
+saisie | Récris la phrase en entier avec le mot qui se prononce « a » : « Qui … faim ? » | Qui a faim | « Qui avait faim ? » fonctionne : verbe avoir, sans accent.
+qcm | Complète : « Il est … l'école. » | à | a | « Il est avait l'école » est impossible : préposition « à », avec accent.
+saisie | Récris la phrase en entier avec les deux mots qui se prononcent « a » : « On … rendez-vous … midi. » | On a rendez-vous à midi ; On a rendez vous à midi | « On avait rendez-vous » : a. « avait midi » est impossible : à.
+saisie | Écris le mot qui manque (il se prononce « a ») : « Il reste un problème … résoudre. » | à | « avait résoudre » est impossible : c'est la préposition « à ».
 @donjon p06-et | La Chapelle du ET | et / est | et (addition) ou est (verbe être) ? Remplace par « était » ou « et puis ». | spectre | Spectre Moqueur | #b2bec3
 qcm | Complète : « Le ciel … gris. » | est | et | « Le ciel était gris » : verbe être.
 qcm | Complète : « J'ai acheté du pain … du lait. » | et | est | « du pain et puis du lait » : conjonction de coordination.
@@ -32,13 +32,13 @@ qcm | Complète : « Qui … là ? » | est | et | « Qui était là ? » : verb
 qcm | Complète : « Le prince … arrivé … la princesse aussi. » | est / et | et / est ; est / est | « Le prince était arrivé », puis « et puis la princesse aussi ».
 qcm | Quel est le meilleur moyen de choisir entre « et » et « est » ? | Remplacer par « était » | Remplacer par « avait » ; Regarder s'il y a une virgule | Si « était » fonctionne, on écrit « est ».
 qcm | Complète : « La porte … ouverte … le vent entre. » | est / et | et / est ; est / est | « La porte était ouverte », « et puis le vent entre ».
-qcm | Complète : « Le dragon … endormi. » | est | et | « était endormi ».
-qcm | Complète : « Lise … Tom jouent. » | et | est | Coordination.
-qcm | Complète : « C'… vrai. » | est | et | « C'était vrai ».
-qcm | Complète : « Il court … il saute. » | et | est | « et puis il saute ».
-qcm | Complète : « L'eau … froide. » | est | et | « était froide ».
-qcm | Complète : « Grand … fort, il soulève le rocher. » | et | est | Coordination de deux adjectifs.
-qcm | Complète : « Où … le chemin ? » | est | et | « Où était le chemin ? »
+saisie | Récris au présent : « Le dragon était endormi. » | Le dragon est endormi | « était » est le verbe être ; au présent, il s'écrit « est ».
+saisie | Relie ces deux noms par « et », puis écris la phrase avec « jouer » au présent : Lise, Tom. | Lise et Tom jouent ; Tom et Lise jouent | « et » additionne deux sujets : le verbe se met au pluriel.
+saisie | Récris au présent : « C'était vrai. » | C'est vrai | « C'était » devient « c'est » : c'est le verbe être.
+qcm | Complète : « Il court … il saute. » | et | est | « Il court et puis il saute » fonctionne : c'est « et », qui additionne.
+saisie | Récris au singulier : « Les portes sont ouvertes. » | La porte est ouverte | « sont » devient « est » : verbe être au singulier.
+saisie | Récris au présent : « Le roi était vieux et malade. » | Le roi est vieux et malade | « était » devient « est ». L'autre mot additionne deux adjectifs : « et ».
+saisie | Récris au présent : « Où était la clé ? » | Où est la clé | « Où » indique le lieu ; « était » devient « est ».
 qcm | Complète : « Le pain … le fromage sont sur la table. » | et | est | Coordination de deux sujets.
 @donjon p06-son | Le Caveau de SON | son / sont | son (déterminant) ou sont (verbe être) ? Remplace par « étaient ». | loup | Loup des Tombes | #dfe6e9
 qcm | Complète : « Ils … fatigués. » | sont | son | « Ils étaient fatigués » : verbe être.
@@ -53,14 +53,14 @@ qcm | Complète : « Ces potions … dangereuses. » | sont | son | « Ces potio
 qcm | Complète : « … épée brille. » | Son | Sont | Déterminant : son épée (on dit « son » devant un nom féminin qui commence par une voyelle).
 qcm | Comment vérifier qu'il faut écrire « sont » ? | On peut le remplacer par « étaient » | On peut le remplacer par « le sien » ; Il est toujours en début de phrase | « sont » est le verbe être au présent, 3e personne du pluriel.
 qcm | Complète : « Les élèves … dans … classe. » | sont / leur | son / leur ; sont / son | Le premier est le verbe être. Le second : plusieurs élèves → « leur », pas « son ».
-qcm | Complète : « Il prend … sac. » | son | sont | Déterminant possessif.
-qcm | Complète : « Les chevaux … rapides. » | sont | son | « étaient rapides ».
-qcm | Complète : « Elle aime … village. » | son | sont | « le sien ».
-qcm | Complète : « Ils … partis. » | sont | son | « étaient partis ».
+qcm | Complète : « Il prend … sac. » | son | sont | « Il prend étaient sac » est impossible : déterminant possessif « son ».
+saisie | Récris au pluriel : « Le cheval est rapide. » | Les chevaux sont rapides | « est » devient « sont » : c'est le verbe être au pluriel.
+saisie | Écris le mot qui manque (il se prononce « son ») : « Elle aime … village. » | son | « Elle aime étaient village » est impossible : c'est le déterminant possessif.
+saisie | Récris au présent : « Ils étaient partis. » | Ils sont partis | « étaient » devient « sont » : verbe être.
 qcm | Complète : « … chien aboie. » | Son | Sont | Déterminant devant un nom.
-qcm | Complète : « Mes gants … mouillés. » | sont | son | « étaient mouillés ».
-qcm | Complète : « Le dragon protège … trésor. » | son | sont | Déterminant possessif.
-qcm | Complète : « Où … tes bottes ? » | sont | son | « Où étaient tes bottes ? »
+saisie | Récris au pluriel : « Mon gant est mouillé. » | Mes gants sont mouillés | « est » devient « sont ». Le nom et le participe prennent un -s.
+saisie | Écris le mot qui manque (il se prononce « son ») : « Les rois … jaloux du dragon. » | sont | « Les rois étaient jaloux » fonctionne : verbe être.
+saisie | Récris la phrase avec les deux mots qui se prononcent « son » : « … père et sa mère … là. » | Son père et sa mère sont là | « Le sien » : son. « Son père et sa mère étaient là » : sont.
 @donjon p06-on | La Tombe du ON | on / ont | on (pronom) ou ont (verbe avoir) ? Remplace par « avaient » ou « il ». | golem | Gisant de Pierre | #636e72
 qcm | Complète : « … entend des pas. » | On | Ont | « Il entend des pas » : pronom sujet.
 qcm | Complète : « Ils … faim. » | ont | on | « Ils avaient faim » : verbe avoir.
@@ -74,14 +74,14 @@ qcm | Complète : « Les dragons … des ailes immenses. » | ont | on | « Les 
 qcm | Complète : « Quand … a peur, … tremble. » | on / on | ont / on ; on / ont | Deux fois le pronom : « quand il a peur, il tremble ».
 qcm | Quel indice montre qu'il faut écrire « on » ? | On peut le remplacer par « il » | On peut le remplacer par « avaient » ; Il est suivi d'un nom | « on » est un pronom sujet, comme « il ».
 qcm | Complète : « Les enfants … dit qu'… les attendait. » | ont / on | on / ont ; ont / ont | « Les enfants avaient dit », puis « qu'il les attendait ».
-qcm | Complète : « … arrive ! » | On | Ont | « Il arrive ».
-qcm | Complète : « Ils … soif. » | ont | on | « avaient soif ».
-qcm | Complète : « … ne sait jamais. » | On | Ont | « Il ne sait jamais ».
-qcm | Complète : « Les loups … hurlé. » | ont | on | « avaient hurlé ».
-qcm | Complète : « Mes amis … un chien. » | ont | on | « avaient un chien ».
-qcm | Complète : « Ici, … parle français. » | on | ont | « il parle ».
-qcm | Complète : « Elles … tout entendu. » | ont | on | « avaient tout entendu ».
-qcm | Complète : « Demain, … ira au château. » | on | ont | « il ira ».
+qcm | Complète : « … arrive ! » | On | Ont | « Il arrive ! » fonctionne : c'est le pronom sujet « on ».
+saisie | Récris au pluriel : « Il a soif. » | Ils ont soif | « a » devient « ont » : c'est le verbe avoir.
+saisie | Écris le mot qui manque (il se prononce « on ») : « Hier soir, … a vu un spectre. » | on | « Hier soir, il a vu » fonctionne : c'est le pronom sujet « on ».
+saisie | Récris au présent : « Les loups avaient froid. » | Les loups ont froid | « avaient » devient « ont » : verbe avoir.
+saisie | Récris au pluriel : « Mon ami a un chien. » (il n'y a toujours qu'un chien) | Mes amis ont un chien | « a » devient « ont » : verbe avoir au pluriel.
+qcm | Complète : « Ici, … parle français. » | on | ont | « Ici, il parle français » fonctionne : c'est le pronom sujet « on ».
+saisie | Récris au pluriel : « Elle a une lampe. » (il n'y a toujours qu'une lampe) | Elles ont une lampe | « a » devient « ont » : verbe avoir au pluriel.
+saisie | Récris la phrase en remplaçant « il » par un pronom qui se prononce « on » : « Demain, il ira au château. » | Demain on ira au château | Le mot qui peut remplacer « il » est toujours le pronom « on », sans -t.
 @donjon p06-ou | Le Puits du OÙ | ou / où | ou (choix) ou où (lieu, temps) ? Remplace par « ou bien ». | araignee | Tisseuse des Tombes | #2d3436
 qcm | Complète : « Veux-tu du thé … du café ? » | ou | où | « du thé ou bien du café » : choix.
 qcm | Complète : « … vas-tu ? » | Où | Ou | Question sur le lieu : où.
@@ -89,42 +89,42 @@ qcm | Complète : « C'est la maison … je suis né. » | où | ou | « ou bien
 qcm | Complète : « Pile … face ? » | ou | où | « Pile ou bien face » : choix.
 qcm | Complète : « Le jour … il est parti, il pleuvait. » | où | ou | Ici, où indique un moment (le jour où).
 qcm | Complète : « Tu viens … tu restes ? » | ou | où | « Tu viens ou bien tu restes » : choix.
-qcm | Complète : « Je ne sais pas … est le trésor. » | où | ou | Le lieu du trésor : où.
-qcm | Complète : « Prends l'épée … le bouclier. » | ou | où | Choix : ou bien.
+qcm | Complète : « Je ne sais pas … est le trésor. » | où | ou | « ou bien est le trésor » n'a pas de sens : il s'agit d'un lieu, « où ».
+qcm | Complète : « Prends l'épée … le bouclier. » | ou | où | « l'épée ou bien le bouclier » fonctionne : c'est un choix, sans accent.
 qcm | Complète : « D'… viens-tu ? » | où | ou | Question sur le lieu d'origine : d'où.
 qcm | Complète : « Rouge … bleu, choisis ! » | ou | où | Choix entre deux couleurs.
 qcm | Quel est le meilleur test pour « ou » sans accent ? | Le remplacer par « ou bien » | Le remplacer par « là » ; Regarder s'il y a un point d'interrogation | Si « ou bien » convient, pas d'accent.
 qcm | Complète : « La grotte … dort le dragon est-elle au nord … au sud ? » | où / ou | ou / où ; où / où | Le lieu (où dort le dragon), puis le choix (ou bien au sud).
-qcm | Complète : « Chaud … froid ? » | ou | où | Choix.
-qcm | Complète : « … habites-tu ? » | Où | Ou | Lieu.
-qcm | Complète : « L'endroit … nous dormons est calme. » | où | ou | Lieu.
-qcm | Complète : « Un chat … un chien ? » | ou | où | Choix.
-qcm | Complète : « Au moment … il entra, tout se tut. » | où | ou | Temps.
-qcm | Complète : « Aujourd'hui … demain, peu importe. » | ou | où | Choix.
-qcm | Complète : « Par … passer ? » | où | ou | Lieu.
-qcm | Complète : « Tu lis … tu dessines ? » | ou | où | Choix.
+saisie | Récris la phrase en remplaçant « ou bien » par un seul mot : « Du thé ou bien du lait ? » | Du thé ou du lait | « ou bien » se remplace par « ou », sans accent : c'est un choix.
+saisie | Écris le mot qui manque (il se prononce « ou ») : « … habites-tu ? » | Où | On demande un lieu : « où », avec accent.
+saisie | Écris le mot qui manque (il se prononce « ou ») : « La grotte … nous dormons est froide. » | où | On parle d'un lieu, et « ou bien nous dormons » n'a pas de sens : « où ».
+qcm | Complète : « Un chat … un chien ? » | ou | où | « Un chat ou bien un chien » fonctionne : c'est un choix, sans accent.
+saisie | Écris le mot qui manque (il se prononce « ou ») : « Au moment … il entra, tout se tut. » | où | « où » sert aussi pour le temps : le moment où, le jour où.
+qcm | Complète : « Aujourd'hui … demain, peu importe. » | ou | où | « Aujourd'hui ou bien demain » fonctionne : c'est un choix, sans accent.
+saisie | Récris la phrase avec les deux mots qui se prononcent « ou » : « … vas-tu : au nord … au sud ? » | Où vas-tu au nord ou au sud | Le lieu : « où ». Le choix (ou bien) : « ou ».
+saisie | Récris la phrase en remplaçant « ou bien » par un seul mot : « Tu restes ou bien tu pars ? » | Tu restes ou tu pars | « ou bien » se remplace par « ou », sans accent.
 @boss p06-boss | Le Nécromancien des Échos | homophones grammaticaux | Évaluation : tous les homophones. Deux tentatives seulement. | dragon | Le Nécromancien des Échos | #6c5ce7
-qcm | Complète : « Le loup … faim. » | a | à | « Le loup avait faim ».
-qcm | Complète : « Je vais … la plage. » | à | a | Préposition.
+saisie | Récris au présent : « Le loup avait peur. » | Le loup a peur | « avait » devient « a », sans accent : verbe avoir.
+qcm | Complète : « Je vais … la plage. » | à | a | « Je vais avait la plage » est impossible : préposition « à », avec accent.
 qcm | Complète : « La nuit … tombée. » | est | et | « La nuit était tombée ».
-qcm | Complète : « Un chat … une souris. » | et | est | Coordination.
-qcm | Complète : « Les fantômes … là. » | sont | son | « étaient là ».
-qcm | Complète : « Il cherche … chemin. » | son | sont | Déterminant possessif.
-qcm | Complète : « … a frappé à la porte. » | On | Ont | « Il a frappé ».
-qcm | Complète : « Ils … fini. » | ont | on | « Ils avaient fini ».
-qcm | Complète : « … est ma lampe ? » | Où | Ou | Question sur le lieu.
-qcm | Complète : « Le jour … la nuit ? » | ou | où | Choix.
+saisie | Récris au présent : « La nuit était noire et froide. » | La nuit est noire et froide | « était » devient « est » ; « et » additionne deux adjectifs.
+qcm | Complète : « Les fantômes … là. » | sont | son | « Les fantômes étaient là » fonctionne : verbe être, « sont ».
+qcm | Complète : « Il cherche … chemin. » | son | sont | « Il cherche étaient chemin » est impossible : déterminant possessif « son ».
+qcm | Complète : « … a frappé à la porte. » | On | Ont | « Il a frappé à la porte » fonctionne : pronom sujet « on ».
+saisie | Récris au pluriel : « Il a sommeil. » | Ils ont sommeil | « a » devient « ont » : verbe avoir.
+qcm | Complète : « … est ma lampe ? » | Où | Ou | On demande un lieu, et « ou bien » n'a pas de sens ici : « où ».
+qcm | Complète : « Le jour … la nuit ? » | ou | où | « Le jour ou bien la nuit » fonctionne : c'est un choix, sans accent.
 qcm | Complète : « Elle … une robe … fleurs. » | a / à | à / a ; a / a | « Elle avait une robe », puis préposition.
 qcm | Complète : « Le château … vieux … sombre. » | est / et | et / est ; est / est | « était vieux », puis « et puis sombre ».
 qcm | Complète : « Mes amis … arrivés avec … chien. » | sont / leur | son / leur ; sont / son | Verbe être, puis plusieurs propriétaires : leur.
 qcm | Complète : « … dit qu'ils … vu un fantôme. » | On / ont | Ont / on ; On / on | « Il dit », puis « ils avaient vu ».
-qcm | Complète : « Le village … je suis né. » | où | ou | Lieu.
-qcm | Complète : « Il n'… pas peur. » | a | à | « Il n'avait pas peur ».
-qcm | Complète : « C'est … toi de jouer. » | à | a | Préposition.
+saisie | Écris le mot qui manque (il se prononce « ou ») : « Je connais le village … tu es né. » | où | On parle d'un lieu, et « ou bien » n'a pas de sens : « où ».
+qcm | Complète : « Il n'… pas peur. » | a | à | « Il n'avait pas peur » fonctionne : verbe avoir, « a » sans accent.
+saisie | Écris le mot qui manque (il se prononce « a ») : « C'est … toi de jouer. » | à | « C'est avait toi » est impossible : préposition « à ».
 qcm | Complète : « Qui … le plus fort ? » | est | et | « Qui était le plus fort ? »
-qcm | Complète : « Ses mains … froides. » | sont | son | « étaient froides ».
-qcm | Complète : « Quand … est seul, … a peur. » | on / on | ont / ont ; on / ont | Deux fois « il ».
-qcm | Complète : « Tu préfères la mer … la montagne ? » | ou | où | Choix.
+saisie | Récris au pluriel : « Sa main est froide. » | Ses mains sont froides | « est » devient « sont » : verbe être au pluriel.
+qcm | Complète : « Quand … est seul, … a peur. » | on / on | ont / ont ; on / ont | « Quand il est seul, il a peur » fonctionne : deux fois le pronom « on ».
+qcm | Complète : « Tu préfères la mer … la montagne ? » | ou | où | « La mer ou bien la montagne » fonctionne : c'est un choix, sans accent.
 qcm | Complète : « Il … rentré … minuit. » | est / à | et / à ; est / a | « était rentré », puis préposition.
 qcm | Complète : « Les sorcières … leurs balais. » | ont | on | « avaient leurs balais ».
 qcm | Pour choisir entre « a » et « à », je remplace par… | avait | était ; étaient | « a » est le verbe avoir : il avait.

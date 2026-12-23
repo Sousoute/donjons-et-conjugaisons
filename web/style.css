@@ -259,6 +259,12 @@ body.aere .retour { font-size: .88em; line-height: 1.35; }
 .choix button.bon { background: #c3ebcc; border-color: #2e6b38; }
 .choix button.faux { background: #f2c6bd; border-color: #8a1e1e; }
 #q-input { width: 100%; font-size: 1.3em; padding: 10px; border: 2px solid #9a7d4a; background: #f6eedc; color: var(--encre); }
+#q-long { width: 100%; font: inherit; font-family: var(--police); font-size: 1.15em; line-height: 1.4; padding: 8px 10px; resize: none; border: 2px solid #9a7d4a; background: #f6eedc; color: var(--encre); }
+mark.ecart-faux { background: #f2b8ac; color: inherit; text-decoration: line-through; padding: 0 3px; }
+mark.ecart-bon { background: #a9dfb6; color: inherit; font-weight: bold; padding: 0 3px; }
+.signaler { font-size: .82em; margin-top: 4px; display: flex; gap: 6px; flex-wrap: wrap; }
+.signaler button { background: none; border: 1px solid #7a5a2a88; color: inherit; font: inherit; padding: 2px 8px; cursor: pointer; opacity: .85; }
+.signaler button:hover { opacity: 1; background: #fff6; }
 .certitude, .actions-combat { display: flex; gap: 8px; }
 .certitude .btn, .actions-combat .btn { flex: 1 1 auto; min-height: 52px; padding: 4px 10px; }
 .certitude .btn { flex-basis: 0; line-height: 1.2; }

@@ -466,10 +466,39 @@ async function rendreCarte(recharger = true) {
     if (r.phase === "assaut") rm.append(el("button", { class: "btn petit principal assaut", onclick: confirmerRaid }, "⚔ Charger !"));
     rm.title = texteRaid(r);
   }
+  const rv = ETAT.revision, br = $("#btn-revision");
+  br.classList.toggle("cache", !rv.n); br.classList.toggle("principal", rv.a_faire);
+  br.textContent = "⟳ Révision (" + rv.n + ")";
   Monde.charger(ETAT);
   montrer("monde");
   verifierRaid();
+  if (rv.a_faire && !revisionProposee && $("#modale").classList.contains("cache")) proposerRevision();
 }
+
+/* ============================================================ RÉVISION DU JOUR
+   Les questions arrivées à échéance, tous points mêlés. Proposée à la connexion ; si l'enseignant l'a rendue
+   obligatoire, les donjons attendent qu'elle soit faite. On n'y perd rien : on s'y souvient. */
+let revisionProposee = false;
+const zoneRevision = () => ({ id: "revision", type: "revision", nom: "Révision du jour", carte: "village", statut: {},
+  monstre: { type: "spectre", couleur: "#7f8fd6", nom: "L'Ombre de l'Oubli" } });
+function proposerRevision(avant) {
+  revisionProposee = true;
+  const rv = ETAT.revision, c = $("#modale-contenu"), cv = el("canvas"), z = zoneRevision(), s = rv.n > 1 ? "s" : "";
+  Sprites.peindreMonstreZone(cv, z, 4);
+  c.className = "panneau modale-contenu"; c.innerHTML = "";
+  c.append(cv, el("h2", {}, "⟳ Révision du jour"),
+    avant ? el("p", { class: "gros" }, avant) : "",
+    el("p", { class: "gros" }, rv.n + " question" + s + " à revoir, prise" + s + " dans les points que tu as déjà étudiés."),
+    el("div", { class: "aide", style: "text-align:left" },
+      el("div", {}, "• Ton cerveau oublie ce qu'il ne revoit pas. Retrouver une réponse juste avant de l'oublier, c'est ce qui la fixe."),
+      el("div", {}, "• Ici, tu ne perds ni vie, ni or, ni expérience. Une question ratée revient une fois à la fin."),
+      rv.prime ? el("div", {}, "• Révision terminée : +" + rv.prime + " or.") : null,
+      rv.obligatoire ? el("div", {}, "• Les donjons s'ouvriront ensuite.") : null),
+    el("div", { class: "actions-bas" }, el("button", { class: "btn secondaire", onclick: () => { fermerModale(); } }, "Plus tard"),
+      el("button", { class: "btn principal", onclick: () => { fermerModale(); entrerCombat(z); } }, "⟳ Commencer")));
+  ouvrirModale();
+}
+$("#btn-revision").addEventListener("click", () => proposerRevision());
 
 function afficherMessage(titre, texte, voixUrl) {
   const c = $("#modale-contenu"); c.className = "panneau modale-contenu"; c.innerHTML = "";
@@ -602,6 +631,7 @@ function noeudZone(z) {
   else if (estBoss) {
     etat.append(el("span", { class: "badge eval" }, "ÉVALUATION"), " ",
       el("span", { class: "badge boss" }, s.tentatives_restantes + " tentative" + (s.tentatives_restantes > 1 ? "s" : "")));
+    etat.append(el("div", {}, s.but + " bonnes réponses sur " + s.sur + " pour gagner"));
     if (s.meilleur != null) etat.append(el("div", {}, "Meilleur score : " + s.meilleur + " %"));
   } else {
     etat.append("Victoires : " + s.victoires + " · Défaites : " + s.defaites);
@@ -698,28 +728,28 @@ async function entrerCombat(z) {
   if (entreeEnCours) return;
   const refus = refusCombat(z);
   if (refus) { Dialogue.alerte(refus); return; }
+  if (ETAT.revision.obligatoire && z.type !== "revision" && z.type !== "raid") { proposerRevision("Avant d'entrer dans « " + z.nom + " », fais ta révision."); return; }
   entreeEnCours = true;
   const s = z.statut || {}, estBoss = z.type === "boss" || z.type === "boss_lecon";
   const voile = $("#fondu-noir");
   voile.innerHTML = "";
   voile.append(el("div", { class: "fondu-nom" }, z.monstre.nom), el("div", { class: "fondu-lieu" }, z.nom));
-  if (estBoss) voile.append(el("div", { class: "fondu-eval" }, "ÉVALUATION — " + s.tentatives_restantes + " tentative" + (s.tentatives_restantes > 1 ? "s" : "") +
-    " (commencer en consomme une, même si tu fuis)"));
+  if (estBoss) voile.append(el("div", { class: "fondu-eval" }, "ÉVALUATION — " + s.but + " bonnes réponses sur " + s.sur + " pour gagner"),
+    el("div", { class: "fondu-lieu" }, s.tentatives_restantes + " tentative" + (s.tentatives_restantes > 1 ? "s" : "") + " (commencer en consomme une, même si tu fuis)"));
   voile.classList.toggle("boss", estBoss);
   Monde.arreter();
   voile.classList.remove("cache"); void voile.offsetWidth; voile.classList.add("noir");
   Son.musiqueCombat(z, true);
-  if (estBoss) setTimeout(() => Arenes.preparer(biomeDe(z)), 600);   // l'arène se construit pendant que l'écran est noir
-  const [r] = await Promise.all([api("/api/combat/debut", { zone: z.id }).then(x => ({ x }), e => ({ e })), attendre(estBoss ? 1500 : 700)]);
+  if (estBoss || z.type === "revision") setTimeout(() => Arenes.preparer(biomeDe(z)), estBoss ? 600 : 450);   // l'arène se construit pendant que l'écran est noir
+  const [r] = await Promise.all([api("/api/combat/debut", { zone: z.id }).then(x => ({ x }), e => ({ e })), attendre(estBoss ? 2200 : 700)]);
   if (r.e) {
     Son.arreterMusique(); rendreCarte(false);
     voile.classList.remove("noir"); setTimeout(() => voile.classList.add("cache"), 500);
     entreeEnCours = false; Dialogue.alerte(r.e.message); return;
   }
-  installerCombat(z, r.x);
-  await attendre(80);
-  voile.classList.remove("noir"); setTimeout(() => { if (!voile.classList.contains("noir")) voile.classList.add("cache"); }, 600);
-  entreeEnCours = false;
+  // quoi qu'il arrive à l'affichage, l'écran ne reste jamais noir
+  try { installerCombat(z, r.x); await attendre(80); } finally { entreeEnCours = false; voile.classList.remove("noir"); }
+  setTimeout(() => { if (!voile.classList.contains("noir")) voile.classList.add("cache"); }, 600);
 }
 function ouvrirModale() { Monde.arreter(); $("#modale").classList.remove("cache"); }
 function fermerModale() {
@@ -1136,7 +1166,10 @@ function installerCombat(z, c) {
   montrer("combat");
   Arene.demarrer(z, z.type === "raid" ? "volcan" : biomeDe(z), h.avatar, ETAT.palettes);
   if (z.type === "raid") demarrerSuiviRaid();
-  $("#btn-fuir").textContent = z.type === "raid" ? "Se replier (sans pénalité)" : "Fuir (= défaite)";
+  $("#btn-fuir").textContent = z.type === "raid" ? "Se replier (sans pénalité)" : z.type === "revision" ? "Arrêter là (sans pénalité)" : "Fuir (= défaite)";
+  // face à un boss ou en révision, ni compétence ni potion : seul le savoir compte
+  const sansAide = !!C.revision || (C.boss && !C.boss.aides);
+  $("#btn-competence").classList.toggle("cache", sansAide); $("#btn-potion").classList.toggle("cache", sansAide);
   majCombat();
   rendreQuestion();
 }
@@ -1150,6 +1183,14 @@ function majCombat() {
   $("#pv-monstre-tr").style.width = (100 * C.pv_m / C.pv_m_max) + "%";
   Arene.pv(C.pv_m / C.pv_m_max);
   $("#pv-monstre-txt").textContent = C.pv_m + " / " + C.pv_m_max + " PV";
+  if (C.boss) {
+    const b = C.boss, reste = b.max - b.err;
+    $("#pv-monstre-txt").textContent = Math.min(b.pts, b.but) + " / " + b.but + " bonnes réponses";
+    $("#pv-heros-txt").textContent = reste > 0 ? "Encore " + reste + " erreur" + (reste > 1 ? "s" : "") + " permise" + (reste > 1 ? "s" : "") : reste === 0 ? "Plus aucune erreur permise" : "Trop d'erreurs";
+  } else if (C.revision) {
+    $("#pv-monstre-txt").textContent = C.pv_m ? "Encore " + C.pv_m + " question" + (C.pv_m > 1 ? "s" : "") : "Tout est revu";
+    $("#pv-heros-txt").textContent = "Révision : rien à perdre";
+  }
   const cl = ETAT.classes[ETAT.eleve.heros.classe];
   const bc = $("#btn-competence");
   bc.textContent = "✨ " + cl.competence + (C.esquive ? " (prête)" : C.cri ? " (prêt)" : "");
@@ -1160,6 +1201,8 @@ function majCombat() {
   bp.disabled = C.potion_utilisee || ETAT.eleve.potions <= 0 || enAttente || C.pv_e >= C.pv_e_max;
 }
 
+// espaces insécables : un « » », un « ? » ou un « : » ne se retrouve jamais seul en début de ligne
+const insecables = t => String(t || "").replace(/ ([»?!:;])/g, "\u00a0$1").replace(/« /g, "«\u00a0");
 function rendreQuestion() {
   const q = C.question;
   selection = q.type === "trouver" ? new Set() : null;
@@ -1179,12 +1222,14 @@ function rendreQuestion() {
     consigne.textContent = q.consigne + "  (" + q.nb + " mot" + (q.nb > 1 ? "s" : "") + " à trouver)";
     rendrePhrase(q, true);
   } else if (q.type === "qcm") {
-    consigne.textContent = q.enonce;
+    consigne.textContent = insecables(q.enonce);
     rendreChoix(q.choix);
   } else {
-    consigne.textContent = q.enonce;
+    consigne.textContent = insecables(q.enonce);
     saisie.classList.remove("cache");
-    const inp = $("#q-input"); inp.value = ""; inp.disabled = false;
+    const inp = $(q.phrase ? "#q-long" : "#q-input"); inp.value = ""; inp.disabled = false;
+    $("#q-long").classList.toggle("cache", !q.phrase); $("#q-input").classList.toggle("cache", !!q.phrase);
+    inp.onkeydown = ev => { if (ev.key === "Enter") ev.preventDefault(); };
     inp.oninput = () => { selection = inp.value.trim() || null; majBoutons(); };
     setTimeout(() => inp.focus(), 50);
   }
@@ -1210,6 +1255,14 @@ function rendreQuestion() {
 function majEnjeux() {
   const p = ETAT.punition;
   const raid_ = zoneC && zoneC.type === "raid";
+  if (C.boss || C.revision) {
+    // ici la certitude joue sur l'expérience, jamais sur le nombre de bonnes réponses à atteindre
+    const b = !!C.boss;
+    $("#enjeu-sur").textContent = b ? "✔ XP entière  ✘ −XP" : "✔ XP entière"; $("#enjeu-hesite").textContent = "✔ XP réduite";
+    $("#btn-sur").title = "Bonne réponse : toute l'expérience." + (b ? " Erreur : tu en perds." : "");
+    $("#btn-hesite").title = "Bonne réponse : un peu moins d'expérience." + (b ? " Erreur : aucune expérience perdue." : "");
+    return;
+  }
   const enjeu = (id, nom, dg, pv) => {
     if (C.cri) dg *= 2;
     $("#enjeu-" + id).textContent = "✔ " + dg + " dégâts  ✘ " + (C.esquive ? "esquive" : "−" + pv + " PV");
@@ -1281,7 +1334,7 @@ function afficherRetour(r) {
   const q = C.question;
   clearInterval(minuteur);
   $("#barre-combat").classList.add("corrige");
-  $("#q-input").disabled = true;
+  $("#q-input").disabled = $("#q-long").disabled = true;
   // marquage visuel
   if (q.type === "classe" || q.type === "qcm") {
     $$("#q-choix button").forEach(b => {
@@ -1298,17 +1351,26 @@ function afficherRetour(r) {
   }
   // animation : élan, impact, et si c'est fini, la chute du vaincu
   const fin = r.fini && r.resultat, victoire = fin && r.resultat.victoire;
-  if (r.correct) Arene.attaqueHeros(r.degats_m, victoire);
-  else Arene.attaqueMonstre(r.degats_e, r.esquive, fin && !victoire);
-  if (fin && victoire !== r.correct) setTimeout(() => Arene.fin(victoire), 700);
+  const bo = r.etat && r.etat.boss, rv = r.etat && r.etat.revision;
+  if (r.correct) Arene.attaqueHeros(bo ? Math.min(bo.pts, bo.but) + " / " + bo.but : rv ? "✔" : r.degats_m, victoire);
+  else if (rv) Arene.texte(rv.redemandee ? "À revoir demain" : "Elle reviendra", "#cfd6ff", "d", 0.8);
+  else Arene.attaqueMonstre(bo ? "Erreur " + bo.err + " / " + bo.max : r.degats_e, r.esquive, fin && !victoire);
+  if (fin && !rv && victoire !== r.correct) setTimeout(() => Arene.fin(victoire), 700);
   const box = $("#retour");
   box.classList.remove("cache", "bien", "mal");
   box.classList.add(r.correct ? "bien" : "mal");
   if (r.raid && zoneC.type !== "raid") setTimeout(() => Arene.texte("🐉 −1 au raid", "#ff9a5a", "d", 0.75), 700);
   $("#retour-titre").textContent = r.correct ? "✔ Bonne réponse ! (" + r.degats_m + " dégâts" + (zoneC.type === "raid" ? " au boss" : r.raid ? " · −1 PV au raid" : "") + ")" :
     (r.esquive ? "✘ Erreur… mais tu l'as esquivée." : "✘ Erreur : tu perds " + r.degats_e + " PV.");
-  $("#retour-solution").textContent = r.correct ? "" : "Réponse attendue : " + r.solution;
-  $("#retour-expl").textContent = r.explication || "";
+  if (bo) $("#retour-titre").textContent = r.correct ? "✔ Bonne réponse ! " + Math.min(bo.pts, bo.but) + " sur " + bo.but + "." :
+    r.esquive ? "✘ Erreur… mais tu l'as esquivée." : "✘ Erreur : " + (bo.err > bo.max ? "c'était celle de trop." : bo.err === bo.max ? "plus aucune n'est permise." : "encore " + (bo.max - bo.err) + " permise" + (bo.max - bo.err > 1 ? "s." : "."));
+  if (rv) $("#retour-titre").textContent = r.correct ? (rv.redemandee ? "✔ Rattrapée !" : "✔ Bonne réponse !") : rv.redemandee ? "✘ Pas encore : tu la reverras demain." : "✘ Pas encore : elle reviendra à la fin.";
+  const ecrit = q.type === "saisie" && !r.correct ? comparerMots($(q.phrase ? "#q-long" : "#q-input").value, r.solution) : null;
+  const pe = $("#retour-ecrit"), ps = $("#retour-solution"); pe.innerHTML = ps.innerHTML = "";
+  if (ecrit) { pe.append("Tu as écrit : ", ...ecrit.donnee); ps.append("Réponse attendue : ", ...ecrit.attendue); }
+  else if (!r.correct) ps.textContent = "Réponse attendue : " + r.solution;
+  blocSignaler();
+  $("#retour-expl").textContent = insecables(r.explication) || "";
   $("#retour-expl").classList.toggle("cache", !r.explication);
   if (r.etat) { C = Object.assign(C, r.etat); C.question = r.etat.question; }
   if (zoneC.type === "raid" && r.etat && r.etat.raid) majFilRaid(r.etat.raid, true);
@@ -1317,12 +1379,42 @@ function afficherRetour(r) {
   const bc = $("#btn-continuer");
   // une erreur oblige à lire l'explication quelques secondes
   bc.disabled = !r.correct;
-  if (!r.correct) setTimeout(() => bc.disabled = false, 2500);
+  if (!r.correct) setTimeout(() => bc.disabled = false, Math.min(6000, Math.max(2500, 220 * (r.explication || "").split(" ").length)));
   bc.onclick = () => {
     if (r.fini) finCombat(r.resultat);
     else rendreQuestion();
   };
   bc.textContent = r.fini ? "Voir le bilan" : "Continuer";
+  $("#retour").scrollIntoView({ block: "nearest" });   // petit écran : la correction ne reste jamais hors de vue
+}
+
+/* Réponse écrite fausse : on montre où elle diffère, mot à mot (plus longue suite commune). Voir l'écart exact évite
+   de relire deux phrases presque identiques sans trouver la faute. */
+function comparerMots(donnee, attendue) {
+  const mots = t => String(t).trim().split(/\s+/).filter(Boolean);
+  const cle = m => m.normalize("NFC").toLowerCase().replace(/’/g, "'").replace(/œ/g, "oe").replace(/[.,;:!?…«»"“”()]/g, "");
+  const a = mots(donnee), b = mots(attendue), L = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+  for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--)
+    L[i][j] = cle(a[i]) === cle(b[j]) ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const okA = new Set(), okB = new Set();
+  for (let i = 0, j = 0; i < a.length && j < b.length;) {
+    if (cle(a[i]) === cle(b[j])) { okA.add(i++); okB.add(j++); }
+    else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++;
+  }
+  const rendre = (l, ok, cl) => l.flatMap((m, i) => [i ? " " : "", ok.has(i) || !cle(m) ? m : el("mark", { class: cl }, m)]);
+  return { donnee: rendre(a, okA, "ecart-faux"), attendue: rendre(b, okB, "ecart-bon") };
+}
+
+/* « Signaler cette question » : trois motifs au choix, aucun texte libre. */
+const MOTIFS_SIGNAL = [["reponse", "Je pense que ma réponse était juste"], ["explication", "Je ne comprends pas l'explication"], ["question", "Je ne comprends pas la question"]];
+function blocSignaler() {
+  const box = $("#signaler"), cid = C.cid; box.innerHTML = "";
+  if (ETAT.eleve.prof) return;
+  const envoyer = async m => {
+    try { await api("/api/combat/signaler", { cid, motif: m }); box.innerHTML = ""; box.append("🚩 Merci : ton professeur va vérifier cette question."); }
+    catch (e) { Dialogue.alerte(e.message); }
+  };
+  box.append(el("button", { onclick: () => { box.innerHTML = ""; MOTIFS_SIGNAL.forEach(([m, t]) => box.append(el("button", { onclick: () => envoyer(m) }, t))); $("#retour").scrollIntoView({ block: "nearest" }); } }, "🚩 Signaler cette question"));
 }
 
 document.addEventListener("keydown", ev => {
@@ -1359,6 +1451,8 @@ $("#btn-potion").addEventListener("click", async () => {
 $("#btn-fuir").addEventListener("click", async () => {
   if (zoneC.type === "raid") {
     if (!(await Dialogue.confirmer("Te replier ? Ta charge s'arrête là, sans aucune pénalité."))) return;
+  } else if (zoneC.type === "revision") {
+    if (!(await Dialogue.confirmer("Arrêter la révision ? Ce que tu as déjà revu est enregistré." + (ETAT.revision.obligatoire ? " Les donjons resteront fermés tant qu'elle n'est pas finie." : "")))) return;
   } else if (!(await Dialogue.confirmer("Fuir compte comme une DÉFAITE (perte d'or et d'XP" + (zoneC.type.startsWith("boss") ? ", tentative perdue" : "") + "). Fuir quand même ?"))) return;
   try { const r = await api("/api/combat/abandon", { cid: C.cid }); finCombat(r.resultat); }
   catch (e) { Dialogue.alerte(e.message); }
@@ -1397,6 +1491,24 @@ function finCharge(res) {
   ouvrirModale();
 }
 
+function finRevision(res) {
+  const c = $("#modale-contenu"), cv = el("canvas"); c.innerHTML = "";
+  c.className = "panneau modale-contenu " + (res.terminee ? "victoire" : "");
+  peindre(cv, Sprites.dessinerAvatar(ETAT.eleve.heros.avatar, ETAT.palettes), 4);
+  const ligne = (a, b) => el("div", { class: "ligne-bilan" }, el("span", {}, a), el("b", {}, b));
+  c.append(cv, el("h2", {}, res.terminee ? "Révision terminée !" : "Révision interrompue"),
+    ligne("Retrouvées du premier coup", res.ok + " / " + res.n));
+  if (res.rates) c.append(ligne("Ratées, puis rattrapées", res.rattrapees + " / " + res.rates));
+  c.append(ligne("Expérience", "+" + (res.xp - res.xp_avant) + " XP"));
+  if (res.prime) c.append(ligne("Or", "+" + res.prime));
+  if (res.niveau > res.niveau_avant) c.append(el("p", { class: "gros" }, "⭐ Niveau " + res.niveau + " atteint !"));
+  blocRecompenses(c, res);
+  c.append(el("p", { class: "aide", style: "text-align:left" }, res.rates ? "Les questions ratées reviennent demain. Les autres attendront de plus en plus longtemps : c'est l'écart entre deux rappels qui fixe le souvenir."
+    : "Ces questions reviendront plus tard, à intervalles de plus en plus longs : c'est ce qui fixe le souvenir."));
+  c.append(el("div", { class: "actions-bas" }, el("button", { class: "btn principal", onclick: () => { fermerModale(); rendreCarte(); } }, "Retour au monde")));
+  ouvrirModale();
+}
+
 function finCombat(res) {
   Arene.arreter();
   Son.arreterMusique();
@@ -1406,6 +1518,7 @@ function finCombat(res) {
     if (res.issue === "vaincu") Son.jouer("victoire"); else if (res.issue === "repousse") Son.jouer("defaite");
     finCharge(res); return;
   }
+  if (res.revision) { clearInterval(minuteur); if (res.terminee) Son.jouer("victoire"); finRevision(res); return; }
   if (!res.interrompu) Son.jouer(res.victoire ? "victoire" : "defaite");
   clearInterval(minuteur);
   const c = $("#modale-contenu"); c.innerHTML = "";
@@ -1426,7 +1539,7 @@ function finCombat(res) {
     c.append(el("p", { class: "gros carte-debloquee" }, "🗝 Point " + cd.point + " déverrouillé : " + cd.nom +
       (cd.ouverte ? " ! Le passage est ouvert." : ". Il s'ouvrira dès que ton professeur l'aura ouvert à la classe."))); }
   if (!res.victoire && !res.interrompu) c.append(el("p", { class: "aide", style: "text-align:left" },
-    "Les questions ratées reviendront sous forme de monstres de rappel. Relis les explications : c'est en comprenant tes erreurs que tu progresses."));
+    "Les questions ratées reviendront dans ta révision du jour. Relis les explications : c'est en comprenant tes erreurs que tu progresses."));
   else if (res.premiere) c.append(el("p", { class: "gros" }, "Première victoire dans cette zone : récompense complète !"));
   c.append(el("button", { class: "btn principal", onclick: () => { fermerModale(); rendreCarte(); } }, "Retour au monde"));
   ouvrirModale();

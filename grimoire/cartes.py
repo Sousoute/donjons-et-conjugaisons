@@ -42,7 +42,7 @@ CARTES = [
      "memo": "Le nom noyau peut être enrichi par des expansions : l'adjectif épithète (un chat noir), le complément du nom introduit par une préposition (un chat de gouttière), la proposition subordonnée relative introduite par qui, que, dont, où (un chat qui ronronne). On peut les supprimer sans rendre la phrase fausse."},
 ]
 IDS_CARTES = [c["id"] for c in CARTES]
-VERSION_CONTENU = 5
+VERSION_CONTENU = 6
 # 2.9 : la fable « Le Loup et l'Agneau » quitte le village (devenu zone d'entraînement)
 ZONES_RETIREES = ("fable-1", "fable-2", "fable-boss")
 

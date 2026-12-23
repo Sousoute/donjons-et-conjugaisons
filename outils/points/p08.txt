@@ -2,7 +2,7 @@
 qcm | « Il a un cœur de pierre. » : « pierre » est employé au sens… | figuré | propre | Son cœur n'est pas en pierre : il est dur, insensible.
 qcm | « Le mur est construit en pierre. » : « pierre » est employé au sens… | propre | figuré | Il s'agit de vraies pierres.
 qcm | « Il pleut des cordes. » : l'expression est au sens… | figuré | propre | Il pleut très fort, sans vraies cordes.
-qcm | « Elle a attaché le bateau avec une corde. » : « corde » est au sens… | propre | figuré | Un objet réel.
+qcm | « Elle a attaché le bateau avec une corde. » : « corde » est au sens… | propre | figuré | C'est un vrai objet, que l'on peut toucher : sens propre.
 qcm | « Ce film est glacial. » : « glacial » est au sens… | figuré | propre | Le film n'est pas froid : il est sans émotion, peu chaleureux.
 qcm | « Le vent glacial souffle sur la montagne. » : « glacial » est au sens… | propre | figuré | Le vent est vraiment très froid.
 qcm | « Il dévore les livres. » : « dévorer » est au sens… | figuré | propre | Il lit beaucoup et avec passion.
@@ -11,120 +11,120 @@ qcm | « Elle a une mémoire d'éléphant. » : l'expression est au sens… | fi
 qcm | « Le soleil se couche. » : « se coucher » est au sens… | figuré | propre | Le soleil ne va pas au lit : il disparaît à l'horizon.
 qcm | Le sens propre d'un mot, c'est… | son sens premier, concret | son sens imagé ; son sens le plus rare | Le sens propre est celui qu'on trouve en premier dans le dictionnaire.
 qcm | « Ce bébé est un ange. » : « ange » est au sens… | figuré | propre | On compare le bébé à un ange : il est sage et doux.
-qcm | « Il a un appétit d'oiseau. » : l'expression est au sens… | figuré | propre | Il mange très peu.
-qcm | « L'oiseau picore des graines. » : « oiseau » est au sens… | propre | figuré | Un vrai oiseau.
-qcm | « Cette nouvelle m'a glacé le sang. » : « glacé » est au sens… | figuré | propre | La peur, pas le froid.
-qcm | « Le lac a gelé cette nuit. » : « gelé » est au sens… | propre | figuré | Vraie glace.
-qcm | « Elle a un caractère de feu. » : « feu » est au sens… | figuré | propre | Un caractère vif, passionné.
-qcm | « Le feu crépite dans la cheminée. » : « feu » est au sens… | propre | figuré | Un vrai feu.
-qcm | « Il est tombé amoureux. » : « tombé » est au sens… | figuré | propre | Il n'a pas chuté.
-qcm | « Il est tombé de son cheval. » : « tombé » est au sens… | propre | figuré | Une vraie chute.
+saisie | Écris le mot employé au sens figuré : « Le bateau vole sur les vagues. » | vole ; voler | Un bateau n'a pas d'ailes : « vole » veut dire qu'il avance très vite.
+saisie | Remplace le verbe au sens figuré par un verbe au sens propre : « Elle dévore des romans. » → Elle … des romans. | lit | On ne mange pas un roman : ici, « dévorer » veut dire lire avec passion.
+saisie | Écris le verbe employé au sens figuré : « Il nage dans le bonheur. » | nage ; nager | On ne nage que dans l'eau, au sens propre. Ici, il est très heureux.
+saisie | Complète : le sens premier et concret d'un mot s'appelle le sens … | propre | Le sens propre est concret ; le sens figuré est imagé.
+saisie | Complète : le sens imagé d'un mot s'appelle le sens … | figuré | Le sens figuré est une image construite à partir du sens propre.
+qcm | « Le feu crépite dans la cheminée. » : « feu » est au sens… | propre | figuré | C'est un vrai feu, qui brûle dans la cheminée : sens propre.
+saisie | Écris le mot employé au sens figuré : « Le vent hurle dans la forêt. » | hurle ; hurler | Le vent n'a pas de voix : on compare son bruit à un cri.
+qcm | « Il est tombé de son cheval. » : « tombé » est au sens… | propre | figuré | C'est une vraie chute, du cheval jusqu'au sol : sens propre.
 @donjon p08-expressions | La Clairière des Images | expressions imagées | Que signifient ces expressions ? | spectre | Farfadet Rieur | #fd79a8
-qcm | « Avoir la tête dans les nuages » signifie… | être distrait, rêveur | être très grand ; avoir mal à la tête | On pense à autre chose.
-qcm | « Couper la parole » signifie… | interrompre quelqu'un | se taire ; parler avec des ciseaux | On empêche l'autre de finir.
+qcm | « Avoir la tête dans les nuages » signifie… | être distrait, rêveur | être très grand ; avoir mal à la tête | L'esprit est ailleurs, loin du sol : on pense à autre chose.
+saisie | Complète l'expression qui veut dire « interrompre quelqu'un » : lui couper la … | parole | On « coupe » ses phrases avant la fin.
 qcm | « Avoir un poil dans la main » signifie… | être paresseux | être poilu ; être habile | On ne veut pas travailler.
 qcm | « Tomber des nues » signifie… | être très surpris | tomber d'un avion ; avoir froid | Les nues sont les nuages.
-qcm | « Donner sa langue au chat » signifie… | renoncer à trouver la réponse | nourrir son chat ; se taire par politesse | On abandonne une devinette.
-qcm | « Mettre la main à la pâte » signifie… | participer au travail | faire un gâteau ; voler quelque chose | On aide.
+saisie | Complète l'expression qui veut dire « renoncer à deviner » : donner sa langue au … | chat | On cesse de chercher et on demande la réponse.
+qcm | « Mettre la main à la pâte » signifie… | participer au travail | faire un gâteau ; voler quelque chose | Le boulanger pétrit avec ses mains : on participe soi-même au travail.
 qcm | « Avoir les yeux plus gros que le ventre » signifie… | vouloir plus qu'on ne peut | avoir de grands yeux ; avoir très faim | On se sert trop, on prévoit trop.
-qcm | « Briser la glace » signifie… | mettre fin à la gêne d'une rencontre | casser un miroir ; patiner | On commence à parler.
-qcm | « Tirer les vers du nez » signifie… | faire parler quelqu'un | soigner quelqu'un ; se moquer de quelqu'un | On obtient des secrets.
+saisie | Complète l'expression qui veut dire « mettre fin à la gêne » : briser la … | glace | Le froid représente la gêne entre des gens qui ne se connaissent pas.
+qcm | « Tirer les vers du nez » signifie… | faire parler quelqu'un | soigner quelqu'un ; se moquer de quelqu'un | On lui fait dire peu à peu ce qu'il voulait garder secret.
 qcm | « Être dans la lune » signifie… | être distrait | être astronaute ; dormir la nuit | Comme « avoir la tête dans les nuages ».
-qcm | « Casser les pieds de quelqu'un » signifie… | l'ennuyer, l'agacer | le blesser ; le faire tomber | Familier : agacer.
-qcm | « Mettre de l'huile sur le feu » signifie… | aggraver une dispute | cuisiner ; allumer un feu | On rend la situation pire.
-qcm | « Avoir la langue bien pendue » signifie… | parler beaucoup | être malade ; mentir | On bavarde facilement.
+qcm | « Casser les pieds de quelqu'un » signifie… | l'ennuyer, l'agacer | le blesser ; le faire tomber | L'expression est familière : elle veut dire agacer, lasser quelqu'un.
+saisie | Complète l'expression qui veut dire « aggraver une dispute » : mettre de l'huile sur le … | feu | L'huile fait grandir les flammes : la dispute grandit de la même façon.
+qcm | « Avoir la langue bien pendue » signifie… | parler beaucoup | être malade ; mentir | On imagine une langue toujours prête à bouger : on parle facilement.
 qcm | « Mettre les pieds dans le plat » signifie… | aborder maladroitement un sujet gênant | renverser son assiette ; danser | Une maladresse en parlant.
 qcm | « Tourner autour du pot » signifie… | ne pas aller droit au but | faire la cuisine ; se perdre | On hésite à dire les choses.
-qcm | « Avoir le cœur gros » signifie… | être triste | être malade ; être généreux | On a du chagrin.
-qcm | « Être sur un petit nuage » signifie… | être très heureux | être distrait ; voler | Un grand bonheur.
+qcm | « Avoir le cœur gros » signifie… | être triste | être malade ; être généreux | Le cœur est comme gonflé de chagrin.
+saisie | Complète l'expression qui veut dire « être distrait » : être dans la … | lune | Celui qui est « dans la lune » a l'esprit loin d'ici.
 qcm | « Couper l'herbe sous le pied » signifie… | devancer quelqu'un pour le priver d'un avantage | jardiner ; faire tomber quelqu'un | On prend la place de l'autre.
-qcm | « Faire d'une pierre deux coups » signifie… | obtenir deux résultats avec une seule action | lancer deux pierres ; se tromper deux fois | Efficacité double.
-qcm | « Se creuser la tête » signifie… | réfléchir intensément | avoir mal à la tête ; creuser un trou | On cherche une solution.
+qcm | « Faire d'une pierre deux coups » signifie… | obtenir deux résultats avec une seule action | lancer deux pierres ; se tromper deux fois | Un seul geste (une pierre) donne deux résultats (deux coups).
+saisie | Complète l'expression qui veut dire « réfléchir beaucoup » : se creuser la … | tête ; cervelle | On imagine qu'on cherche une idée au fond de sa tête.
 @donjon p08-polysemie | La Forêt Polysémique | polysémie | Un même mot peut avoir plusieurs sens selon le contexte. | araignee | Tisseuse Multiple | #6c5ce7
-qcm | « La souris du chat » / « la souris de l'ordinateur » : le mot « souris » est… | polysémique | un paronyme ; un antonyme | Un même mot, plusieurs sens.
+saisie | Complète : un mot qui a plusieurs sens est un mot … | polysémique | Poly veut dire « plusieurs ». Exemple : la souris (l'animal, l'objet).
 qcm | Dans « Il a ouvert la feuille de calcul », « feuille » veut dire… | une page | une partie d'arbre ; une lame de métal | Le contexte choisit le sens.
-qcm | Dans « La reine porte une couronne », « couronne » désigne… | un bijou porté sur la tête | une pièce de monnaie ; un gâteau | Sens propre.
-qcm | Dans « Le dentiste pose une couronne », « couronne » désigne… | une protection de dent | un bijou royal ; une forme de pain | Sens technique.
+qcm | Dans « La reine porte une couronne », « couronne » désigne… | un bijou porté sur la tête | une pièce de monnaie ; un gâteau | La reine la porte sur la tête : c'est le bijou, sens premier du mot.
+qcm | Dans « Le dentiste pose une couronne », « couronne » désigne… | une protection de dent | un bijou royal ; une forme de pain | Le mot « dentiste » donne le contexte : la couronne recouvre une dent abîmée.
 qcm | Dans « Il a une bonne plume », « plume » signifie… | il écrit bien | il a un bel oiseau ; il est léger | La plume servait à écrire : sens figuré.
 qcm | Dans « Le bouton de la veste a sauté », « bouton » désigne… | une attache de vêtement | une petite tache sur la peau ; une fleur pas ouverte | Le contexte (la veste) aide.
 qcm | Dans « Elle a pris un coup de soleil », « coup » signifie… | une brûlure | un choc violent ; une gorgée | Le contexte indique le soleil.
 qcm | Dans « Les rayons de la bibliothèque », « rayons » désigne… | des étagères | des lignes de lumière ; des parties de roue | Le contexte : une bibliothèque.
 qcm | Qu'est-ce qui permet de choisir le bon sens d'un mot polysémique ? | le contexte | la longueur du mot ; la première lettre | La phrase autour du mot donne le sens.
-qcm | Dans « Le pied de la montagne », « pied » désigne… | le bas | le sommet ; une partie du corps | Sens figuré : la base.
-qcm | Dans « Une voix aiguë », « aiguë » signifie… | haute, perçante | pointue ; basse | Sens figuré pour un son.
-qcm | Dans « La tête du cortège », « tête » désigne… | l'avant | le chef de famille ; le crâne | Sens figuré : le début.
+qcm | Dans « Le pied de la montagne », « pied » désigne… | le bas | le sommet ; une partie du corps | Le pied est tout en bas du corps ; ici, c'est le bas de la montagne.
+qcm | Dans « Une voix aiguë », « aiguë » signifie… | haute, perçante | pointue ; basse | Pour un angle, « aigu » veut dire pointu ; pour un son, haut et perçant.
+qcm | Dans « La tête du cortège », « tête » désigne… | l'avant | le chef de famille ; le crâne | La tête est à l'avant ; ici, c'est le début du cortège.
 qcm | Dans « Le bureau du directeur est au premier étage », « bureau » désigne… | une pièce | un meuble ; un groupe de personnes | Le contexte indique un lieu.
 qcm | Dans « Il pose son cahier sur le bureau », « bureau » désigne… | un meuble | une pièce ; une entreprise | Le contexte indique un objet.
-qcm | Dans « La note de musique est aiguë », « note » désigne… | un son | une évaluation ; une facture | Le contexte : la musique.
-qcm | Dans « Il a eu une bonne note », « note » désigne… | une évaluation | un son ; un petit mot écrit | Le contexte : l'école.
-qcm | Dans « La pièce de théâtre commence », « pièce » désigne… | une œuvre jouée sur scène | une salle ; une monnaie | Le contexte : le théâtre.
-qcm | Dans « Il a trouvé une pièce d'or », « pièce » désigne… | une monnaie | une salle ; une œuvre de théâtre | Le contexte : l'or.
-qcm | Dans « Le cours de la rivière », « cours » désigne… | le trajet de l'eau | une leçon ; une cour de récréation | Le contexte : la rivière.
-qcm | Dans « La lame du couteau », « lame » désigne… | la partie qui coupe | une vague ; une planche | Le contexte : le couteau.
+saisie | Un même mot complète les deux phrases : « Le … de la montagne » et « J'ai mal au … ». | pied | Le contexte change le sens : le bas de la montagne, ou une partie du corps.
+saisie | Un même mot complète les deux phrases : « Une … de musique » et « Une bonne … en français ». | note | Le contexte change le sens : un son, ou une évaluation.
+saisie | Un même mot complète les deux phrases : « Une … de théâtre » et « Une … d'or ». | pièce | Le contexte change le sens : une œuvre jouée sur scène, ou une monnaie.
+qcm | Dans « Il a trouvé une pièce d'or », « pièce » désigne… | une monnaie | une salle ; une œuvre de théâtre | « d'or » donne le contexte : c'est une monnaie.
+saisie | Un même mot complète les deux phrases : « Le chat chasse la … » et « La … de l'ordinateur ». | souris | L'objet a pris le nom de l'animal, à cause de sa forme.
+saisie | Un même mot complète les deux phrases : « Une … d'arbre » et « Une … de papier ». | feuille | Le contexte change le sens : une partie de la plante, ou une page.
 @donjon p08-animaux | La Ménagerie Enchantée | animaux et couleurs | Expressions figurées avec des animaux ou des couleurs. | loup | Loup-Garou Lettré | #e17055
-qcm | « Être rusé comme un renard » signifie… | être très malin | être roux ; sentir mauvais | Le renard est le symbole de la ruse.
-qcm | « Avoir une faim de loup » signifie… | avoir très faim | être méchant ; hurler la nuit | Le loup est vorace.
-qcm | « Être têtu comme une mule » signifie… | être obstiné | être fort ; être lent | La mule refuse d'avancer.
-qcm | « Rire jaune » signifie… | rire sans en avoir envie | rire très fort ; être malade | Un rire forcé.
-qcm | « Voir la vie en rose » signifie… | être optimiste | porter des lunettes ; aimer les fleurs | Tout paraît beau.
-qcm | « Avoir une peur bleue » signifie… | avoir très peur | avoir froid ; être triste | Bleue renforce la peur.
+saisie | Complète l'expression qui veut dire « être très malin » : être rusé comme un … | renard | Dans les contes et les fables, le renard représente la ruse.
+saisie | Complète l'expression qui veut dire « avoir très faim » : avoir une faim de … | loup | Dans les contes, le loup est toujours affamé.
+saisie | Complète l'expression qui veut dire « être très obstiné » : être têtu comme une … | mule ; bourrique | La mule est connue pour refuser d'avancer.
+qcm | « Rire jaune » signifie… | rire sans en avoir envie | rire très fort ; être malade | Le rire est forcé : on cache sa gêne ou sa déception.
+saisie | Complète avec une couleur l'expression qui veut dire « être optimiste » : voir la vie en … | rose | Le rose est associé à ce qui est doux et joyeux.
+saisie | Complète avec une couleur l'expression qui veut dire « avoir très peur » : avoir une peur … | bleue | « bleue » s'accorde avec « peur », nom féminin.
 qcm | « Être doux comme un agneau » signifie… | être très gentil | avoir des cheveux bouclés ; être faible | L'agneau symbolise la douceur.
-qcm | « Avoir un chat dans la gorge » signifie… | être enroué | avoir avalé un animal ; être en colère | La voix est rauque.
+qcm | « Avoir un chat dans la gorge » signifie… | être enroué | avoir avalé un animal ; être en colère | La voix est rauque, comme si quelque chose gênait dans la gorge.
 qcm | « Être rouge de colère » : « rouge » est au sens… | figuré | propre | On imagine le visage qui rougit, mais l'expression parle de l'émotion.
-qcm | « Broyer du noir » signifie… | être triste, déprimé | peindre ; cuisiner | Des idées sombres.
+qcm | « Broyer du noir » signifie… | être triste, déprimé | peindre ; cuisiner | Le noir représente la tristesse : on ressasse des idées sombres.
 qcm | « Être malin comme un singe » signifie… | être astucieux | être poilu ; grimper aux arbres | Le singe est vu comme astucieux.
 qcm | « Être connu comme le loup blanc » signifie… | être connu de tous | être rare ; être âgé | Un loup blanc se remarque.
 qcm | « Être myope comme une taupe » signifie… | voir très mal | creuser des trous ; être timide | La taupe vit sous terre et voit mal.
-qcm | « Être fier comme un paon » signifie… | être très orgueilleux | avoir de belles plumes ; être courageux | Le paon fait la roue.
-qcm | « Être bavard comme une pie » signifie… | parler sans arrêt | voler les objets ; chanter juste | La pie jacasse.
-qcm | « Être muet comme une carpe » signifie… | ne rien dire | savoir nager ; avoir faim | Le poisson ne parle pas.
+qcm | « Être fier comme un paon » signifie… | être très orgueilleux | avoir de belles plumes ; être courageux | Le paon déploie ses plumes comme pour se faire admirer.
+qcm | « Être bavard comme une pie » signifie… | parler sans arrêt | voler les objets ; chanter juste | Le cri de la pie, bruyant et répété, fait penser à un bavardage.
+saisie | Complète l'expression qui veut dire « ne rien dire » : être muet comme une … | carpe ; tombe | La carpe ouvre la bouche, mais aucun son n'en sort.
 qcm | « Avoir une mémoire de poisson rouge » signifie… | oublier très vite | aimer l'eau ; être rouge | L'expression prétend que le poisson oublie tout.
-qcm | « Être rouge comme une tomate » signifie… | être très gêné ou très rouge | aimer les légumes ; être en colère contre une tomate | Le visage rougit.
-qcm | « Être vert de peur » signifie… | avoir très peur | être malade ; aimer la nature | Le teint pâlit.
+qcm | « Être rouge comme une tomate » signifie… | être très gêné ou très rouge | aimer les légumes ; être en colère contre une tomate | La gêne fait rougir le visage, comme la tomate.
+qcm | « Être vert de peur » signifie… | avoir très peur | être malade ; aimer la nature | La peur change la couleur du visage : on pâlit.
 qcm | « Montrer patte blanche » signifie… | prouver qu'on a le droit d'entrer | se laver les mains ; se rendre | Vient du conte du loup et des chevreaux.
 @donjon p08-corps | Le Temple du Corps | le corps en expressions | Expressions figurées avec des parties du corps. | golem | Colosse Bavard | #fdcb6e
-qcm | « Avoir le bras long » signifie… | avoir de l'influence | être grand ; être fort | On peut obtenir beaucoup grâce à ses relations.
-qcm | « Garder la tête froide » signifie… | rester calme | avoir froid ; ne pas réfléchir | Ne pas paniquer.
-qcm | « Avoir le cœur sur la main » signifie… | être généreux | être malade ; être amoureux | On donne volontiers.
+saisie | Complète l'expression qui veut dire « être généreux » : avoir le cœur sur la … | main | Le cœur représente la bonté ; la main, le geste de donner.
+qcm | « Garder la tête froide » signifie… | rester calme | avoir froid ; ne pas réfléchir | La « tête froide » s'oppose à la colère et à la panique, qui échauffent.
+qcm | « Avoir le cœur sur la main » signifie… | être généreux | être malade ; être amoureux | Le cœur représente la bonté ; sur la main, il est prêt à être donné.
 qcm | « Se mettre le doigt dans l'œil » signifie… | se tromper | se blesser ; pleurer | On fait une erreur grossière.
-qcm | « Prendre ses jambes à son cou » signifie… | s'enfuir en courant | faire de la gymnastique ; tomber | Courir très vite pour fuir.
-qcm | « Avoir la main verte » signifie… | être doué pour le jardinage | avoir les mains sales ; être malade | Les plantes poussent bien.
-qcm | « Ne pas avoir froid aux yeux » signifie… | être audacieux | avoir chaud ; avoir de bons yeux | On ose.
+saisie | Complète l'expression qui veut dire « s'enfuir » : prendre ses jambes à son … | cou | On écrit « cou », la partie du corps, et non « coup ».
+saisie | Complète avec une couleur l'expression qui veut dire « être doué pour le jardinage » : avoir la main … | verte | Le vert est la couleur des plantes ; il s'accorde avec « main ».
+qcm | « Ne pas avoir froid aux yeux » signifie… | être audacieux | avoir chaud ; avoir de bons yeux | Celui qui n'a « pas froid aux yeux » ose affronter le danger.
 qcm | « Avoir les dents longues » signifie… | être très ambitieux | avoir faim ; être vieux | On veut réussir à tout prix.
 qcm | « Faire la sourde oreille » signifie… | faire semblant de ne pas entendre | être sourd ; écouter attentivement | On ignore volontairement.
-qcm | « Coûter les yeux de la tête » signifie… | coûter très cher | faire mal aux yeux ; être gratuit | Un prix énorme.
-qcm | « Avoir l'estomac dans les talons » signifie… | avoir très faim | avoir mal au ventre ; marcher longtemps | L'estomac est vide.
-qcm | « Casser les oreilles » signifie… | faire trop de bruit | blesser quelqu'un ; ne pas écouter | Un bruit pénible.
+qcm | « Coûter les yeux de la tête » signifie… | coûter très cher | faire mal aux yeux ; être gratuit | Le prix est si élevé qu'il faudrait donner ce qu'on a de plus précieux.
+qcm | « Avoir l'estomac dans les talons » signifie… | avoir très faim | avoir mal au ventre ; marcher longtemps | On imagine l'estomac si vide qu'il est descendu jusqu'aux pieds.
+qcm | « Casser les oreilles » signifie… | faire trop de bruit | blesser quelqu'un ; ne pas écouter | Le bruit est si fort qu'il est pénible à entendre.
 qcm | « Avoir le pied marin » signifie… | ne pas avoir le mal de mer | avoir de grands pieds ; nager vite | On se tient bien sur un bateau.
-qcm | « Donner un coup de main » signifie… | aider | frapper ; saluer | On participe à un travail.
-qcm | « Avoir la tête dure » signifie… | être têtu | avoir un casque ; avoir mal | On ne change pas d'avis.
-qcm | « Garder un œil sur quelqu'un » signifie… | le surveiller | le regarder en face ; le soigner | On reste attentif.
+saisie | Complète l'expression qui veut dire « aider » : donner un coup de … | main ; pouce | On prête sa main pour partager le travail.
+qcm | « Avoir la tête dure » signifie… | être têtu | avoir un casque ; avoir mal | Rien n'y entre : on ne change pas d'avis.
+qcm | « Garder un œil sur quelqu'un » signifie… | le surveiller | le regarder en face ; le soigner | On reste attentif à ce que fait la personne.
 qcm | « Avoir le nez fin » signifie… | être perspicace | avoir un petit nez ; être enrhumé | On devine bien les choses.
-qcm | « Tenir tête à quelqu'un » signifie… | lui résister | le porter ; le frapper | On s'oppose.
-qcm | « Se mordre les doigts » signifie… | regretter | avoir faim ; être nerveux | On regrette une décision.
-qcm | « Avoir l'eau à la bouche » signifie… | avoir très envie (souvent de manger) | avoir soif ; être mouillé | On salive d'envie.
+qcm | « Tenir tête à quelqu'un » signifie… | lui résister | le porter ; le frapper | On lui fait face sans céder.
+saisie | Complète l'expression qui veut dire « regretter » : s'en mordre les … | doigts | On imagine quelqu'un qui se mord les doigts de regret. « doigt » garde son -g-.
+saisie | Complète l'expression qui veut dire « avoir très envie de manger » : avoir l'eau à la … | bouche | On salive quand on a envie d'un plat.
 @boss p08-boss | La Fée des Métaphores | sens propre, sens figuré | Évaluation : sens propre, sens figuré, expressions. Deux tentatives seulement. | dragon | La Fée des Métaphores | #e84393
 qcm | « La rivière dort sous la glace. » : « dort » est au sens… | figuré | propre | Une rivière ne dort pas : elle est immobile.
-qcm | « Le chat dort sur le canapé. » : « dort » est au sens… | propre | figuré | Le chat dort vraiment.
+saisie | Complète : dans « la rivière dort », le verbe est employé au sens … | figuré | Une rivière ne dort pas vraiment : son eau est immobile.
 qcm | « Elle a une langue de vipère. » : l'expression est au sens… | figuré | propre | Elle dit du mal des autres.
-qcm | « Le serpent sort sa langue. » : « langue » est au sens… | propre | figuré | Une vraie langue.
-qcm | « Il nage dans le bonheur. » : « nage » est au sens… | figuré | propre | Il est très heureux.
+qcm | « Le serpent sort sa langue. » : « langue » est au sens… | propre | figuré | C'est l'organe du serpent, que l'on peut voir : sens propre.
+saisie | Écris le mot employé au sens figuré : « Une pluie de pétales tombe sur la mariée. » | pluie ; une pluie | Ce n'est pas de l'eau : les pétales tombent nombreux, comme une pluie.
 qcm | « Avoir le cafard » signifie… | être triste | avoir un insecte ; être sale | Le cafard est la mélancolie.
-qcm | « Poser un lapin » signifie… | ne pas venir à un rendez-vous | offrir un animal ; courir vite | On fait attendre quelqu'un pour rien.
-qcm | « Avoir un cœur d'or » signifie… | être très bon | être riche ; être en bonne santé | Une grande bonté.
+saisie | Complète l'expression qui veut dire « ne pas venir à un rendez-vous » : poser un … | lapin | On laisse l'autre attendre pour rien.
+saisie | Complète l'expression qui veut dire « être très bon » : avoir un cœur d'… | or | L'or représente ce qui a une grande valeur.
 qcm | « Couper les cheveux en quatre » signifie… | compliquer les choses inutilement | être coiffeur ; partager équitablement | On cherche trop de détails.
-qcm | « En avoir par-dessus la tête » signifie… | en avoir assez | être grand ; porter un chapeau | On est excédé.
-qcm | « Être blanc comme neige » signifie… | être innocent | avoir froid ; être pâle de peur | On n'a rien fait de mal.
-qcm | « Être une fine mouche » signifie… | être très rusé | être petit ; être agaçant | Une personne habile.
-qcm | « Monter sur ses grands chevaux » signifie… | se mettre en colère | faire de l'équitation ; être fier de soi | On s'emporte.
-qcm | Dans « La clé du mystère », « clé » signifie… | la solution | un objet en métal ; une note de musique | Sens figuré.
-qcm | Dans « La clé de la porte », « clé » est au sens… | propre | figuré | L'objet réel.
-qcm | Dans « Une lumière aveuglante », « lumière » est au sens… | propre | figuré | Une vraie lumière.
-qcm | Dans « Cet élève est une lumière », « lumière » est au sens… | figuré | propre | Il est très intelligent.
+qcm | « En avoir par-dessus la tête » signifie… | en avoir assez | être grand ; porter un chapeau | On est comme submergé : on ne supporte plus la situation.
+qcm | « Être blanc comme neige » signifie… | être innocent | avoir froid ; être pâle de peur | Le blanc représente l'innocence : on n'a rien fait de mal.
+qcm | « Être une fine mouche » signifie… | être très rusé | être petit ; être agaçant | « fine » veut dire ici habile, rusée.
+qcm | « Monter sur ses grands chevaux » signifie… | se mettre en colère | faire de l'équitation ; être fier de soi | On s'emporte et on prend un ton supérieur.
+saisie | Un même mot complète les deux phrases : « La … de la porte » et « La … du mystère ». | clé ; clef | Sens propre : l'objet. Sens figuré : la solution.
+qcm | Dans « La clé de la porte », « clé » est au sens… | propre | figuré | C'est l'objet qui ouvre la porte : sens propre.
+qcm | Dans « Une lumière aveuglante », « lumière » est au sens… | propre | figuré | C'est une vraie lumière, qui éblouit les yeux : sens propre.
+qcm | Dans « Cet élève est une lumière », « lumière » est au sens… | figuré | propre | Un élève n'éclaire pas : l'image veut dire qu'il est très intelligent.
 qcm | Un mot qui a plusieurs sens est dit… | polysémique | synonyme ; paronyme | Poly = plusieurs ; sème = sens.
-qcm | « Les murs ont des oreilles » signifie… | quelqu'un peut écouter | la maison est vieille ; les murs sont fins | Il faut se méfier.
+qcm | « Les murs ont des oreilles » signifie… | quelqu'un peut écouter | la maison est vieille ; les murs sont fins | On imagine que les murs entendent : quelqu'un peut écouter en secret.
 qcm | « Jeter l'éponge » signifie… | abandonner | faire le ménage ; se mettre en colère | Vient de la boxe : on arrête le combat.
-qcm | « Avoir la chair de poule » signifie… | avoir des frissons | être malade ; manger du poulet | Par peur ou par froid.
+saisie | Complète l'expression qui veut dire « avoir des frissons » : avoir la chair de … | poule | La peau ressemble à celle d'une poule plumée.
 qcm | « Les arbres pleurent sous la pluie. » : « pleurent » est au sens… | figuré | propre | Les arbres ne pleurent pas : l'eau coule.
-qcm | « Être une poule mouillée » signifie… | être peureux | avoir pris la pluie ; être fatigué | Manquer de courage.
+qcm | « Être une poule mouillée » signifie… | être peureux | avoir pris la pluie ; être fatigué | On compare la personne à une poule effrayée : elle manque de courage.
 qcm | Le sens figuré, c'est… | un sens imagé, construit à partir du sens propre | le premier sens du mot ; un sens inventé par erreur | Le figuré s'appuie sur une image tirée du sens propre.

@@ -1,9 +1,21 @@
-# Donjons et Conjugaisons — guide de l'enseignant (version 2.24.1)
+# Donjons et Conjugaisons — guide de l'enseignant (version 2.25.0)
 
 > Ancien nom : « La Quête du Grimoire ». Le dossier de données garde son nom d'origine (`quete-du-grimoire`) : la progression des élèves est conservée.
 
 RPG de classe pour réviser la grammaire (niveau 6e).
 Le jeu se présente comme une **application unique (AppImage)**, la même sur les 6 PC. Aucune connexion Internet n'est nécessaire.
+
+### Nouveautés de la version 2.25
+
+- **Révision du jour.** À la connexion, l'élève revoit jusqu'à 8 questions arrivées à échéance, prises dans tous les points étudiés et mélangées. Il n'y perd ni vie, ni or, ni expérience. Une question ratée revient à la fin, puis le lendemain. **Par défaut, les donjons et les boss restent fermés tant que la révision n'est pas faite** (Réglages → Révision du jour pour le changer, ou pour l'arrêter).
+- **La répétition espacée ne se contourne plus.** Auparavant, réussir quatre fois la même question le même jour suffisait à la classer « acquise ». Désormais, une réussite ne compte que si la question était arrivée à échéance.
+- **Boss : 16 bonnes réponses sur 20.** Le combat ne dépend plus des points de vie, mais du nombre de bonnes réponses. À la 5e erreur, c'est perdu. La potion et la compétence de classe sont désactivées face aux boss. Seuil, nombre de questions et aides se règlent dans Réglages. « Je suis sûr(e) » ou « J'hésite » joue sur l'expérience, pas sur le résultat.
+- **Prochaine séance** (nouvel onglet) : les élèves regroupés par difficulté commune, avec des exemples à reprendre au tableau, ceux qui peuvent expliquer aux autres, ceux qui sont bloqués devant un boss et ceux qui se trompent en étant sûrs. La page s'imprime.
+- **Questions signalées.** Après chaque correction, l'élève peut signaler la question (trois motifs, pas de texte libre). Vous les retrouvez dans Erreurs fréquentes, avec un bouton qui ouvre la question à corriger.
+- **Sauvegardes** (nouvel onglet) : une par jour sur ce PC, une juste avant chaque suppression, une copie complète sur clé USB et la restauration en un clic (voir § 7).
+- **180 questions à réponse écrite** remplacent autant de QCM dans les points 6, 8, 11, 12 et 13. Si la réponse est fausse, l'écart est montré mot à mot. La ponctuation et les majuscules ne comptent pas ; **les accents comptent**.
+- **533 explications réécrites** : la règle, puis son application à la phrase.
+- Les lieux dont vous avez modifié les questions gardent **votre** version : ils ne reçoivent ni les nouvelles questions, ni les nouvelles explications.
 
 ### Nouveautés de la version 2.24 : une arène par boss
 
@@ -232,7 +244,7 @@ Version de fiabilité : presque rien ne change à l'écran, mais des défauts r�
 
 ## 1. Installation sur chacun des 6 PC (2 minutes par poste)
 
-Un seul fichier est nécessaire : `Donjons-et-Conjugaisons-2.24.1.AppImage` (page « Releases » du dépôt GitHub, ou clé USB).
+Un seul fichier est nécessaire : `Donjons-et-Conjugaisons-2.25.0.AppImage` (page « Releases » du dépôt GitHub, ou clé USB).
 
 Sur chaque PC :
 1. Copiez le fichier dans un dossier, par exemple `~/Téléchargements`.
@@ -323,12 +335,14 @@ Depuis votre poste, dans le menu : **Espace enseignant**. **Mot de passe initial
 |---|---|
 | **Classe** | Créer les **classes** (6e A, 6e B…), créer les élèves (un pseudo par ligne) dans une classe, les changer de classe, imprimer les codes secrets. Les élèves à 3 défaites d'affilée ou plus apparaissent en rouge. **Remise à zéro** d'un élève : XP, or, objets, victoires, scores, révisions repartent de zéro ; le pseudo, le code et l'apparence du héros sont gardés. Un bouton en bas remet à zéro **la classe affichée** (ou tous les élèves si « Toutes les classes » est choisi ; il faut taper ZERO pour confirmer). |
 | **Cartes** | Ouvrir ou sceller chaque carte (ou toutes d'un coup), **pour une classe ou pour toutes**. Pour chaque point : nombre de questions, donjons réussis en moyenne, nombre d'élèves ayant vaincu le boss. En bas : **la musique de chaque carte** (voir Sons). |
+| **Prochaine séance** | Pour une classe : les groupes d'élèves qui butent sur la même notion (moins de 60 % de réussite récente), des exemples d'erreurs, les élèves bloqués ou trop sûrs d'eux. |
 | **Suivi** | Choisissez une carte, puis : tableau élèves × zones de cette carte, scores aux boss, maîtrise par classe grammaticale. Bouton **+1** pour accorder une tentative de boss. Export tableur (CSV) de la classe choisie. |
-| **Erreurs fréquentes** | Taux d'erreur par notion et par question, avec la mauvaise réponse la plus fréquente, pour une classe ou pour toutes. |
+| **Erreurs fréquentes** | Taux d'erreur par notion et par question, avec la mauvaise réponse la plus fréquente, pour une classe ou pour toutes. En haut : les **questions signalées** par les élèves. |
 | **Contenu** | Renommer les cartes et réécrire leur mémo ; pour chaque lieu : nom du lieu, nom et apparence du monstre (dessin, couleur **ou image importée**), **musique propre**, questions, PV, tentatives, prérequis. Ajouter ou supprimer un lieu (voir § 6). |
 | **Village** | Les personnages, maisons et objets du village d'entraînement : textes, questions, sons, emplacements, récompense (voir « Le village » ci-dessous). |
 | **Voix** | Enregistrer votre voix pour les questions, les mémos et les dialogues (voir « Lecture à voix haute » ci-dessous). |
-| **Réglages** | Punition (PV, dégâts, pertes, délais) ; **récompenses** (XP et or par donjon, boss, bonne réponse) ; **longueur des combats** (PV de tous les donjons et boss d'une carte ou du jeu, d'un coup) ; raid de classe ; sons et musiques ; mot de passe. |
+| **Sauvegardes** | Sauvegardes du jour, copie sur clé USB, restauration (voir § 7). |
+| **Réglages** | **Révision du jour** ; **seuil de réussite des boss** ; punition (PV, dégâts, pertes, délais) ; **récompenses** (XP et or par donjon, boss, bonne réponse) ; **longueur des combats** (PV de tous les donjons d'une carte ou du jeu, d'un coup) ; raid de classe ; sons et musiques ; mot de passe. |
 
 ### Le village (zone d'entraînement)
 
@@ -442,11 +456,11 @@ Depuis un poste élève, c'est **refusé** : la réinitialisation ne fonctionne 
 
 ## 5. Règles du jeu
 
-- **Donjons et gardiens = entraînement** (essais illimités). **Boss = évaluation** (2 tentatives, questions tirées au hasard, score qui vous remonte).
+- **Donjons et gardiens = entraînement** (essais illimités). **Boss = évaluation** (2 tentatives, questions tirées au hasard, score qui vous remonte). Pour vaincre un boss : **16 bonnes réponses sur 20** (réglable).
 - Avant chaque réponse, l'élève choisit **« Je suis sûr(e) »** (gains et pertes forts) ou **« J'hésite »** (gains et pertes réduits).
 - Un temps de lecture minimal de 3 s bloque les clics précipités.
 - Après une erreur, la réponse attendue et l'**explication** s'affichent obligatoirement.
-- **Monstres de rappel** : chaque question ratée revient 1, 2, 4, 7 puis 14 jours plus tard (répétition espacée).
+- **Révision du jour** : une question ratée revient le lendemain ; réussie à échéance, elle revient 2, 4, 7 puis 14 jours plus tard, puis une fois par mois. Les questions d'un boss ne sont révisées qu'une fois ce boss vaincu, pour ne pas dévoiler l'évaluation.
 - **Défaite** (réglages par défaut) : −50 % d'or, −40 % de l'XP gagnée dans le niveau en cours (jamais de perte de niveau), 2 minutes de récupération. Fuir compte comme une défaite.
 - **Maîtrise d'une notion** : 8 réussites sur les 10 dernières réponses, **sur au moins deux jours différents**. Les objets « récompenses » (🏆) de l'avatar s'obtiennent par la maîtrise et les boss.
 - **Effets visuels** : Menu (Échap) → « Effets visuels complets / réduits ». En mode réduit : plus de tremblements d'écran, d'arrêts sur image ni de ralentis, pas de météo (neige, pluie, braises…), flashs très atténués, trois fois moins de particules. Les informations utiles (dégâts, PV, correction) restent identiques. Le mode réduit s'active aussi tout seul si le système demande de limiter les animations (réglage d'accessibilité). Le réglage est mémorisé pour chaque élève, sur le poste. À proposer à un élève que les flashs gênent ou fatiguent, ou si un PC ralentit.
@@ -516,7 +530,7 @@ qcm     | Quel mot est un adverbe ? | lentement | lent ; lenteur
 saisie  | Quel est l'infinitif de « nous finissons » ? | finir
 ```
 
-**Longueur des combats.** Chaque donjon fourni contient **20 questions**, chaque boss **24**. Un combat s'arrête quand le monstre n'a plus de PV. L'étape ③ indique combien de bonnes réponses il faut : avec les réglages par défaut (20 dégâts par bonne réponse « sûr »), 100 PV = **5 bonnes réponses**, tirées au hasard parmi les questions du lieu. Les questions ratées reviennent en priorité les jours suivants. Un boss perd s'il épuise ses questions : l'étape ③ vous prévient si ses PV le rendent impossible à vaincre.
+**Longueur des combats.** Chaque donjon fourni contient **20 questions**, chaque boss **24**. Un combat s'arrête quand le monstre n'a plus de PV. L'étape ③ indique combien de bonnes réponses il faut : avec les réglages par défaut (20 dégâts par bonne réponse « sûr »), 100 PV = **5 bonnes réponses**, tirées au hasard parmi les questions du lieu. Les boss ne suivent pas cette règle : ils demandent un nombre de bonnes réponses (Réglages → Seuil de réussite des boss).
 
 ### Mettre à jour les leçons de la stèle (diapositives)
 
@@ -571,13 +585,17 @@ Après modification : `python3 outils/generer_contenu.py`, qui vérifie chaque l
 
 **Mise à jour depuis la 2.1** : au premier lancement, les zones existantes sont rangées sur la bonne carte et les 84 nouvelles zones sont ajoutées. **Vos zones et vos modifications sont conservées** ; une zone que vous aviez créée vous-même va sur la carte 1 si sa région était « Royaume de la Grammaire », sinon au village.
 
-> Les 1 736 questions des points 2 à 15 ont été rédigées par une IA. Elles ont été vérifiées automatiquement (format, doublons, cibles des clics), **pas linguistiquement par un enseignant : relisez chaque carte avant de l'ouvrir.**
+> Les questions des points 2 à 15 et leurs explications ont été rédigées par une IA. Les questions ont été vérifiées automatiquement (format, doublons, cibles des clics), **pas linguistiquement par un enseignant : relisez chaque carte avant de l'ouvrir.**
 
 ## 7. Sauvegarde
 
 Les données sont sur **votre poste** (celui qui héberge), dans `~/.local/share/quete-du-grimoire/donnees/`. Le bouton **« Dossier des données »** de l'écran « Héberger » l'ouvre directement.
 
-**Copiez ce dossier sur une clé USB régulièrement.**
+**Sur ce PC, c'est automatique** : une sauvegarde par jour (30 jours gardés), et une juste avant chaque suppression, restauration ou mise à jour. Cela protège d'une fausse manœuvre, **pas d'une panne du disque**.
+
+**Contre la panne, il faut une clé USB.** Branchez-la, ouvrez l'onglet **Sauvegardes** et cliquez sur « Tout copier ». Ensuite, la copie se refait seule chaque jour où cette clé est branchée. Une pastille rouge vous prévient si aucune copie n'a été faite depuis deux semaines.
+
+La clé contient les pseudos et les codes secrets des élèves : rangez-la. Pour revenir en arrière, utilisez le bouton « Restaurer », à un moment où aucun élève ne joue.
 
 ## 8. Sans l'application (dépannage)
 
