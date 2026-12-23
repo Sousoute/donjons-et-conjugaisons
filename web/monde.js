@@ -1318,14 +1318,14 @@ const Monde = (function () {
       if (v) { prefVue = v; localStorage.setItem(CLE_VUE, v); niveauAuto = 4; localStorage.removeItem(CLE_VUE + "-niveau"); mesure = { n: 0, s: 0 }; }
       return { choix: prefVue, niveau: niveauVue() };
     },
-    // décor du combat en relief : la vraie carte, vue depuis l'entrée du lieu (null : arène peinte)
+    // décor d'un combat de donjon : la vraie carte, vue depuis l'entrée du lieu (null : arène peinte ; les boss ont leur arène)
     sceneCombat(zid) {
       if (prefVue === "plat") return null;
       for (const m of Object.values(mondes)) {
         const e = m.entrees.find(e => e.zone.id === zid); if (!e) continue;
         relief(m);
         const L = e.lot;
-        return { m, x: L ? L.bx + L.bw / 2 : e.tx + 1, y: L ? L.by + L.bh + (estBoss(e.zone) ? 1.3 : 1.1) : e.ty + 2.1, vide: estBoss(e.zone) ? 2.2 : 1.6,
+        return { m, x: L ? L.bx + L.bw / 2 : e.tx + 1, y: L ? L.by + L.bh + 1.1 : e.ty + 2.1, vide: 1.6,
           fixes: fixes(m).map(f => Object.assign(f, { repaire: f.zone === zid })) };
       }
       return null;

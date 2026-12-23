@@ -13,7 +13,7 @@ NOMS_SONS = ("menu", "clic", "victoire", "defaite", "monde", "combat", "boss", "
 TAILLE_MAX_SON = 20 * 1024 * 1024
 MEDIAS = os.path.join(DONNEES, "medias")          # images et musiques propres à une zone
 TAILLE_MAX_IMAGE = 5 * 1024 * 1024
-VERSION_JEU = os.environ.get("GRIMOIRE_VERSION") or "2.23.0"
+VERSION_JEU = os.environ.get("GRIMOIRE_VERSION") or "2.24.0"
 
 F_CONTENU = os.path.join(DONNEES, "contenu.json")
 F_ELEVES = os.path.join(DONNEES, "eleves.json")

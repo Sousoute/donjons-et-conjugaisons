@@ -122,12 +122,13 @@ const Relief = (function () {
   /* ------------------------------------------------------------------ dessin du sol et des blocs */
   // une nappe horizontale à la hauteur h : une ligne d'écran = une ligne de la texture
   function nappe(ctx, cam, tex, h, x0, x1, y0, y1) {
+    const q = tex.T || T;   // finesse de la texture, en pixels par tuile
     const Hc = cam.Hc - h, ligne = y => cam.camY - y <= 0.2 ? cam.ch : cam.horizon + cam.F * Hc / (cam.camY - y);
     const a = Math.max(0, Math.round(ligne(y0))), b = Math.min(cam.ch, Math.round(ligne(y1)));
     for (let sy = a; sy < b; sy++) {
       const d = cam.F * Hc / (sy + 0.5 - cam.horizon), y = Math.min(y1 - 0.001, Math.max(y0, cam.camY - d)), k = cam.F / d;
       const g = Math.max(x0, cam.cx - cam.cw / 2 / k), dr = Math.min(x1, cam.cx + cam.cw / 2 / k);
-      if (dr > g) ctx.drawImage(tex.cv, (g - tex.ox) * T, Math.floor((y - tex.oy) * T), (dr - g) * T, 1, cam.cw / 2 + (g - cam.cx) * k, sy, (dr - g) * k, 1);
+      if (dr > g) ctx.drawImage(tex.cv, (g - tex.ox) * q, Math.floor((y - tex.oy) * q), (dr - g) * q, 1, cam.cw / 2 + (g - cam.cx) * k, sy, (dr - g) * k, 1);
     }
   }
   function sol(ctx, cam, tex) { nappe(ctx, cam, tex, 0, tex.ox, tex.ox + tex.cv.width / T, Math.max(tex.oy, cam.camY - 60), tex.y1); }
@@ -224,7 +225,7 @@ const Relief = (function () {
     // --- flou de profondeur : le lointain et le tout premier plan, comme sur une photo de maquette
     if (o.fin) {
       P.x.globalCompositeOperation = "lighter"; P.x.drawImage(G, 0, 0);
-      const haut = o.combat ? 0.3 : 0.3, bas = o.combat ? 0.97 : 0.88;
+      const haut = o.haut || 0.3, bas = o.combat ? 0.97 : 0.88;
       flou(ctx, P, w, h, 0, haut, true); flou(ctx, P, w, h, bas, 1, false);
     }
     ctx.restore();
@@ -248,15 +249,15 @@ const Relief = (function () {
     return e;
   }
 
-  /* ------------------------------------------------------------------ décor d'un combat, pris dans la vraie carte
+  /* ------------------------------------------------------------------ décor d'un combat de donjon, pris dans la vraie carte
      s : scène fournie par Monde.sceneCombat ; g : cadrage { px: pixels par tuile à la place du monstre, pxHeros, mx, my, hy }
      Le monstre garde l'entrée de son repaire : tout est à la même échelle que sur la carte. */
-  function peindreCombat(cv, s, g, boss) {
+  function peindreCombat(cv, s, g) {
     const w = cv.width, h = cv.height, ctx = cv.getContext("2d"), m = s.m, r = m.relief;
     // Hauteur de l'œil et horizon : déduits des deux points au sol (monstre et héros)
     const Hc = (g.hy - g.my) / (g.pxHeros - g.px), horizon = g.my - Hc * g.px, F = 1.25 * h, recul = F / g.px;
     const cam = camera({ F, Hc, horizon, cw: w, ch: h, camY: s.y + recul, cx: s.x - (g.mx - w / 2) / g.px });
-    const info = Decor.peindreArene(cv, m.def.biome, boss, { cielSeul: Math.round(horizon) });
+    const info = Decor.peindreArene(cv, m.def.biome, false, { cielSeul: Math.round(horizon) });
     ctx.imageSmoothingEnabled = false;
     sol(ctx, cam, r.sol);
     // brume posée sur l'horizon : elle fond le bout de la carte dans le ciel
@@ -284,7 +285,6 @@ const Relief = (function () {
     }
     const lumieres = m.lumieres.filter(l => cam.camY - l.y > 1.2).map(l => ({ x: l.x, y: l.y + 0.4, z: 0.6, r: l.r, coul: l.coul }));
     eclairer(ctx, { cam, u: m.u, biome: m.def.biome, lumieres, trous: [[g.mx, g.my - h * 0.2, w * 0.36, 0.95], [w * 0.22, h * 0.8, h * 0.6, 0.6]], t: 4, fin: true, combat: true });
-    if (boss) { const R = h * 0.75, y = g.my - h * 0.25, gr = ctx.createRadialGradient(g.mx, y, 8, g.mx, y, R); gr.addColorStop(0, "rgba(220,40,10,.2)"); gr.addColorStop(1, "rgba(220,40,10,0)"); ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = gr; ctx.fillRect(0, 0, w, h); ctx.globalCompositeOperation = "source-over"; }
     return Object.assign(info, { flammes });
   }
 
@@ -294,5 +294,5 @@ const Relief = (function () {
     eclairer(cv.getContext("2d"), { cam: { cw: cv.width, ch: cv.height }, u, biome, lumieres: [], trous: [], t: 4, fin: true, combat: true, sansNuit: true });
   }
 
-  return { ambiance, preparer, camera: cameraMonde, sol, dessinerBloc, ombre, eclairer, lisere, peindreCombat, PENTE };
+  return { ambiance, preparer, camera: cameraMonde, optique: camera, nappe, silhouette, sol, dessinerBloc, ombre, eclairer, lisere, peindreCombat, PENTE };
 })();

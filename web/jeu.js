@@ -692,6 +692,8 @@ function refusCombat(z) {
 }
 const attendre = ms => new Promise(r => setTimeout(r, ms));
 let entreeEnCours = false;
+// univers de la carte où se trouve un lieu
+function biomeDe(z) { const c = ETAT.cartes.find(c => c.id === (z.carte || "village")); return c ? c.biome : "village"; }
 async function entrerCombat(z) {
   if (entreeEnCours) return;
   const refus = refusCombat(z);
@@ -707,6 +709,7 @@ async function entrerCombat(z) {
   Monde.arreter();
   voile.classList.remove("cache"); void voile.offsetWidth; voile.classList.add("noir");
   Son.musiqueCombat(z, true);
+  if (estBoss) setTimeout(() => Arenes.preparer(biomeDe(z)), 600);   // l'arène se construit pendant que l'écran est noir
   const [r] = await Promise.all([api("/api/combat/debut", { zone: z.id }).then(x => ({ x }), e => ({ e })), attendre(estBoss ? 1500 : 700)]);
   if (r.e) {
     Son.arreterMusique(); rendreCarte(false);
@@ -1131,8 +1134,7 @@ function installerCombat(z, c) {
   arene.className = "arene " + (z.type === "raid" ? "boss-fond vue-raid" : z.type === "boss" || z.type === "boss_lecon" ? "vue-dos boss-fond" : z.type === "gardien" ? "vue-dos" : "vue-dos donjon-sombre");
   $("#fil-raid").classList.add("cache");
   montrer("combat");
-  const carte = ETAT.cartes.find(c => c.id === (z.carte || "village"));
-  Arene.demarrer(z, z.type === "raid" ? "volcan" : carte ? carte.biome : "village", h.avatar, ETAT.palettes);
+  Arene.demarrer(z, z.type === "raid" ? "volcan" : biomeDe(z), h.avatar, ETAT.palettes);
   if (z.type === "raid") demarrerSuiviRaid();
   $("#btn-fuir").textContent = z.type === "raid" ? "Se replier (sans pénalité)" : "Fuir (= défaite)";
   majCombat();

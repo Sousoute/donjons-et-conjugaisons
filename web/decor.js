@@ -666,11 +666,12 @@ const Decor = (function () {
   }
 
   // flammes vivantes des braseros
-  function flamme(ctx, x, y, t, ech, ph) {
+  function flamme(ctx, x, y, t, ech, ph, cols) {
+    const [bas, milieu, coeur] = cols || ["#ff5a10", "#ff9a2a", "#ffe07a"];
     const f = Math.sin(t * 13 + ph) > 0 ? 1 : 0, g = Math.sin(t * 7 + ph * 2) > 0.3 ? 1 : 0;
-    ctx.fillStyle = "#ff5a10"; ctx.fillRect(x - 3 * ech, y - (4 + f) * ech, 6 * ech, (4 + f) * ech);
-    ctx.fillStyle = "#ff9a2a"; ctx.fillRect(x - 2 * ech, y - (6 + g) * ech, 4 * ech, (5 + g) * ech);
-    ctx.fillStyle = "#ffe07a"; ctx.fillRect(x - ech, y - (4 + f) * ech, 2 * ech, 3 * ech);
+    ctx.fillStyle = bas; ctx.fillRect(x - 3 * ech, y - (4 + f) * ech, 6 * ech, (4 + f) * ech);
+    ctx.fillStyle = milieu; ctx.fillRect(x - 2 * ech, y - (6 + g) * ech, 4 * ech, (5 + g) * ech);
+    ctx.fillStyle = coeur; ctx.fillRect(x - ech, y - (4 + f) * ech, 2 * ech, 3 * ech);
   }
 
   /* ------------------------------------------------------------------ météo et particules (coordonnées écran) */
@@ -792,7 +793,7 @@ const Decor = (function () {
     c.fillStyle = g; c.fillRect(0, 0, W, hz + 1);
     for (let i = 0; i < 50; i++) R(rnd() * W, rnd() * hz * 0.7, 1, 1, "rgba(255,255,255," + (0.15 + rnd() * 0.5) + ")");
     c.fillStyle = biome === "desert" || biome === "volcan" ? "#ffb060" : "#e8ecff"; c.globalAlpha = 0.8;
-    c.beginPath(); c.arc(W * 0.8, hz * 0.3, Math.max(4, H * 0.05), 0, Math.PI * 2); c.fill(); c.globalAlpha = 1;
+    if (!opts || !opts.sansAstre) { c.beginPath(); c.arc(W * 0.8, hz * 0.3, Math.max(4, H * 0.05), 0, Math.PI * 2); c.fill(); } c.globalAlpha = 1;
     // silhouettes lointaines
     const forme = { montagne: "pics", neige: "pics", volcan: "pics", citadelle: "chateau", ruines: "chateau", archipel: "plat", lac: "plat" }[biome] || "collines";
     [[0.16, teinte(ciel[1], -0.45)], [0.08, teinte(ciel[0], 0.08)]].forEach(([amp, col], k) => {
@@ -941,5 +942,5 @@ const Decor = (function () {
     return { sol: hz * P, meteo: u.meteo, teinte: u.teinte, poussiere: u.poussiere };
   }
 
-  return { TUILES: TU, OBJETS, univers, peindre, lumieres, animerLiquides, flamme, creerMeteo, peindreArene, lueur, hash2, bruit };
+  return { TUILES: TU, OBJETS, univers, peindre, lumieres, animerLiquides, flamme, creerMeteo, peindreArene, lueur, hash2, bruit, bayer, masse, hasard: mulberry32, LIQ };
 })();

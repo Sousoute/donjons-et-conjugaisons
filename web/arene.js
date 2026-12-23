@@ -1,5 +1,5 @@
-/* Donjons et Conjugaisons — arène de combat animée (canvas).
-   Décor selon la carte, entrée en scène, attaque avec élan, impact (gel, flash blanc, recul,
+/* Donjons et Conjugaisons — combat animé (canvas).
+   Décor : la vraie carte, devant l'entrée du lieu, pour un donjon ; l'arène de la carte (arenes.js) pour un boss ; entrée en scène, attaque avec élan, impact (gel, flash blanc, recul,
    écrasement, étincelles, débris), mort du monstre en éclats de pixels, chute du héros, soins.
    Les animations restent courtes (moins d'une seconde) : elles ne retardent jamais la correction.
    Vue « par-dessus l'épaule » : le héros, de dos, en bas à gauche ; l'adversaire en face, à droite, sur son socle
@@ -10,7 +10,7 @@
 
 const Arene = (function () {
   let cv = null, ctx = null, actif = false, raf = 0, dernier = 0, tA = 0, gel = 0, vitesse = 1, ralentiJusqua = 0;
-  let fond = null, infoFond = null, sceneRelief = null, meteo = null, zone = null, boss = false, typeMonstre = "slime";
+  let fond = null, infoFond = null, sceneRelief = null, enArene = false, accent = null, meteo = null, zone = null, boss = false, typeMonstre = "slime";
   let reduit = false, vueRaid = false, palettesA = null;
   let H = null, Mo = null;            // héros et monstre
   let allies = [];                    // raid : camarades en train de charger { pseudo, img, x, y, ech, dy, ph }
@@ -44,10 +44,10 @@ const Arene = (function () {
     return c;
   }
   /* ------------------------------------------------------------------ mise en place */
-  /* Décor en relief : la vraie carte vue depuis l'entrée du lieu, tout à la même échelle
-     (héros 1,25 tuile, monstre 1,6, boss 2,8 ; une maison de donjon en fait 4, le repaire d'un boss 6). */
+  /* Tout est à la même échelle, celle du sol : héros 1,25 tuile, monstre 1,6 (une maison de donjon en fait 4),
+     boss 3,4 (les monuments de son arène en font 5 à 6). */
   function cadrerRelief(w, h) {
-    const pxHeros = H.ech * 32, px = Mo.taille / (boss ? 2.8 : 1.6), horizon = h * (boss ? 0.42 : 0.36), oeil = (H.by - horizon) / pxHeros;
+    const pxHeros = H.ech * 32, px = Mo.taille / (boss ? Arenes.CADRE.tuiles : 1.6), horizon = h * (boss ? Arenes.CADRE.horizon : 0.36), oeil = (H.by - horizon) / pxHeros;
     Mo.by = Math.round(horizon + oeil * px);
     return { px, pxHeros, mx: Mo.bx, my: Mo.by, hy: H.by };
   }
@@ -58,7 +58,7 @@ const Arene = (function () {
     if (cv.width !== w || cv.height !== h || !fond) {
       cv.width = w; cv.height = h; neuf = true;
       fond = document.createElement("canvas"); fond.width = w; fond.height = h;
-      if (!sceneRelief) infoFond = Decor.peindreArene(fond, (zone && zone.biome) || "village", boss, { fuite: vueRaid ? 0.5 : 0.57 });
+      if (!sceneRelief && !enArene) infoFond = Decor.peindreArene(fond, (zone && zone.biome) || "village", boss, { fuite: vueRaid ? 0.5 : 0.57 });
       if (vueRaid && Monde.graphismes().choix !== "plat") Relief.ambiance(fond, zone.biome);
     }
     if (vueRaid) {
@@ -72,13 +72,14 @@ const Arene = (function () {
     H.ech = Math.max(3, Math.floor(h * 0.72 / 40)); H.bx = Math.round(w * 0.22); H.by = Math.round(h + H.ech * 40 * 0.14);
     Mo.taille = Math.max(96, Math.floor((boss ? Math.min(h * 0.68, w * 0.42) : Math.min(h * 0.46, w * 0.3)) / 32) * 32);
     Mo.bx = Math.round(w * (boss ? 0.57 : 0.66));
-    if (sceneRelief) { const g = cadrerRelief(w, h); if (neuf) infoFond = Relief.peindreCombat(fond, sceneRelief, g, boss); }
-    else { const sol = infoFond.sol; Mo.by = Math.round(sol + (h - sol) * (boss ? 0.6 : 0.5)); }
+    if (enArene) { const g = cadrerRelief(w, h); if (neuf) infoFond = Arenes.peindre(fond, zone.biome, g); }
+    else if (sceneRelief) { const g = cadrerRelief(w, h); if (neuf) infoFond = Relief.peindreCombat(fond, sceneRelief, g); }
+    else { const sol = infoFond.sol; Mo.by = Math.round(sol + (h - sol) * 0.5); }
     // le cartouche du héros se place juste à droite de lui, quelle que soit la taille de l'arène
     cv.parentElement.style.setProperty("--x-cartouche", Math.round(H.bx + H.ech * 16) + "px");
-    if (neuf) {   // les socles ne bougent pas : on les peint une seule fois, dans le décor
+    if (neuf && !enArene) {   // les socles ne bougent pas : on les peint une seule fois, dans le décor (une arène a son propre sol)
       const c = fond.getContext("2d");
-      socle(c, Mo.bx, Mo.by - 2, Mo.taille * (boss ? 0.6 : 0.72), Mo.taille * (boss ? 0.12 : 0.15));
+      socle(c, Mo.bx, Mo.by - 2, Mo.taille * 0.72, Mo.taille * 0.15);
       socle(c, H.bx, h - 2, H.ech * 24, H.ech * 5);
     }
   }
@@ -158,7 +159,8 @@ const Arene = (function () {
     palettesA = palettes; allies = [];
     typeMonstre = z.image ? "image" : z.monstre.type;
     tweens = []; parts = []; textes = []; effets = []; secousse = 0; flashEcran = null; voileRouge = 0; gel = 0; vitesse = 1; tA = 0;
-    fond = null; sceneRelief = vueRaid ? null : Monde.sceneCombat(z.id);
+    fond = null; enArene = boss && !vueRaid; accent = enArene ? Arenes.accent(biome) : "#dc1e0a";
+    sceneRelief = boss ? null : Monde.sceneCombat(z.id);
     const poses = [0, 1, 2, 3, 4].map(pas => { const c = document.createElement("canvas"); Sprites.dessinerAvatar(avatar, palettes, { vue: "dos", pas }).peindre(c, 1); return assombrir(c); });
     H = { poses, rouges: [], dx: 0, dy: 0, sx: 1, sy: 1, rot: 0, alpha: 1, flash: 0, rouge: 0, gris: 0, marche: true, aura: null, fantomes: [] };
     const spr = document.createElement("canvas");
@@ -166,7 +168,7 @@ const Arene = (function () {
     const eclairerMonstre = () => {
       const c = document.createElement("canvas"); c.width = spr.width; c.height = spr.height;
       const x = c.getContext("2d"); x.filter = "brightness(.86) saturate(.85) contrast(1.12)"; x.drawImage(spr, 0, 0);
-      const p = Math.max(1, Math.round(spr.width / 40)); Mo.vu = z.image ? c : Relief.lisere(c, boss ? "#ff9a60" : "#ffe0b0", -p, p, 0.5);
+      const p = Math.max(1, Math.round(spr.width / 40)); Mo.vu = z.image ? c : Relief.lisere(c, enArene ? teinte(accent, 0.25) : boss ? "#ff9a60" : "#ffe0b0", -p, p, 0.5);
     };
     const majSilhouettes = () => { eclairerMonstre(); Mo.blanc = silhouette(spr, "#ffffff"); Mo.rougeC = silhouette(spr, "#ff2a1a"); Mo.vide = videDessous(spr); };
     Sprites.peindreMonstreZone(spr, z, vueRaid && z.image ? 16 : 6, null, () => { if (Mo && Mo.spr === spr) majSilhouettes(); });
@@ -381,9 +383,9 @@ const Arene = (function () {
     ctx.ellipse(Mo.bx + Mo.dx, Mo.by - 2, T * (vol ? 0.24 : 0.36) * Math.max(0.05, Math.min(1, 1 + Mo.dy / 400)), 9, 0, 0, Math.PI * 2); ctx.fill();
     if (boss) {   // aura menaçante
       const g = ctx.createRadialGradient(x, y - T * 0.45, 10, x, y - T * 0.45, T * 0.85);
-      g.addColorStop(0, "rgba(220,30,10," + (0.28 + 0.12 * Math.sin(t * 3)) + ")"); g.addColorStop(1, "rgba(220,30,10,0)");
-      ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = g; ctx.fillRect(x - T, y - T * 1.4, 2 * T, 1.6 * T); ctx.globalCompositeOperation = "source-over";
-      if (!reduit && r() < 0.25) ajouter({ type: "lueur", x: x + (r() - 0.5) * T * 0.8, y: y - r() * 20, vx: 0, vy: -40 - r() * 50, vie: 0.8, coul: "#ff5a1a", add: true, taille: 3 });
+      g.addColorStop(0, accent); g.addColorStop(1, accent + "00");
+      ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = 0.26 + 0.1 * Math.sin(t * 3); ctx.fillStyle = g; ctx.fillRect(x - T, y - T * 1.4, 2 * T, 1.6 * T); ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
+      if (!reduit && r() < 0.25) ajouter({ type: "lueur", x: x + (r() - 0.5) * T * 0.8, y: y - r() * 20, vx: 0, vy: -40 - r() * 50, vie: 0.8, coul: enArene ? accent : "#ff5a1a", add: true, taille: 3 });
     }
     ctx.save(); ctx.translate(x, y); ctx.rotate(Mo.rot + irot); ctx.scale(Mo.sx * (1 + isx) * (typeMonstre !== "image" ? -1 : 1), Mo.sy * (1 + isy));
     ctx.globalAlpha = Mo.alpha * ialpha;
@@ -461,7 +463,7 @@ const Arene = (function () {
     if (secousse) ctx.translate((r() - 0.5) * secousse * 2, (r() - 0.5) * secousse * 2);
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(fond, 0, 0);
-    if (infoFond.flammes) for (const f of infoFond.flammes) Decor.flamme(ctx, f.x, f.y, reduit ? 0 : t, f.e, f.ph);
+    if (infoFond.flammes) for (const f of infoFond.flammes) Decor.flamme(ctx, f.x, f.y, reduit ? 0 : t, f.e, f.ph, f.cols);
     if (meteo) { meteo.maj(dt, 0, 0, w, h, t); }
     if (H && Mo) {
       // le plus en avant est dessiné en dernier

@@ -1,9 +1,35 @@
-# Donjons et Conjugaisons — guide de l'enseignant (version 2.23.0)
+# Donjons et Conjugaisons — guide de l'enseignant (version 2.24.0)
 
 > Ancien nom : « La Quête du Grimoire ». Le dossier de données garde son nom d'origine (`quete-du-grimoire`) : la progression des élèves est conservée.
 
 RPG de classe pour réviser la grammaire (niveau 6e).
 Le jeu se présente comme une **application unique (AppImage)**, la même sur les 6 PC. Aucune connexion Internet n'est nécessaire.
+
+### Nouveautés de la version 2.24 : une arène par boss
+
+Sur la carte, le boss garde toujours son repaire. Une fois le combat lancé, on entre dans **son arène**, différente sur chaque carte :
+
+| Point | Boss | Arène |
+|---|---|---|
+| 1 | Grammatikos | La Cour engloutie : une forteresse avalée par la forêt |
+| 2 | Fonctionnor le Juge | Le Tribunal des Cimes : un trône de pierre au-dessus des nuages |
+| 3 | Chronos | Le Colisée de Chronos : un amphithéâtre dont le sol est un cadran |
+| 4 | La Reine des Marais | Le Ponton de la Reine : un ponton sur l'eau empoisonnée |
+| 5 | Le Gardien des Glaces | Le Cirque des Glaces : un lac gelé cerné de cristaux |
+| 6 | Le Nécromancien des Échos | La Crypte des Échos : des cercles qui se propagent, comme un son |
+| 7 | L'Hydre aux Trois Visages | Le Miroir des Trois Visages : trois têtes de pierre au milieu du lac |
+| 8 | La Fée des Métaphores | Le Rond des Fées : des champignons géants |
+| 9 | Le Jardinier des Mots | Le Cœur du Labyrinthe : une place de marbre entre les haies |
+| 10 | Le Sphinx des Racines | Le Parvis du Sphinx : la cour d'un temple |
+| 11 | Le Kraken des Liens | L'Épave du Kraken : le pont d'un navire dans la tempête |
+| 12 | Le Seigneur du Volcan | La Caldeira : une île de basalte sur la lave |
+| 13 | Le Conteur Sans Fin | Le Cercle du Conteur : des pierres dressées et une spirale |
+| 14 | La Dame de l'Automne | La Souche aux Mille Ans : les cernes du bois, année après année |
+| 15 | Le Roi de la Citadelle | La Salle du Trône |
+
+- L'arène dépend de la **carte** : si vous changez le nom, l'image ou la musique d'un boss, elle reste la même. Un boss ajouté au village se bat dans la Lice du Tournoi.
+- Les donjons se passent toujours devant leur entrée. Le raid garde l'Antre du dragon.
+- Les arènes s'affichent aussi avec « ancienne vue, à plat ».
 
 ### Nouveautés de la version 2.23 : le jeu passe en relief
 
@@ -205,7 +231,7 @@ Version de fiabilité : presque rien ne change à l'écran, mais des défauts r�
 
 ## 1. Installation sur chacun des 6 PC (2 minutes par poste)
 
-Un seul fichier est nécessaire : `Donjons-et-Conjugaisons-2.23.0.AppImage` (page « Releases » du dépôt GitHub, ou clé USB).
+Un seul fichier est nécessaire : `Donjons-et-Conjugaisons-2.24.0.AppImage` (page « Releases » du dépôt GitHub, ou clé USB).
 
 Sur chaque PC :
 1. Copiez le fichier dans un dossier, par exemple `~/Téléchargements`.
