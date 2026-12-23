@@ -1218,7 +1218,7 @@ function blocApparence(z) {
         el("p", {}, el("b", {}, "Image : "), z.image ? "image importée (elle remplace le monstre dessiné)." : "le dessin choisi ci-dessus."),
         el("p", {}, el("button", { class: "btn petit", onclick: () => fImg.click() }, z.image ? "Changer l'image…" : "Importer une image…"), " ",
           z.image ? el("button", { class: "btn petit danger", onclick: () => retirer("image") }, "Retirer l'image") : null),
-        el("p", { class: "aide" }, "PNG (fond transparent conseillé), JPEG, GIF ou WebP, 5 Mo maximum. L'image apparaît en combat, sur la carte du monde et devant l'entrée du donjon. Utilisez des images libres de droits ou vos propres dessins (ou ceux des élèves !)."),
+        el("p", { class: "aide" }, "PNG à fond transparent conseillé (JPEG, GIF et WebP acceptés), 5 Mo maximum. Pour un beau rendu : au moins 512 px, dessin recadré au plus près, personnage de face ou tourné vers la gauche (le héros est à gauche). L'image apparaît en combat, sur la carte du monde et devant l'entrée du donjon. Utilisez des images libres de droits ou vos propres dessins (ou ceux des élèves !)."),
         el("p", {}, el("b", {}, "Musique : "), z.musique ? "musique propre à cette zone." : (estBossZ(z) ? "musique des boss" : "musique de combat") + " par défaut (Réglages → Sons)."),
         el("p", {}, el("button", { class: "btn petit", onclick: () => fMus.click() }, z.musique ? "Changer la musique…" : "Importer un MP3…"), " ",
           z.musique ? el("button", { class: "btn petit", onclick: () => new Audio("/medias/mus-" + z.id + "?v=" + z.musique.v).play() }, "▶ Écouter") : null, " ",

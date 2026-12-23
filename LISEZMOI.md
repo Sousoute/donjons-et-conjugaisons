@@ -1,4 +1,4 @@
-# Donjons et Conjugaisons — guide de l'enseignant (version 2.24.0)
+# Donjons et Conjugaisons — guide de l'enseignant (version 2.24.1)
 
 > Ancien nom : « La Quête du Grimoire ». Le dossier de données garde son nom d'origine (`quete-du-grimoire`) : la progression des élèves est conservée.
 
@@ -29,6 +29,7 @@ Sur la carte, le boss garde toujours son repaire. Une fois le combat lancé, on 
 
 - L'arène dépend de la **carte** : si vous changez le nom, l'image ou la musique d'un boss, elle reste la même. Un boss ajouté au village se bat dans la Lice du Tournoi.
 - Les donjons se passent toujours devant leur entrée. Le raid garde l'Antre du dragon.
+- **2.24.1** : l'image importée pour un boss s'affiche en haute définition pendant le combat (elle était réduite, donc floue sur un grand écran).
 - Les arènes s'affichent aussi avec « ancienne vue, à plat ».
 
 ### Nouveautés de la version 2.23 : le jeu passe en relief
@@ -231,7 +232,7 @@ Version de fiabilité : presque rien ne change à l'écran, mais des défauts r�
 
 ## 1. Installation sur chacun des 6 PC (2 minutes par poste)
 
-Un seul fichier est nécessaire : `Donjons-et-Conjugaisons-2.24.0.AppImage` (page « Releases » du dépôt GitHub, ou clé USB).
+Un seul fichier est nécessaire : `Donjons-et-Conjugaisons-2.24.1.AppImage` (page « Releases » du dépôt GitHub, ou clé USB).
 
 Sur chaque PC :
 1. Copiez le fichier dans un dossier, par exemple `~/Téléchargements`.
@@ -410,7 +411,7 @@ Ne laissez pas le jeu ouvert sur votre profil devant un élève : il aurait acc�
 
 Pour l'exploration, choisissez des musiques **instrumentales et calmes** : des paroles entrent en concurrence avec la lecture des consignes et des mémos.
 
-**Musique et image propres à un boss** : onglet **Contenu** → la carte → le boss → **① Nom et apparence** → « Image importée et musique du combat ». Une musique propre remplace la musique par défaut pour ce seul combat. Une image (PNG à fond transparent conseillé, JPEG, GIF ou WebP, 5 Mo maximum) remplace le monstre dessiné en combat, sur la carte et devant l'entrée. Les fichiers sont stockés dans `donnees/medias/`. Utilisez des images et musiques libres de droits ou créées par vous ou vos élèves.
+**Musique et image propres à un boss** : onglet **Contenu** → la carte → le boss → **① Nom et apparence** → « Image importée et musique du combat ». Une musique propre remplace la musique par défaut pour ce seul combat. Une image (PNG à fond transparent conseillé, JPEG, GIF ou WebP, 5 Mo maximum ; au moins 512 px, dessin recadré au plus près, personnage de face ou tourné vers la gauche) remplace le monstre dessiné en combat, sur la carte et devant l'entrée. Les fichiers sont stockés dans `donnees/medias/`. Utilisez des images et musiques libres de droits ou créées par vous ou vos élèves.
 
 - Les sons, musiques et images sont stockés sur votre PC (`donnees/sons/` et `donnees/medias/`). Vous n'avez rien à copier à la main : chaque poste élève en garde une copie (voir ci-dessous).
 - La musique du menu est copiée sur un poste élève dès que celui-ci trouve votre serveur (« Jouer »). Elle reste ensuite disponible même quand votre PC est éteint.
