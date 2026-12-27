@@ -268,6 +268,11 @@ mark.ecart-bon { background: #a9dfb6; color: inherit; font-weight: bold; padding
 .certitude, .actions-combat { display: flex; gap: 8px; }
 .certitude .btn, .actions-combat .btn { flex: 1 1 auto; min-height: 52px; padding: 4px 10px; }
 .certitude .btn { flex-basis: 0; line-height: 1.2; }
+/* manette : L1 et R1 devant la compétence et la potion (leur texte est réécrit à chaque tour) */
+body.manette #btn-competence::before, body.manette #btn-potion::before { content: "L1"; margin-right: 8px; padding: 1px 7px; border-radius: 1em; background: #efe6d2; color: #1b1420; font: bold .8em "DejaVu Sans", sans-serif; }
+body.manette #btn-potion::before { content: "R1"; }
+body.manette .ecran.actif:not(.plein) { padding-bottom: 52px; }        /* la ligne d'aide ne cache rien en bas de page */
+body.manette:has(.manette-aide:not(:empty)) .aide-touches { display: none; }
 .certitude small { display: block; font-size: .78em; opacity: .9; white-space: nowrap; }
 .retour { grid-column: 1 / -1; padding: 8px 14px; display: flex; gap: 16px; align-items: center; color: var(--encre); }
 .retour > div { flex: 1; }

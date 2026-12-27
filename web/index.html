@@ -82,7 +82,8 @@
     <div id="invite" class="invite cache"></div>
     <div id="annonce-raid" class="annonce-raid cache"></div>
     <div id="menu-paroles" class="menu-paroles cache"></div>
-    <div class="aide-touches">ZQSD ou flèches : se déplacer · clic : aller ici · <b>E</b> : interagir · <b>M</b> : carte · <b>T</b> : parler · <b>Échap</b> : menu</div>
+    <div class="aide-touches"><span class="pour-clavier">ZQSD ou flèches : se déplacer · clic : aller ici · <b>E</b> : interagir · <b>M</b> : carte · <b>T</b> : parler · <b>Échap</b> : menu</span>
+      <span class="pour-manette">stick : se déplacer · <i class="bt" data-b="✕"></i> interagir · <i class="bt" data-b="△"></i> carte · <i class="bt" data-b="□"></i> parler · <i class="bt" data-b="L1"></i> barre du haut · <i class="bt" data-b="OPTIONS"></i> menu</span></div>
   </section>
 
   <!-- ===================== CARTE (voyage rapide) ===================== -->
@@ -126,8 +127,8 @@
         <button id="btn-fuir" class="btn danger">Fuir (= défaite)</button>
       </div>
       <div id="q-certitude" class="certitude">
-        <button id="btn-sur" class="btn principal" disabled><span id="lib-sur"></span><small id="enjeu-sur"></small></button>
-        <button id="btn-hesite" class="btn secondaire" disabled><span id="lib-hesite"></span><small id="enjeu-hesite"></small></button>
+        <button id="btn-sur" class="btn principal" disabled><i class="bt pour-manette" data-b="△"></i> <span id="lib-sur"></span><small id="enjeu-sur"></small></button>
+        <button id="btn-hesite" class="btn secondaire" disabled><i class="bt pour-manette" data-b="□"></i> <span id="lib-hesite"></span><small id="enjeu-hesite"></small></button>
       </div>
       <div id="retour" class="retour cache">
         <div>
@@ -181,5 +182,7 @@
 <script src="village.js"></script>
 <script src="monde.js"></script>
 <script src="jeu.js"></script>
+<script src="manette.js"></script>
+<script src="manette_jeu.js"></script>
 </body>
 </html>

@@ -313,7 +313,7 @@ Monde.init($("#canvas-monde"), {
   onProche(o) {
     const inv = $("#invite");
     if (!o) { inv.classList.add("cache"); return; }
-    let txt = "<b>E</b> : " + (o.genre === "zone" ? "entrer dans « " + o.nom + " »"
+    let txt = "<b class=\"pour-clavier\">E</b><i class=\"bt pour-manette\" data-b=\"✕\"></i> : " + (o.genre === "zone" ? "entrer dans « " + o.nom + " »"
       : o.genre === "village" ? ({ pnj: "parler à ", maison: "entrer : ", objet: "examiner : " }[o.obj.type] || "") + o.obj.nom + (o.obj.fait ? " ✓" : " ❗")
       : o.nom);
     if (o.genre === "zone") {
@@ -494,7 +494,7 @@ function proposerRevision(avant) {
       el("div", {}, "• Ici, tu ne perds ni vie, ni or, ni expérience. Une question ratée revient une fois à la fin."),
       rv.prime ? el("div", {}, "• Révision terminée : +" + rv.prime + " or.") : null,
       rv.obligatoire ? el("div", {}, "• Les donjons s'ouvriront ensuite.") : null),
-    el("div", { class: "actions-bas" }, el("button", { class: "btn secondaire", onclick: () => { fermerModale(); } }, "Plus tard"),
+    el("div", { class: "actions-bas" }, el("button", { class: "btn secondaire", "data-retour": true, onclick: () => { fermerModale(); } }, "Plus tard"),
       el("button", { class: "btn principal", onclick: () => { fermerModale(); entrerCombat(z); } }, "⟳ Commencer")));
   ouvrirModale();
 }
@@ -503,7 +503,7 @@ $("#btn-revision").addEventListener("click", () => proposerRevision());
 function afficherMessage(titre, texte, voixUrl) {
   const c = $("#modale-contenu"); c.className = "panneau modale-contenu"; c.innerHTML = "";
   c.append(el("h2", {}, titre), el("p", { class: "memo" }, boutonVoix(voixUrl), texte),
-    el("button", { class: "btn principal", onclick: () => { Son.arreterVoix(); fermerModale(); } }, "Compris"));
+    el("button", { class: "btn principal", "data-retour": true, onclick: () => { Son.arreterVoix(); fermerModale(); } }, "Compris"));
   ouvrirModale(); lireAuto(voixUrl);
 }
 
@@ -654,7 +654,7 @@ function ouvrirPause() {
   const app = window.grimoireApp;
   c.append(el("h2", {}, "Pause"),
     el("div", { class: "menu-pause" },
-      el("button", { class: "btn principal", onclick: fermerModale }, "Reprendre"),
+      el("button", { class: "btn principal", "data-retour": true, onclick: fermerModale }, "Reprendre"),
       el("button", { class: "btn", onclick: () => {
         const on = !document.body.classList.contains("aere");
         document.body.classList.toggle("aere", on);
@@ -951,7 +951,7 @@ async function ouvrirCoffre(taille) {
       el("div", { class: "rarete r-" + g.rarete }, R.nom), el("h3", {}, g.nom), el("small", {}, nomCategorie(g.cat) + (r.demo ? " · démonstration, rien n'est enregistré" : ""))),
       el("div", { class: "actions" },
         r.demo || dejaPorte ? null : el("button", { class: "btn principal", onclick: async () => { try { await equiper(g.cat, g.id); } catch (e) {} fermerModale(); rendreBoutique(); direBerbra("achat"); } }, "Équiper maintenant"),
-        el("button", { class: "btn", onclick: () => { fermerModale(); rendreBoutique(); } }, "Fermer")));
+        el("button", { class: "btn", "data-retour": true, onclick: () => { fermerModale(); rendreBoutique(); } }, "Fermer")));
     if (g.rarete === "epique" || g.rarete === "legendaire") Son.jouer("victoire");
     direBerbra(g.rarete);
   };
@@ -1099,7 +1099,7 @@ function victoireRaid(r) {
     el("p", {}, (r.nb_participants ? r.nb_participants + " élève" + (r.nb_participants > 1 ? "s ont" : " a") + " participé à l'assaut final" : "La classe l'a vaincu") +
       (r.vainqueur ? " ; coup final : " + r.vainqueur + "." : ".") + " Mais c'est toute la classe, par ses bonnes réponses, qui l'a fait tomber."),
     r.bonus_or || r.bonus_xp ? el("p", { class: "gros" }, "🎁 Récompense pour chaque élève : " + [r.bonus_or ? "+" + r.bonus_or + " or" : "", r.bonus_xp ? "+" + r.bonus_xp + " XP" : ""].filter(Boolean).join(", ")) : null,
-    el("button", { class: "btn principal", onclick: () => { fermerModale(); majBourses(); } }, "Hourra !"));
+    el("button", { class: "btn principal", "data-retour": true, onclick: () => { fermerModale(); majBourses(); } }, "Hourra !"));
   Son.jouer("victoire");
   ouvrirModale();
 }
@@ -1113,7 +1113,7 @@ function confirmerRaid() {
       el("div", {}, "• Bonne réponse : 5 dégâts si tu es sûr(e), 3 si tu hésites."),
       el("div", {}, "• Erreur : tu perds " + p.degats_erreur_sur + " PV si tu étais sûr(e), " + p.degats_erreur + " si tu hésitais. Si tu tombes, tu es repoussé(e), sans perdre d'or ni d'XP."),
       el("div", {}, "• Les camarades qui chargent en même temps que toi combattent à tes côtés.")));
-  contenu.append(el("div", { class: "actions-bas" }, el("button", { class: "btn secondaire", onclick: fermerModale }, "Pas maintenant"),
+  contenu.append(el("div", { class: "actions-bas" }, el("button", { class: "btn secondaire", "data-retour": true, onclick: fermerModale }, "Pas maintenant"),
     el("button", { class: "btn principal", onclick: () => { fermerModale(); lancerCombat(z); } }, "⚔ Charger !")));
   ouvrirModale();
 }
@@ -1487,7 +1487,7 @@ function finCharge(res) {
     ligne("Expérience", "+" + (res.xp - res.xp_avant) + " XP"));
   if (res.niveau > res.niveau_avant) c.append(el("p", { class: "gros" }, "⭐ Niveau " + res.niveau + " atteint !"));
   blocRecompenses(c, res);
-  c.append(el("button", { class: "btn principal", onclick: () => { fermerModale(); rendreCarte(); } }, "Retour au monde"));
+  c.append(el("button", { class: "btn principal", "data-retour": true, onclick: () => { fermerModale(); rendreCarte(); } }, "Retour au monde"));
   ouvrirModale();
 }
 
@@ -1505,7 +1505,7 @@ function finRevision(res) {
   blocRecompenses(c, res);
   c.append(el("p", { class: "aide", style: "text-align:left" }, res.rates ? "Les questions ratées reviennent demain. Les autres attendront de plus en plus longtemps : c'est l'écart entre deux rappels qui fixe le souvenir."
     : "Ces questions reviendront plus tard, à intervalles de plus en plus longs : c'est ce qui fixe le souvenir."));
-  c.append(el("div", { class: "actions-bas" }, el("button", { class: "btn principal", onclick: () => { fermerModale(); rendreCarte(); } }, "Retour au monde")));
+  c.append(el("div", { class: "actions-bas" }, el("button", { class: "btn principal", "data-retour": true, onclick: () => { fermerModale(); rendreCarte(); } }, "Retour au monde")));
   ouvrirModale();
 }
 
@@ -1541,7 +1541,7 @@ function finCombat(res) {
   if (!res.victoire && !res.interrompu) c.append(el("p", { class: "aide", style: "text-align:left" },
     "Les questions ratées reviendront dans ta révision du jour. Relis les explications : c'est en comprenant tes erreurs que tu progresses."));
   else if (res.premiere) c.append(el("p", { class: "gros" }, "Première victoire dans cette zone : récompense complète !"));
-  c.append(el("button", { class: "btn principal", onclick: () => { fermerModale(); rendreCarte(); } }, "Retour au monde"));
+  c.append(el("button", { class: "btn principal", "data-retour": true, onclick: () => { fermerModale(); rendreCarte(); } }, "Retour au monde"));
   ouvrirModale();
 }
 
