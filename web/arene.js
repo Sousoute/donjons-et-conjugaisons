@@ -43,6 +43,9 @@ const Arene = (function () {
     const x = c.getContext("2d"); x.drawImage(src, 0, 0); x.globalCompositeOperation = "source-in"; x.fillStyle = coul; x.fillRect(0, 0, c.width, c.height);
     return c;
   }
+  // échelle du héros : pixels d'écran pour 1/40 de sa hauteur ; toujours paire, pour que sa toile de 64 × 80 tombe juste
+  const echHeros = haut => Math.max(4, 2 * Math.round(haut / 80));
+
   /* ------------------------------------------------------------------ mise en place */
   /* Tout est à la même échelle, celle du sol : héros 1,25 tuile, monstre 1,6 (une maison de donjon en fait 4),
      boss 3,4 (les monuments de son arène en font 5 à 6). */
@@ -62,14 +65,14 @@ const Arene = (function () {
       if (vueRaid && Monde.graphismes().choix !== "plat") Relief.ambiance(fond, zone.biome);
     }
     if (vueRaid) {
-      if (H) { H.ech = Math.max(3, Math.floor(h * 0.46 / 40)); H.bx = Math.round(w * 0.5); H.by = Math.round(h + H.ech * 40 * 0.1); }
+      if (H) { H.ech = echHeros(h * 0.46); H.bx = Math.round(w * 0.5); H.by = Math.round(h + H.ech * 40 * 0.1); }
       if (Mo) { Mo.bx = Math.round(w * 0.5); Mo.by = Math.round(infoFond.sol + (h - infoFond.sol) * 0.42);
         Mo.taille = Math.max(96, Math.floor(Math.min(h * 0.84, w * 0.5, Mo.by - 6) / 32) * 32); }
       placerAllies();
       return;
     }
     if (!H || !Mo) return;
-    H.ech = Math.max(3, Math.floor(h * 0.72 / 40)); H.bx = Math.round(w * 0.22); H.by = Math.round(h + H.ech * 40 * 0.14);
+    H.ech = echHeros(h * 0.72); H.bx = Math.round(w * 0.22); H.by = Math.round(h + H.ech * 40 * 0.14);
     Mo.taille = Math.max(96, Math.floor((boss ? Math.min(h * 0.68, w * 0.42) : Math.min(h * 0.46, w * 0.3)) / 32) * 32);
     Mo.bx = Math.round(w * (boss ? 0.57 : 0.66));
     if (enArene) { const g = cadrerRelief(w, h); if (neuf) infoFond = Arenes.peindre(fond, zone.biome, g); }
@@ -97,7 +100,7 @@ const Arene = (function () {
     if (!H || !cv) return;
     allies.forEach((a, i) => {
       const [fx, fy] = PLACES[i % 4];
-      a.ech = Math.max(2, Math.floor(H.ech * 0.82)); a.x = Math.round(cv.width * (0.5 + fx)); a.y = Math.round(H.by - cv.height * fy);
+      a.ech = Math.max(2, 2 * Math.round(H.ech * 0.41)); a.x = Math.round(cv.width * (0.5 + fx)); a.y = Math.round(H.by - cv.height * fy);
     });
   }
   function escouade(liste) {
@@ -343,7 +346,7 @@ const Arene = (function () {
 
   function dessinerHeros(t) {
     const e = H.ech, ip = H.marche ? Math.floor(t * 14) % 4 : (H.ph % 1.4) < 0.9 ? 4 : 0, img = H.poses[ip];
-    const w = img.width * e, h = img.height * e;
+    const w = 32 * e, h = 40 * e;
     const resp = H.marche ? 0 : Math.sin(H.ph * 4.5) * 0.015;
     const x = H.bx + H.dx, y = H.by + H.dy;
     if (H.aura) {

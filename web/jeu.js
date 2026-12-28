@@ -448,7 +448,7 @@ function ouvrirInteraction(it) {
 async function rendreCarte(recharger = true) {
   if (recharger) { try { await rafraichir(); } catch (e) { Dialogue.alerte(e.message); return; } }
   const e = ETAT.eleve, h = e.heros;
-  peindre($("#mini-avatar"), Sprites.dessinerAvatar(h.avatar, ETAT.palettes), 2);
+  Sprites.dessinerAvatar(h.avatar, ETAT.palettes).peindre($("#mini-avatar"), 3, [14, 12, 32, 40]);   // portrait
   $("#carte-nom").textContent = h.nom;
   $("#carte-niveau").textContent = ETAT.classes[h.classe].nom + " · niv. " + e.niveau + " · " + e.nb_maitrise + "/8 notions";
   const ni = e.niveau_info;
@@ -781,7 +781,7 @@ function cheminRecompenses(classe, avatar, niveauActuel) {
   const box = el("div", { class: "chemin-recompenses" });
   for (const r of ETAT.recompenses_classe[classe] || []) {
     const cv = el("canvas", { class: "apercu-objet" });
-    Sprites.dessinerAvatar(Object.assign({}, avatar, { [r.cat]: r.id }), ETAT.palettes).peindre(cv, 2);
+    Sprites.dessinerAvatar(Object.assign({}, avatar, { [r.cat]: r.id }), ETAT.palettes).peindre(cv, 3);
     const ok = niveauActuel != null && niveauActuel >= r.niveau;
     box.append(el("div", { class: "palier" + (ok ? " obtenu" : ""), title: r.nom + " (" + nomCategorie(r.cat) + ")" },
       el("b", {}, "Niv. " + r.niveau), cv, el("small", {}, (ok ? "✔ " : "🔒 ") + r.nom)));
@@ -826,7 +826,7 @@ function rendreVestiaire() {
       el("span", { class: (it.dispo ? "" : "bloque ") + "r-" + (it.rarete || "base") }, (it.dispo ? "" : "🔒 ") + it.nom),
       el("button", { onclick: () => changer(1), "aria-label": "suivant" }, "▶"))));
   }
-  peindre($("#apercu-avatar"), Sprites.dessinerAvatar(brouillon.avatar, ETAT.palettes), 8);
+  peindre($("#apercu-avatar"), Sprites.dessinerAvatar(brouillon.avatar, ETAT.palettes), 4);
   const msg = $("#vestiaire-msg");
   msg.textContent = bloque.length ? "Pas encore débloqué : " + bloque.join(" · ") : "";
   $("#btn-vestiaire-ok").disabled = bloque.length > 0;
@@ -1478,7 +1478,7 @@ function finCharge(res) {
   const vaincu = res.issue === "vaincu";
   c.className = "panneau modale-contenu " + (vaincu ? "victoire" : res.issue === "repousse" ? "defaite" : "");
   const cv = el("canvas");
-  if (vaincu || res.issue === "charge") peindre(cv, Sprites.dessinerAvatar(ETAT.eleve.heros.avatar, ETAT.palettes), 4);
+  if (vaincu || res.issue === "charge") peindre(cv, Sprites.dessinerAvatar(ETAT.eleve.heros.avatar, ETAT.palettes), 2);
   else Sprites.peindreMonstreZone(cv, zoneC, 4);
   c.append(cv, el("h2", {}, { vaincu: "Le boss est vaincu !", charge: "Charge terminée", repousse: "Repoussé(e) !", repli: "Repli" }[res.issue] || "Fin de la charge"));
   if (res.motif) c.append(el("p", {}, res.motif));
@@ -1494,7 +1494,7 @@ function finCharge(res) {
 function finRevision(res) {
   const c = $("#modale-contenu"), cv = el("canvas"); c.innerHTML = "";
   c.className = "panneau modale-contenu " + (res.terminee ? "victoire" : "");
-  peindre(cv, Sprites.dessinerAvatar(ETAT.eleve.heros.avatar, ETAT.palettes), 4);
+  peindre(cv, Sprites.dessinerAvatar(ETAT.eleve.heros.avatar, ETAT.palettes), 2);
   const ligne = (a, b) => el("div", { class: "ligne-bilan" }, el("span", {}, a), el("b", {}, b));
   c.append(cv, el("h2", {}, res.terminee ? "Révision terminée !" : "Révision interrompue"),
     ligne("Retrouvées du premier coup", res.ok + " / " + res.n));
@@ -1524,7 +1524,7 @@ function finCombat(res) {
   const c = $("#modale-contenu"); c.innerHTML = "";
   c.className = "panneau modale-contenu " + (res.victoire ? "victoire" : "defaite");
   const cv = el("canvas");
-  if (res.victoire) peindre(cv, Sprites.dessinerAvatar(ETAT.eleve.heros.avatar, ETAT.palettes), 4);
+  if (res.victoire) peindre(cv, Sprites.dessinerAvatar(ETAT.eleve.heros.avatar, ETAT.palettes), 2);
   else Sprites.peindreMonstreZone(cv, zoneC, 4);
   c.append(cv, el("h2", {}, res.victoire ? "Victoire !" : res.interrompu ? "Combat interrompu" : "Défaite…"));
   if (res.motif) c.append(el("p", {}, res.motif));

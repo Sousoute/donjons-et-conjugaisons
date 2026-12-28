@@ -82,7 +82,7 @@ h3 { color: var(--or); }
 .barre { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: #00000066; border-bottom: 1px solid var(--bord); padding: 8px 12px; margin-bottom: 12px; }
 .barre h2 { margin: 0; flex: 1; color: #e9d3a1; }
 .profil-mini { display: flex; align-items: center; gap: 8px; }
-.profil-mini canvas { width: 48px; height: 60px; background: #00000066; border: 1px solid var(--bord); }
+.profil-mini canvas { width: 48px; height: 60px; background: radial-gradient(circle at 50% 45%, #4a4258, #17131f 80%); border: 1px solid var(--bord); }
 .jauge { height: 9px; background: #000; border: 1px solid #3d3346; overflow: hidden; margin-top: 3px; min-width: 130px; }
 .jauge > div { height: 100%; background: linear-gradient(90deg, #4b2a7a, #8f7ad9); transition: width .6s; }
 .bourse { font-weight: bold; color: var(--or); white-space: nowrap; text-shadow: 0 1px 0 #000; }
@@ -162,7 +162,7 @@ h3 { color: var(--or); }
 /* ---------- vestiaire */
 .vestiaire { display: grid; grid-template-columns: 330px 1fr; gap: 14px; }
 .apercu { text-align: center; }
-.apercu canvas { width: 256px; height: 320px; background: radial-gradient(circle at 50% 60%, #3a2a2a, #0b0910 70%); border: 1px solid var(--bord); }
+.apercu canvas { width: 256px; height: 320px; background: radial-gradient(circle at 50% 60%, #5a4c5e, #17131f 72%); border: 1px solid var(--bord); }
 .apercu label { display: block; margin: 10px 0; text-align: left; }
 .apercu input, #q-input { font: inherit; }
 .apercu input { width: 100%; padding: 6px; border: 1px solid #3d3346; background: #0b0910; color: var(--texte); }
@@ -365,7 +365,9 @@ body.manette:has(.manette-aide:not(:empty)) .aide-touches { display: none; }
 .objet small { color: var(--texte-doux); }
 .objet.manquant .apercu-objet { opacity: .8; }
 .objet .btn { width: 100%; margin-top: auto; }
-.apercu-objet { width: 96px; height: 120px; background: radial-gradient(circle, #2a2333 0%, transparent 70%); }
+.apercu-objet { width: 96px; height: 120px; background: radial-gradient(circle, #4a4258 0%, transparent 70%); }
+/* héros montrés plus petits que leur dessin (peint 3 fois plus grand) : réduction douce, les pixels restent réguliers */
+.profil-mini canvas, .apercu-objet, .chemin-recompenses canvas { image-rendering: auto; }
 .etat-objet { font-size: .85em; color: var(--texte-doux); margin-top: auto; }
 .objet.possede .etat-objet { color: var(--vert); }
 .rarete { font-size: .72em; text-transform: uppercase; letter-spacing: .08em; font-weight: bold; padding: 1px 8px; border-radius: 8px; border: 1px solid currentColor; }
@@ -538,7 +540,7 @@ body.aere { --pixel: "Ubuntu", "DejaVu Sans", "Verdana", sans-serif; --titre: "D
 .chemin-recompenses .palier.obtenu { opacity: 1; filter: none; border-color: #ffe06699; }
 .chemin-recompenses .palier b { font-family: var(--pixel); font-size: 13px; color: #ffe066; }
 .chemin-recompenses .palier small { font-size: 10px; line-height: 1.1; text-align: center; }
-.chemin-recompenses canvas { image-rendering: pixelated; width: 64px; height: 80px; }
+.chemin-recompenses canvas { image-rendering: auto; width: 64px; height: 80px; }
 .choix-classe button:disabled { cursor: default; opacity: 1; }
 .opt-chemin { grid-column: 1 / -1; }
 .avertissement-classe.alerte { color: #ffb142; font-weight: bold; }
