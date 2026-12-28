@@ -1,9 +1,18 @@
-# Donjons et Conjugaisons — guide de l'enseignant (version 2.26.0)
+# Donjons et Conjugaisons — guide de l'enseignant (version 2.27.0)
 
 > Ancien nom : « La Quête du Grimoire ». Le dossier de données garde son nom d'origine (`quete-du-grimoire`) : la progression des élèves est conservée.
 
 RPG de classe pour réviser la grammaire (niveau 6e).
 Le jeu se présente comme une **application unique (AppImage)**, la même sur les 6 PC. Aucune connexion Internet n'est nécessaire.
+
+### Nouveautés de la version 2.27
+
+- **Nouveau dessin**, plus détaillé : les héros et tout leur équipement, les habitants du village, le Magicien Berbra, les objets, les coffres et les 8 monstres.
+- **Aucun élève ne perd rien** : les objets gagnés, leurs noms, leurs prix et les couleurs choisies sont les mêmes.
+- **Vos réglages sont conservés** : la couleur de chaque monstre, vos images importées et vos personnages du village.
+- Sur la carte, les gardiens sont plus grands devant leur donjon. Un lieu pas encore découvert ne montre toujours qu'une ombre.
+- Le décor, les bâtiments et l'intérieur des maisons n'ont pas changé. Les questions et les règles du jeu non plus.
+- Conseil : essayez un combat et un raid sur le PC le plus lent avant la séance.
 
 ### Nouveautés de la version 2.26
 
@@ -260,7 +269,7 @@ Version de fiabilité : presque rien ne change à l'écran, mais des défauts r�
 
 ## 1. Installation sur chacun des 6 PC (2 minutes par poste)
 
-Un seul fichier est nécessaire : `Donjons-et-Conjugaisons-2.26.0.AppImage` (page « Releases » du dépôt GitHub, ou clé USB).
+Un seul fichier est nécessaire : `Donjons-et-Conjugaisons-2.27.0.AppImage` (page « Releases » du dépôt GitHub, ou clé USB).
 
 Sur chaque PC :
 1. Copiez le fichier dans un dossier, par exemple `~/Téléchargements`.
