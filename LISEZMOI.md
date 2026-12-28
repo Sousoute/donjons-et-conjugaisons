@@ -1,9 +1,25 @@
-# Donjons et Conjugaisons — guide de l'enseignant (version 2.25.0)
+# Donjons et Conjugaisons — guide de l'enseignant (version 2.26.0)
 
 > Ancien nom : « La Quête du Grimoire ». Le dossier de données garde son nom d'origine (`quete-du-grimoire`) : la progression des élèves est conservée.
 
 RPG de classe pour réviser la grammaire (niveau 6e).
 Le jeu se présente comme une **application unique (AppImage)**, la même sur les 6 PC. Aucune connexion Internet n'est nécessaire.
+
+### Nouveautés de la version 2.26
+
+- **Manette DualShock 4**, par câble USB ou en Bluetooth. Branchez-la, puis appuyez sur un bouton : elle est reconnue sans réglage. Le clavier et la souris marchent toujours.
+
+  | Moment | Commandes |
+  |---|---|
+  | Monde | stick gauche ou flèches : marcher · ✕ interagir · △ carte · □ parler · L1 ou R1 : barre du haut · OPTIONS : menu |
+  | Menus | flèches ou stick : déplacer le cadre doré · ✕ valider · ○ retour · stick droit : défiler |
+  | Leçon, boutique | L1 et R1 : tourner les pages, changer d'onglet |
+  | Combat | flèches et ✕ : choisir la réponse · **△ : « Je suis sûr(e) »** · **□ : « J'hésite »** · L1 : compétence · R1 : potion |
+
+- **Les réponses écrites se tapent au clavier**, puis se valident avec △ ou □. Un clavier à l'écran obligerait l'élève à chercher ses lettres au lieu de penser à l'accord.
+- **Appuyer sur ✕ au hasard ne fait rien gagner** : en combat, aucune réponse n'est encadrée d'avance, et ✕ ne valide jamais seul. Le délai de lecture et le temps imposé sur la correction ne changent pas. Fuir n'a pas de raccourci, et la confirmation est placée sur « Annuler ».
+- L'aide à l'écran affiche les boutons de la manette dès qu'on s'en sert, puis revient au clavier.
+- Limites : l'espace enseignant se pilote toujours à la souris. Au village, les textes et les questions sur les commandes parlent des touches du clavier (vous pouvez les modifier dans l'onglet Village).
 
 ### Nouveautés de la version 2.25
 
@@ -244,7 +260,7 @@ Version de fiabilité : presque rien ne change à l'écran, mais des défauts r�
 
 ## 1. Installation sur chacun des 6 PC (2 minutes par poste)
 
-Un seul fichier est nécessaire : `Donjons-et-Conjugaisons-2.25.0.AppImage` (page « Releases » du dépôt GitHub, ou clé USB).
+Un seul fichier est nécessaire : `Donjons-et-Conjugaisons-2.26.0.AppImage` (page « Releases » du dépôt GitHub, ou clé USB).
 
 Sur chaque PC :
 1. Copiez le fichier dans un dossier, par exemple `~/Téléchargements`.
@@ -281,6 +297,7 @@ Pour vérifier la version d'un poste : elle est écrite sous le titre du menu. S
 - **Déplacements** : ZQSD ou les flèches, ou un clic à l'endroit où aller.
 - **Interagir** : touche **E**, ou un clic sur le lieu ou le personnage.
 - **Carte du monde** : touche **M**. **Menu pause** : touche **Échap**.
+- **À la manette** (DualShock 4) : stick pour marcher, **✕** pour interagir, **△** pour la carte, **OPTIONS** pour le menu. Tableau complet en tête de ce guide, version 2.26.
 
 Le monde est une grille de 4 × 4 cartes reliées par des passages : on passe de l'une à l'autre à pied, par le bord de la carte.
 

@@ -277,3 +277,10 @@ $("#btn-maj").addEventListener("click", async () => {
   $(".entree").focus();
   Audio2.init();
 })();
+
+/* ---------------------------------------------------------------- manette (voir manette.js) */
+Manette.demarrer(() => {
+  const p = $(".panneau.actif"), trouve = !!$("#serveurs button"), T = Manette.touche, principal = p.id === "p-principal";
+  return { cle: p.id + (p.id === "p-jouer" && trouve ? "+" : ""), racine: [$("#maj"), p], depart: ["#serveurs button", ".entree", ".bouton"],
+    aide: T("croix") + " valider" + (principal ? "" : " · " + T("rond") + " retour"), boutons: { rond: () => { if (!principal) panneau("principal"); } } };
+});

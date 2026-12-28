@@ -23,7 +23,7 @@ const Monde = (function () {
   let cartes = [], parId = {}, mondes = {}, M = null;   // M : carte courante
   let canvas, ctx, lumCanvas, lumCtx, ECH = 3;
   let heros = { x: SPAWN.x, y: SPAWN.y, dir: 1, bouge: false, vue: "face", pas: 0, dist: 0 };
-  let spriteHeros = null, touches = new Set(), chemin = null, cibleAuto = null, proche = null, inter = {};
+  let spriteHeros = null, touches = new Set(), manche = [0, 0], chemin = null, cibleAuto = null, proche = null, inter = {};
   let rafId = null, dernier = 0, actif = false, cb = {}, signature = "", idEleve = "", decouvertes = new Set();
   let reduit = false;   // effets visuels réduits (menu Pause)
   let autres = new Map(), palettesM = null, bulleMoi = null;   // camarades présents sur la carte ; ma dernière parole
@@ -707,6 +707,7 @@ const Monde = (function () {
     let vx = 0, vy = 0;
     if (touches.has("haut")) vy -= 1; if (touches.has("bas")) vy += 1;
     if (touches.has("gauche")) vx -= 1; if (touches.has("droite")) vx += 1;
+    if (!vx && !vy) [vx, vy] = manche;            // stick de la manette : toutes les directions
     if (vx || vy) { chemin = null; cibleAuto = null; }
     else if (chemin && chemin.length) {
       const c = chemin[0], dx = c.x - heros.x, dy = c.y - heros.y, d = Math.hypot(dx, dy);
@@ -1311,7 +1312,7 @@ const Monde = (function () {
       actif = true; touches.clear(); redimensionner(); dernier = performance.now();
       rafId = requestAnimationFrame(boucle);
     },
-    arreter() { actif = false; touches.clear(); chemin = null; if (rafId) cancelAnimationFrame(rafId); sauverPosition(); },
+    arreter() { actif = false; touches.clear(); manche = [0, 0]; chemin = null; if (rafId) cancelAnimationFrame(rafId); sauverPosition(); },
     decouverte(id) { return decouvertes.has(id); },
     // réglage du poste : « auto » (relief, allégé si la machine peine), « relief » (tous les effets), « plat » (ancienne vue)
     graphismes(v) {
@@ -1364,5 +1365,6 @@ const Monde = (function () {
       });
     },
     interagir,
+    diriger(x, y) { manche = [x, y]; },     // manette ; (0, 0) : le héros s'arrête
   };
 })();

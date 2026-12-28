@@ -19,7 +19,7 @@ RPG de grammaire pour la classe de 6e, joué en salle sur un réseau local (6 PC
 | `application/` | Application Electron : menu, hébergement, AppImage |
 | `donnees/contenu.json` | Contenu par défaut : cartes, lieux, questions |
 | `outils/` | Génération du contenu à partir des fichiers texte des points de grammaire |
-| `tests/` | Tests du serveur : `bash tests/lancer.sh` |
+| `tests/` | Tests : `bash tests/lancer.sh` (la partie jouée à la manette dans un navigateur demande Node et Playwright ; sans eux, elle est sautée) |
 
 ## Construire l'AppImage
 
