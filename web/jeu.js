@@ -484,7 +484,7 @@ const zoneRevision = () => ({ id: "revision", type: "revision", nom: "Révision 
 function proposerRevision(avant) {
   revisionProposee = true;
   const rv = ETAT.revision, c = $("#modale-contenu"), cv = el("canvas"), z = zoneRevision(), s = rv.n > 1 ? "s" : "";
-  Sprites.peindreMonstreZone(cv, z, 4);
+  Sprites.peindreMonstreZone(cv, z, 2);
   c.className = "panneau modale-contenu"; c.innerHTML = "";
   c.append(cv, el("h2", {}, "⟳ Révision du jour"),
     avant ? el("p", { class: "gros" }, avant) : "",
@@ -579,7 +579,7 @@ function rendreListeZones() {
   if (r.actif) {
     raid.innerHTML = "";
     const cv = el("canvas");
-    Sprites.peindreMonstreZone(cv, zoneRaid(), 3);
+    Sprites.peindreMonstreZone(cv, zoneRaid(), 1);
     raid.append(cv, el("div", { class: "info" },
       el("b", {}, "Raid de classe : " + r.nom), jaugeRaid(r, "jauge"), el("small", {}, texteRaid(r))),
       ...(r.phase === "assaut" ? [el("button", { class: "btn principal", onclick: confirmerRaid }, "⚔ Charger !")] : []));
@@ -622,7 +622,7 @@ function noeudZone(z) {
   const s = z.statut, estBoss = z.type === "boss" || z.type === "boss_lecon";
   const surCarte = Monde.estSurCarte(z.id), connu = !surCarte || Monde.decouverte(z.id);
   const cv = el("canvas");
-  Sprites.peindreMonstreZone(cv, z, 3, connu ? null : "#2a2633");
+  Sprites.peindreMonstreZone(cv, z, 1, connu ? null : "#2a2633");
   const etat = el("div", { class: "etat" });
   if (s.scellee) etat.append("🔒 Carte scellée");
   else if (s.verrou) etat.append("🔒 " + s.verrou);
@@ -1075,7 +1075,7 @@ function verifierRaid() {
 let minuteurAnnonce = null;
 function annonceRaid(titre, texte, assaut) {
   const box = $("#annonce-raid"), cv = el("canvas");
-  Sprites.peindreMonstreZone(cv, zoneRaid(), 3);
+  Sprites.peindreMonstreZone(cv, zoneRaid(), 1);
   box.innerHTML = ""; box.className = "annonce-raid" + (assaut ? " assaut" : "");
   box.append(cv, el("div", {}, el("b", {}, titre), el("p", {}, texte),
     assaut ? el("button", { class: "btn principal", onclick: () => { box.classList.add("cache"); confirmerRaid(); } }, "⚔ Charger !") : null));
@@ -1085,7 +1085,7 @@ function annonceRaid(titre, texte, assaut) {
 }
 function victoireRaid(r) {
   const c = $("#modale-contenu"); c.innerHTML = ""; c.className = "panneau modale-contenu victoire victoire-raid";
-  const cv = el("canvas"); Sprites.peindreMonstreZone(cv, zoneRaid(), 4, "#3a3040");
+  const cv = el("canvas"); Sprites.peindreMonstreZone(cv, zoneRaid(), 2, "#3a3040");
   c.append(el("div", { class: "confettis" }), cv, el("h2", {}, "Victoire collective !"),
     el("p", { class: "gros" }, r.nom + " est vaincu."),
     el("p", {}, (r.nb_participants ? r.nb_participants + " élève" + (r.nb_participants > 1 ? "s ont" : " a") + " participé à l'assaut final" : "La classe l'a vaincu") +
@@ -1098,7 +1098,7 @@ function victoireRaid(r) {
 function confirmerRaid() {
   const r = ETAT.raid, z = zoneRaid(), p = ETAT.punition;
   const contenu = $("#modale-contenu"); contenu.className = "panneau modale-contenu"; contenu.innerHTML = "";
-  const cv = el("canvas"); Sprites.peindreMonstreZone(cv, z, 4);
+  const cv = el("canvas"); Sprites.peindreMonstreZone(cv, z, 2);
   contenu.append(cv, el("h2", {}, r.nom), el("p", {}, "Assaut final : il lui reste " + Math.max(0, r.pv_max - r.degats) + " PV."),
     el("div", { class: "aide", style: "text-align:left" },
       el("div", {}, "• Une charge = " + r.nb_questions + " questions mêlées, tirées des cartes déjà ouvertes."),
@@ -1471,7 +1471,7 @@ function finCharge(res) {
   c.className = "panneau modale-contenu " + (vaincu ? "victoire" : res.issue === "repousse" ? "defaite" : "");
   const cv = el("canvas");
   if (vaincu || res.issue === "charge") peindre(cv, Sprites.dessinerAvatar(ETAT.eleve.heros.avatar, ETAT.palettes), 2);
-  else Sprites.peindreMonstreZone(cv, zoneC, 4);
+  else Sprites.peindreMonstreZone(cv, zoneC, 2);
   c.append(cv, el("h2", {}, { vaincu: "Le boss est vaincu !", charge: "Charge terminée", repousse: "Repoussé(e) !", repli: "Repli" }[res.issue] || "Fin de la charge"));
   if (res.motif) c.append(el("p", {}, res.motif));
   const ligne = (a, b) => el("div", { class: "ligne-bilan" }, el("span", {}, a), el("b", {}, b));
@@ -1517,7 +1517,7 @@ function finCombat(res) {
   c.className = "panneau modale-contenu " + (res.victoire ? "victoire" : "defaite");
   const cv = el("canvas");
   if (res.victoire) peindre(cv, Sprites.dessinerAvatar(ETAT.eleve.heros.avatar, ETAT.palettes), 2);
-  else Sprites.peindreMonstreZone(cv, zoneC, 4);
+  else Sprites.peindreMonstreZone(cv, zoneC, 2);
   c.append(cv, el("h2", {}, res.victoire ? "Victoire !" : res.interrompu ? "Combat interrompu" : "Défaite…"));
   if (res.motif) c.append(el("p", {}, res.motif));
   const ligne = (a, b) => el("div", { class: "ligne-bilan" }, el("span", {}, a), el("b", {}, b));

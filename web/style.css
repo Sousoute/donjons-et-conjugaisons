@@ -106,7 +106,7 @@ h3 { color: var(--or); }
 
 /* ---------- raid & carte */
 .raid { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-.raid canvas { width: 72px; height: 72px; }
+.raid canvas { width: 96px; height: 96px; }
 .raid .jauge { height: 14px; }
 .raid .jauge > div { background: linear-gradient(90deg, #7a1414, #d9822b); }
 .raid .info { flex: 1; }
@@ -121,7 +121,7 @@ h3 { color: var(--or); }
   max-width: 620px; padding: 14px 20px; background: rgba(12, 6, 10, .92); border: 2px solid #7a2a14; border-radius: 6px; cursor: pointer;
   box-shadow: 0 6px 30px #000a; animation: annonce .5s ease-out; }
 .annonce-raid.assaut { border-color: #ff7a2a; box-shadow: 0 0 30px #ff5a1a88; }
-.annonce-raid canvas { width: 72px; height: 72px; image-rendering: pixelated; flex: none; }
+.annonce-raid canvas { width: 96px; height: 96px; image-rendering: pixelated; flex: none; }
 .annonce-raid b { color: #ffb070; font-size: 1.25em; }
 .annonce-raid p { margin: 4px 0 8px; }
 @keyframes annonce { from { opacity: 0; transform: translate(-50%, -20px); } }

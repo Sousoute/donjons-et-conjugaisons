@@ -486,10 +486,12 @@ const Monde = (function () {
     cacheStruct[cle] = cv;
     return cv;
   }
+  /* Taille des gardiens, en seizièmes de tuile : les mêmes proportions qu'en combat, héros compris. */
+  const GARDIEN = 26, BOSS = 40, poserMonstre = (mo, x, y, l, h) => { ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high"; ctx.drawImage(mo, x, y, l, h); ctx.imageSmoothingEnabled = false; };
   const cacheMonstre = {};
   function monstre(z) {
     const cle = z.image ? "img" + z.id + z.image.v : z.monstre.type + z.monstre.couleur;
-    if (!cacheMonstre[cle]) { const cv = document.createElement("canvas"); Sprites.peindreMonstreZone(cv, z, z.image ? 3 : 1); cacheMonstre[cle] = cv; }
+    if (!cacheMonstre[cle]) { const cv = document.createElement("canvas"); Sprites.peindreMonstreZone(cv, z, 1); cacheMonstre[cle] = cv; }
     return cacheMonstre[cle];
   }
   /* Les quatre personnages et meubles de la place : Berbra, le miroir, la stèle, la table des cartes. */
@@ -958,11 +960,11 @@ const Monde = (function () {
       } });
       if (!verrou) ents.push({ y: e.garde.y, f: () => {
         // le gardien des lieux attend devant la porte, il respire
-        const mo = monstre(e.zone), ph = t * 2.2 + L.bx, taille = (boss ? 24 : 16) * ECH, souffle = reduit ? 0 : Math.sin(ph * 1.5) * 0.05;
+        const mo = monstre(e.zone), ph = t * 2.2 + L.bx, taille = (boss ? BOSS : GARDIEN) * ECH, souffle = reduit ? 0 : Math.sin(ph * 1.5) * 0.05;
         const mw = taille * (1 - souffle * 0.6), mh = taille * (1 + souffle), [gx, gy] = ecran(e.garde.x, e.garde.y);
         if (vueRelief) Relief.ombre(ctx, mo, gx, gy, mo.width / 2, mo.height, mw / mo.width, 1);
         ctx.fillStyle = "rgba(0,0,0,.4)"; ctx.beginPath(); ctx.ellipse(gx, gy, taille * 0.36, 1.6 * ECH, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.drawImage(mo, gx - mw / 2, gy - mh + ECH, mw, mh);
+        poserMonstre(mo, gx - mw / 2, gy - mh + ECH, mw, mh);
       } });
     });
     M.entrees.filter(e => !e.lot).forEach(e => ents.push({ y: e.ty + 1, f: () => {
@@ -972,9 +974,9 @@ const Monde = (function () {
       if (!verrou) {
         // le gardien des lieux flotte et respire au-dessus de l'entrée
         const mo = monstre(e.zone), ph = t * 2.2 + e.tx, bob = Math.sin(ph) * 4, souffle = Math.sin(ph * 1.5) * 0.05;
-        const mw = 16 * ECH * (1 - souffle * 0.6), mh = 16 * ECH * (1 + souffle);
+        const mw = GARDIEN * ECH * (1 - souffle * 0.6), mh = GARDIEN * ECH * (1 + souffle);
         ctx.fillStyle = "rgba(0,0,0,.35)"; ctx.beginPath(); ctx.ellipse(sx + 16 * ECH, sy - 3 * ECH, 6 * ECH * (1 - bob / 30), 1.5 * ECH, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.drawImage(mo, sx + 16 * ECH - mw / 2, sy - 4 * ECH + bob - mh, mw, mh);
+        poserMonstre(mo, sx + 16 * ECH - mw / 2, sy - 4 * ECH + bob - mh, mw, mh);
       }
       if (st.victoires > 0) { ctx.fillStyle = "#e6c35c"; ctx.font = "bold " + (6 * ECH) + "px monospace"; ctx.fillText("✦", sx + 26 * ECH, sy + 4 * ECH); }
     } }));

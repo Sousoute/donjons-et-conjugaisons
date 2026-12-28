@@ -72,7 +72,7 @@
   @media (max-width: 1100px) { .village-grille { grid-template-columns: 1fr; } }
 .apparence-grille { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
 .apparence-grille > div { flex: 1 1 320px; }
-.apercu-monstre { width: 128px; height: 128px; image-rendering: pixelated; background: radial-gradient(circle at 50% 60%, #3a2a2a, #0b0910 70%); border: 1px solid #4a3a2a; }
+.apercu-monstre { width: 192px; height: 192px; image-rendering: pixelated; background: radial-gradient(circle at 50% 60%, #3a2a2a, #0b0910 70%); border: 1px solid #4a3a2a; }
 .ligne-son { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 0; border-top: 1px solid #2a2030; }
 .ligne-son-titre { flex: 1 1 280px; display: flex; flex-direction: column; gap: 2px; }
 .ligne-son-titre small { color: #9a8f86; }
@@ -112,7 +112,7 @@
 .ct-lieu:hover { border-color: #e6c35c; box-shadow: 0 0 12px #e6c35c33; }
 .ct-lieu.boss { border-color: #8a5a2a; background: linear-gradient(#2a1d17, #160f0d); }
 .ct-lieu b { font-size: 1.02em; color: #f0dfb8; }
-.ct-vignette { width: 64px; height: 64px; image-rendering: pixelated; }
+.ct-vignette { width: 96px; height: 96px; image-rendering: pixelated; }
 .ct-type { font-size: .78em; color: #c9a36b; text-transform: uppercase; letter-spacing: .05em; }
 .ct-monstre { font-size: .85em; color: #b9ad9c; font-style: italic; }
 .ct-nb { font-size: .82em; color: #8fc27a; }
@@ -140,7 +140,7 @@
 .ap-lieu { font-size: .85em; color: #c9a36b; text-align: center; }
 .ct-monstres { display: flex; flex-wrap: wrap; gap: 8px; }
 .ct-vmonstre { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px; background: #120f18; border: 2px solid #3a2f44; border-radius: 4px; color: var(--texte); cursor: pointer; font: inherit; }
-.ct-vmonstre canvas { width: 64px; height: 64px; image-rendering: pixelated; }
+.ct-vmonstre canvas { width: 96px; height: 96px; image-rendering: pixelated; }
 .ct-vmonstre.actif { border-color: #ffd65a; box-shadow: 0 0 10px #ffd65a44; }
 .ct-coul { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; }
 .ct-coul input { width: 60px; height: 34px; padding: 2px; }
@@ -240,6 +240,7 @@
 <script src="heros.js"></script>
 <script src="habitants.js"></script>
 <script src="objets.js"></script>
+<script src="monstres.js"></script>
 <script src="sprites.js"></script>
 <script src="village.js"></script>
 <script src="son.js"></script>

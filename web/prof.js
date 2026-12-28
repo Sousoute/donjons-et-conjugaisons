@@ -847,7 +847,7 @@ function vueCarteLieux(box) {
   const grille = el("div", { class: "ct-lieux" });
   for (const z of zs) {
     const cv = el("canvas", { class: "ct-vignette" });
-    Sprites.peindreMonstreZone(cv, z, 2, null, () => {});
+    Sprites.peindreMonstreZone(cv, z, 1, null, () => {});
     grille.append(el("button", { class: "ct-lieu" + (estBoss(z) ? " boss" : ""), onclick: () => ouvrirZone(z) },
       cv, el("span", { class: "ct-type" }, (estBoss(z) ? "👑 " : z.type === "gardien" ? "🛡 " : "⚔ ") + TYPES_ZONE[z.type][0]),
       el("b", {}, z.nom), el("span", { class: "ct-monstre" }, z.monstre.nom),
@@ -954,7 +954,7 @@ function sectionNom(box, z) {
   const boss = estBoss(z);
   const apercuCv = el("canvas", { class: "apercu-monstre" });
   const apNom = el("div", { class: "ap-monstre" }), apLieu = el("div", { class: "ap-lieu" });
-  const majApercu = () => { apNom.textContent = z.monstre.nom || "?"; apLieu.textContent = z.nom || "?"; Sprites.peindreMonstreZone(apercuCv, z, 4, null, () => {}); };
+  const majApercu = () => { apNom.textContent = z.monstre.nom || "?"; apLieu.textContent = z.nom || "?"; Sprites.peindreMonstreZone(apercuCv, z, 2, null, () => {}); };
   const champ = (lbl, aide, lire, ecrire, max) => {
     const i = el("input", { maxlength: max }); i.value = lire();
     i.oninput = () => { ecrire(i.value); majApercu(); majBarre(); };
@@ -974,7 +974,7 @@ function sectionNom(box, z) {
   const dessinerVignettes = () => {
     vignettes.innerHTML = "";
     for (const [t, lbl] of MONSTRES) {
-      const cv = el("canvas"); Sprites.dessinerMonstre(t, z.monstre.couleur).peindre(cv, 2);
+      const cv = el("canvas"); Sprites.dessinerMonstre(t, z.monstre.couleur).peindre(cv, 1);
       vignettes.append(el("button", { class: "ct-vmonstre" + (z.monstre.type === t ? " actif" : ""), title: lbl, onclick: () => { z.monstre.type = t; dessinerVignettes(); majApercu(); majBarre(); } }, cv, el("small", {}, lbl)));
     }
   };
@@ -1422,7 +1422,7 @@ function blocRaid(r, ch) {
   const fMus = el("input", { type: "file", accept: ".mp3,audio/mpeg", style: "display:none" });
   fMus.onchange = () => { const f = fMus.files[0]; if (f) { if (f.size > 20 * 1024 * 1024) msg.textContent = "Fichier trop gros (20 Mo maximum)."; else media("musique", f); } };
   const apercu = el("canvas", { style: "width:96px;height:96px;image-rendering:pixelated;background:#1a0c0c;border:1px solid #5a2a1a" });
-  Sprites.peindreMonstreZone(apercu, { id: "raid", type: "raid", image: r.image, monstre: { type: "dragon", couleur: "#6e1010" } }, 3, null, () => {});
+  Sprites.peindreMonstreZone(apercu, { id: "raid", type: "raid", image: r.image, monstre: { type: "dragon", couleur: "#6e1010" } }, 1, null, () => {});
   const action = async (corps, question) => {
     if (!(await Dialogue.confirmer(question))) return;
     try { await api("/api/prof/config", { raid: corps }); recharger(); } catch (e) { Dialogue.alerte(e.message); }

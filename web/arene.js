@@ -171,10 +171,10 @@ const Arene = (function () {
     const eclairerMonstre = () => {
       const c = document.createElement("canvas"); c.width = spr.width; c.height = spr.height;
       const x = c.getContext("2d"); x.filter = "brightness(.86) saturate(.85) contrast(1.12)"; x.drawImage(spr, 0, 0);
-      const p = Math.max(1, Math.round(spr.width / 40)); Mo.vu = z.image ? c : Relief.lisere(c, enArene ? teinte(accent, 0.25) : boss ? "#ff9a60" : "#ffe0b0", -p, p, 0.5);
+      const p = Math.max(1, Math.round(spr.width / 96)); Mo.vu = z.image ? c : Relief.lisere(c, enArene ? teinte(accent, 0.25) : boss ? "#ff9a60" : "#ffe0b0", -p, p, 0.5);
     };
     const majSilhouettes = () => { eclairerMonstre(); Mo.blanc = silhouette(spr, "#ffffff"); Mo.rougeC = silhouette(spr, "#ff2a1a"); Mo.vide = videDessous(spr); };
-    Sprites.peindreMonstreZone(spr, z, boss && z.image ? 16 : 6, null, () => { if (Mo && Mo.spr === spr) majSilhouettes(); });
+    Sprites.peindreMonstreZone(spr, z, boss && z.image ? 6 : 4, null, () => { if (Mo && Mo.spr === spr) majSilhouettes(); });
     Mo = { spr, dx: 0, dy: 0, sx: 1, sy: 1, rot: 0, alpha: 0, flash: 0, rouge: 0, mort: false, pvRatio: 1, couleur: z.monstre.couleur };
     majSilhouettes();
     dimensionner();
