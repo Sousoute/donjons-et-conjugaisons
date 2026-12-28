@@ -228,9 +228,9 @@ function placesLibres(type, garder) {
   const occupe = new Set(D.village.filter(it => it.id !== garder).map(it => it.place));
   return (type === "maison" ? Village.MAISONS : Village.EXTERIEURS).filter(p => !occupe.has(p.id));
 }
-function vignette(sprite, echelle = 3) {
-  const cv = el("canvas", { width: sprite.width * echelle, height: sprite.height * echelle, class: "vignette-vil" });
-  const c = cv.getContext("2d"); c.imageSmoothingEnabled = false; c.drawImage(sprite, 0, 0, cv.width, cv.height);
+function vignette(sprite, hauteur) {
+  const cv = el("canvas", { width: Math.round(hauteur * 0.8), height: hauteur, class: "vignette-vil" });
+  const c = cv.getContext("2d"); c.imageSmoothingQuality = "high"; c.drawImage(sprite, 0, 0, cv.width, cv.height);
   return cv;
 }
 const spriteDe = it => it.type === "objet" ? Village.objet(it.apparence) : Village.personnage(it.apparence);
@@ -255,7 +255,7 @@ function planVillage(surChoix) {
   });
   Village.EXTERIEURS.forEach(p => {
     const it = parPlace[p.id];
-    if (it) c.drawImage(spriteDe(it), (p.x - 0.25) * k, (p.y - 1) * k, 1.5 * k, 2.25 * k);
+    if (it) { c.imageSmoothingEnabled = true; c.imageSmoothingQuality = "high"; c.drawImage(spriteDe(it), (p.x - 0.9) * k, (p.y - 2.1) * k, 2.8 * k, 3.5 * k); }
     else { c.strokeStyle = "#ffffff66"; c.setLineDash([3, 3]); c.strokeRect(p.x * k + 1, p.y * k + 1, k - 2, k - 2); c.setLineDash([]); }
     c.fillStyle = it ? "#ffd75e" : "#ffffff88"; c.font = "9px sans-serif"; c.fillText(p.id, (p.x + 0.5) * k, (p.y + 2) * k);
     if (choisi === p.id) { c.strokeStyle = "#ffd75e"; c.lineWidth = 3; c.strokeRect((p.x - 0.6) * k, (p.y - 1.2) * k, 2.2 * k, 3.5 * k); }
@@ -286,7 +286,7 @@ function vueVillage(v) {
   const liste = el("div", { class: "liste-vil" });
   D.village.slice().sort((a, b) => a.place.localeCompare(b.place, "fr", { numeric: true })).forEach(it => {
     liste.append(el("button", { class: "btn petit" + (villageEdite && villageEdite.id === it.id ? " actif" : ""), onclick: () => choisir(it.place, it) },
-      vignette(spriteDe(it), 1), " " + it.place + " · " + it.nom + (it.question ? " ❓" : "") + (it.son ? " 🔊" : "") +
+      vignette(spriteDe(it), 40), " " + it.place + " · " + it.nom + (it.question ? " ❓" : "") + (it.son ? " 🔊" : "") +
       (it.or ? " +" + it.or + "🪙" : "") + (it.perte ? " −" + it.perte + "🪙" : "")));
   });
   gauche.append(el("h4", {}, D.village.length + " interaction(s)"), liste,
@@ -332,7 +332,7 @@ function formulaireVillage() {
   const apps = el("div", { class: "apparences-vil" });
   Object.entries(choixApp).forEach(([k, d]) => {
     const b = el("button", { class: "app-vil" + (k === it.apparence ? " sel" : ""), title: d.nom, type: "button" },
-      vignette(it.type === "objet" ? Village.objet(k) : Village.personnage(k), 2), el("small", {}, d.nom));
+      vignette(it.type === "objet" ? Village.objet(k) : Village.personnage(k), 80), el("small", {}, d.nom));
     b.onclick = () => { it.apparence = k; modif(); rendre(); };
     apps.append(b);
   });
@@ -340,7 +340,7 @@ function formulaireVillage() {
   if (it.type === "maison") {
     const st = el("select", {}, Object.entries(Village.INTERIEURS).map(([k, d]) => el("option", { value: k, selected: k === it.interieur }, d.nom)));
     st.onchange = () => { it.interieur = st.value; modif(); rendre(); };
-    const ap = el("canvas", { width: 128, height: 80, class: "apercu-interieur" });
+    const ap = el("canvas", { width: 512, height: 320, class: "apercu-interieur" });
     ap.getContext("2d").drawImage(Village.interieur(it.interieur, it.apparence, 0), 0, 0);
     f.append(el("h4", {}, "Intérieur"), el("div", { class: "interieur-vil" }, ligne("Décor", st), ap));
   }
@@ -847,7 +847,7 @@ function vueCarteLieux(box) {
   const grille = el("div", { class: "ct-lieux" });
   for (const z of zs) {
     const cv = el("canvas", { class: "ct-vignette" });
-    Sprites.peindreMonstreZone(cv, z, 2, null, () => {});
+    Sprites.peindreMonstreZone(cv, z, 1, null, () => {});
     grille.append(el("button", { class: "ct-lieu" + (estBoss(z) ? " boss" : ""), onclick: () => ouvrirZone(z) },
       cv, el("span", { class: "ct-type" }, (estBoss(z) ? "👑 " : z.type === "gardien" ? "🛡 " : "⚔ ") + TYPES_ZONE[z.type][0]),
       el("b", {}, z.nom), el("span", { class: "ct-monstre" }, z.monstre.nom),
@@ -954,7 +954,7 @@ function sectionNom(box, z) {
   const boss = estBoss(z);
   const apercuCv = el("canvas", { class: "apercu-monstre" });
   const apNom = el("div", { class: "ap-monstre" }), apLieu = el("div", { class: "ap-lieu" });
-  const majApercu = () => { apNom.textContent = z.monstre.nom || "?"; apLieu.textContent = z.nom || "?"; Sprites.peindreMonstreZone(apercuCv, z, 4, null, () => {}); };
+  const majApercu = () => { apNom.textContent = z.monstre.nom || "?"; apLieu.textContent = z.nom || "?"; Sprites.peindreMonstreZone(apercuCv, z, 2, null, () => {}); };
   const champ = (lbl, aide, lire, ecrire, max) => {
     const i = el("input", { maxlength: max }); i.value = lire();
     i.oninput = () => { ecrire(i.value); majApercu(); majBarre(); };
@@ -974,7 +974,7 @@ function sectionNom(box, z) {
   const dessinerVignettes = () => {
     vignettes.innerHTML = "";
     for (const [t, lbl] of MONSTRES) {
-      const cv = el("canvas"); Sprites.dessinerMonstre(t, z.monstre.couleur).peindre(cv, 2);
+      const cv = el("canvas"); Sprites.dessinerMonstre(t, z.monstre.couleur).peindre(cv, 1);
       vignettes.append(el("button", { class: "ct-vmonstre" + (z.monstre.type === t ? " actif" : ""), title: lbl, onclick: () => { z.monstre.type = t; dessinerVignettes(); majApercu(); majBarre(); } }, cv, el("small", {}, lbl)));
     }
   };
@@ -1422,7 +1422,7 @@ function blocRaid(r, ch) {
   const fMus = el("input", { type: "file", accept: ".mp3,audio/mpeg", style: "display:none" });
   fMus.onchange = () => { const f = fMus.files[0]; if (f) { if (f.size > 20 * 1024 * 1024) msg.textContent = "Fichier trop gros (20 Mo maximum)."; else media("musique", f); } };
   const apercu = el("canvas", { style: "width:96px;height:96px;image-rendering:pixelated;background:#1a0c0c;border:1px solid #5a2a1a" });
-  Sprites.peindreMonstreZone(apercu, { id: "raid", type: "raid", image: r.image, monstre: { type: "dragon", couleur: "#6e1010" } }, 3, null, () => {});
+  Sprites.peindreMonstreZone(apercu, { id: "raid", type: "raid", image: r.image, monstre: { type: "dragon", couleur: "#6e1010" } }, 1, null, () => {});
   const action = async (corps, question) => {
     if (!(await Dialogue.confirmer(question))) return;
     try { await api("/api/prof/config", { raid: corps }); recharger(); } catch (e) { Dialogue.alerte(e.message); }

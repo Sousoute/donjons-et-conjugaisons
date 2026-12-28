@@ -357,7 +357,7 @@ function ouvrirInteraction(it) {
   const maison = it.type === "maison";
   const pages = String(it.texte || "").split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
   const c = $("#modale-contenu"); c.className = "panneau modale-contenu modale-village"; c.innerHTML = "";
-  const scene = el("canvas", { class: maison ? "vil-interieur" : "vil-portrait", width: maison ? 128 : 16, height: maison ? 80 : 24 });
+  const scene = el("canvas", { class: maison ? "vil-interieur" : "vil-portrait", width: maison ? 512 : 128, height: maison ? 320 : 160 });
   const titre = el("h2", {}, (maison ? "🏠 " : it.type === "objet" ? "🔎 " : "💬 ") + it.nom);
   const bulle = el("div", { class: "vil-bulle", "aria-live": "polite" });
   const bas = el("div", { class: "actions-bas" });
@@ -369,8 +369,8 @@ function ouvrirInteraction(it) {
     if (!dialogue) return;
     const t = (performance.now() - t0) / 1000;
     if (maison) ctx.drawImage(Village.interieur(it.interieur, it.apparence, effetsReduits() ? 0 : t), 0, 0);
-    else { ctx.clearRect(0, 0, 16, 24); ctx.drawImage(it.type === "objet" ? Village.objet(it.apparence) : Village.personnage(it.apparence), 0, 0); }
-    if (maison && !effetsReduits()) dialogue.anim = requestAnimationFrame(dessiner);
+    else { ctx.clearRect(0, 0, 128, 160); ctx.drawImage((it.type === "objet" ? Village.objet : Village.personnage)(it.apparence, effetsReduits() ? 0 : t), 0, 0); }
+    if (!effetsReduits()) dialogue.anim = requestAnimationFrame(dessiner);
   };
   dessiner();
   if (maison) { Son.bruitage("porte"); if (it.son && it.son !== "porte") setTimeout(() => dialogue && dialogue.it === it && sonInteraction(it), 900); }
@@ -448,7 +448,7 @@ function ouvrirInteraction(it) {
 async function rendreCarte(recharger = true) {
   if (recharger) { try { await rafraichir(); } catch (e) { Dialogue.alerte(e.message); return; } }
   const e = ETAT.eleve, h = e.heros;
-  peindre($("#mini-avatar"), Sprites.dessinerAvatar(h.avatar, ETAT.palettes), 2);
+  Sprites.dessinerAvatar(h.avatar, ETAT.palettes).peindre($("#mini-avatar"), 3, [14, 12, 32, 40]);   // portrait
   $("#carte-nom").textContent = h.nom;
   $("#carte-niveau").textContent = ETAT.classes[h.classe].nom + " · niv. " + e.niveau + " · " + e.nb_maitrise + "/8 notions";
   const ni = e.niveau_info;
@@ -484,7 +484,7 @@ const zoneRevision = () => ({ id: "revision", type: "revision", nom: "Révision 
 function proposerRevision(avant) {
   revisionProposee = true;
   const rv = ETAT.revision, c = $("#modale-contenu"), cv = el("canvas"), z = zoneRevision(), s = rv.n > 1 ? "s" : "";
-  Sprites.peindreMonstreZone(cv, z, 4);
+  Sprites.peindreMonstreZone(cv, z, 2);
   c.className = "panneau modale-contenu"; c.innerHTML = "";
   c.append(cv, el("h2", {}, "⟳ Révision du jour"),
     avant ? el("p", { class: "gros" }, avant) : "",
@@ -579,7 +579,7 @@ function rendreListeZones() {
   if (r.actif) {
     raid.innerHTML = "";
     const cv = el("canvas");
-    Sprites.peindreMonstreZone(cv, zoneRaid(), 3);
+    Sprites.peindreMonstreZone(cv, zoneRaid(), 1);
     raid.append(cv, el("div", { class: "info" },
       el("b", {}, "Raid de classe : " + r.nom), jaugeRaid(r, "jauge"), el("small", {}, texteRaid(r))),
       ...(r.phase === "assaut" ? [el("button", { class: "btn principal", onclick: confirmerRaid }, "⚔ Charger !")] : []));
@@ -622,7 +622,7 @@ function noeudZone(z) {
   const s = z.statut, estBoss = z.type === "boss" || z.type === "boss_lecon";
   const surCarte = Monde.estSurCarte(z.id), connu = !surCarte || Monde.decouverte(z.id);
   const cv = el("canvas");
-  Sprites.peindreMonstreZone(cv, z, 3, connu ? null : "#2a2633");
+  Sprites.peindreMonstreZone(cv, z, 1, connu ? null : "#2a2633");
   const etat = el("div", { class: "etat" });
   if (s.scellee) etat.append("🔒 Carte scellée");
   else if (s.verrou) etat.append("🔒 " + s.verrou);
@@ -781,7 +781,7 @@ function cheminRecompenses(classe, avatar, niveauActuel) {
   const box = el("div", { class: "chemin-recompenses" });
   for (const r of ETAT.recompenses_classe[classe] || []) {
     const cv = el("canvas", { class: "apercu-objet" });
-    Sprites.dessinerAvatar(Object.assign({}, avatar, { [r.cat]: r.id }), ETAT.palettes).peindre(cv, 2);
+    Sprites.dessinerAvatar(Object.assign({}, avatar, { [r.cat]: r.id }), ETAT.palettes).peindre(cv, 3);
     const ok = niveauActuel != null && niveauActuel >= r.niveau;
     box.append(el("div", { class: "palier" + (ok ? " obtenu" : ""), title: r.nom + " (" + nomCategorie(r.cat) + ")" },
       el("b", {}, "Niv. " + r.niveau), cv, el("small", {}, (ok ? "✔ " : "🔒 ") + r.nom)));
@@ -826,7 +826,7 @@ function rendreVestiaire() {
       el("span", { class: (it.dispo ? "" : "bloque ") + "r-" + (it.rarete || "base") }, (it.dispo ? "" : "🔒 ") + it.nom),
       el("button", { onclick: () => changer(1), "aria-label": "suivant" }, "▶"))));
   }
-  peindre($("#apercu-avatar"), Sprites.dessinerAvatar(brouillon.avatar, ETAT.palettes), 8);
+  peindre($("#apercu-avatar"), Sprites.dessinerAvatar(brouillon.avatar, ETAT.palettes), 4);
   const msg = $("#vestiaire-msg");
   msg.textContent = bloque.length ? "Pas encore débloqué : " + bloque.join(" · ") : "";
   $("#btn-vestiaire-ok").disabled = bloque.length > 0;
@@ -870,23 +870,14 @@ function direBerbra(cle, texte) {
 function peindreBerbra() {
   const cv = $("#berbra-portrait"); if (!cv) return;
   clearInterval(animBerbra);
-  let pas = 0; Sprites.dessinerBerbra(0).peindre(cv, 5);
+  let pas = 0; Sprites.dessinerBerbra(0).peindre(cv, 2);
   if (effetsReduits()) return;
   animBerbra = setInterval(() => {
     if (!$("#ecran-boutique").classList.contains("actif")) { clearInterval(animBerbra); return; }
-    pas = 1 - pas; Sprites.dessinerBerbra(pas).peindre(cv, 5);
+    pas = 1 - pas; Sprites.dessinerBerbra(pas).peindre(cv, 2);
   }, 700);
 }
-/* Petit et gros coffres, dessinés en pixels. */
-function dessinerCoffre(cv, gros, ouvert) {
-  const w = 20, h = 16; cv.width = w; cv.height = h;
-  const c = cv.getContext("2d"), r = (x, y, ww, hh, col) => { c.fillStyle = col; c.fillRect(x, y, ww, hh); };
-  const B = gros ? "#4a2a6a" : "#7a4a24", Bd = gros ? "#2e1845" : "#4e2e14", M = gros ? "#f1c40f" : "#b2bec3", Md = gros ? "#b7950b" : "#636e72";
-  r(1, 7, 18, 8, B); r(1, 13, 18, 2, Bd); r(1, 7, 18, 1, M); r(1, 14, 18, 1, Md); r(4, 7, 2, 8, M); r(14, 7, 2, 8, M);
-  if (ouvert) { r(1, 1, 18, 4, Bd); r(2, 5, 16, 2, "#ffe066"); r(4, 4, 12, 1, "#fff7c2"); }
-  else { r(1, 2, 18, 5, B); r(2, 1, 16, 1, B); r(1, 2, 18, 1, M); r(4, 1, 2, 6, M); r(14, 1, 2, 6, M); r(8, 5, 4, 4, M); r(9, 6, 2, 2, "#1a1424"); }
-  c.strokeStyle = "#1a1424"; c.lineWidth = 1; c.strokeRect(0.5, ouvert ? 0.5 : 0.5, w - 1, h - 1.5);
-}
+const dessinerCoffre = (cv, gros, ouvert) => Objets.coffre(gros, ouvert).peindre(cv, 1);   // agrandi par la page
 function apercuObjet(cat, id, echelle) {
   const cv = el("canvas", { class: "apercu-objet" });
   const av = Object.assign({}, ETAT.eleve.heros ? ETAT.eleve.heros.avatar : {}, { [cat]: id });
@@ -996,8 +987,9 @@ function vueObjets(box) {
 }
 
 function vuePotions(box) {
+  const fiole = el("canvas", { class: "fiole" }); Objets.potion().peindre(fiole, 1);
   box.append(el("div", { class: "grille-objets" }, el("div", { class: "objet r-base" },
-    el("div", { class: "fiole" }, "🧪"), el("b", {}, "Potion de soin"),
+    fiole, el("b", {}, "Potion de soin"),
     el("small", {}, "Rend 30 PV. Une seule par combat. Ton sac en contient 3 au maximum (" + ETAT.eleve.potions + "/3)."),
     el("button", { class: "btn principal", disabled: ETAT.eleve.or < ETAT.prix_potion || ETAT.eleve.potions >= 3,
       onclick: async () => { try { appliquerEtat(await api("/api/acheter", { item: "potion" })); rendreBoutique(); direBerbra("achat"); } catch (e) { direBerbra(null, e.message); } } },
@@ -1083,7 +1075,7 @@ function verifierRaid() {
 let minuteurAnnonce = null;
 function annonceRaid(titre, texte, assaut) {
   const box = $("#annonce-raid"), cv = el("canvas");
-  Sprites.peindreMonstreZone(cv, zoneRaid(), 3);
+  Sprites.peindreMonstreZone(cv, zoneRaid(), 1);
   box.innerHTML = ""; box.className = "annonce-raid" + (assaut ? " assaut" : "");
   box.append(cv, el("div", {}, el("b", {}, titre), el("p", {}, texte),
     assaut ? el("button", { class: "btn principal", onclick: () => { box.classList.add("cache"); confirmerRaid(); } }, "⚔ Charger !") : null));
@@ -1093,7 +1085,7 @@ function annonceRaid(titre, texte, assaut) {
 }
 function victoireRaid(r) {
   const c = $("#modale-contenu"); c.innerHTML = ""; c.className = "panneau modale-contenu victoire victoire-raid";
-  const cv = el("canvas"); Sprites.peindreMonstreZone(cv, zoneRaid(), 4, "#3a3040");
+  const cv = el("canvas"); Sprites.peindreMonstreZone(cv, zoneRaid(), 2, "#3a3040");
   c.append(el("div", { class: "confettis" }), cv, el("h2", {}, "Victoire collective !"),
     el("p", { class: "gros" }, r.nom + " est vaincu."),
     el("p", {}, (r.nb_participants ? r.nb_participants + " élève" + (r.nb_participants > 1 ? "s ont" : " a") + " participé à l'assaut final" : "La classe l'a vaincu") +
@@ -1106,7 +1098,7 @@ function victoireRaid(r) {
 function confirmerRaid() {
   const r = ETAT.raid, z = zoneRaid(), p = ETAT.punition;
   const contenu = $("#modale-contenu"); contenu.className = "panneau modale-contenu"; contenu.innerHTML = "";
-  const cv = el("canvas"); Sprites.peindreMonstreZone(cv, z, 4);
+  const cv = el("canvas"); Sprites.peindreMonstreZone(cv, z, 2);
   contenu.append(cv, el("h2", {}, r.nom), el("p", {}, "Assaut final : il lui reste " + Math.max(0, r.pv_max - r.degats) + " PV."),
     el("div", { class: "aide", style: "text-align:left" },
       el("div", {}, "• Une charge = " + r.nb_questions + " questions mêlées, tirées des cartes déjà ouvertes."),
@@ -1478,8 +1470,8 @@ function finCharge(res) {
   const vaincu = res.issue === "vaincu";
   c.className = "panneau modale-contenu " + (vaincu ? "victoire" : res.issue === "repousse" ? "defaite" : "");
   const cv = el("canvas");
-  if (vaincu || res.issue === "charge") peindre(cv, Sprites.dessinerAvatar(ETAT.eleve.heros.avatar, ETAT.palettes), 4);
-  else Sprites.peindreMonstreZone(cv, zoneC, 4);
+  if (vaincu || res.issue === "charge") peindre(cv, Sprites.dessinerAvatar(ETAT.eleve.heros.avatar, ETAT.palettes), 2);
+  else Sprites.peindreMonstreZone(cv, zoneC, 2);
   c.append(cv, el("h2", {}, { vaincu: "Le boss est vaincu !", charge: "Charge terminée", repousse: "Repoussé(e) !", repli: "Repli" }[res.issue] || "Fin de la charge"));
   if (res.motif) c.append(el("p", {}, res.motif));
   const ligne = (a, b) => el("div", { class: "ligne-bilan" }, el("span", {}, a), el("b", {}, b));
@@ -1494,7 +1486,7 @@ function finCharge(res) {
 function finRevision(res) {
   const c = $("#modale-contenu"), cv = el("canvas"); c.innerHTML = "";
   c.className = "panneau modale-contenu " + (res.terminee ? "victoire" : "");
-  peindre(cv, Sprites.dessinerAvatar(ETAT.eleve.heros.avatar, ETAT.palettes), 4);
+  peindre(cv, Sprites.dessinerAvatar(ETAT.eleve.heros.avatar, ETAT.palettes), 2);
   const ligne = (a, b) => el("div", { class: "ligne-bilan" }, el("span", {}, a), el("b", {}, b));
   c.append(cv, el("h2", {}, res.terminee ? "Révision terminée !" : "Révision interrompue"),
     ligne("Retrouvées du premier coup", res.ok + " / " + res.n));
@@ -1524,8 +1516,8 @@ function finCombat(res) {
   const c = $("#modale-contenu"); c.innerHTML = "";
   c.className = "panneau modale-contenu " + (res.victoire ? "victoire" : "defaite");
   const cv = el("canvas");
-  if (res.victoire) peindre(cv, Sprites.dessinerAvatar(ETAT.eleve.heros.avatar, ETAT.palettes), 4);
-  else Sprites.peindreMonstreZone(cv, zoneC, 4);
+  if (res.victoire) peindre(cv, Sprites.dessinerAvatar(ETAT.eleve.heros.avatar, ETAT.palettes), 2);
+  else Sprites.peindreMonstreZone(cv, zoneC, 2);
   c.append(cv, el("h2", {}, res.victoire ? "Victoire !" : res.interrompu ? "Combat interrompu" : "Défaite…"));
   if (res.motif) c.append(el("p", {}, res.motif));
   const ligne = (a, b) => el("div", { class: "ligne-bilan" }, el("span", {}, a), el("b", {}, b));

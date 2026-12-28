@@ -82,7 +82,7 @@ h3 { color: var(--or); }
 .barre { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: #00000066; border-bottom: 1px solid var(--bord); padding: 8px 12px; margin-bottom: 12px; }
 .barre h2 { margin: 0; flex: 1; color: #e9d3a1; }
 .profil-mini { display: flex; align-items: center; gap: 8px; }
-.profil-mini canvas { width: 48px; height: 60px; background: #00000066; border: 1px solid var(--bord); }
+.profil-mini canvas { width: 48px; height: 60px; background: radial-gradient(circle at 50% 45%, #4a4258, #17131f 80%); border: 1px solid var(--bord); }
 .jauge { height: 9px; background: #000; border: 1px solid #3d3346; overflow: hidden; margin-top: 3px; min-width: 130px; }
 .jauge > div { height: 100%; background: linear-gradient(90deg, #4b2a7a, #8f7ad9); transition: width .6s; }
 .bourse { font-weight: bold; color: var(--or); white-space: nowrap; text-shadow: 0 1px 0 #000; }
@@ -106,7 +106,7 @@ h3 { color: var(--or); }
 
 /* ---------- raid & carte */
 .raid { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-.raid canvas { width: 72px; height: 72px; }
+.raid canvas { width: 96px; height: 96px; }
 .raid .jauge { height: 14px; }
 .raid .jauge > div { background: linear-gradient(90deg, #7a1414, #d9822b); }
 .raid .info { flex: 1; }
@@ -121,7 +121,7 @@ h3 { color: var(--or); }
   max-width: 620px; padding: 14px 20px; background: rgba(12, 6, 10, .92); border: 2px solid #7a2a14; border-radius: 6px; cursor: pointer;
   box-shadow: 0 6px 30px #000a; animation: annonce .5s ease-out; }
 .annonce-raid.assaut { border-color: #ff7a2a; box-shadow: 0 0 30px #ff5a1a88; }
-.annonce-raid canvas { width: 72px; height: 72px; image-rendering: pixelated; flex: none; }
+.annonce-raid canvas { width: 96px; height: 96px; image-rendering: pixelated; flex: none; }
 .annonce-raid b { color: #ffb070; font-size: 1.25em; }
 .annonce-raid p { margin: 4px 0 8px; }
 @keyframes annonce { from { opacity: 0; transform: translate(-50%, -20px); } }
@@ -162,7 +162,7 @@ h3 { color: var(--or); }
 /* ---------- vestiaire */
 .vestiaire { display: grid; grid-template-columns: 330px 1fr; gap: 14px; }
 .apercu { text-align: center; }
-.apercu canvas { width: 256px; height: 320px; background: radial-gradient(circle at 50% 60%, #3a2a2a, #0b0910 70%); border: 1px solid var(--bord); }
+.apercu canvas { width: 256px; height: 320px; background: radial-gradient(circle at 50% 60%, #5a4c5e, #17131f 72%); border: 1px solid var(--bord); }
 .apercu label { display: block; margin: 10px 0; text-align: left; }
 .apercu input, #q-input { font: inherit; }
 .apercu input { width: 100%; padding: 6px; border: 1px solid #3d3346; background: #0b0910; color: var(--texte); }
@@ -349,7 +349,7 @@ body.manette:has(.manette-aide:not(:empty)) .aide-touches { display: none; }
 /* ---------------------------------------------------------------- Boutique du Magicien Berbra (2.8) */
 :root { --r-commun: #a4adb6; --r-rare: #4f9bff; --r-epique: #b86ef0; --r-legendaire: #f5c542; --r-base: #6f6676; }
 .berbra { display: flex; align-items: flex-end; gap: 14px; margin: 6px 0 12px; }
-#berbra-portrait { width: 120px; height: 160px; flex: none; filter: drop-shadow(0 0 12px rgba(143, 122, 217, .35)); }
+#berbra-portrait { width: 128px; height: 160px; flex: none; filter: drop-shadow(0 0 12px rgba(143, 122, 217, .35)); }
 .bulle-berbra { position: relative; background: var(--parchemin); color: var(--encre); padding: 10px 14px; border: 2px solid var(--bord); border-radius: 4px; max-width: 640px; margin-bottom: 40px; }
 .bulle-berbra::before { content: ""; position: absolute; left: -12px; bottom: 16px; border: 6px solid transparent; border-right: 12px solid var(--bord); border-left: 0; }
 .bulle-berbra b { font-family: var(--titre); color: #5a2a7a; }
@@ -365,7 +365,9 @@ body.manette:has(.manette-aide:not(:empty)) .aide-touches { display: none; }
 .objet small { color: var(--texte-doux); }
 .objet.manquant .apercu-objet { opacity: .8; }
 .objet .btn { width: 100%; margin-top: auto; }
-.apercu-objet { width: 96px; height: 120px; background: radial-gradient(circle, #2a2333 0%, transparent 70%); }
+.apercu-objet { width: 96px; height: 120px; background: radial-gradient(circle, #4a4258 0%, transparent 70%); }
+/* héros montrés plus petits que leur dessin (peint 3 fois plus grand) : réduction douce, les pixels restent réguliers */
+.profil-mini canvas, .apercu-objet, .chemin-recompenses canvas { image-rendering: auto; }
 .etat-objet { font-size: .85em; color: var(--texte-doux); margin-top: auto; }
 .objet.possede .etat-objet { color: var(--vert); }
 .rarete { font-size: .72em; text-transform: uppercase; letter-spacing: .08em; font-weight: bold; padding: 1px 8px; border-radius: 8px; border: 1px solid currentColor; }
@@ -380,7 +382,8 @@ body.manette:has(.manette-aide:not(:empty)) .aide-touches { display: none; }
 .coffre-carte h3 { margin: 0; font-family: var(--titre); }
 .img-coffre { width: 120px; height: 96px; }
 .img-coffre.gros { width: 150px; height: 120px; }
-.img-coffre.grand { width: 200px; height: 160px; }
+.img-coffre.grand { width: 180px; height: 144px; }
+.img-coffre.gros.grand { width: 225px; height: 180px; }
 .taux { list-style: none; padding: 0; margin: 4px 0; width: 100%; max-width: 220px; }
 .taux li { display: flex; justify-content: space-between; border-bottom: 1px dotted #3d3346; padding: 2px 0; }
 .centre { text-align: center; }
@@ -396,7 +399,7 @@ body.manette:has(.manette-aide:not(:empty)) .aide-touches { display: none; }
 .modale-coffre.r-epique { box-shadow: 0 0 40px rgba(184, 110, 240, .5); border-color: var(--r-epique); }
 .modale-coffre.r-legendaire { box-shadow: 0 0 60px rgba(245, 197, 66, .6); border-color: var(--r-legendaire); }
 .modale-coffre .actions { display: flex; gap: 8px; justify-content: center; margin-top: 10px; }
-.fiole { font-size: 3em; }
+.fiole { width: 80px; height: 96px; }
 table.collection { border-collapse: collapse; margin: 8px 0; }
 table.collection th, table.collection td { border: 1px solid #3d3346; padding: 4px 12px; text-align: center; }
 table.collection th:first-child { text-align: left; }
@@ -412,7 +415,7 @@ body.effets-reduits .scene-coffre .img-coffre { animation: none !important; }
 .vil-scene { display: flex; justify-content: center; margin: 6px 0 10px; }
 .vil-scene canvas { image-rendering: pixelated; border: 2px solid #5a4020; border-radius: 6px; background: #1a1220; }
 .vil-interieur { width: 512px; max-width: 100%; aspect-ratio: 128 / 80; }
-.vil-portrait { width: 96px; height: 144px; padding: 8px 20px; background: radial-gradient(circle at 50% 70%, #3a2a1a, #120c14) !important; }
+.vil-portrait { box-sizing: content-box; width: 128px; height: 160px; padding: 8px 20px; background: radial-gradient(circle at 50% 70%, #3a2a1a, #120c14) !important; }
 .vil-bulle { background: #f3e6c8; color: #2a1c10; border-radius: 10px; padding: 12px 16px; font-size: 1.12em; line-height: 1.5; position: relative; min-height: 3.5em; }
 .vil-bulle p { margin: 4px 0; white-space: pre-line; }
 .vil-bulle .vil-pages { position: absolute; right: 10px; bottom: 6px; color: #7a6040; }
@@ -538,7 +541,7 @@ body.aere { --pixel: "Ubuntu", "DejaVu Sans", "Verdana", sans-serif; --titre: "D
 .chemin-recompenses .palier.obtenu { opacity: 1; filter: none; border-color: #ffe06699; }
 .chemin-recompenses .palier b { font-family: var(--pixel); font-size: 13px; color: #ffe066; }
 .chemin-recompenses .palier small { font-size: 10px; line-height: 1.1; text-align: center; }
-.chemin-recompenses canvas { image-rendering: pixelated; width: 64px; height: 80px; }
+.chemin-recompenses canvas { image-rendering: auto; width: 64px; height: 80px; }
 .choix-classe button:disabled { cursor: default; opacity: 1; }
 .opt-chemin { grid-column: 1 / -1; }
 .avertissement-classe.alerte { color: #ffb142; font-weight: bold; }

@@ -32,114 +32,34 @@ const Village = (function () {
     r = Math.round(r + (t - r) * k); g = Math.round(g + (t - g) * k); b = Math.round(b + (t - b) * k);
     return "#" + ((1 << 24) | (r << 16) | (g << 8) | b).toString(16).slice(1);
   }
-  function contour(cv, col) {
-    const c = cv.getContext("2d"), w = cv.width, h = cv.height, im = c.getImageData(0, 0, w, h), d = im.data, src = new Uint8Array(w * h);
-    for (let i = 0; i < w * h; i++) src[i] = d[i * 4 + 3] > 0 ? 1 : 0;
-    const [R, G, B] = [1, 3, 5].map(i => parseInt(col.slice(i, i + 2), 16));
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      if (src[y * w + x]) continue;
-      const v = (xx, yy) => xx >= 0 && yy >= 0 && xx < w && yy < h && src[yy * w + xx];
-      if (v(x - 1, y) || v(x + 1, y) || v(x, y - 1) || v(x, y + 1)) { const i = (y * w + x) * 4; d[i] = R; d[i + 1] = G; d[i + 2] = B; d[i + 3] = 255; }
-    }
-    c.putImageData(im, 0, 0);
-    return cv;
-  }
-  const NOIR = "#1a1424";
 
-  /* ------------------------------------------------------------------ personnages (16 × 24) */
-  function humain(r, o) {
-    const dy = o.petit ? 4 : 0, P = o.peau || "#e8b98f", H = o.cheveux || "#5b3a1e", Hd = teinte(H, -0.25);
-    const T = o.haut || "#2e7d32", Td = teinte(T, -0.25), B = o.bas || "#4a3b2c";
-    // jambes ou robe
-    if (o.robe) { r(4, 15 + dy, 8, 7 - dy, T); r(8, 15 + dy, 4, 7 - dy, Td); r(3, 20, 10, 2, T); }
-    else { r(5, 17 + dy, 2, 5 - dy, B); r(9, 17 + dy, 2, 5 - dy, teinte(B, -0.2)); }
-    r(4, 22, 3, 1, "#3a2717"); r(9, 22, 3, 1, "#3a2717");
-    // buste et bras
-    r(4, 10 + dy, 8, 7, T); r(8, 10 + dy, 4, 7, Td); r(3, 11 + dy, 1, 5, T); r(12, 11 + dy, 1, 5, Td);
-    r(3, 16 + dy, 1, 1, P); r(12, 16 + dy, 1, 1, P);
-    if (o.tablier) { r(5, 12 + dy, 6, 7, o.tablier); r(5, 12 + dy, 6, 1, teinte(o.tablier, -0.15)); }
-    if (o.ceinture) r(4, 15 + dy, 8, 1, o.ceinture);
-    if (o.chale) { r(4, 10 + dy, 8, 3, o.chale); r(5, 13 + dy, 6, 1, o.chale); }
-    // tête
-    r(5, 3 + dy, 6, 7, P); r(10, 4 + dy, 1, 5, teinte(P, -0.1));
-    r(6, 6 + dy, 1, 1, NOIR); r(9, 6 + dy, 1, 1, NOIR); r(7, 8 + dy, 2, 1, "#a0524a");
-    if (o.lunettes) { r(5, 6 + dy, 2, 1, "#2d3436"); r(9, 6 + dy, 2, 1, "#2d3436"); r(7, 6 + dy, 2, 1, "#2d3436"); }
-    // cheveux
-    if (o.coiffure !== "chauve") { r(5, 2 + dy, 6, 2, H); r(4, 3 + dy, 1, 3, H); r(11, 3 + dy, 1, 3, Hd); }
-    if (o.coiffure === "long") { r(4, 3 + dy, 1, 8, H); r(11, 3 + dy, 1, 8, Hd); }
-    if (o.coiffure === "chignon") { r(6, 0 + dy, 4, 2, H); }
-    if (o.barbe) { r(5, 7 + dy, 6, 3, o.barbe); r(6, 10 + dy, 4, 2, o.barbe); r(7, 8 + dy, 2, 1, "#a0524a"); }
-    // couvre-chefs
-    if (o.chapeau === "coiffe") { r(4, 1 + dy, 8, 3, "#f5f6fa"); r(5, 0 + dy, 6, 1, "#f5f6fa"); }
-    if (o.chapeau === "casque") { r(4, 1 + dy, 8, 3, "#b2bec3"); r(8, 1 + dy, 4, 3, "#636e72"); r(7, 0 + dy, 2, 1, "#b2bec3"); r(4, 4 + dy, 8, 1, "#636e72"); }
-    if (o.chapeau === "plume") { r(3, 2 + dy, 10, 1, "#6c3483"); r(5, 0 + dy, 6, 2, "#8e44ad"); r(11, -1 + dy + 1, 1, 2, "#e74c3c"); r(12, 0 + dy, 1, 1, "#ff7675"); }
-    if (o.chapeau === "capuche") { r(4, 1 + dy, 8, 3, o.haut); r(3, 3 + dy, 1, 6, o.haut); r(12, 3 + dy, 1, 6, Td); }
-    if (o.chapeau === "paille") { r(2, 2 + dy, 12, 1, "#e1c16e"); r(5, 0 + dy, 6, 2, "#d4a845"); r(5, 1 + dy, 6, 1, "#c0392b"); }
-    // accessoires tenus
-    if (o.objet === "lance") { r(13, 2 + dy, 1, 20, "#8d6e63"); r(13, 0 + dy, 1, 2, "#dfe6e9"); }
-    if (o.objet === "marteau") { r(13, 12 + dy, 1, 7, "#8d6e63"); r(12, 10 + dy, 3, 2, "#636e72"); }
-    if (o.objet === "luth") { r(9, 13 + dy, 4, 3, "#a0522d"); r(12, 10 + dy, 1, 4, "#5d4037"); r(10, 14 + dy, 1, 1, NOIR); }
-    if (o.objet === "livre") { r(2, 14 + dy, 4, 3, "#8e2b2b"); r(3, 14 + dy, 2, 3, "#f5f6fa"); }
-    if (o.objet === "canne") { r(13, 12 + dy, 1, 10, "#6d4c41"); r(12, 12 + dy, 2, 1, "#6d4c41"); }
-    if (o.objet === "panier") { r(1, 15 + dy, 4, 3, "#a1887f"); r(1, 14 + dy, 4, 1, "#6d4c41"); r(2, 14 + dy, 1, 1, "#e74c3c"); r(3, 14 + dy, 1, 1, "#8bc34a"); }
-    if (o.objet === "canne_peche") { r(13, 4 + dy, 1, 14, "#8d6e63"); r(14, 4 + dy, 1, 1, "#dfe6e9"); r(14, 5 + dy, 1, 8, "#dfe6e9"); }
-    if (o.objet === "pain") { r(2, 15 + dy, 4, 2, "#d4a845"); r(2, 15 + dy, 4, 1, "#e1c16e"); }
-  }
+  /* ------------------------------------------------------------------ personnages et objets
+     Dessinés par habitants.js et objets.js ; ici, leur nom et leur image prête : 128 × 160 (dessin de 64 × 80 doublé), pieds à 96 % de la hauteur. */
   const PERSONNAGES = {
-    villageois: { nom: "Villageois", o: { cheveux: "#5b3a1e", haut: "#4e7d32", bas: "#4a3b2c", ceinture: "#5d4037" } },
-    villageoise: { nom: "Villageoise", o: { cheveux: "#a0522d", coiffure: "long", haut: "#a93226", robe: true, tablier: "#f5e6c8" } },
-    forgeron: { nom: "Forgeron", o: { coiffure: "chauve", barbe: "#3e2723", haut: "#6d4c41", tablier: "#3e2723", bas: "#2d3436", objet: "marteau", peau: "#c68a63" } },
-    boulangere: { nom: "Boulangère", o: { cheveux: "#d4a845", haut: "#e67e22", robe: true, tablier: "#ffffff", chapeau: "coiffe", objet: "pain" } },
-    garde: { nom: "Garde", o: { cheveux: "#2d3436", haut: "#2c3e8f", bas: "#34495e", chapeau: "casque", ceinture: "#b2bec3", objet: "lance" } },
-    enfant: { nom: "Enfant", o: { petit: true, cheveux: "#f1c40f", haut: "#e74c3c", bas: "#2c3e8f" } },
-    vieille: { nom: "Vieille dame", o: { cheveux: "#dfe6e9", coiffure: "chignon", haut: "#6c3483", robe: true, chale: "#4a235a", objet: "canne", peau: "#e0b090" } },
-    barde: { nom: "Barde", o: { cheveux: "#8e44ad", haut: "#16a085", bas: "#7f8c8d", chapeau: "plume", objet: "luth" } },
-    archiviste: { nom: "Archiviste", o: { cheveux: "#7f8c8d", haut: "#5d4037", robe: true, lunettes: true, objet: "livre" } },
-    herboriste: { nom: "Herboriste", o: { haut: "#27ae60", robe: true, chapeau: "capuche", objet: "panier", cheveux: "#784212" } },
-    sage: { nom: "Sage", o: { cheveux: "#ecf0f1", barbe: "#ecf0f1", haut: "#f5f6fa", robe: true, ceinture: "#d4a845", objet: "canne" } },
-    pecheur: { nom: "Pêcheur", o: { cheveux: "#784212", haut: "#2980b9", bas: "#7f8c8d", chapeau: "paille", objet: "canne_peche" } },
-    chat: { nom: "Chat", animal: (r) => { r(4, 16, 8, 5, "#7f8c8d"); r(9, 12, 5, 5, "#7f8c8d"); r(9, 11, 1, 1, "#7f8c8d"); r(13, 11, 1, 1, "#7f8c8d");
-      r(10, 14, 1, 1, "#f1c40f"); r(12, 14, 1, 1, "#f1c40f"); r(11, 15, 1, 1, "#ff8fa3"); r(2, 13, 2, 5, "#636e72"); r(5, 21, 1, 2, "#636e72"); r(10, 21, 1, 2, "#636e72"); r(5, 17, 4, 1, "#95a5a6"); } },
-    chien: { nom: "Chien", animal: (r) => { r(3, 15, 9, 5, "#a0522d"); r(10, 11, 5, 5, "#a0522d"); r(14, 13, 1, 2, "#5d4037"); r(10, 10, 2, 3, "#5d4037");
-      r(12, 12, 1, 1, NOIR); r(14, 13, 1, 1, NOIR); r(1, 13, 2, 3, "#a0522d"); r(4, 20, 1, 3, "#5d4037"); r(10, 20, 1, 3, "#5d4037"); r(5, 16, 4, 2, "#d7a26b"); } },
-    poule: { nom: "Poule", animal: (r) => { r(5, 15, 7, 5, "#f5f6fa"); r(9, 11, 4, 5, "#f5f6fa"); r(10, 10, 2, 1, "#e74c3c"); r(13, 13, 1, 1, "#f39c12");
-      r(11, 12, 1, 1, NOIR); r(3, 14, 2, 3, "#dfe6e9"); r(7, 20, 1, 3, "#f39c12"); r(10, 20, 1, 3, "#f39c12"); r(6, 16, 3, 2, "#dfe6e9"); } },
+    villageois: { nom: "Villageois" }, villageoise: { nom: "Villageoise" }, forgeron: { nom: "Forgeron" },
+    boulangere: { nom: "Boulangère" }, garde: { nom: "Garde" }, enfant: { nom: "Enfant" }, vieille: { nom: "Vieille dame" },
+    barde: { nom: "Barde" }, archiviste: { nom: "Archiviste" }, herboriste: { nom: "Herboriste" }, sage: { nom: "Sage" },
+    pecheur: { nom: "Pêcheur" }, chat: { nom: "Chat", animal: true }, chien: { nom: "Chien", animal: true },
+    poule: { nom: "Poule", animal: true },
   };
-  const cachePerso = {};
-  function personnage(type) {
-    const P = PERSONNAGES[type] || PERSONNAGES.villageois, cle = type;
-    if (cachePerso[cle]) return cachePerso[cle];
-    const cv = toile(16, 24), c = cv.getContext("2d"), r = (x, y, w, h, col) => { c.fillStyle = col; c.fillRect(x, y, w, h); };
-    if (P.animal) P.animal(r); else humain(r, P.o);
-    return (cachePerso[cle] = contour(cv, NOIR));
-  }
-
-  /* ------------------------------------------------------------------ objets (16 × 24, posés en bas) */
   const OBJETS = {
-    panneau: { nom: "Panneau", d: r => { r(7, 12, 2, 11, "#6d4c41"); r(1, 6, 14, 8, "#a1887f"); r(1, 6, 14, 1, "#bcaaa4"); r(3, 8, 10, 1, "#5d4037"); r(3, 10, 8, 1, "#5d4037"); r(3, 12, 9, 1, "#5d4037"); } },
-    puits: { nom: "Puits", d: r => { r(1, 15, 14, 8, "#7f8c8d"); r(1, 15, 14, 1, "#b2bec3"); [3, 7, 11].forEach(x => r(x, 17, 3, 2, "#95a5a6")); r(3, 15, 10, 2, "#1a2a3a");
-      r(2, 4, 1, 11, "#6d4c41"); r(13, 4, 1, 11, "#6d4c41"); r(1, 2, 14, 3, "#8e2b2b"); r(1, 2, 14, 1, "#a93226"); r(7, 5, 1, 6, "#bcaaa4"); r(6, 10, 3, 3, "#8d6e63"); } },
-    fontaine: { nom: "Fontaine", d: r => { r(0, 17, 16, 6, "#95a5a6"); r(1, 17, 14, 2, "#3498db"); r(0, 17, 16, 1, "#bdc3c7"); r(6, 9, 4, 9, "#bdc3c7"); r(4, 8, 8, 2, "#95a5a6");
-      r(7, 4, 2, 4, "#74b9ff"); r(5, 6, 1, 3, "#74b9ff"); r(10, 6, 1, 3, "#74b9ff"); r(7, 3, 2, 1, "#dff9fb"); } },
-    cloche: { nom: "Cloche", d: r => { r(2, 4, 2, 19, "#5d4037"); r(12, 4, 2, 19, "#5d4037"); r(1, 2, 14, 3, "#6d4c41"); r(5, 6, 6, 6, "#d4a845"); r(4, 11, 8, 2, "#b7950b"); r(6, 6, 2, 3, "#f1c40f"); r(7, 13, 2, 1, "#5d4037"); r(7, 5, 2, 1, NOIR); } },
-    boite: { nom: "Boîte aux lettres", d: r => { r(7, 13, 2, 10, "#6d4c41"); r(3, 6, 10, 7, "#c0392b"); r(3, 6, 10, 1, "#e74c3c"); r(4, 9, 8, 1, "#7b241c"); r(12, 4, 1, 5, "#5d4037"); r(13, 4, 2, 2, "#f1c40f"); } },
-    statue: { nom: "Statue", d: r => { r(2, 19, 12, 4, "#7f8c8d"); r(3, 18, 10, 1, "#95a5a6"); r(5, 8, 6, 10, "#bdc3c7"); r(6, 3, 4, 5, "#bdc3c7"); r(9, 8, 2, 10, "#95a5a6");
-      r(11, 1, 1, 12, "#95a5a6"); r(10, 0, 3, 1, "#bdc3c7"); r(4, 9, 1, 5, "#bdc3c7"); r(6, 5, 1, 1, "#7f8c8d"); r(8, 5, 1, 1, "#7f8c8d"); } },
-    tonneau: { nom: "Tonneau", d: r => { r(3, 11, 10, 12, "#8d6e63"); r(2, 13, 12, 8, "#8d6e63"); r(9, 11, 4, 12, "#6d4c41"); r(2, 13, 12, 1, "#636e72"); r(2, 19, 12, 1, "#636e72"); r(3, 11, 10, 1, "#a1887f"); } },
-    coffre: { nom: "Coffre", d: r => { r(1, 14, 14, 9, "#7a4a24"); r(1, 12, 14, 4, "#8d5a2b"); r(1, 12, 14, 1, "#b2bec3"); r(3, 12, 2, 11, "#b2bec3"); r(11, 12, 2, 11, "#b2bec3"); r(7, 15, 2, 3, "#f1c40f"); } },
-    epouvantail: { nom: "Épouvantail", d: r => { r(7, 6, 2, 17, "#6d4c41"); r(2, 9, 12, 2, "#6d4c41"); r(4, 9, 8, 7, "#c0392b"); r(5, 2, 6, 6, "#e1c16e"); r(3, 1, 10, 2, "#5d4037"); r(5, 0, 6, 1, "#5d4037");
-      r(6, 4, 1, 1, NOIR); r(9, 4, 1, 1, NOIR); r(6, 6, 4, 1, NOIR); r(1, 10, 2, 2, "#e1c16e"); r(13, 10, 2, 2, "#e1c16e"); } },
-    feu: { nom: "Feu de camp", d: r => { r(2, 20, 12, 3, "#5d4037"); r(1, 21, 4, 2, "#7f8c8d"); r(11, 21, 4, 2, "#7f8c8d"); r(4, 13, 8, 7, "#e67e22"); r(5, 10, 6, 5, "#f39c12"); r(7, 7, 2, 5, "#f1c40f"); r(6, 15, 4, 4, "#ffe066"); } },
-    etal: { nom: "Étal du marché", d: r => { r(1, 14, 14, 9, "#8d6e63"); r(1, 14, 14, 2, "#a1887f"); r(2, 12, 3, 2, "#e74c3c"); r(6, 12, 3, 2, "#f39c12"); r(10, 12, 3, 2, "#8bc34a");
-      r(1, 3, 1, 11, "#6d4c41"); r(14, 3, 1, 11, "#6d4c41"); [0, 4, 8, 12].forEach((x, i) => r(x, 1, 4, 3, i % 2 ? "#f5f6fa" : "#c0392b")); } },
-    pierre: { nom: "Pierre à runes", d: r => { r(3, 6, 10, 17, "#636e72"); r(4, 4, 8, 2, "#636e72"); r(9, 6, 4, 17, "#4b5354"); r(6, 9, 3, 1, "#74b9ff"); r(5, 12, 5, 1, "#74b9ff"); r(6, 15, 3, 1, "#74b9ff"); r(5, 18, 4, 1, "#74b9ff"); } },
+    panneau: { nom: "Panneau" }, puits: { nom: "Puits" }, fontaine: { nom: "Fontaine" }, cloche: { nom: "Cloche" },
+    boite: { nom: "Boîte aux lettres" }, statue: { nom: "Statue" }, tonneau: { nom: "Tonneau" }, coffre: { nom: "Coffre" },
+    epouvantail: { nom: "Épouvantail" }, feu: { nom: "Feu de camp" }, etal: { nom: "Étal du marché" },
+    pierre: { nom: "Pierre à runes" },
   };
-  const cacheObjet = {};
-  function objet(type) {
-    if (cacheObjet[type]) return cacheObjet[type];
-    const O = OBJETS[type] || OBJETS.panneau, cv = toile(16, 24), c = cv.getContext("2d");
-    O.d((x, y, w, h, col) => { c.fillStyle = col; c.fillRect(x, y, w, h); });
-    return (cacheObjet[type] = contour(cv, NOIR));
+  const images = {};
+  const image = (cle, d) => { if (!images[cle]) d().peindre(images[cle] = toile(1, 1), 2); return images[cle]; };
+  /* t : le temps en secondes (le personnage respire, le feu et l'eau bougent) ; sans lui, l'image est fixe. */
+  function personnage(type, t) {
+    if (!PERSONNAGES[type]) type = "villageois";
+    const pas = t && t % 1.8 < 0.9 ? 4 : 0;
+    return image("p" + type + pas, () => Habitants.dessiner(type, pas));
+  }
+  function objet(type, t) {
+    if (!OBJETS[type]) type = "panneau";
+    const n = Objets.ANIMES[type], k = t && n ? Math.floor(t * 7) % n : 0;
+    return image("o" + type + k, () => Objets.dessiner(type, k));
   }
   /* Porte d'une maison (16 × 16), posée sur le mur. */
   function dessinPorte(ouverte) {
@@ -150,7 +70,7 @@ const Village = (function () {
     return cv;
   }
 
-  /* ------------------------------------------------------------------ intérieurs (128 × 80) */
+  /* ------------------------------------------------------------------ intérieurs : décor de 128 × 80, agrandi 4 fois ; l'image rendue (512 × 320) est réutilisée */
   const INTERIEURS = {
     chaumiere: { nom: "Chaumière", mur: "#6b4f35", sol: "#7a5a3a" },
     forge: { nom: "Forge", mur: "#3d3540", sol: "#4a4040" },
@@ -160,8 +80,10 @@ const Village = (function () {
     boulangerie: { nom: "Boulangerie", mur: "#8a6a4a", sol: "#7a5a3a" },
     herboristerie: { nom: "Herboristerie", mur: "#4a5a3a", sol: "#5d4a32" },
   };
+  let piece = null;
   function interieur(style, occupant, t) {
-    const I = INTERIEURS[style] || INTERIEURS.chaumiere, cv = toile(128, 80), c = cv.getContext("2d");
+    const I = INTERIEURS[style] || INTERIEURS.chaumiere, cv = piece = piece || toile(512, 320), c = cv.getContext("2d");
+    c.setTransform(4, 0, 0, 4, 0, 0);
     const r = (x, y, w, h, col) => { c.fillStyle = col; c.fillRect(x, y, w, h); };
     // mur, plinthe, plancher
     r(0, 0, 128, 44, I.mur); for (let y = 6; y < 44; y += 8) for (let x = (y / 8 % 2) * 8; x < 128; x += 16) r(x, y, 15, 1, teinte(I.mur, -0.15));
@@ -212,8 +134,7 @@ const Village = (function () {
     // tapis, occupant, lumière chaude
     r(44, 70, 40, 8, "#7b241c"); r(46, 71, 36, 6, "#a93226");
     if (occupant) {
-      const sp = (OBJETS[occupant] ? objet : personnage)(occupant);
-      c.imageSmoothingEnabled = false; c.drawImage(sp, 56, 26 + ((t || 0) % 1.6 < 0.8 ? 0 : 1), 16 * 1.25 | 0, 24 * 1.25 | 0);
+      c.imageSmoothingEnabled = false; c.drawImage((OBJETS[occupant] ? objet : personnage)(occupant, t), 48, 18.5, 32, 40);
     }
     const g = c.createRadialGradient(64, 40, 10, 64, 40, 90); g.addColorStop(0, "rgba(255,190,110,0)"); g.addColorStop(1, "rgba(10,5,15,.55)");
     c.fillStyle = g; c.fillRect(0, 0, 128, 80);
