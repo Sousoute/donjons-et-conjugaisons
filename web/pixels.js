@@ -2,7 +2,7 @@
  *
  * On ne pose pas les pixels un à un : on décrit des volumes (membre, ellipse, polygone), le moteur les éclaire depuis le
  * haut à gauche, ramène la lumière à cinq tons et ajoute l'ombre portée sur ce qu'il y a dessous. Les détails (yeux,
- * boucles, plis) se posent ensuite au pixel. Sert à heros.js.
+ * boucles, plis) se posent ensuite au pixel. Sert à heros.js, habitants.js et objets.js.
  *
  *   const fer = Pixels.matiere("#8f9bb0", { metal: 1 });
  *   const t = new Pixels.Toile(64, 80, { ox: 8, oy: 15, axe: 24 });

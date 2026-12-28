@@ -492,25 +492,12 @@ const Monde = (function () {
     if (!cacheMonstre[cle]) { const cv = document.createElement("canvas"); Sprites.peindreMonstreZone(cv, z, z.image ? 3 : 1); cacheMonstre[cle] = cv; }
     return cacheMonstre[cle];
   }
+  /* Les quatre personnages et meubles de la place : Berbra, le miroir, la stèle, la table des cartes. */
   const cachePnj = {};
-  function spritePnj(type) {
-    if (cachePnj[type]) return cachePnj[type];
-    const cv = document.createElement("canvas"); cv.width = 16; cv.height = 24;
-    const c = cv.getContext("2d"); const r = (x, y, w, h, col) => { c.fillStyle = col; c.fillRect(x, y, w, h); };
-    if (type === "marchand") {   // le Magicien Berbra, réduit à 16 × 24
-      Sprites.dessinerBerbra(0).peindre(cv, 1);   // 24 × 32 : il est plus grand que les autres PNJ
-    } else if (type === "ancien-marchand") {
-      r(4, 9, 8, 12, "#4a2a5a"); r(3, 12, 10, 9, "#4a2a5a"); r(5, 4, 6, 6, "#e0b48a"); r(4, 2, 8, 3, "#2a1a3a"); r(2, 4, 12, 1, "#2a1a3a");
-      r(6, 6, 1, 1, "#111"); r(9, 6, 1, 1, "#111"); r(5, 9, 6, 3, "#ddd"); r(11, 13, 4, 5, "#8a5a2a"); r(12, 14, 2, 2, "#f1c40f"); r(4, 21, 3, 2, "#221"); r(9, 21, 3, 2, "#221");
-    } else if (type === "miroir") {
-      r(3, 1, 10, 20, "#6b4a1a"); r(4, 2, 8, 18, "#9fb8d8"); r(5, 3, 3, 10, "#d8e8ff"); r(2, 21, 12, 3, "#4a3010");
-    } else if (type === "stele") {
-      r(3, 4, 10, 18, "#3a3744"); r(4, 2, 8, 2, "#3a3744"); r(10, 4, 3, 18, "#2a2833"); r(5, 7, 5, 1, "#e6c35c"); r(5, 10, 5, 1, "#e6c35c"); r(5, 13, 4, 1, "#e6c35c"); r(1, 21, 14, 3, "#2a2833");
-    } else {
-      r(1, 10, 14, 4, "#5a3d27"); r(2, 14, 2, 9, "#3a2717"); r(12, 14, 2, 9, "#3a2717"); r(2, 7, 12, 4, "#d8c9a0"); r(4, 8, 3, 2, "#7a5a3a"); r(9, 8, 3, 1, "#3a6a3a"); r(8, 9, 1, 1, "#a33");
-    }
-    cachePnj[type] = cv;
-    return cv;
+  function spritePnj(type, pas) {
+    const cle = type + (pas || 0);
+    if (!cachePnj[cle]) (type === "marchand" ? Habitants.berbra(pas) : Objets.dessiner(type)).peindre(cachePnj[cle] = document.createElement("canvas"), 2);
+    return cachePnj[cle];
   }
   /* Les poses d'un héros : 3 vues × (4 pas de marche + 1 respiration), dessinées à la première demande, en double taille
      (l'écran les réduit ou les agrandit en douceur : les pixels restent réguliers quelle que soit la distance). */
@@ -528,6 +515,7 @@ const Monde = (function () {
   // un héros posé au sol, origine aux pieds ; sa toile de 64 × 80 couvre 22 × 27,5 unités d'écran
   const LH = 22, HH = 27.5, PIEDS = 0.96;
   function poserHeros(img) { ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high"; ctx.drawImage(img, -LH / 2 * ECH, -HH * PIEDS * ECH, LH * ECH, HH * ECH); ctx.imageSmoothingEnabled = false; }
+  function poser(img, [sx, sy], retourne) { ctx.save(); ctx.translate(sx, sy); if (retourne) ctx.scale(-1, 1); poserHeros(img); ctx.restore(); }
   const ombreHeros = (img, sx, sy, a, miroir) => Relief.ombre(ctx, img, sx, sy, img.width / 2, img.height * PIEDS, LH * ECH / img.width, a, miroir);
   function posesAvatar(avatar) {
     const cle = JSON.stringify(avatar);
@@ -823,7 +811,7 @@ const Monde = (function () {
     if (!m.fond) rendreFond(m);
     if (!m.relief) {
       Object.values(mondes).forEach(x => { if (x !== m && x !== M) x.relief = null; });   // une grande image par carte : on ne garde que les utiles
-      m.relief = Relief.preparer(m, W, H, fixes(m).concat(m.pnjs.map(p => { const s = spritePnj(p.type); return { x: p.x + 0.5, y: p.y + 0.6, img: s, ax: s.width / 2, ay: s.height }; })));
+      m.relief = Relief.preparer(m, W, H, fixes(m).concat(m.pnjs.map(p => ({ x: p.x + 0.5, y: p.y + 0.6, img: spritePnj(p.type), ax: LH / 2, ay: HH * PIEDS, w: LH, h: HH }))));
     }
     return m.relief;
   }
@@ -991,9 +979,7 @@ const Monde = (function () {
       if (st.victoires > 0) { ctx.fillStyle = "#e6c35c"; ctx.font = "bold " + (6 * ECH) + "px monospace"; ctx.fillText("✦", sx + 26 * ECH, sy + 4 * ECH); }
     } }));
     M.pnjs.forEach(p => ents.push({ y: p.y + 0.5, f: () => {
-      const [sx, sy] = ecran(p.x, p.y + 0.6, 1.5);
-      if (p.type === "marchand") ctx.drawImage(spritePnj(p.type), sx - 4 * ECH, sy - 8 * ECH + Math.sin(t * 1.6 + p.x) * 2, 24 * ECH, 32 * ECH);
-      else ctx.drawImage(spritePnj(p.type), sx, sy, 16 * ECH, 24 * ECH);
+      const berbra = p.type === "marchand" && !reduit; poser(spritePnj(p.type, berbra && t % 2 < 1 ? 1 : 0), ecran(p.x + 0.5, p.y + 0.6));
     } }));
     const marque = (x, y, z, ph) => dessus(y, () => {   // « ! » doré : découverte pas encore faite
       const [sx, sy] = ecran(x, y, z), b = reduit ? 0 : Math.round(Math.sin(t * 4 + ph) * 2) * ECH;
@@ -1005,15 +991,11 @@ const Monde = (function () {
       if (it && !it.fait) marque(mh.x + 2.5, mh.y + 3, vueRelief ? 1.9 : 1.4, mh.x);
     } }));
     M.habitants.forEach(h => { const it = inter[h.id]; if (!it) return; ents.push({ y: h.y + 0.5, f: () => {
-      const objet = it.type === "objet", sp = objet ? Village.objet(it.apparence) : Village.personnage(it.apparence);
-      const [sx, sy] = ecran(h.x, h.y + 0.6, 1.5), souffle = !objet && !reduit && (t + h.x * 0.37) % 1.8 < 0.9 ? ECH : 0;
-      const animal = !objet && Village.PERSONNAGES[it.apparence] && Village.PERSONNAGES[it.apparence].animal;
-      if (vueRelief) Relief.ombre(ctx, sp, sx + 8 * ECH, sy + 23.5 * ECH, sp.width / 2, sp.height, 16 / sp.width * ECH, 1);
-      ctx.fillStyle = "rgba(0,0,0,.35)"; ctx.beginPath(); ctx.ellipse(sx + 8 * ECH, sy + 23 * ECH, 6 * ECH, 1.5 * ECH, 0, 0, Math.PI * 2); ctx.fill();
-      if (animal && Math.sin(t * 0.7 + h.x) < 0) { ctx.save(); ctx.translate(sx + 16 * ECH, 0); ctx.scale(-1, 1); ctx.drawImage(sp, 0, sy + souffle, 16 * ECH, 24 * ECH - souffle); ctx.restore(); }
-      else ctx.drawImage(sp, sx, sy + souffle, 16 * ECH, 24 * ECH - souffle);
-      if (it.apparence === "feu") Decor.flamme(ctx, sx + 8 * ECH, sy + 16 * ECH, t, ECH * 0.8, h.x);
-      if (it.apparence === "fontaine" && !reduit) { ctx.fillStyle = "#dff9fb"; ctx.fillRect(sx + (7 + Math.round(Math.sin(t * 6) )) * ECH, sy + (3 + (t * 8 | 0) % 4) * ECH, ECH, ECH); }
+      const objet = it.type === "objet", sp = (objet ? Village.objet : Village.personnage)(it.apparence, reduit ? 0 : t + h.x * 0.37);
+      const pied = ecran(h.x + 0.5, h.y + 0.6), [sx, sy] = pied, animal = !objet && (Village.PERSONNAGES[it.apparence] || {}).animal;
+      if (vueRelief) ombreHeros(sp, sx, sy, 1);
+      ctx.fillStyle = "rgba(0,0,0,.35)"; ctx.beginPath(); ctx.ellipse(sx, sy, (objet ? 7.5 : 6) * ECH, 1.6 * ECH, 0, 0, Math.PI * 2); ctx.fill();
+      poser(sp, pied, animal && Math.sin(t * 0.7 + h.x) < 0);
       if (!it.fait) marque(h.x + 0.5, h.y + 0.6, 1.7, h.x);
     } }); });
     M.decor.forEach(d => ents.push({ y: d.y, f: () => {

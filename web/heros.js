@@ -482,27 +482,30 @@ const Heros = (() => {
     return { S: M(s, peau), L: M("#c9675c"), J: M(av.teint > 5 ? "#c06a90" : "#e07a6a", { vif: 1 }), H: M(CHEV[av.coiffure] || pal.cheveux[av.cheveux] || "#5b3a1e", av.coiffure === "flamme" ? { vif: 1, ombre: "#8a1410" } : av.coiffure === "givre" ? { ombre: "#2a4a9a", metal: 1 } : undefined), Y: M(pal.yeux[av.yeux] || "#3b2a1a", { vif: 1 }),
       T: M(T0), T2: M(spe.T2 || (spe.T ? fonce(T0, 0.35) : B0)), B: M(B0), A: M(spe.A || "#8f9bb0", spe.glace ? { metal: 1, ombre: "#2a4a9a" } : { metal: 1 }), sang: M("#a02c34"), archi: M("#3a2f86"), gemme: M(T0, { vif: 1, metal: 1 }) };
   }
+  /* opts.perso (habitants.js) : forme, coiffure, chapeau, couvre, arme — des dessins à la place de ceux du catalogue —
+     et plus(t, K), peint juste avant l'arme. */
   function dessiner(av, pal, opts) {
+    const perso = (opts && opts.perso) || {};
     const vue = (opts && opts.vue) || "face", pas = (opts && opts.pas) || 0, dos = vue === "dos", p = vue === "profil", face = !dos;
     const t = new T(64, 80, { ox: 8, oy: 15, axe: 24 }), K = couleurs(av, pal), P = posture(pas), s = P.flotte, haut = P.haut;
     t.miroir = !(vue === "face");
-    const spe = SPE[av.tenue], V = (FORMES[(spe && spe.forme) || av.tenue] || FORMES.tunique)(K), a = av.accessoire, sousCapuche = av.chapeau === "capuche" || av.chapeau === "capuche_maitre";
-    const nomC = av.coiffure === "arcenciel" || av.coiffure === "etoilee" ? "long" : av.coiffure, C = sousCapuche ? COIFFURES.court : COIFFURES[nomC] || COIFFURES.court;
+    const spe = SPE[av.tenue], V = (perso.forme || FORMES[(spe && spe.forme) || av.tenue] || FORMES.tunique)(K), a = av.accessoire, sousCapuche = av.chapeau === "capuche" || av.chapeau === "capuche_maitre";
+    const nomC = av.coiffure === "arcenciel" || av.coiffure === "etoilee" ? "long" : av.coiffure, C = sousCapuche ? COIFFURES.court : perso.coiffure || COIFFURES[nomC] || COIFFURES.court;
     const cape = av.cape && av.cape !== "aucune" ? M(CAPES[av.cape] || "#b8383a") : null, ecu = a === "bouclier" || a === "ecu_champion";
     // bras : A tient l'arme, B se balance (ou porte le bouclier)
     const bA = p ? [20, 30, 14.6, 35.6, 11.5, 39.5] : [16.4, 30, 12, 36, 11.5, 39.5], bal = p ? P.f * 4.4 : P.f, bB = p ? [27, 30.4, 28 - bal * 0.5, 37, 26 - bal, 43 - Math.abs(bal) * 0.3] : [32.6, 30.4, 37, 36.6, 35.6, 43 + bal];
     const xE = p ? 25 : 37.4, yE = p ? 40 : 40.4, dA = p ? 0 : -P.f;
-    const arme = () => { t.dy = haut + dA; (ARMES[av.arme] || ARMES.epee)(t, K); }, mainA = () => main(t, K, V, 11.7, 39.7);
+    const arme = () => { t.dy = haut + dA; (perso.arme || ARMES[av.arme] || ARMES.epee)(t, K); }, mainA = () => main(t, K, V, 11.7, 39.7);
     const brasA = () => { t.dy = haut + dA; bras(t, K, V, bA, p || dos ? { d: -1 } : {}); t.dy = haut; if (V.epaule) epauliere(t, V.epaule, bA[0] - 1.4, 29.6); };
     const brasB = () => { t.dy = haut; bras(t, K, V, bB, p ? {} : { d: -1 }); if (V.epaule) epauliere(t, V.epaule, bB[0] + (p ? 0 : 1.6), 30, p ? 0 : -1); main(t, K, V, bB[4], bB[5] + 0.6); };
     const buste = () => { t.dy = haut; if (p) t.sx = 0.82; V.torse(t, dos, s * 0.8); if (spe) spe.motif(t, K, dos); t.sx = 1; };
     const bas = () => { t.dy = 0; if (V.longue) { const f = P.f; if (p) { t.membre(CUIRF, [[26 + f * 4, 57, 2.6], [23 + f * 4, 60, 2]], { d: -1 }).membre(CUIRF, [[21 - f * 4, 57, 2.6], [18 - f * 4, 60, 2]]); } else t.membre(CUIRF, [[20, 57 + (f > 0 ? 0.6 : 0), 2.6], [dos ? 19.6 : 17, 60 + (f < 0 ? -1.4 : 0), 2]]).membre(CUIRF, [[29, 57, 2.6], [dos ? 29.4 : 28, 60 + (f > 0 ? -1.4 : 0), 2]]); } else jambes(t, V.jambe, V.botte, vue, P.f); };
     const familier = () => { const f = FAMILIERS[av.familier]; if (!f) return; t.dy = 0; t.sx = f[1] ? 0.84 : 0.95; t.dx = f[1] ? 1.2 : 0.4; f[0](t, f[1], f[2], pas === 1 || pas === 3 ? 1 : pas === 4 ? -0.6 : 0); t.dx = 0; t.sx = 1; };
     const coiffe = () => {
-      const h = K.H, y = COUVRE[av.chapeau]; if (dos) C.dos(t, h, s); else C.devant(t, h, p, s);
+      const h = K.H, y = perso.couvre != null ? perso.couvre : COUVRE[av.chapeau]; if (dos) C.dos(t, h, s); else C.devant(t, h, p, s);
       if (sousCapuche) return; if (y != null) t.motif([h, LUEUR], (x, yy) => yy < y - 4 ? null : undefined); teinteCheveux(t, h, av.coiffure);
     };
-    const chapeau = () => { const f = CHAPEAUX[av.chapeau]; if (f) f(t, K, vue); };
+    const chapeau = () => { const f = perso.chapeau || CHAPEAUX[av.chapeau]; if (f) f(t, K, vue); if (perso.plus) perso.plus(t, K); };
 
     t.dy = haut;
     if (face) {
@@ -533,5 +536,5 @@ const Heros = (() => {
   function Image64(w, h, c) { this.w = w; this.h = h; this.c = c; }
   Image64.prototype.peindre = function (cv, e, cadre) { peindrePixels(cv, this.c, this.w, this.h, e, cadre); };
 
-  return { dessiner, SPE, FORMES, COIFFURES, CHAPEAUX, ARMES, CAPES, FAMILIERS, AURAS };
+  return { dessiner, Image: Image64, outils: { meches, lame, etoile, semis }, SPE, FORMES, COIFFURES, CHAPEAUX, ARMES, CAPES, FAMILIERS, AURAS };
 })();

@@ -38,7 +38,7 @@ const Relief = (function () {
     return silhouettes.get(img);
   }
 
-  /* m : la carte peinte par Decor ; fixes : figurines immobiles { x, y, img, ax, ay } (pied au sol, ancrage dans l'image). */
+  /* m : la carte peinte par Decor ; fixes : figurines immobiles { x, y, img, ax, ay } (pied au sol, ancrage dans l'image ; w, h : taille au sol si elle diffère de l'image). */
   function preparer(m, W, H, fixes) {
     const village = m.def.biome === "village", P = m.u.pierre;
     const ext = (v, n) => v < 0 ? ((v % 2) + 2) % 2 : v >= n ? n - 2 + ((v - n) % 2) : v;   // hors carte : on répète la bordure
@@ -74,7 +74,7 @@ const Relief = (function () {
     const om = toile(cv.width, cv.height), o = om.getContext("2d");
     for (const f of fig) {
       o.setTransform(1, 0, 0.75, 0.42, (f.x - ox) * T, (f.y - oy) * T);
-      o.drawImage(silhouette(f.img), -f.ax, -f.ay);
+      o.drawImage(silhouette(f.img), -f.ax, -f.ay, f.w || f.img.width, f.h || f.img.height);
     }
     o.setTransform(1, 0, 0, 1, 0, 0);
     c.globalAlpha = 0.36; c.drawImage(om, 0, 0); c.globalAlpha = 1;

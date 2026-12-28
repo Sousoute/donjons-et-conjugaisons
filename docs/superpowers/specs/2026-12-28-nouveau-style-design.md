@@ -22,3 +22,5 @@
 - Deux dessins de tête (trois quarts et dos) ; le profil est le trois quarts retourné, plus tourné, avec de vraies foulées.
 - `tests/test_heros.py` : chaque objet du catalogue, dans les 3 vues et 5 poses, a son propre dessin, entier et sans erreur.
 - Vitesse : environ 1,3 ms par dessin ; les poses du monde sont dessinées à la première demande.
+- `web/habitants.js` : les 12 habitants (le corps des héros, habillé autrement), 3 animaux et Berbra. `web/objets.js` : 12 objets du village, miroir, stèle et table des cartes, coffres, potion. `tests/habitants_dessin.js` les contrôle.
+- L'intérieur des maisons fait partie du décor : inchangé.

@@ -228,9 +228,9 @@ function placesLibres(type, garder) {
   const occupe = new Set(D.village.filter(it => it.id !== garder).map(it => it.place));
   return (type === "maison" ? Village.MAISONS : Village.EXTERIEURS).filter(p => !occupe.has(p.id));
 }
-function vignette(sprite, echelle = 3) {
-  const cv = el("canvas", { width: sprite.width * echelle, height: sprite.height * echelle, class: "vignette-vil" });
-  const c = cv.getContext("2d"); c.imageSmoothingEnabled = false; c.drawImage(sprite, 0, 0, cv.width, cv.height);
+function vignette(sprite, hauteur) {
+  const cv = el("canvas", { width: Math.round(hauteur * 0.8), height: hauteur, class: "vignette-vil" });
+  const c = cv.getContext("2d"); c.imageSmoothingQuality = "high"; c.drawImage(sprite, 0, 0, cv.width, cv.height);
   return cv;
 }
 const spriteDe = it => it.type === "objet" ? Village.objet(it.apparence) : Village.personnage(it.apparence);
@@ -255,7 +255,7 @@ function planVillage(surChoix) {
   });
   Village.EXTERIEURS.forEach(p => {
     const it = parPlace[p.id];
-    if (it) c.drawImage(spriteDe(it), (p.x - 0.25) * k, (p.y - 1) * k, 1.5 * k, 2.25 * k);
+    if (it) { c.imageSmoothingEnabled = true; c.imageSmoothingQuality = "high"; c.drawImage(spriteDe(it), (p.x - 0.9) * k, (p.y - 2.1) * k, 2.8 * k, 3.5 * k); }
     else { c.strokeStyle = "#ffffff66"; c.setLineDash([3, 3]); c.strokeRect(p.x * k + 1, p.y * k + 1, k - 2, k - 2); c.setLineDash([]); }
     c.fillStyle = it ? "#ffd75e" : "#ffffff88"; c.font = "9px sans-serif"; c.fillText(p.id, (p.x + 0.5) * k, (p.y + 2) * k);
     if (choisi === p.id) { c.strokeStyle = "#ffd75e"; c.lineWidth = 3; c.strokeRect((p.x - 0.6) * k, (p.y - 1.2) * k, 2.2 * k, 3.5 * k); }
@@ -286,7 +286,7 @@ function vueVillage(v) {
   const liste = el("div", { class: "liste-vil" });
   D.village.slice().sort((a, b) => a.place.localeCompare(b.place, "fr", { numeric: true })).forEach(it => {
     liste.append(el("button", { class: "btn petit" + (villageEdite && villageEdite.id === it.id ? " actif" : ""), onclick: () => choisir(it.place, it) },
-      vignette(spriteDe(it), 1), " " + it.place + " · " + it.nom + (it.question ? " ❓" : "") + (it.son ? " 🔊" : "") +
+      vignette(spriteDe(it), 40), " " + it.place + " · " + it.nom + (it.question ? " ❓" : "") + (it.son ? " 🔊" : "") +
       (it.or ? " +" + it.or + "🪙" : "") + (it.perte ? " −" + it.perte + "🪙" : "")));
   });
   gauche.append(el("h4", {}, D.village.length + " interaction(s)"), liste,
@@ -332,7 +332,7 @@ function formulaireVillage() {
   const apps = el("div", { class: "apparences-vil" });
   Object.entries(choixApp).forEach(([k, d]) => {
     const b = el("button", { class: "app-vil" + (k === it.apparence ? " sel" : ""), title: d.nom, type: "button" },
-      vignette(it.type === "objet" ? Village.objet(k) : Village.personnage(k), 2), el("small", {}, d.nom));
+      vignette(it.type === "objet" ? Village.objet(k) : Village.personnage(k), 80), el("small", {}, d.nom));
     b.onclick = () => { it.apparence = k; modif(); rendre(); };
     apps.append(b);
   });
@@ -340,7 +340,7 @@ function formulaireVillage() {
   if (it.type === "maison") {
     const st = el("select", {}, Object.entries(Village.INTERIEURS).map(([k, d]) => el("option", { value: k, selected: k === it.interieur }, d.nom)));
     st.onchange = () => { it.interieur = st.value; modif(); rendre(); };
-    const ap = el("canvas", { width: 128, height: 80, class: "apercu-interieur" });
+    const ap = el("canvas", { width: 512, height: 320, class: "apercu-interieur" });
     ap.getContext("2d").drawImage(Village.interieur(it.interieur, it.apparence, 0), 0, 0);
     f.append(el("h4", {}, "Intérieur"), el("div", { class: "interieur-vil" }, ligne("Décor", st), ap));
   }

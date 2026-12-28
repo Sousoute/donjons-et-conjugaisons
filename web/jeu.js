@@ -357,7 +357,7 @@ function ouvrirInteraction(it) {
   const maison = it.type === "maison";
   const pages = String(it.texte || "").split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
   const c = $("#modale-contenu"); c.className = "panneau modale-contenu modale-village"; c.innerHTML = "";
-  const scene = el("canvas", { class: maison ? "vil-interieur" : "vil-portrait", width: maison ? 128 : 16, height: maison ? 80 : 24 });
+  const scene = el("canvas", { class: maison ? "vil-interieur" : "vil-portrait", width: maison ? 512 : 128, height: maison ? 320 : 160 });
   const titre = el("h2", {}, (maison ? "🏠 " : it.type === "objet" ? "🔎 " : "💬 ") + it.nom);
   const bulle = el("div", { class: "vil-bulle", "aria-live": "polite" });
   const bas = el("div", { class: "actions-bas" });
@@ -369,8 +369,8 @@ function ouvrirInteraction(it) {
     if (!dialogue) return;
     const t = (performance.now() - t0) / 1000;
     if (maison) ctx.drawImage(Village.interieur(it.interieur, it.apparence, effetsReduits() ? 0 : t), 0, 0);
-    else { ctx.clearRect(0, 0, 16, 24); ctx.drawImage(it.type === "objet" ? Village.objet(it.apparence) : Village.personnage(it.apparence), 0, 0); }
-    if (maison && !effetsReduits()) dialogue.anim = requestAnimationFrame(dessiner);
+    else { ctx.clearRect(0, 0, 128, 160); ctx.drawImage((it.type === "objet" ? Village.objet : Village.personnage)(it.apparence, effetsReduits() ? 0 : t), 0, 0); }
+    if (!effetsReduits()) dialogue.anim = requestAnimationFrame(dessiner);
   };
   dessiner();
   if (maison) { Son.bruitage("porte"); if (it.son && it.son !== "porte") setTimeout(() => dialogue && dialogue.it === it && sonInteraction(it), 900); }
@@ -870,23 +870,14 @@ function direBerbra(cle, texte) {
 function peindreBerbra() {
   const cv = $("#berbra-portrait"); if (!cv) return;
   clearInterval(animBerbra);
-  let pas = 0; Sprites.dessinerBerbra(0).peindre(cv, 5);
+  let pas = 0; Sprites.dessinerBerbra(0).peindre(cv, 2);
   if (effetsReduits()) return;
   animBerbra = setInterval(() => {
     if (!$("#ecran-boutique").classList.contains("actif")) { clearInterval(animBerbra); return; }
-    pas = 1 - pas; Sprites.dessinerBerbra(pas).peindre(cv, 5);
+    pas = 1 - pas; Sprites.dessinerBerbra(pas).peindre(cv, 2);
   }, 700);
 }
-/* Petit et gros coffres, dessinés en pixels. */
-function dessinerCoffre(cv, gros, ouvert) {
-  const w = 20, h = 16; cv.width = w; cv.height = h;
-  const c = cv.getContext("2d"), r = (x, y, ww, hh, col) => { c.fillStyle = col; c.fillRect(x, y, ww, hh); };
-  const B = gros ? "#4a2a6a" : "#7a4a24", Bd = gros ? "#2e1845" : "#4e2e14", M = gros ? "#f1c40f" : "#b2bec3", Md = gros ? "#b7950b" : "#636e72";
-  r(1, 7, 18, 8, B); r(1, 13, 18, 2, Bd); r(1, 7, 18, 1, M); r(1, 14, 18, 1, Md); r(4, 7, 2, 8, M); r(14, 7, 2, 8, M);
-  if (ouvert) { r(1, 1, 18, 4, Bd); r(2, 5, 16, 2, "#ffe066"); r(4, 4, 12, 1, "#fff7c2"); }
-  else { r(1, 2, 18, 5, B); r(2, 1, 16, 1, B); r(1, 2, 18, 1, M); r(4, 1, 2, 6, M); r(14, 1, 2, 6, M); r(8, 5, 4, 4, M); r(9, 6, 2, 2, "#1a1424"); }
-  c.strokeStyle = "#1a1424"; c.lineWidth = 1; c.strokeRect(0.5, ouvert ? 0.5 : 0.5, w - 1, h - 1.5);
-}
+const dessinerCoffre = (cv, gros, ouvert) => Objets.coffre(gros, ouvert).peindre(cv, 1);   // agrandi par la page
 function apercuObjet(cat, id, echelle) {
   const cv = el("canvas", { class: "apercu-objet" });
   const av = Object.assign({}, ETAT.eleve.heros ? ETAT.eleve.heros.avatar : {}, { [cat]: id });
@@ -996,8 +987,9 @@ function vueObjets(box) {
 }
 
 function vuePotions(box) {
+  const fiole = el("canvas", { class: "fiole" }); Objets.potion().peindre(fiole, 1);
   box.append(el("div", { class: "grille-objets" }, el("div", { class: "objet r-base" },
-    el("div", { class: "fiole" }, "🧪"), el("b", {}, "Potion de soin"),
+    fiole, el("b", {}, "Potion de soin"),
     el("small", {}, "Rend 30 PV. Une seule par combat. Ton sac en contient 3 au maximum (" + ETAT.eleve.potions + "/3)."),
     el("button", { class: "btn principal", disabled: ETAT.eleve.or < ETAT.prix_potion || ETAT.eleve.potions >= 3,
       onclick: async () => { try { appliquerEtat(await api("/api/acheter", { item: "potion" })); rendreBoutique(); direBerbra("achat"); } catch (e) { direBerbra(null, e.message); } } },

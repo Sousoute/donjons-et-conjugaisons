@@ -116,23 +116,8 @@ function peindreMonstreZone(cv, z, echelle, couleurForcee, quandPret) {
   im.addEventListener("load", () => { peindreImage(cv, im, t); quandPret && quandPret(); }, { once: true });
 }
 
-/* Le Magicien Berbra, marchand de la boutique (24 × 32) : grande robe, chapeau étoilé, barbe blanche. */
-function dessinerBerbra(pas) {
-  const g = new Grille(24, 32), R = "#3d1f6b", Rd = "#2a1450", Rl = "#5b3497", OR = "#f1c40f", P = "#e8b98f", BARBE = "#ecf0f1";
-  const b = pas === 1 ? -1 : 0;
-  g.oy = b;
-  g.r(5, 14, 14, 16, R); g.r(4, 20, 16, 10, R); g.r(13, 14, 6, 16, Rd); g.r(4, 29, 16, 1, OR); g.r(11, 14, 2, 16, Rl);
-  g.r(2, 15, 3, 8, R); g.r(19, 15, 3, 8, Rd); g.r(2, 22, 3, 2, P); g.r(19, 22, 3, 2, P);
-  [[7, 18], [15, 24], [8, 26], [16, 17]].forEach(([x, y]) => g.p(x, y, OR));
-  g.r(7, 7, 10, 7, P); g.r(8, 9, 2, 1, "#1a1424"); g.r(14, 9, 2, 1, "#1a1424"); g.r(11, 10, 2, 2, teinte(P, -0.15));
-  g.r(7, 11, 10, 3, BARBE); g.r(8, 14, 8, 4, BARBE); g.r(9, 18, 6, 2, BARBE); g.r(10, 20, 4, 1, "#dfe6e9"); g.r(10, 12, 4, 1, "#c0392b");
-  g.r(3, 6, 18, 2, Rd); g.r(6, 4, 12, 2, R); g.r(7, 2, 9, 2, R); g.r(9, 0, 6, 2, R); g.r(14, 0, 3, 1, Rl); g.r(6, 5, 12, 1, OR);
-  g.p(9, 3, OR); g.p(13, 1, "#ffffff"); g.p(15, 4, OR);
-  // bâton à gemme
-  g.oy = 0; g.r(21, 8, 1, 22, "#8d6e63"); g.r(20, 5, 3, 3, "#00cec9"); g.p(21, 5, "#81ecec");
-  g.contour(CONTOUR);
-  return g;
-}
+/* Le Magicien Berbra : 0 au repos, 1 inspiration (habitants.js). */
+const dessinerBerbra = pas => Habitants.berbra(pas);
 
 /* Le héros, en 64 × 80 : av = l'avatar de l'élève ; opts.vue : "face" (défaut), "dos" ou "profil" (tourné vers la droite ;
    retourner pour la gauche) ; opts.pas : 0 et 2 debout, 1 et 3 en foulée, 4 respiration. */
